@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796086127;
-	b=XubhfL8+k1WMCLST8hDHZdrxkoltPXra/nyb8V4xUGViy3kdbR7NlQKEAXmcv+4DtB/m
-	 z23wtB5juT5Qj3Bn8XEg2DkvoEZn0zSHyfSdt2/fuXcc6jLGipxoAZnYu35xCr3sUo/XG
-	 KuWeoL9r3yLXlNNk07BUg0p8sLhUYetepiHDLa/top2YA6+8qQsJUbUERR1j+/VeGQ9RT
-	 cd0sSFVWpiGE44bnSIE0KptVsvw3Vq9cFcjIONnl8NFiy4qHYruFY/mk3FENHDmg9L55H
-	 28RNx2Kwka8QAazYpxGsczev0FjLOTMxQM45T4+/MxORFGe7sj8Z4PSuOb8kZpHCSXg==
+	t=1796089793;
+	b=1S6IqXxBDrBmID8HnImENr3OL1m9GWpbuwBQlNpH4u2col6nqFGiBRAkN5/8Wxhc+ZRc
+	 JisFgRb4eNnzOmcmmrTVc8xujebTsekMsl8gH26R/v6dbxl8sEcXnkru3caKJKDy0/zcg
+	 MjATPvmX5XxAkhvFgFEpqGgFsdvT29DIMr0wNtSq5hS7XOLbvTRF7gFwxjo8GK4pRzD0O
+	 m65SLkQID647UCnDnrmToRQ+z7gmKjPH4096PN3+JsDU1Q4+idxtucIRFVcAFGT9PRl0K
+	 PIGaloMKyR7xiMpqSh4dw2DxbwG56lQxTJ1Ribw8KFLlgNztiusyFvpNZnuWf6IbP2Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796086127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796089793;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hB4bUAIrm9z2iN6Bvrs4edcY1SOiBLGVMDTNon3m2uw=;
-	b=4z/6rY0+t6ehE4xd94orkFMWhd7hiCgHJBBG8JUWZfzxA2kNA5OsvV6drySdHPh9pIAn
-	 6nlzLmBRqeo6xaZaeWHV1kaMLACAQOwvf5mDCBpLEAbnixKL7HiZYJaXyx6/E1uo8kpp7
-	 7zQljTmgxP9vyippyGFmHLnlcUDFR7ZOo3ZOqJcoXWtio28LfIZl7MtEqxTLkgTYCv6LZ
-	 lPNJ5V137bmrgKOzRZZiMT9bRbg8boWTfBRDRkoLFGg3txyLxKuGJVKAHdCvEhHkYwk6Q
-	 jXIPT1Zogzl2bC2DccvXS5wbtjQX25OYtKKDBHWhVU8d9+jkfQwXC7GM0bZwEDcf0EQ==
+	bh=txCYOPxOdjeeEGJmO+ZC7UXd/g6/+Et3s58pkXNH8XQ=;
+	b=VZIP/QxfuKz9+WZ6ICFFagrPoZlS6DRoNoHX4ftMJTeA8pzaU8sX0ZROCx/Ob0dutepu
+	 C5IcFISUNKs2N7YoJsaAA8D2kqqil+QPZHgCw1xhlF5YgiXXhDfqWCHq/ucTQ+V3D/x9B
+	 r7Ja21T00c5/KJnnjMpuovsELXmEo+nK7hdx/59yh3eaQHGmU1aGpzFgdSVLSP+UgSEH6
+	 D4OjR7PkXVZiYRJhCE4O+pXVZTerMKFMl7be4K/Dx6jTPbTJPoxMVV8IGP6Ju5ghr5VuA
+	 TOQnDzmd0RoCFjtzCi49QrXMXVgakccR28td9vJErMX5Z8+UBBhO4H/CF7wPhLc02ow==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ya/lFCaY";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VivrvCu2;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C1D8606A31A;
-	Tue,  1 Dec 2026 00:48:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12992606A31A;
+	Tue,  1 Dec 2026 01:49:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ya/lFCaY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VivrvCu2
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796086126;
-	b=CIP9D9k8uUYAfbGK04g92GH0RZuq28s26yOFyR32mQZDWW1TBZlh61oMPd7wyy5+CsDY
-	 g26Ov4n6//fm3uVWVzIBYmxtgN5J0LZdKK20FCJDcaBACrz68sxecXshhN8j5VRqiU/nu
-	 Lxag9uEruzs9rKHg2t1GR0nzVVKDcIVX5R6Ej5huio8uRtkJLNlIpasNXMxkOoYO1Q671
-	 GunleAbisAHjn1KP1icym+Nhs2zjAb7DoizpbaTD4a/HQzWm+Cpqh+08gnSbgm5jOPgAP
-	 nVOdiACyKunB4NKs3L3eQqPPEuLO6YYvtDN3/UXwWl8omutdS+uV4zPo+IyqjMge9PQ==
+	t=1796089792;
+	b=LVfLT6T9PTNw1l4ZDCwsuzQVdblqWJeHf57JZYD5iq2AbX5uG/yUUo23JUehZ/3/Xu6t
+	 A8w3pdj5GeaEEzoBQMjW1vn6O/eYN3uzXhR002MeWoyI8zFxt/iEWX8BAeRQLOEnSJX6C
+	 9UlnKOXD60Q9ziIOddintNzevvxAKMrEa+7hMsy3ZyrWzeP42QPmFtaLv/8JTcxQtkLPZ
+	 Q1CMon8Tq7zYuwQOtLxuNbrWYd4Zp1dEQpII1W6F2xr7aJDoRZI5P66zN4H/wvoUeG9tu
+	 lJ3w/diBhjo9w7nYvlHU6AwzJom6ILL1XsR0Rtc+1blJiySkoGuFM4gL3ThHJYBEA9w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796086126;
+	c=relaxed/relaxed; t=1796089792;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hB4bUAIrm9z2iN6Bvrs4edcY1SOiBLGVMDTNon3m2uw=;
-	b=k/HBOiJToAryK3+nWSX8hVCYf7CQ1q4xlHCfJaQFYjZH0K9w8blUDdkhaB3WTJCKf5JG
-	 j9Si3VfICPF+QjP/rXKuqQ8tSMkwLJDSkd6XxIxDddqW2s8pKnOMPs3f1WBZ1yGl1XNRF
-	 5c65w/Ls+imI2KHE5lV7vg56xZCNEsrk5QceBEpxnG2OBNxZcAw05x9YHVwKHq47F1Sn7
-	 mCcTFeKUFM8ij3qr21Hpn+RjBANhtSBq2B3CvT3A10+TVWg1qLOskaCPzaK1kreuVsdR4
-	 n1kxvaGGSiXYQEMM4wuS0WkcyW0V0ws0+vNGWMTqzqaVLhbFDS0hD+UpvEpVVmgSdNg==
+	bh=txCYOPxOdjeeEGJmO+ZC7UXd/g6/+Et3s58pkXNH8XQ=;
+	b=DJCM9cAlaaUU75sSJkiqBs4oL7WywOn/30WUxg+5fkAuvBDpuR55f+T0WwJTT9WOAPyd
+	 aBMJPWCzhauSymqrIW1dbA30jMK9bZXfHGEn2LuuU0NBw/BfiDkR3zrX86nC2y5tf9/61
+	 +m+XwTAdVrU83slcp8cTi5Jg+H5hT9WwPMv/+R55QldqmCyLYVvJg+anENd3h5SB/eNeF
+	 QBSFYikRBkixlCfsuAFKrPMNHnAbC2lo3QvUEPseXCI9UjEcAXJgxAVzetdtvIT6DiWuV
+	 uzhYHNd4Bt/5YttPf1luDNaBFtVFkU3Mgpa2Z7y2BSNiReZrghMLYeYQNTk9OlDe6pQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 12CCD1F00898;
-	Tue,  1 Dec 2026 00:48:46 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B21F01F00893;
+	Tue,  1 Dec 2026 01:49:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796086126;
-	bh=hB4bUAIrm9z2iN6Bvrs4edcY1SOiBLGVMDTNon3m2uw=;
+	s=k20260515; t=1796089792;
+	bh=txCYOPxOdjeeEGJmO+ZC7UXd/g6/+Et3s58pkXNH8XQ=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Ya/lFCaY2UgM2vKTgQjuRiTyI+4hJ5mDHO2qlfBgui4tQAE1oxc+l7poE+bJx4hHu
-	 4Q+cbRDxX380518lahIQ2pGV/lyCbxMBUBIuUk3RfC00WgYL/L6+cm22jzzmwHiUO1
-	 xxX3l4DP1/MqhaUhFJ45pi+cNOa6TH85EDTcJLO4rlT/p+VGHCrGT1l43f6B5LIjDh
-	 fle9KlMIPVlBcJqwJl04G2CGcUTK65UUMSuOpb01orksw7MPec+F7m19tDIRWDGJiZ
-	 SlEzl/02UzDNuyV0/Ru0uRxJe417kRy4uRLkKch5p9k9BPFDThC6A5kaNdOU7+RRWq
-	 k6Fq4SEjxW8kw==
+	b=VivrvCu21dvJWqtth9n2qsWU3ycJYQ0NNbV74R+Bu816JjGue22I3DZ0vB/4diiaK
+	 xvLFQD+NBCzZK7CtAD/pN9YYqmcuyJpoC+EmvePk7uMWy1SQvDFruMRfF/motJcrMv
+	 KVt1zPeVLOB9HxMj9qnN4adGaPtjshZrZ8ZHbWfiYj/uAgIyZGVtJcQ8rYlyO7JlCr
+	 0q2gXR9qa7d/24AFUuavI0jkblaIbdhgTGOV8IsuVWHFHJsPMXbh2x1a0B2c012A4R
+	 6cd4Y9u5H5zaZA+umOVyUEIMNB5yVKMm5s4Lfp7CWQZXqITNiHhOhifgmHvKoTkMeb
+	 Tv9/FYmf2vvCw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 67B004EB28;
-	Tue,  1 Dec 2026 00:48:45 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1712D4EB44;
+	Tue,  1 Dec 2026 01:49:51 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Tue, 01 Dec 2026 01:48:39 +0100
-Subject: [PATCH] ceph: only check the caps of a clean file early after its
- last close
+Date: Tue, 01 Dec 2026 02:45:56 +0100
+Subject: [PATCH] ceph: do not round random read misses out to the stripe
+ unit
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -84,21 +84,21 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-ceph-cap-idle-release-clean-only-v1-1-f4bb68a744db@clyso.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNQQrCMBBFr1Jm7cCkBRGvIi7G8WsjIQ2JilJ69
- 0519Xl/8d5MDTWi0bGbqeIdW5yyQ9h1ZKPmOzhenamXfh8kCBvKyKbF/wSuSNAGNp/MU05fHkQ
- 1HFSCDkquKRW3+PklTuc/t9flAXtuXlqWFbpnNaSEAAAA
-X-Change-ID: 20261010-ceph-cap-idle-release-clean-only-30aa18a01a3a
+Message-Id: <20261201-b4-ceph-random-read-noexpand-v1-1-19f1fa29e125@clyso.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAwA0F8ZORtYNyfOXxEPbRJdBNuSzjEY+
+ 3erHt/lbVDEVApcmg1MFi2aYoU7NECTjw9B5Wro2u7kXN9iOCJJntB85PRCE88Yk6y5GkMYmQY
+ azwMHqEU2uev666+3v8s7PIXm7wn7/gHlYzGkgAAAAA==
+X-Change-ID: 20261130-b4-ceph-random-read-noexpand-bb9dc5c985db
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
  Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796086123; l=3953;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796089789; l=4501;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=ShSGIfa7LGCLX3D78Pr0r2Khql3jKezdS5HO5todwMw=;
- b=zBtvV/cDIZkqnzz+uF8z/dNKi6ZABrLaIR1jmHMOXzzRbmZ8TmWnK0hK1vUKivtyBWAf8W6LD
- 292bft8ed8HCZyk7d/iw24uRDafJMIqr+8C8BnOnJBJet+pEkETwxzq
+ bh=KaMRBvSHIKGYYd6EpKNTtFkhWT/ERmQTR4AOMbOx4Ds=;
+ b=DY3rylN0FhZ/n0x3UOL6fHqI4iBLCAjhXMG/jUQ2bef82viBuY6TMXo3QtJjLNsQ7TK2roL7u
+ G0rWTCSrhKOCAcjqwsHveSDPNbIa5IvUOEDAC9AoFo17Pgl101mJclT
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -109,87 +109,111 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-Commit 2377544a8ffe ("ceph: check the caps of a closed file after
-caps_wanted_delay_min") queues every regular file that still holds
-exclusive or write caps for a cap check caps_wanted_delay_min after its
-last close.
+ceph_netfs_expand_readahead() rounds every readahead request out to
+the stripe unit, so that a read misses whole objects at a time.  For a
+small random read the VM asks for just the pages it needs, but the
+request still grows to a whole object, 4 MiB by default: each 4 KiB
+random read then reads 4 MiB from the OSDs, and a random read workload
+over a large file is limited by OSD bandwidth after a few thousand
+reads per second.  fio does not show it by default, as it sets
+POSIX_FADV_RANDOM, which turns readahead off.
 
-Leave out a file with dirty data or dirty caps.  Its caps get checked
-anyway when its writeback completes (ceph_put_wrbuffer_cap_refs()),
-which flushes and gives them back in one message, 30-35s after the
-write with the default dirty_expire_centisecs.  An earlier check has to
-flush them first, a second cap message and a second inode update in the
-MDS journal for every such file.
+The VM sets the file's readahead window before it reads ahead: after
+a sequential miss, at the start of a file, for an oversized read or
+for a fault.  A random miss is read as is and leaves the window alone.
+Only round out a readahead request that starts inside the window, and
+leave one outside it as the VM asked for it.
 
-That extra cost hits any workload that writes files and closes them
-soon after.  Measured with mdtest on bare metal: 1 MDS, 2 BlueStore OSDs
-on NVMe, 4 kernel mounts, 16 processes.  "small files" creates files in
-one shared directory and writes 3901 bytes to each, "empty files"
-creates empty files, a directory per process.  Medians of 2 runs.  Caps
-messages are the ones the MDS handles, journal events the ones it logs,
-both per file:
+Buffered fio reads without an fadvise hint (fadvise_hint=0), 16 jobs
+over 16 x 4 GiB files, 60 s, page and OSD caches dropped first, on a
+3-OSD cluster (BlueStore on NVMe); IOPS with p99 latency:
 
-  +-------------+-----------------+--------+-------+
-  | workload    |                 | before | after |
-  +-------------+-----------------+--------+-------+
-  | small files | kops/s          |   6.64 |  7.87 |
-  |             | caps msgs/file  |   1.98 |  1.09 |
-  |             | journal ev/file |   2.98 |  2.09 |
-  | empty files | kops/s          |  10.15 | 10.31 |
-  |             | caps msgs/file  |   1.00 |  0.99 |
-  |             | journal ev/file |   1.99 |  1.98 |
-  +-------------+-----------------+--------+-------+
+  +------------------------+-------------------+-------------------+
+  |                        | before            | after             |
+  +------------------------+-------------------+-------------------+
+  | 4K random read         |   1191 (31.9 ms)  |  63351 (0.45 ms)  |
+  | 64K random read        |   1170 (31.6 ms)  |  25965 (1.35 ms)  |
+  | 4K random read, mmap   |  59490 (0.51 ms)  |  59708 (0.51 ms)  |
+  | 4K sequential read     | 1142611 (4 us)    | 1233376 (4 us)    |
+  | 64K sequential read    |  78380 (3.29 ms)  |  79121 (3.23 ms)  |
+  | 1M sequential read     |   4819 (46.9 ms)  |   4814 (46.4 ms)  |
+  +------------------------+-------------------+-------------------+
 
-The early check made writing small files 13% slower (from 7.66 kops/s);
-with this it is back to where it was.  Empty files still give their
-caps back early.
+The OSD read size of a random 4K miss drops from 4 MiB to 4 KiB, and
+sequential reads still go to the OSDs in whole objects.  A random 4K
+read run that checks a checksum in every block found no errors.  ior
+random 4 KiB reads from 16 processes over 4 mounts went from 0.0071
+to 0.218 GiB/s.
 
-Checking such files after a fixed delay instead does not help.  With
-10s or 20s writing small files is as slow as before (6.65, 6.66), with
-30s it is half way (7.36), and from 40s on it is the same as with this
-change (7.81, 7.88): by then writeback has given the caps back.
-
-Fixes: 2377544a8ffe ("ceph: check the caps of a closed file after caps_wanted_delay_min")
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
-A follow-up to "ceph: check the caps of a closed file after
-caps_wanted_delay_min", which is already in the testing branch: v1
-also checks the caps of files with dirty data early, which costs the
-MDS a second cap message and journal event per file and made writing
-many small files 13% slower in mdtest.  This brings it back, see the
-numbers in the commit message.
-
-Link to v1 of that patch: https://patch.msgid.link/20261008-ceph-cap-idle-release-v1-1-86e7a8bf36d0@clyso.com
+Each small random read miss on a CephFS file read a whole object from
+the OSDs.  This keeps random misses at the size the VM asks for and
+leaves sequential readahead as it is.
 ---
- fs/ceph/caps.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ fs/ceph/addr.c  | 23 +++++++++++++++++++++++
+ fs/ceph/super.h |  3 +++
+ 2 files changed, 26 insertions(+)
 
-diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
-index cc8748f7e0bd..fe76da4fe69d 100644
---- a/fs/ceph/caps.c
-+++ b/fs/ceph/caps.c
-@@ -5246,9 +5246,16 @@ void ceph_put_fmode(struct ceph_inode_info *ci, int fmode, int count)
- 		 * the exclusive caps from us first when another client
- 		 * looks at the file, e.g. stats a file we just created.
- 		 * Check again after caps_wanted_delay_min instead.
-+		 *
-+		 * Only a clean file, though.  One with dirty data gets its
-+		 * caps checked anyway when its writeback completes, and
-+		 * that check flushes and gives them back in one message.
-+		 * Checking it earlier would cost a second cap message and
-+		 * a second inode update in the MDS journal.
+diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
+index de3431f28ba9..d42bf5a6c575 100644
+--- a/fs/ceph/addr.c
++++ b/fs/ceph/addr.c
+@@ -370,6 +370,14 @@ static void ceph_netfs_expand_readahead(struct netfs_io_request *rreq)
  		 */
- 		if (S_ISREG(ci->netfs.inode.i_mode) &&
--		    (__ceph_caps_issued(ci, NULL) & CEPH_CAP_ANY_WR))
-+		    (__ceph_caps_issued(ci, NULL) & CEPH_CAP_ANY_WR) &&
-+		    !ci->i_wrbuffer_ref && !__ceph_caps_dirty(ci))
- 			__cap_delay_requeue_idle(mdsc, ci);
+ 		if (priv->file_ra_strided)
+ 			return;
++
++		/*
++		 * A random read miss: the VM reads just the pages asked for,
++		 * and rounding that out to the stripe unit would read up to
++		 * a whole object (4 MiB by default) for each small read.
++		 */
++		if (priv->file_ra_random)
++			return;
  	}
- 	spin_unlock(&ci->i_ceph_lock);
+ 
+ 	/* Readahead is disabled */
+@@ -753,6 +761,21 @@ static int ceph_init_request(struct netfs_io_request *rreq, struct file *file)
+ 		priv->file_ra_disabled = file->f_mode & FMODE_RANDOM;
+ 		priv->file_ra_strided = READ_ONCE(fi->ra_strided);
+ 
++		/*
++		 * The VM sets the readahead window before it reads ahead,
++		 * after a sequential miss, at the start of a file or for a
++		 * fault, but reads a random miss without touching it.  A
++		 * readahead request outside the window is a random miss.
++		 */
++		if (rreq->origin == NETFS_READAHEAD) {
++			pgoff_t index = rreq->start >> PAGE_SHIFT;
++			pgoff_t ra_start = READ_ONCE(file->f_ra.start);
++			unsigned int ra_size = READ_ONCE(file->f_ra.size);
++
++			priv->file_ra_random = index < ra_start ||
++					       index - ra_start >= ra_size;
++		}
++
+ 		/*
+ 		 * ceph_read_iter() and ceph_filemap_fault() hold caps and
+ 		 * register an rw context before entering the page cache.
+diff --git a/fs/ceph/super.h b/fs/ceph/super.h
+index 978dd7be1778..f0102b1cb475 100644
+--- a/fs/ceph/super.h
++++ b/fs/ceph/super.h
+@@ -565,6 +565,9 @@ struct ceph_netfs_request_data {
+ 
+ 	/* Set it if the file is read in records at a fixed stride */
+ 	bool file_ra_strided;
++
++	/* Set it if the request is a random read miss, not readahead */
++	bool file_ra_random;
+ };
+ 
+ static inline struct ceph_inode_info *
 
 ---
 base-commit: 3f90412e989cb381d4bf96260468f5c7b2d08655
-change-id: 20261010-ceph-cap-idle-release-clean-only-30aa18a01a3a
+change-id: 20261130-b4-ceph-random-read-noexpand-bb9dc5c985db
 
 Best regards,
 --  
