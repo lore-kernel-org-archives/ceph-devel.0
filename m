@@ -1,121 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224432;
-	b=ySyASAanGw8JGyBUD8yciNDhxKfm1eQSEundMW8vJnjd+zTl3/ji6YbX0bFryJkTHnOq
-	 zNyInxvMlqvNLiV2q84EI6cQcHMyaN/Z7QmXX+sRRUyuzatdHEvWMybLH2pflJ9bD6+AL
-	 uCWoULKmsJvJVCdnAWbI6FGhPgYU35ah4UUmCZFC6sTVZgLu4Fe3IXULR9dn6CcejGXm2
-	 h4a43Yzk7k8itc2YHVW0jLNQm4xRrV9g/jSf+pSxuK+Z1lgWPvmVFFZRsCZzvwo8Z7sPv
-	 InDP1GM6wIXfHha3EQBQ7i0ey+MfMqvBMt9K9+1sHP46i67F+kzEIPjXwq1G+vDW7iQ==
+	t=1796225489;
+	b=bZEMKGGFOhjVptEgcraas0skVpzeUeqAYHT8OHuYk+GbScHr6mH/dvBr1pQ8qSD3BunP
+	 THVpbkBJyMPupOTFiP6mGlAFMaarGs6sQdhNJ93tGQNbXje6aWT8rx1cRnm9nECvZDHoW
+	 /yvZBSeJhJQqq5y0sE47LlKjvZCJPuxZMmgN3Oq6HE0m5f/36TVnyVyPBWnkcL3fzmy1U
+	 VAonHTjgvPOHXU3c/hbIcTOu70gDmYFlATo3qv6M01xrc6YzFZoB6qtYwPCSDhwtFksWB
+	 4YH8OJs8H+aKsrvKilXhJb8f7IIl4BJMEtxfw6i+30G07yq7LrMT72es++iD6zz4CLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224432;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1wJHpaWuhaFR2t7eB1sBgOkEpN4hzwcGDBK/kqHwS/0=;
-	b=yf6Ox6PHTtVUx3BmRRcF3yt4d6bqD5K/2f+8DiiiGAt00EEDKO4raDZUDDRiWcoBOjKV
-	 xy4OO5hjESq25mtSLzkWZoNmuQ/PEgcPCidNJdSW4rYlLUJ/odqP+QTb2KXKmVmwmmWb+
-	 DM1cek6pj5n9Tcm52D2n3xTaqliDdLSQRt8SM45peujDIEFO+9fwU/hPaF2dC6lnhnD7e
-	 HY40g1imnOGj1U+kMeSMmow2jccLrkTRtEykPsLylwoMRf1G3mn36I/A48OByWHfpxjAY
-	 EbxmMSzl3CdSM+FdDEXT2jA2N9jWKDEwZCliYJuBvNDyr5WdLoWH2g7vbrt2wpCkHhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225489;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=5dCh4maj7Jtn2WZjmzoIpnh0mggwI29dfcaGVixHYWQ=;
+	b=OLu1JkXbm+iXLIxbtr9YpH2/KYl7O61n2qUZIp8yEZWiHi9/+rvIwZ2rO3lhXYswGTHu
+	 eYn6XKSQ4/EFtJ9fyNO7vBaQesUbkHfGpjFEE1xb+6jdwsFmsQDff+Oeyua7awzy0fcrg
+	 3Cld1MV4FdVP5lrin9pXzwm/V4jH317ZxSk7Gc4LGqWIla9Kbo9ToHuekJlRmrQaF8hr3
+	 DKB+hzG3ieBwMMos9ITRGBQk3KRzcXjFwNCpT8ysrwi3UygERI0NM0maqW1s/MqB9Vco9
+	 mPcKQRFgMzz1bEs0v8N8LPyQXp4w1la0OmnqUCXTasc0nSQyfDuIt7gFZhd2VDFhs2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dEHRVnp3;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=iPkAgMXP;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i7SR0gQ8;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 883B4606A322
-	for <ceph-devel@vger.kernel.org>; Wed,  2 Dec 2026 15:13:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 883B4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7665606A323;
+	Wed,  2 Dec 2026 15:31:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7665606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dEHRVnp3;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=iPkAgMXP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796224431;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1wJHpaWuhaFR2t7eB1sBgOkEpN4hzwcGDBK/kqHwS/0=;
-	b=dEHRVnp3bCSp2gA4rFrNR7qzqJVQRhR3UyLXIZBWt7N3adsk3o29SaTr/M2ZaKk8w9N+8a
-	s5a/KlD0Xf3w8mDCpmoMCZnZj277XIKXsgabJPtoNc+VCVfxZsjW+Ric8gjCdfuXGpxcy1
-	wXbHtGvdIyWAJZORIhvvRynV8dcOVcs=
-Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com
- [209.85.217.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-149-OzPNdqSFNm-axhYR9u1vuQ-1; Wed, 2 Dec 2026 15:13:48 +0000
-X-MC-Unique: OzPNdqSFNm-axhYR9u1vuQ-1
-X-Mimecast-MFC-AGG-ID: OzPNdqSFNm-axhYR9u1vuQ_1796224428
-Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7d2dffa1186so2537669137.1
-        for <ceph-devel@vger.kernel.org>; Wed, 02 Dec 2026 07:13:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i7SR0gQ8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796224427; x=1796829227; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1wJHpaWuhaFR2t7eB1sBgOkEpN4hzwcGDBK/kqHwS/0=;
-        b=iPkAgMXPPCz3d6YmZluRxZm/3xW8mXlVeC5jZHF10JBO1qnWW1a82tuOBh9HFyWPJi
-         NaSWlDHhT9jen0FXch+++7B0EPQ8n8LAlChsUn8rm8zaEvMDUaNXgDI8I725mvpOCkGJ
-         T2yeRyGD5VqU1Gxyr5ECb65mlakEztOsKf6tuBjinGhvWKMOZ3fmhgO3FmAcde1hUQLH
-         ZFVVk9O3db3HCj20/utK45qilUDc/eMck5BlcRHry9E0VjDOH0hsPDh3DLKCgbt+QZhf
-         bIf9mQVvWz3S0uB9YrAxlZkegy2cmvcUWsGWQyzqUZ0vsUw9FNDpa1mi3QAY9dHXuAFm
-         w2Ug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796224427; x=1796829227;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1wJHpaWuhaFR2t7eB1sBgOkEpN4hzwcGDBK/kqHwS/0=;
-        b=eSWwzzeJGwo4PRBA0ASCq6OdYc0fJNox1iNcvMEovHXJCR01ni01ffdFgF7xkTW9aM
-         obf4/675Gf76ql8s3gLs7G9IU5h8q1p6Zp7+wakusv7lGFs2gKJg2UYDwLXml0dQECsI
-         yFH5s7q6BN5Vuu48L+Xh5eDfWn9p3XsJj23kj3qBSsnG1yKt+/0ENZmlVTRA6K1ahrDt
-         HKGt6dSxv18gm2yLSlFdatFh4m7mPLvwomtL3zKBpnLg1CElNnr2HWSCgdMj5M+PYw0Y
-         cpyLEiq6sNnod7+vk8wBhD6HRIw/I7APOLJkSeahjs32YIaPCgbugiErGO++Ab+V6sBc
-         c8uA==
-X-Forwarded-Encrypted: i=1; AL+hErFLqkhHaaULgfumcN8OppshLHZYHp68P+uLIZWcHxNTDF/cxy5H7gtLgUik5IWwTMwE4X6c7xm9OKTn@vger.kernel.org
-X-Gm-Message-State: APuU4Z/x8aufKe8iyHCsA7cQOGyr8gNYqipZNPNPSA5p1BSBEPnZ3YlQ
-	Af486IYor0bK+F8pqPeYiRoi3WT8jhuRDq5EkXS6iROmbRRl04pBErlPDLGF3r2yl3eCG2YCbM5
-	RaF5QoaXWKKfwzH9ITqjpMm2ypzSVnTbb9C0+ESQyOoBhpeQ3QFVmaqax9Q+MgbI=
-X-Gm-Gg: AZFdTZeOwpiefUFosWJUP4QJs0Z3g1UQLk+NBddmtfpgy8WkgTBO/vcZ/cGS7kao9nG
-	8gP5cfUO36UMCZj+GO4/puoCFvOEVSNBHqXItkJ7tb8h9aPEzE3mTr5tdiTBUG8cSP1XlVhG/OU
-	WH+9sO2dgVkc2HwLvLBKueAJwsU+3Q4uS8vksJFIGHrcesKLiL0kRm/mxuLMnyg5gEmB6Fq/tgb
-	bMmDxVaTn/g10NcaiGzJyxeDQpsOY7ufxRRpI5f5zjq4KMSg3ei4KfElet7EWrUMFgzPrAofq9O
-	GLOiixfN6e+u60AuUbrYbYMPm/DxiT38PD1zFD3AM75KnYOoplqEC6NXipiXKBXQZkWRoErlT5b
-	q750qISi2ZSYVXqv2NuTFVsepPZZi6j+1g68w+f8mOEVNcvvT3el95BZiOlm0IscqyeNjfuV8OH
-	cgQ9A+mmh5BSyAP0t7i3khC6410W1F3kVtQGUvwGaWDiJJA0z0MSbvOI9q9hV1XxCMmtUjZKRcn
-	c6R/3gEQQjQ6tnPE+dFjFFBBYTwMhJXI8Tug4xU0EoHxHwTbkpc
-X-Received: by 2002:a67:e115:0:b0:7ce:6474:7216 with SMTP id ada2fe7eead31-7d7443257cbmr20213928137.36.1796224427494;
-        Wed, 02 Dec 2026 07:13:47 -0800 (PST)
-X-Received: by 2002:a67:e115:0:b0:7ce:6474:7216 with SMTP id ada2fe7eead31-7d7443257cbmr20213866137.36.1796224426856;
-        Wed, 02 Dec 2026 07:13:46 -0800 (PST)
-Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a0a454sm350519526d6.35.2026.12.02.07.13.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:13:46 -0800 (PST)
-From: Alex Markuze <amarkuze@redhat.com>
-To: Kaho Jiang <kj2864@nyu.edu>
-Cc: Ilya Dryomov <idryomov@gmail.com>,
-	Xiubo Li <xiubo.li@clyso.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	co+408fcc361565713f@bugs.sh
-Subject: Re: [PATCH v5 2/2] ceph: defer the blocklist and fence off the MDS worker
-Date: Wed,  2 Dec 2026 15:13:43 +0000
-Message-Id: <20261202151343.640309-1-amarkuze@redhat.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202045041.130195-2-kj2864@nyu.edu>
-References: <20261202045041.130195-1-kj2864@nyu.edu> <20261202045041.130195-2-kj2864@nyu.edu>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796225489; x=1827761489;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=5dCh4maj7Jtn2WZjmzoIpnh0mggwI29dfcaGVixHYWQ=;
+  b=i7SR0gQ8p4BUCv8zzTJRPYJgtBNnDYYOf7UcRXuX7t95hJmeyVhGb4eM
+   CwIRYmJix5lN4ihH2nwcIChJxFcW+wHNv9IvN2pCzcXUBzHGbhDY7C/iz
+   KUuIgkfhMPwE63xtTN3ALx3fcLVsyqvIaP313ZMxakwe//hq6CRDprAw7
+   /A2onheDbTA5VA6JRVxeXyPpx3aemBZfHsQj5NbA/GeLtqugOHp+3qauW
+   kg1lNLqJvp3Fv5FXl0BTks7N0vWlNvmCZIrfiRR1/Bb4FKcUmTy884EW2
+   YuCpcDD9+adf4XmqzAUq6x4WorH9uR+xFYXSiRJVS1hcwZ3NyxvtG/mA+
+   Q==;
+X-CSE-ConnectionGUID: p7v+VpgfSUiiDQApohnCEw==
+X-CSE-MsgGUID: I+CnzE75Q5+bKDfXqMsNfQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5069574"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5069574"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:31:28 -0800
+X-CSE-ConnectionGUID: mSC6zj3aSpOb6e8xwMW7HQ==
+X-CSE-MsgGUID: NV1M2LFPTcuq3VZvEHylQA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="13646324"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa005.fm.intel.com with ESMTP; 02 Dec 2026 07:31:25 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYmIk-00000001fUL-2iLT;
+	Wed, 02 Dec 2026 15:31:22 +0000
+Date: Wed, 2 Dec 2026 23:30:31 +0800
+From: kernel test robot <lkp@intel.com>
+To: Kaho Jiang <kj2864@nyu.edu>, Ilya Dryomov <idryomov@gmail.com>,
+	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: oe-kbuild-all@lists.linux.dev, ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	co+408fcc361565713f@bugs.sh, Kaho Jiang <kj2864@nyu.edu>
+Subject: Re: [PATCH v5 2/2] ceph: defer the blocklist and fence off the MDS
+ worker
+Message-ID: <20261202232609.3qv8TXnG-lkp@intel.com>
+References: <20261202045041.130195-2-kj2864@nyu.edu>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -125,61 +86,297 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202045041.130195-2-kj2864@nyu.edu>
 
 Hi Kaho,
 
-Thanks for splitting the bounds fix and moving the fence work off the MDS
-worker. The deferred path still needs to keep the client fenced while it
-handles the error and the blocklist operation.
+kernel test robot noticed the following build errors:
 
-On kernels where i_state is a struct inode_state_flags, the new I_NEW test
-does not compile; inode_state_read_once() is the accessor used in this
-tree. On a snap-trace failure, discard_new_inode() consumes the target
-reference but leaves r_target_inode pointing to it. It also wakes waiters
-while the incomplete inode is still hashed. iget_failed() marks the inode
-bad, unhashes it before waking waiters, and puts it; it is a candidate for
-a target still being initialized. The request's reference needs to be
-detached safely, with the create, async-create and unsafe-request paths
-retaining the references they need.
+[auto build test ERROR on ceph-client/testing]
+[cannot apply to ceph-client/for-linus linus/master v7.4-rc5 next-20261130]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-A direct writer can pass the shutdown check and wait for snap_rwsem while
-the snap update fails. In try_get_cap_refs(), rechecking the fence after
-taking snap_rwsem and before taking the cached context would stop that
-waiter, provided mount and recovery cannot clear the fence. That check
-alone does not cover writers that already have a context or queued I/O.
-For a wider local gate, ceph_osdc_abort_requests() fails ordinary OSD
-submissions after its abort latch is installed. Its placement in the
-failure paths needs a lock-order check, and a writer can still enqueue
-while the abort is waiting for the OSD-client lock. A wider gate needs
-an ordering shared with submission and resend paths. The abort cannot
-retract a write that has already reached an OSD.
+url:    https://github.com/intel-lab-lkp/linux/commits/Kaho-Jiang/ceph-defer-the-blocklist-and-fence-off-the-MDS-worker/20261201-235041
+base:   https://github.com/ceph/ceph-client.git testing
+patch link:    https://lore.kernel.org/r/20261202045041.130195-2-kj2864%40nyu.edu
+patch subject: [PATCH v5 2/2] ceph: defer the blocklist and fence off the MDS worker
+config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261202/20261202232609.3qv8TXnG-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202232609.3qv8TXnG-lkp@intel.com/reproduce)
 
-One direction for mount and recovery is to keep the corruption state
-sticky for the lifetime of the client, separate from whether fence work
-is queued or running. A matching mount or an already-started clean
-recovery must not make the corrupted client usable again. Coordinate
-recovery with the worker so a nonce reset cannot make it blocklist a
-replacement identity.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261202232609.3qv8TXnG-lkp@intel.com/
 
-The monitor wait needs a bound on the version request as well as the map
-wait: ceph_wait_for_latest_osdmap() calls ceph_monc_get_version() before
-waiting for the map, and this call uses a zero map timeout.
-wait_generic_request_timeout() may be useful for a bounded version-request
-variant, with cancellation and late replies handled. Separating local MDS
-request wakeups from the remote wait would let local cleanup progress;
-sent and unsafe requests still need their completion and ownership rules.
-Moving the whole ceph_mdsc_force_umount() earlier also requests session
-closes and does not retract writes already sent to OSDs. A denied or timed-out
-blocklist is not confirmation that the OSDs exclude those writes.
+All errors (new ones prefixed by >>):
 
-For testing, fail snap-trace allocation after allocating a new target
-inode, with a concurrent I_NEW waiter, and check the inode's lifetime and
-what the waiter receives. Pause a direct writer at snap_rwsem while failing
-a snap-array allocation and check that it cannot submit the old context.
-With a client allowed to blocklist, let the command succeed and then
-withhold the version reply to check request and unmount progress.
+   fs/ceph/mds_client.c: In function 'handle_reply':
+>> fs/ceph/mds_client.c:4377:66: error: invalid operands to binary & (have 'struct inode_state_flags' and 'int')
+    4377 |         if (req->r_target_inode && (req->r_target_inode->i_state & I_NEW))
+         |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+         |                                                        |
+         |                                                        struct inode_state_flags
 
-Thanks,
-Alex
+
+vim +4377 fs/ceph/mds_client.c
+
+  4158	
+  4159	/*
+  4160	 * Handle mds reply.
+  4161	 *
+  4162	 * We take the session mutex and parse and process the reply immediately.
+  4163	 * This preserves the logical ordering of replies, capabilities, etc., sent
+  4164	 * by the MDS as they are applied to our local cache.
+  4165	 */
+  4166	static void handle_reply(struct ceph_mds_session *session, struct ceph_msg *msg)
+  4167	{
+  4168		struct ceph_mds_client *mdsc = session->s_mdsc;
+  4169		struct ceph_client *cl = mdsc->fsc->client;
+  4170		struct ceph_mds_request *req;
+  4171		struct ceph_mds_reply_head *head = msg->front.iov_base;
+  4172		struct ceph_mds_reply_info_parsed *rinfo;  /* parsed reply info */
+  4173		struct ceph_snap_realm *realm;
+  4174		unsigned int nofs_flags;
+  4175		struct dentry *lookup_dn;
+  4176		u64 tid;
+  4177		int err, result;
+  4178		int mds = session->s_mds;
+  4179		bool close_sessions = false;
+  4180	
+  4181		if (msg->front.iov_len < sizeof(*head)) {
+  4182			pr_err_client(cl, "got corrupt (short) reply\n");
+  4183			ceph_msg_dump(msg);
+  4184			return;
+  4185		}
+  4186	
+  4187		/* get request, session */
+  4188		tid = le64_to_cpu(msg->hdr.tid);
+  4189		mutex_lock(&mdsc->mutex);
+  4190		req = lookup_get_request(mdsc, tid);
+  4191		if (!req) {
+  4192			doutc(cl, "on unknown tid %llu\n", tid);
+  4193			mutex_unlock(&mdsc->mutex);
+  4194			return;
+  4195		}
+  4196		doutc(cl, "handle_reply %p\n", req);
+  4197	
+  4198		/* correct session? */
+  4199		if (req->r_session != session) {
+  4200			pr_err_client(cl, "got %llu on session mds%d not mds%d\n",
+  4201				      tid, session->s_mds,
+  4202				      req->r_session ? req->r_session->s_mds : -1);
+  4203			mutex_unlock(&mdsc->mutex);
+  4204			goto out;
+  4205		}
+  4206	
+  4207		/* dup? */
+  4208		if ((test_bit(CEPH_MDS_R_GOT_UNSAFE, &req->r_req_flags) && !head->safe) ||
+  4209		    (test_bit(CEPH_MDS_R_GOT_SAFE, &req->r_req_flags) && head->safe)) {
+  4210			pr_warn_client(cl, "got a dup %s reply on %llu from mds%d\n",
+  4211				       head->safe ? "safe" : "unsafe", tid, mds);
+  4212			mutex_unlock(&mdsc->mutex);
+  4213			goto out;
+  4214		}
+  4215		if (test_bit(CEPH_MDS_R_GOT_SAFE, &req->r_req_flags)) {
+  4216			pr_warn_client(cl, "got unsafe after safe on %llu from mds%d\n",
+  4217				       tid, mds);
+  4218			mutex_unlock(&mdsc->mutex);
+  4219			goto out;
+  4220		}
+  4221	
+  4222		result = le32_to_cpu(head->result);
+  4223	
+  4224		if (head->safe) {
+  4225			set_bit(CEPH_MDS_R_GOT_SAFE, &req->r_req_flags);
+  4226			__unregister_request(mdsc, req);
+  4227	
+  4228			/* last request during umount? */
+  4229			if (mdsc->stopping && !__get_oldest_req(mdsc))
+  4230				complete_all(&mdsc->safe_umount_waiters);
+  4231	
+  4232			if (test_bit(CEPH_MDS_R_GOT_UNSAFE, &req->r_req_flags)) {
+  4233				/*
+  4234				 * We already handled the unsafe response, now do the
+  4235				 * cleanup.  No need to examine the response; the MDS
+  4236				 * doesn't include any result info in the safe
+  4237				 * response.  And even if it did, there is nothing
+  4238				 * useful we could do with a revised return value.
+  4239				 */
+  4240				doutc(cl, "got safe reply %llu, mds%d\n", tid, mds);
+  4241	
+  4242				mutex_unlock(&mdsc->mutex);
+  4243				goto out;
+  4244			}
+  4245		} else {
+  4246			set_bit(CEPH_MDS_R_GOT_UNSAFE, &req->r_req_flags);
+  4247			list_add_tail(&req->r_unsafe_item, &req->r_session->s_unsafe);
+  4248		}
+  4249	
+  4250		/*
+  4251		 * Now that all mutex-protected state has been updated above
+  4252		 * (the request has been unregistered or added to the
+  4253		 * session's unsafe list), we can unlock it.
+  4254		 */
+  4255		mutex_unlock(&mdsc->mutex);
+  4256	
+  4257		doutc(cl, "tid %lld result %d\n", tid, result);
+  4258		if (test_bit(CEPHFS_FEATURE_REPLY_ENCODING, &session->s_features))
+  4259			err = parse_reply_info(session, msg, req, (u64)-1);
+  4260		else
+  4261			err = parse_reply_info(session, msg, req,
+  4262					       session->s_con.peer_features);
+  4263	
+  4264		/* Must find target inode outside of mutexes to avoid deadlocks */
+  4265		rinfo = &req->r_reply_info;
+  4266		if ((err >= 0) && rinfo->head->is_target) {
+  4267			struct inode *in = xchg(&req->r_new_inode, NULL);
+  4268			struct ceph_vino tvino = {
+  4269				.ino  = le64_to_cpu(rinfo->targeti.in->ino),
+  4270				.snap = le64_to_cpu(rinfo->targeti.in->snapid)
+  4271			};
+  4272	
+  4273			/*
+  4274			 * If we ended up opening an existing inode, discard
+  4275			 * r_new_inode
+  4276			 */
+  4277			if (req->r_op == CEPH_MDS_OP_CREATE &&
+  4278			    !req->r_reply_info.has_create_ino) {
+  4279				/* This should never happen on an async create */
+  4280				WARN_ON_ONCE(req->r_deleg_ino);
+  4281				iput(in);
+  4282				in = NULL;
+  4283			}
+  4284	
+  4285			in = ceph_get_inode(mdsc->fsc->sb, tvino, in);
+  4286			if (IS_ERR(in)) {
+  4287				err = PTR_ERR(in);
+  4288				mutex_lock(&session->s_mutex);
+  4289				goto out_err;
+  4290			}
+  4291			req->r_target_inode = in;
+  4292			ceph_inode_set_subvolume(in, rinfo->targeti.subvolume_id);
+  4293		}
+  4294	
+  4295		mutex_lock(&session->s_mutex);
+  4296		if (err < 0) {
+  4297			pr_err_client(cl, "got corrupt reply mds%d(tid:%lld)\n",
+  4298				      mds, tid);
+  4299			ceph_msg_dump(msg);
+  4300			goto out_err;
+  4301		}
+  4302	
+  4303		/* snap trace */
+  4304		realm = NULL;
+  4305		if (rinfo->snapblob_len) {
+  4306			down_write(&mdsc->snap_rwsem);
+  4307			err = ceph_update_snap_trace(mdsc, rinfo->snapblob,
+  4308					rinfo->snapblob + rinfo->snapblob_len,
+  4309					le32_to_cpu(head->op) == CEPH_MDS_OP_RMSNAP,
+  4310					&realm);
+  4311			if (err) {
+  4312				up_write(&mdsc->snap_rwsem);
+  4313				close_sessions = true;
+  4314				if (err == -EIO)
+  4315					ceph_msg_dump(msg);
+  4316				goto out_err;
+  4317			}
+  4318			downgrade_write(&mdsc->snap_rwsem);
+  4319		} else {
+  4320			down_read(&mdsc->snap_rwsem);
+  4321		}
+  4322	
+  4323		/* insert trace into our cache */
+  4324		mutex_lock(&req->r_fill_mutex);
+  4325	
+  4326		/*
+  4327		 * ceph_fill_trace() may end the lookup of an in-lookup r_dentry
+  4328		 * (d_splice_alias()), which lockdep sees as releasing its
+  4329		 * DCACHE_PAR_LOOKUP lock: own it here meanwhile, see
+  4330		 * ceph_mdsc_do_request().  splice_dentry() may replace r_dentry.
+  4331		 */
+  4332		lookup_dn = NULL;
+  4333		if (test_bit(CEPH_MDS_R_LOOKUP_HANDOFF, &req->r_req_flags)) {
+  4334			lookup_dn = req->r_dentry;
+  4335			d_lookup_acquire(lookup_dn);
+  4336		}
+  4337	
+  4338		/* disable fs reclaim while we are using current->journal_info
+  4339		 * for our own purposes, or else shrinkers of other
+  4340		 * filesystems might dereference this pointer as a different
+  4341		 * type
+  4342		 */
+  4343		nofs_flags = memalloc_nofs_save();
+  4344	
+  4345		current->journal_info = req;
+  4346		err = ceph_fill_trace(mdsc->fsc->sb, req);
+  4347		if (err == 0) {
+  4348			if (result == 0 && (req->r_op == CEPH_MDS_OP_READDIR ||
+  4349					    req->r_op == CEPH_MDS_OP_LSSNAP))
+  4350				err = ceph_readdir_prepopulate(req, req->r_session);
+  4351		}
+  4352		current->journal_info = NULL;
+  4353		memalloc_nofs_restore(nofs_flags);
+  4354	
+  4355		if (lookup_dn)
+  4356			d_lookup_release(lookup_dn);
+  4357		mutex_unlock(&req->r_fill_mutex);
+  4358	
+  4359		up_read(&mdsc->snap_rwsem);
+  4360		if (realm)
+  4361			ceph_put_snap_realm(mdsc, realm);
+  4362	
+  4363		if (err == 0) {
+  4364			if (req->r_target_inode &&
+  4365			    test_bit(CEPH_MDS_R_GOT_UNSAFE, &req->r_req_flags)) {
+  4366				struct ceph_inode_info *ci =
+  4367					ceph_inode(req->r_target_inode);
+  4368				spin_lock(&ci->i_unsafe_lock);
+  4369				list_add_tail(&req->r_unsafe_target_item,
+  4370					      &ci->i_unsafe_iops);
+  4371				spin_unlock(&ci->i_unsafe_lock);
+  4372			}
+  4373	
+  4374			ceph_unreserve_caps(mdsc, &req->r_caps_reservation);
+  4375		}
+  4376	out_err:
+> 4377		if (req->r_target_inode && (req->r_target_inode->i_state & I_NEW))
+  4378			discard_new_inode(req->r_target_inode);
+  4379	
+  4380		mutex_lock(&mdsc->mutex);
+  4381		if (!test_bit(CEPH_MDS_R_ABORTED, &req->r_req_flags)) {
+  4382			if (err) {
+  4383				req->r_err = err;
+  4384			} else {
+  4385				req->r_reply =  ceph_msg_get(msg);
+  4386				set_bit(CEPH_MDS_R_GOT_RESULT, &req->r_req_flags);
+  4387			}
+  4388		} else {
+  4389			doutc(cl, "reply arrived after request %lld was aborted\n", tid);
+  4390		}
+  4391		mutex_unlock(&mdsc->mutex);
+  4392	
+  4393		mutex_unlock(&session->s_mutex);
+  4394	
+  4395		/* kick calling process */
+  4396		complete_request(mdsc, req);
+  4397	
+  4398		ceph_update_metadata_metrics(&mdsc->metric, req->r_start_latency,
+  4399					     req->r_end_latency, err);
+  4400	out:
+  4401		ceph_mdsc_put_request(req);
+  4402	
+  4403		/* Defer closing the sessions after s_mutex lock being released */
+  4404		if (close_sessions)
+  4405			ceph_mdsc_schedule_snap_fence(mdsc);
+  4406		return;
+  4407	}
+  4408	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
