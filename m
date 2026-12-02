@@ -1,81 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225489;
-	b=bZEMKGGFOhjVptEgcraas0skVpzeUeqAYHT8OHuYk+GbScHr6mH/dvBr1pQ8qSD3BunP
-	 THVpbkBJyMPupOTFiP6mGlAFMaarGs6sQdhNJ93tGQNbXje6aWT8rx1cRnm9nECvZDHoW
-	 /yvZBSeJhJQqq5y0sE47LlKjvZCJPuxZMmgN3Oq6HE0m5f/36TVnyVyPBWnkcL3fzmy1U
-	 VAonHTjgvPOHXU3c/hbIcTOu70gDmYFlATo3qv6M01xrc6YzFZoB6qtYwPCSDhwtFksWB
-	 4YH8OJs8H+aKsrvKilXhJb8f7IIl4BJMEtxfw6i+30G07yq7LrMT72es++iD6zz4CLg==
+	t=1796231222;
+	b=S3N+uOyoIt+X5xARZHmLcLS3zI0qzPU98nWihjxffDF4HbFmnk30Xdbx1bHIMaaFAV47
+	 hRO+9wC3Ue5nMkItEgee2lNptD8pXDaHVggWhvYKTM8YkBHu7ITZqicJZ/8cCvW/CUwjo
+	 /hYqVwlVarTFV+FzOl4FpkoWacLd6e4D8Ciyx+3UMLZ0zlhCrYbVFHSG8QZwP5XTJWfj4
+	 0oXI267O0jwDnha+tMS7WLMV5YbzTRyZe+zzXTVGEiaNDtZgl/9Xl4+twvfdeiIL7WZfl
+	 EFMd54SoSht79kQlCCjyH0JvcASp6sYs3bQ4SPg3iEkLIkSea5WSp/6fOhwDYPQG6kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231222;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=5dCh4maj7Jtn2WZjmzoIpnh0mggwI29dfcaGVixHYWQ=;
-	b=OLu1JkXbm+iXLIxbtr9YpH2/KYl7O61n2qUZIp8yEZWiHi9/+rvIwZ2rO3lhXYswGTHu
-	 eYn6XKSQ4/EFtJ9fyNO7vBaQesUbkHfGpjFEE1xb+6jdwsFmsQDff+Oeyua7awzy0fcrg
-	 3Cld1MV4FdVP5lrin9pXzwm/V4jH317ZxSk7Gc4LGqWIla9Kbo9ToHuekJlRmrQaF8hr3
-	 DKB+hzG3ieBwMMos9ITRGBQk3KRzcXjFwNCpT8ysrwi3UygERI0NM0maqW1s/MqB9Vco9
-	 mPcKQRFgMzz1bEs0v8N8LPyQXp4w1la0OmnqUCXTasc0nSQyfDuIt7gFZhd2VDFhs2g==
+	bh=ri+vZQBjFQV2WYKDY9tvxHaQ/50sVQ3GPtsbuR9cTSE=;
+	b=Mz3zccYbzrG3t9nRNV4d2WD8Pq4wyNq0rUdJIX74SF24WotET9iZ2fGbJ5Ym40Zg4LBG
+	 w6EcXXSCLmljwq8OF/f2KuhdseTYDmFdY79KrrItZe8NjoZp2QfvpOKHb5mF+hvRbt4db
+	 J7tWwygWeAMBnj2vEOSue27LlE5q563hi0IW6wYcWVpG6O2BOgKEtOmokaw/gjSOavmxV
+	 V5CQNElaUPxsO68Rem4Y01NwVTuyL2KqLGzJVhbReZ48IkPLsPeos8ktNnnL2suWBzka6
+	 yjSCtU3JYvjOa9NkEcVRkwO4nZpx+tqVxXE2xthc+FBd6Z8q59CXRTWZMJdaU8f2CdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i7SR0gQ8;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mdh80h8c;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7665606A323;
-	Wed,  2 Dec 2026 15:31:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7665606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E869606A329;
+	Wed,  2 Dec 2026 17:07:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E869606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i7SR0gQ8
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mdh80h8c
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796225489; x=1827761489;
+  t=1796231222; x=1827767222;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=5dCh4maj7Jtn2WZjmzoIpnh0mggwI29dfcaGVixHYWQ=;
-  b=i7SR0gQ8p4BUCv8zzTJRPYJgtBNnDYYOf7UcRXuX7t95hJmeyVhGb4eM
-   CwIRYmJix5lN4ihH2nwcIChJxFcW+wHNv9IvN2pCzcXUBzHGbhDY7C/iz
-   KUuIgkfhMPwE63xtTN3ALx3fcLVsyqvIaP313ZMxakwe//hq6CRDprAw7
-   /A2onheDbTA5VA6JRVxeXyPpx3aemBZfHsQj5NbA/GeLtqugOHp+3qauW
-   kg1lNLqJvp3Fv5FXl0BTks7N0vWlNvmCZIrfiRR1/Bb4FKcUmTy884EW2
-   YuCpcDD9+adf4XmqzAUq6x4WorH9uR+xFYXSiRJVS1hcwZ3NyxvtG/mA+
-   Q==;
-X-CSE-ConnectionGUID: p7v+VpgfSUiiDQApohnCEw==
-X-CSE-MsgGUID: I+CnzE75Q5+bKDfXqMsNfQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5069574"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5069574"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:31:28 -0800
-X-CSE-ConnectionGUID: mSC6zj3aSpOb6e8xwMW7HQ==
-X-CSE-MsgGUID: NV1M2LFPTcuq3VZvEHylQA==
+  bh=ri+vZQBjFQV2WYKDY9tvxHaQ/50sVQ3GPtsbuR9cTSE=;
+  b=Mdh80h8c7H+1TkuwX5di30cFV6u82F3oEV7Nlt4d1grOZdS6RdBglXen
+   Ee41QRGLI3hpiu3T5uuibAlghlg7IcnXX5dvO0OJqCJzW5bEOH7IwT6QZ
+   B6YpqP/ymDABb+vcVPkD7krKhGJzK5OBeou0dLdR6MZZA9jKIwqQOl2jt
+   zzf4X86xtIqI/PZCCJyrG8JOuCLragqt8Z/v0etrq68rr0DxNLzP9nqqM
+   XJphVmz/Z8i/nugrWpyZzYKVwid2mUSI79Jq3n0eyjY3K+4rIhWlbOrEJ
+   i7Sw7tAywPya1ZdEjKdGI7T51p+D8Mn67KgjL8Q7SCPIuA6C/cPapM2le
+   g==;
+X-CSE-ConnectionGUID: jL8Fji89S2y3Cvy9AzjH1Q==
+X-CSE-MsgGUID: bJIGi1ScQ1OSmWnq2LXkYA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5046522"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5046522"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 09:06:58 -0800
+X-CSE-ConnectionGUID: 4eKmLbgGTQGEdY4wRSysOA==
+X-CSE-MsgGUID: WoLlIDFiSlS3WL+yUeGLHg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13646324"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13801520"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa005.fm.intel.com with ESMTP; 02 Dec 2026 07:31:25 -0800
+  by fmviesa002.fm.intel.com with ESMTP; 02 Dec 2026 09:06:54 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xYmIk-00000001fUL-2iLT;
-	Wed, 02 Dec 2026 15:31:22 +0000
-Date: Wed, 2 Dec 2026 23:30:31 +0800
+	id 1xYnn8-00000001frx-2sKT;
+	Wed, 02 Dec 2026 17:06:50 +0000
+Date: Thu, 3 Dec 2026 01:06:08 +0800
 From: kernel test robot <lkp@intel.com>
 To: Kaho Jiang <kj2864@nyu.edu>, Ilya Dryomov <idryomov@gmail.com>,
 	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>,
 	Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: oe-kbuild-all@lists.linux.dev, ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	co+408fcc361565713f@bugs.sh, Kaho Jiang <kj2864@nyu.edu>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org, co+408fcc361565713f@bugs.sh,
+	Kaho Jiang <kj2864@nyu.edu>
 Subject: Re: [PATCH v5 2/2] ceph: defer the blocklist and fence off the MDS
  worker
-Message-ID: <20261202232609.3qv8TXnG-lkp@intel.com>
+Message-ID: <20261203010135.A4ixKV92-lkp@intel.com>
 References: <20261202045041.130195-2-kj2864@nyu.edu>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
@@ -104,23 +105,21 @@ url:    https://github.com/intel-lab-lkp/linux/commits/Kaho-Jiang/ceph-defer-the
 base:   https://github.com/ceph/ceph-client.git testing
 patch link:    https://lore.kernel.org/r/20261202045041.130195-2-kj2864%40nyu.edu
 patch subject: [PATCH v5 2/2] ceph: defer the blocklist and fence off the MDS worker
-config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261202/20261202232609.3qv8TXnG-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202232609.3qv8TXnG-lkp@intel.com/reproduce)
+config: loongarch-defconfig (https://download.01.org/0day-ci/archive/20261203/20261203010135.A4ixKV92-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project ed93dc8f7a98c7dfdbf6f203bf72e6e9a82cde3e)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203010135.A4ixKV92-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261202232609.3qv8TXnG-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203010135.A4ixKV92-lkp@intel.com/
 
 All errors (new ones prefixed by >>):
 
-   fs/ceph/mds_client.c: In function 'handle_reply':
->> fs/ceph/mds_client.c:4377:66: error: invalid operands to binary & (have 'struct inode_state_flags' and 'int')
+>> fs/ceph/mds_client.c:4377:59: error: invalid operands to binary expression ('struct inode_state_flags' and 'int')
     4377 |         if (req->r_target_inode && (req->r_target_inode->i_state & I_NEW))
-         |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
-         |                                                        |
-         |                                                        struct inode_state_flags
+         |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~
+   1 error generated.
 
 
 vim +4377 fs/ceph/mds_client.c
