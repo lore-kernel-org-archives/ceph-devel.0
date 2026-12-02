@@ -1,79 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796217524;
-	b=X5M6vemcdgKpZjv87vLYY0YMW05UkLvQ5pr2oue2jxCxLl7G6V6zBxfC9iYzPZZFFRZl
-	 Y4PXBA0OQ32bq83IO9nQF0Q0hNd7rtkrXLDb49gKrNkG0+NSOCgA9YWTBproLwweKukUG
-	 ahyyu4A8eOu4BW8obY5F+33nkiF4/6Ycku/82wxpXy9M0kvUFpsfkelNyoHoDUvfzsqEH
-	 QdOcbEPZMKZprIOe0v+iBdb6WJ8w1ScxECvcqyR1tlwVbRPDEH66JcivuJ4dML49l9nY7
-	 dg0ziZgun6Es2QF3ojm1+lBu5nvcJfn2xI/Eipz/GyNSuzE5dWhW4llP1aIu60iRrDA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217524;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MLn7gRsXZE2H6nJAGHK1kstxwcNwSidZ2hgLWpCvqvs=;
-	b=qYUosRtGaewWv5/qEgUtg1j5WrAy2LWyJBufGKrSLGlCgF2Lo/CGE2xMLJOSzGv5StRg
-	 HtGQ5JrpQqNDutLJ5TwWGzp8uVEMlcQuF5n43EUAxGr5y/ayhYd7s2Bv1jBns64ggeVIq
-	 cSI1RPTos5LnhYbDc/p9gsWhoTb8X7P+yRSYWndSUExAcFQr4ObTt8wFAgP4fGaSX7QIr
-	 glLVCnpENnWT0mWT8VpYMFK+nIHsT5oRYAwt5sPZmZmv6B5DRR/YLrLw3QKsNvmnIEuH/
-	 tHdeIdeCZzmj9B/pkHmjn4zoUvIP3S2Iv+dSucIknWomgkgHeB5tQv1I/vpJMczUW3A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsDI8ZT5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C468606A684;
-	Wed,  2 Dec 2026 13:18:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsDI8ZT5
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796217523;
-	b=AqTnEUJms6JVQ9SSpSnycqeEOSFKdQxgZ5DOx8V1MgMean06MQOD2BMmiUcTq1CkpmXp
-	 Lg6/FILNyOlq3nNr6DdwOlvPPCF6izmtn9fRjOLid5EU+Tox6SiarRXQSvXPfdTOjIKjn
-	 0LKaWWmmcVVSq8lRZV6WaBBi8Hmvg6gqVvx/8hCo/Yq6RqC/0gDGdV0NSHNEo9O/A6kOG
-	 jkmAcKJA3M8tBanqpBtxkLFOjeh2iNErerFUTvd9dmOOsxTVFi6JklWouOE/Qbunxyssn
-	 BZzjiXhrI4H2snP9uztrgVJXLbn0NCqqLNa6cPcBUqsF+zBYZHE81VSXdg9waB876Bg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796217523;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MLn7gRsXZE2H6nJAGHK1kstxwcNwSidZ2hgLWpCvqvs=;
-	b=XClLwBKqIiviU0J7u1aCuRaBTNw8QSNMGRiQal3oPASHfvMl1257IUOvNGrjEk4Zj+IV
-	 sp1xteST9z53OeBC0zhJXGAdcPjWlr/a7cpeerM8N/UdPk1IspsmiKFvFL9kR5BPtQSja
-	 JnuQt8ZXZchsFBB9lTa2ot3EX3qGVZGC4l/drsWILOIYtx3bSPuFumQYMiCibutaQ/35K
-	 KKP6mC4r8RBi/OIPE4xH1lqeE4ZXkcWHpvV6sJRTHhEftuThq97F2rXMg+MDNc//uksVw
-	 5z50/oFZLTu4oyUNaR/pMI5u77yFbGDWmWYvyFa1hHHw1P5SrZi5wJcaG/5VQIUFTow==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796217874;
+	b=zdUKln2MIg7BloF+yzE1pKg32J0A9uprMgPlLc1u7a7yDm3mcxkMkjZYYHDdDV3M7CjZ
+	 EDlCxYm8D5M/+RxqCZMEbl82HjtoYgTpzPyV7ngf5HQYno0g2CdECTppwBvESGqsEkYhD
+	 dLCQ5gMMoKip0Ct7VAh6ffmVDGy6q5fH8Dy5PPXwqNDxwtjDfU4tTA9s64AeL5OEx7hXW
+	 XY55mOEQb7jjiY+Lo1IlbDf7qeWroxbalR9laxj90DhkXb49DJQ7XLBiPp96buKflDqzs
+	 p6PKycU2a6zF3nT1ruXla5gZgt4A+PnJOw3Hbe7A9K8JKsqrOvyrgQct1rlbPYG+kvA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217874;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=G/KtQurOrJzA/fa/nc09U85Lq+0dATh40cKDIJZ04fs=;
+	b=V+/l7s1LX8grCeSjb/cK95/C5HWzhF/bliWx1kRPJjKTm/dhmPHg95EOsLLO83nBipMl
+	 xpoBzkcT4HlurRpqLusj5Pp6N1XNRC7qKZXaBzse0RozVIbEVpHmIVOdPp3mzLotEsx9M
+	 AfrHP1zkOm0C3qJtIHOJkkEWtFualcrE5UQeat1sF5yepDFldHZJa4SRaXIuJaGWUOuUd
+	 3C2Wh4kDiG1betIqvpeYSP94HuwPFsYMzoboYyvN2LQdrk2wWDvRwocLwYR64aI4Qec0m
+	 WAY5z1g/0t7fHk+2rDeAGo/6LBTbn33Ze9Q0QdA+o6xP6SC6U7atV03Arqzq7p+x6qw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=H3Hzesvs;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=A0XT8wu5;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A0CDD1F00897;
-	Wed,  2 Dec 2026 13:18:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796217523;
-	bh=MLn7gRsXZE2H6nJAGHK1kstxwcNwSidZ2hgLWpCvqvs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SsDI8ZT5WJIo+C7jcJUJqcKjqrtRX7jpHgvfeEG/nFOB+g5Xh8KtpyQ6B8wYVleRq
-	 IF415BXkxeg1cUsaEGRpPg93Y184dEt6Vfg2QenM/UIVQyzYBADbqTMkOsnbEoSy2X
-	 P5+9OgjqL32Mr28xsHlgRmJUY0PVPk6If8GBVZG/piHzKK4G4dLIeu6NkBQY4pDpUk
-	 oOWILmHqtR7pbFDjGERsv02n8T5LZ8mMyEUu1/ibjeCL0HU9I0Ing2SC90q8a2eE3n
-	 APaZXgGkh0Ypasuy5q5VJqe5P4XXcyCrAfjAd1Oob+hEOd4+HPxLzFem8AKIZ7wJRO
-	 Ov8i7Bh1FzNgA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 312274F41F;
-	Wed,  2 Dec 2026 13:18:32 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Wed, 02 Dec 2026 14:18:21 +0100
-Subject: [PATCH v3 2/3] ceph: send the cap messages of an inode in the
- order they were prepared
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29B56606A31A
+	for <ceph-devel@vger.kernel.org>; Wed,  2 Dec 2026 13:24:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29B56606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=H3Hzesvs;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=A0XT8wu5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796217874;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=G/KtQurOrJzA/fa/nc09U85Lq+0dATh40cKDIJZ04fs=;
+	b=H3HzesvsvAloBSaI8AnmSBhi0ob3OPfkMikrlZn8OPuY0ffqkSEFcH/iWMAD8w84iQf29b
+	SDhDPOPyh/MIfj6Zl29GLOA8MhEkHcKd8stE4ydmNv2wbT/eJiNj2SdAMhDTiyarNGjVtg
+	OvxEkgZHA7qnEOXPR1Lhy9hiXj1wr6Q=
+Received: from mail-ed1-f72.google.com (mail-ed1-f72.google.com
+ [209.85.208.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-316-a86RMiYSMc60tzZ_a1_91Q-1; Wed, 2 Dec 2026 13:24:31 +0000
+X-MC-Unique: a86RMiYSMc60tzZ_a1_91Q-1
+X-Mimecast-MFC-AGG-ID: a86RMiYSMc60tzZ_a1_91Q_1796217870
+Received: by mail-ed1-f72.google.com with SMTP id 4fb4d7f45d1cf-6b56221d367so6513099a12.1
+        for <ceph-devel@vger.kernel.org>; Wed, 02 Dec 2026 05:24:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796217870; x=1796822670; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=G/KtQurOrJzA/fa/nc09U85Lq+0dATh40cKDIJZ04fs=;
+        b=A0XT8wu522ZArPbqmeVpB0M/2rUWS0IpzZP61b2SjSlIDthWXzRIMfA2euWizXpMXA
+         nifEu0tKlYSL346j7vxiF8kgD7VMzeH1c5SEyYIZKzkfmD35RP+IAzt1BMG9dcE7RDwZ
+         N+Jrr3lReESbB5o6CDjBaiZO0kb9ecp1msc/0GqBOUDGGTOi5r63lOGwdCxjM6ciMvvk
+         x+Eo0W6pUuENLlYqsAh70sZmET98+pKPS93ZIHPBxy0JE78pt5Nni+5fN7VCXk5mKEcF
+         rU8lOqSp324bf5Zp+8ymEhwhIVY5JBAHo1nRFVY6ofnU1Il4OOeTELUE7Pb2ZaRkCePz
+         nlWg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796217870; x=1796822670;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=G/KtQurOrJzA/fa/nc09U85Lq+0dATh40cKDIJZ04fs=;
+        b=DFRq0+p5LT9sxc+NDblSwtpN4jnP9/J3IK40W8KyiV3pjSJhPBerhHn0o+ClWJtTAm
+         UZbPkzztPlkmJ0FrP7bCFEKjrzoHNlL15RxQS2uIeGCvJiKvz6B6/UFri+bCGcnUcHVl
+         eWf5ypdRB8pQvfGBwdrVtHh3l4GGnItzQtfYG0VohENiDcaPdGivV5nvGvb+mkHIz5E3
+         yHadf4JcTUnmxqfKqghy0Fi0xIxbs8zbTScQjUa+doEUnxnYEp22HEBMOyfDp0U+G2Aj
+         snWtNqI3dX5/SP8bBHhUPoqhTUi/LJVOpn7yEsW7HGRGmJyFCYcnJHwQKeURaxOOTqeB
+         aRVA==
+X-Forwarded-Encrypted: i=1; AL+hErHgZVHc2Y1fKfDNAJOGJ1hlMSoieisYprJA9Eo7IZ6YXBqRTdTtXFSwVvZtlaJ1OruSRVuUW+emVkCX@vger.kernel.org
+X-Gm-Message-State: APuU4Z8uJ4fbDAkBHqczy11DwWtdlpoHY3Zop5zq4SK1bcL/PFdrDTxE
+	EoruTbn8sjxlkRUCvANLQZm82eaD92Phz2O0tVfCVpFp70Q5JV0flKtYFWhQROMSLz7UXj0N/6M
+	HD4XwkLlH4X2YS7iZ6Zbc69qA7r/IPES+r3c9UyvlfcyyWlkGnWl9djbQUwflLoQ=
+X-Gm-Gg: AZFdTZeXZGMNJ/FV85McjkwROSsLy40dzIeERC0ss/ahqZZGXy9QBFZAz37IFJAYXz5
+	EJCPpBheNNZ+URaosdeMO6cM4jVd1d9BzGhQvDyRGUJhn74aKiig20h3m7mDyFKuNUnZ4Q4MEJh
+	KaZZ9zgXXpX7z6W7oxj1RDPxR2Ohz2tgLS/3id9XxaWLLjXzVaxjEfOVl8HWvmgegzeiq9FXi9p
+	dU38+nQ5XKJOuxZegO+68rTG74U+zPKjBfqOwGv/KWJ+O763X6lLvMLSyQXvEbsEJMwLScJCZR4
+	C71vPshWCbG3weKUE9yy0CRH/l7JfpaUewWngnWvtY2Ijwx7yBXsMbu6XaKzxaTcQOQxdSFZkhC
+	MasefhZSf/cJIPkP++8I8igMpLzCQgU8lzs4F1YS1kgnV/A4dhHm1GjDIvpkHfv5IJHC3roeTrg
+	LhYAoaRSUf4iyKCqpmUkjbSxd+OQfS/Rg4Ky4cD48vlwENjhdV1KVJvWyLI6baqzKdat2hbnofQ
+	FtQh9ahvOuIOwQX27Bn8X8pLjfMg9DsgPjTAWA7U3dg1nMN0Ook
+X-Received: by 2002:a05:6402:1c08:b0:6ba:bdfe:e47a with SMTP id 4fb4d7f45d1cf-6babdfee5c5mr18549314a12.41.1796217870053;
+        Wed, 02 Dec 2026 05:24:30 -0800 (PST)
+X-Received: by 2002:a05:6402:1c08:b0:6ba:bdfe:e47a with SMTP id 4fb4d7f45d1cf-6babdfee5c5mr18549303a12.41.1796217869669;
+        Wed, 02 Dec 2026 05:24:29 -0800 (PST)
+Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bc6192392fsm721589a12.15.2026.12.02.05.24.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 05:24:29 -0800 (PST)
+From: Alex Markuze <amarkuze@redhat.com>
+To: Daolong Zhang <dlzhangak@isoftstone.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] ceph: add compression_hint mount option
+Date: Wed,  2 Dec 2026 13:24:27 +0000
+Message-Id: <20261202132427.599967-1-amarkuze@redhat.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <1796092809.6B0E3386.002.4jdlVG5Ycqz5sWq@fangwg01>
+References: <1796092809.6B0E3386.002.4jdlVG5Ycqz5sWq@fangwg01>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -83,174 +125,26 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-ceph-append-excl-v3-2-68fdbef33f32@clyso.com>
-References: <20261202-ceph-append-excl-v3-0-68fdbef33f32@clyso.com>
-In-Reply-To: <20261202-ceph-append-excl-v3-0-68fdbef33f32@clyso.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Anthony D'Atri <anthony.datri@gmail.com>, Xiubo Li <xiubo.li@clyso.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796217507; l=6052;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=8YHVUnjj0Br3p7SPE+LaNOajN8xE5HB+wvVxwuph7Ts=;
- b=QrNz0gzPx9Etojfrl5ikfd1G7caGHMIA42ewIG7oFDxBB/laSuG+x/IuiQtqru6EgXDMdTlFB
- /hZ/VhvwD62BNgw5mRt1ns+PnH5fNpUnEsc3nykMGNgwPPW9hgja78D
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Xiubo Li <xiubo.li@clyso.com>
+Hi Daolong,
 
-__prep_cap() runs under i_ceph_lock: it drops the released caps from
-cap->implemented and moves the dirty caps to flushing.  __send_cap()
-then allocates and sends the message after the lock was dropped, so
-two threads that check the caps of an inode at the same time, e.g. one
-putting its last cap refs and one handling a revoke, can send their
-messages in the opposite order.
+With a compression hint, ceph_osdc_new_request() allocates two ops for a
+direct write but initializes only WRITE before allocating the messages. If
+a message allocation fails, cleanup releases both slots before the hint
+slot is initialized. A slot reused from a sparse read can still contain
+its already-freed extent pointer, so this can double-free it. Please make
+all op slots safe to release before a constructor failure, for both hint
+positions.
 
-The later message no longer has the dirty caps, nor the caps that the
-earlier one gives up.  If it reaches the MDS first, the MDS sees those
-caps released with nothing dirty, finishes its gather and may hand the
-caps to another client before the flush with our new size and mtime
-arrives.  Seen with two clients appending to a file with O_DIRECT: the
-MDS completed the gather of Fw on an update with dirty=-, sent Fx with
-the old size to the other client, and the flush with the new size
-arrived 1 ms later; the other client wrote over our last record.
+The initial (1, -1ULL) truncate pair also puts the hint before WRITE. In
+the experimental Crimson/BlueStore implementation at Ceph commit
+6d531bf08b7c, a first direct write to a new file can then abort the OSD:
+the hint creates the object, and WRITE queues a truncate to -1ULL, which
+BlueStore rejects. The classic OSD normalizes this sentinel. Please
+preserve the initial no-truncate semantics for Crimson as well, without
+reintroducing the missing-object problem for real truncates.
 
-Number the messages of an inode in __prep_cap() and let __send_cap()
-send them in that order.  A message that flushes dirty caps must not
-get lost on an allocation failure either, or the next one would reach
-the MDS without them all the same: allocate it with __GFP_NOFAIL.
-
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
----
- fs/ceph/caps.c  | 40 +++++++++++++++++++++++++++++++++++++++-
- fs/ceph/inode.c |  3 +++
- fs/ceph/super.h |  3 +++
- 3 files changed, 45 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
-index 3f4ac4d94d5b..ac96d6b85612 100644
---- a/fs/ceph/caps.c
-+++ b/fs/ceph/caps.c
-@@ -1398,6 +1398,7 @@ struct cap_msg_args {
- 	umode_t			mode;
- 	bool			inline_data;
- 	bool			wake;
-+	u32			ticket;		/* send order, see __send_cap() */
- 	bool			encrypted;
- 	u32			fscrypt_auth_len;
- 	u8			fscrypt_auth[sizeof(struct ceph_fscrypt_auth)]; // for context
-@@ -1575,6 +1576,7 @@ static void __prep_cap(struct cap_msg_args *arg, struct ceph_inode_info *ci,
- 	clear_bit(CEPH_I_FLUSH_BIT, &ci->i_ceph_flags);
- 
- 	cap->issued &= retain;  /* drop bits we don't want */
-+	arg->ticket = ci->i_cap_msg_next++;
- 	/*
- 	 * Wake up any waiters on wanted -> needed transition. This is due to
- 	 * the weird transition from buffered to sync IO... we need to flush
-@@ -1698,14 +1700,48 @@ static inline int cap_msg_size(struct cap_msg_args *arg)
-  *
-  * Caller should hold snap_rwsem (read), s_mutex.
-  */
-+/*
-+ * __prep_cap() updates cap->implemented and moves the dirty caps to
-+ * flushing under i_ceph_lock, but the message goes out after the lock
-+ * was dropped.  Another thread may prepare a later message for the same
-+ * inode meanwhile, which then no longer has the dirty caps nor the caps
-+ * we are giving up: if it went out first, the MDS would see those caps
-+ * released with nothing dirty, finish its gather and hand them (with an
-+ * out of date size, say) to another client before our flush arrived.
-+ * Send the messages of an inode in the order they were prepared.
-+ */
-+static void __cap_msg_wait_turn(struct ceph_inode_info *ci, u32 ticket)
-+{
-+	wait_event(ci->i_cap_msg_wq,
-+		   READ_ONCE(ci->i_cap_msg_sent) == ticket);
-+}
-+
-+static void __cap_msg_done(struct ceph_inode_info *ci)
-+{
-+	spin_lock(&ci->i_ceph_lock);
-+	ci->i_cap_msg_sent++;
-+	spin_unlock(&ci->i_ceph_lock);
-+	wake_up_all(&ci->i_cap_msg_wq);
-+}
-+
- static void __send_cap(struct cap_msg_args *arg, struct ceph_inode_info *ci)
- {
- 	struct ceph_msg *msg;
- 	struct inode *inode = &ci->netfs.inode;
- 	struct ceph_client *cl = ceph_inode_to_client(inode);
-+	gfp_t gfp = GFP_NOFS;
- 
--	msg = ceph_msg_new(CEPH_MSG_CLIENT_CAPS, cap_msg_size(arg), GFP_NOFS,
-+	/*
-+	 * Do not drop a flush, e.g. of a new size: __prep_cap() moved the
-+	 * dirty caps to flushing, so the later messages of this inode no
-+	 * longer carry them and may release the caps.  The MDS could then
-+	 * hand them to another client with the old size.
-+	 */
-+	if (arg->flush_tid)
-+		gfp |= __GFP_NOFAIL;
-+	msg = ceph_msg_new(CEPH_MSG_CLIENT_CAPS, cap_msg_size(arg), gfp,
- 			   false);
-+	__cap_msg_wait_turn(ci, arg->ticket);
- 	if (!msg) {
- 		pr_err_client(cl,
- 			      "error allocating cap msg: ino (%llx.%llx)"
-@@ -1715,6 +1751,7 @@ static void __send_cap(struct cap_msg_args *arg, struct ceph_inode_info *ci)
- 		spin_lock(&ci->i_ceph_lock);
- 		__cap_delay_requeue(arg->session->s_mdsc, ci);
- 		spin_unlock(&ci->i_ceph_lock);
-+		__cap_msg_done(ci);
- 		ceph_buffer_put(arg->old_xattr_buf);
- 		ceph_buffer_put(arg->xattr_buf);
- 		return;
-@@ -1722,6 +1759,7 @@ static void __send_cap(struct cap_msg_args *arg, struct ceph_inode_info *ci)
- 
- 	encode_cap_msg(msg, arg);
- 	ceph_con_send(&arg->session->s_con, msg);
-+	__cap_msg_done(ci);
- 	ceph_buffer_put(arg->old_xattr_buf);
- 	ceph_buffer_put(arg->xattr_buf);
- 	if (arg->wake)
-diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
-index b615326f83bf..2e5d1256a3a5 100644
---- a/fs/ceph/inode.c
-+++ b/fs/ceph/inode.c
-@@ -675,6 +675,9 @@ struct inode *ceph_alloc_inode(struct super_block *sb)
- 	ci->i_prealloc_cap_flush = NULL;
- 	INIT_LIST_HEAD(&ci->i_cap_flush_list);
- 	init_waitqueue_head(&ci->i_cap_wq);
-+	ci->i_cap_msg_next = 0;
-+	ci->i_cap_msg_sent = 0;
-+	init_waitqueue_head(&ci->i_cap_msg_wq);
- 	ci->i_hold_caps_max = 0;
- 	INIT_LIST_HEAD(&ci->i_cap_delay_list);
- 	INIT_LIST_HEAD(&ci->i_cap_snaps);
-diff --git a/fs/ceph/super.h b/fs/ceph/super.h
-index 0e6c8968b80d..b11083ad1da7 100644
---- a/fs/ceph/super.h
-+++ b/fs/ceph/super.h
-@@ -483,6 +483,9 @@ struct ceph_inode_info {
- 	struct ceph_cap_flush *i_prealloc_cap_flush;
- 	struct list_head i_cap_flush_list;
- 	wait_queue_head_t i_cap_wq;      /* threads waiting on a capability */
-+	/* cap messages prepared and sent, see __send_cap() */
-+	u32 i_cap_msg_next, i_cap_msg_sent;
-+	wait_queue_head_t i_cap_msg_wq;
- 	unsigned long i_hold_caps_max; /* jiffies */
- 	struct list_head i_cap_delay_list;  /* for delayed cap release to mds */
- 	struct list_head i_cap_snaps;   /* snapped state pending flush to mds */
-
--- 
-2.53.0
-
-
+Thanks,
+Alex
