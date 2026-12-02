@@ -1,170 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=89.108.82.222
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132161;
-	b=uDMG8BQc5SJplfUA+zzWd9HrWMxjG2pL8YuA6zhqMR5wBa1/57XusBbS0y7B1bzj8T8B
-	 Z5eDaalMLtZ9Gdq7FzcIRIfwi2YR+eqvBBS+XgTrrmkpd+KYDpO2xerMDYA+y0eVKuTi8
-	 YWqAbTrxAzD1UcxN48M1GoMYyIRQ564tOmJz6s/O7IwAsU4Bq4TB1ZNsFzqyNWZpHjSyl
-	 zooTMzZMvKYyB59W2Nw0AHuycezQMC8iTyWSoqDd/7ot8Lj1DNTku1Bpa/6AQIe2X3yaO
-	 WUa7aaP57ti6cozg2G8i3aZ71zuHpvrOtAUDKQyGDfPkFSW1UTO+FKD0GjkergUK9Ww==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132161;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:In-Reply-To:
-	 References:From:Date:Subject:To:Cc;
-	bh=Upe/6pc9vtWlRDSLy+85XX1qHQS7hFnGGqSsX+HLUYw=;
-	b=b5mD0D1NC7SZni4cuqTwkCllwNf5yJPHdN93vcQJ02H0joVqGVh9im83MvDRcGwe8oQA
-	 URNUVDTL0T0jlLmOAlO7H+fK++Q+Wud8MyZ5JFucG5gk0WTA5iP30pNXgb/NuIeBbUuGz
-	 OfHsqAGuRUgZmic2UBEYNJrp8zDou/ltRq6UKFty6g5awv2FyEw3mTBNLjfkHri6gh0dy
-	 5jdy4pvE44RNRwCnLMclPDlxg3THM41m6lx2JUJyGUocHEbT0A2cs5s7TrkMSyW/35Dus
-	 7btliHng4GX8P7p39OHE22IuDwV0oYokCjDtA4RGacOV3Smo5g/z5RDz8qJWmf1RP9w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=massivetech.ru;
-	spf=pass smtp.mailfrom=massivetech.ru;
-	dkim=pass header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=BQNPf6MI;
-	arc=none smtp.remote-ip=89.108.82.222
-Received: from mail.shopvds.ru (mail.shopvds.ru [89.108.82.222])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796175677;
+	b=QmfITzD/VD5m6wXAr6lm7i78Caw8aux8SCEQMMJUPE7aFaAWi3RxPjC/jhJuPu5xlM26
+	 VlyKR7Oneh8o2U09xBVWGdyUacqGEbxBFaAM9vz7P9dqVZUlU3JWElADeTxhLyocV8fqI
+	 w464fiEoxz1uzS3DD0V/ohNrzsqp822TexUnA2Rdfq7oNwCPOiBVDgqK2lySQLcTa6xUg
+	 uBw42UT4vvU/hJjG/vfAH+zpjGSjRndGAKD+xheI9B7MdPhl81gleQDOYSD2ixNe3jqy/
+	 LqkH+By+p5PuzT58SKaGvGSsaD8LPIVjUb/iSuOOoKuYQoaAW0I3YDOWicsv/SJM4EQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796175677;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=AIJzy1hK84uLORiWQRV/JhtBxG0IsBfkMzRVBNp2hcg=;
+	b=LDhH3dj0ZYvKo6/jEghexhvoXysKwCrLtjiYq43zMWbOWIL26pDkkjMV7PM6qHo57XTm
+	 7b4F6ryzdh7K/fWavJqPZQPuyMITt3SROpVnsDlkOf+yXuTwTmAL9fuhsOdeldTMLxW3n
+	 8pf7Mdo7nPGq0QdldytLEi38k9GRA/qrvVARc3YLylvkqGYk5icJjvFa2Hrcn1SgRroFg
+	 mqleXSQwfOOCTSf81ixBnJGL21KJXFo/JSBrN6rWnc8furzduBY7IBG86MC1Vu4mwKdo5
+	 R7ojRoo6wnw67805aVNqIVOBUpYZpG6j/1YrvTlawsonC/OA7g9a1hbYzEorl406rzw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=LzJdnqC3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7888606A33B;
-	Tue,  1 Dec 2026 13:35:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7888606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=massivetech.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=massivetech.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC701606A322
+	for <ceph-devel@vger.kernel.org>; Wed,  2 Dec 2026 01:41:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC701606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=massivetech.ru header.i=@massivetech.ru header.a=rsa-sha256 header.s=dkim header.b=BQNPf6MI
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=massivetech.ru; s=dkim; h=Cc:To:Subject:Date:From:References:In-Reply-To:
-	Message-ID:Sender:Reply-To:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
-	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=Upe/6pc9vtWlRDSLy+85XX1qHQS7hFnGGqSsX+HLUYw=; b=BQNPf6MIU0HmF++yhrWsV5Gsuf
-	Cda7rxbThtw2xK3W/60w2P4/N0jXfky8p6BB2wwVc+gJSHxb2uTwto95fC4759KyWQceOTBiMVadh
-	aOF/NvWc8Ms0PrNEpTu1nThtA6EoR7TgL5vUnK7IgEiTXmRTDDUOv3RfNHKgIKoXJdn1SCDDn2EPM
-	SiL0mhAh3n3r8lknt6/CI6KlPM/LDifZSxeAv0ztLAZxTplkgmFiRjJNnf1neAk8M5UrfWLQvucf8
-	aG8RnwyBG+5pNUNC1Ros7Bw+kXtyTEFo+vmVZjvXK3ReqYDtvoBebZin+CdzweTr3cCHKln+PWdMu
-	FPUs0tFg==;
-Received: from root by panel.shopvds.ru with local (Exim 4.97)
-	(envelope-from <info@massivetech.ru>)
-	id 1xYO0Q-0000000FxHn-1JYi;
-	Tue, 01 Dec 2026 16:34:50 +0300
-Message-ID: <66c696d294765fa5692ba07a5dcc4e7a2b41887f.1796132090.git.info@massivetech.ru>
-In-Reply-To: <cover.1796132090.git.info@massivetech.ru>
-References: <cover.1796132090.git.info@massivetech.ru>
-From: Konstantin Adzer <info@massivetech.ru>
-Date: Tue, 1 Dec 2026 16:06:10 +0300
-Subject: [PATCH 2/3] hfs: return ERR_PTR() from hfs_iget()
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-    Christian Brauner <brauner@kernel.org>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-    Shuah Khan <skhan@linuxfoundation.org>,
-    Randy Dunlap <rdunlap@infradead.org>,
-    Dan Williams <djbw@kernel.org>,
-    Vishal Verma <vishal.l.verma@intel.com>,
-    Dave Jiang <dave.jiang@intel.com>,
-    Alison Schofield <alison.schofield@intel.com>,
-    Eric Van Hensbergen <ericvh@kernel.org>,
-    Latchesar Ionkov <lucho@ionkov.net>,
-    Dominique Martinet <asmadeus@codewreck.org>,
-    Christian Schoenebeck <linux_oss@crudebyte.com>,
-    David Sterba <dsterba@suse.com>,
-    David Howells <dhowells@redhat.com>,
-    Marc Dionne <marc.dionne@auristor.com>,
-    Luis de Bethencourt <luisbg@kernel.org>,
-    Salah Triki <salah.triki@gmail.com>,
-    Chris Mason <mason@kernel.org>,
-    Ilya Dryomov <idryomov@gmail.com>,
-    Alex Markuze <amarkuze@redhat.com>,
-    Xiubo Li <xiubo.li@clyso.com>,
-    Viacheslav Dubeyko <slava@dubeyko.com>,
-    Jan Harkes <jaharkes@cs.cmu.edu>,
-    coda@cs.cmu.edu,
-    Nicolas Pitre <nico@fluxnic.net>,
-    Tyler Hicks <code@tyhicks.com>,
-    Gao Xiang <xiang@kernel.org>,
-    Chao Yu <chao@kernel.org>,
-    Yue Hu <zbestahu@gmail.com>,
-    Jingbo Xu <jefflexu@163.com>,
-    Sandeep Dhavale <dhavale@google.com>,
-    Hongbo Li <hongbohbli@tencent.com>,
-    Chunhai Guo <guochunhai@vivo.com>,
-    Jan Kara <jack@suse.cz>,
-    "Theodore Ts'o" <tytso@mit.edu>,
-    Andreas Dilger <adilger.kernel@dilger.ca>,
-    Baokun Li <libaokun@linux.alibaba.com>,
-    Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-    "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-    Zhang Yi <yi.zhang@huawei.com>,
-    Jaegeuk Kim <jaegeuk@kernel.org>,
-    Miklos Szeredi <miklos@szeredi.hu>,
-    Andreas Gruenbacher <agruenba@redhat.com>,
-    John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-    Yangtao Li <frank.li@vivo.com>,
-    Richard Weinberger <richard@nod.at>,
-    Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-    Johannes Berg <johannes@sipsolutions.net>,
-    Mikulas Patocka <mikulas@artax.karlin.mff.cuni.cz>,
-    David Woodhouse <dwmw2@infradead.org>,
-    Dave Kleikamp <shaggy@kernel.org>,
-    Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-    Tejun Heo <tj@kernel.org>,
-    Trond Myklebust <trondmy@kernel.org>,
-    Anna Schumaker <anna@kernel.org>,
-    Ryusuke Konishi <konishi.ryusuke@gmail.com>,
-    Namjae Jeon <linkinjeon@kernel.org>,
-    Hyunchul Lee <hyc.lee@gmail.com>,
-    Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-    Mark Fasheh <mark@fasheh.com>,
-    Joel Becker <jlbec@evilplan.org>,
-    Joseph Qi <joseph.qi@linux.alibaba.com>,
-    Heming Zhao <heming.zhao@suse.com>,
-    Mike Marshall <hubcap@omnibond.com>,
-    Martin Brandenburg <martin@omnibond.com>,
-    Amir Goldstein <amir73il@gmail.com>,
-    Anders Larsen <al@alarsen.net>,
-    Paulo Alcantara <pc@manguebit.org>,
-    Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-    Shyam Prasad N <sprasad@microsoft.com>,
-    Tom Talpey <tom@talpey.com>,
-    Bharath SM <bharathsm@microsoft.com>,
-    Phillip Lougher <phillip@squashfs.org.uk>,
-    Zhihao Cheng <chengzhihao1@huawei.com>,
-    Jori Koolstra <jkoolstra@xs4all.nl>,
-    Damien Le Moal <dlemoal@kernel.org>,
-    Naohiro Aota <naohiro.aota@wdc.com>,
-    Johannes Thumshirn <jth@kernel.org>,
-    Johannes Weiner <hannes@cmpxchg.org>,
-    "Michal Koutný" <mkoutny@suse.com>,
-    linux-doc@vger.kernel.org,
-    nvdimm@lists.linux.dev,
-    linux-cxl@vger.kernel.org,
-    v9fs@lists.linux.dev,
-    linux-fsdevel@vger.kernel.org,
-    linux-afs@lists.infradead.org,
-    linux-kernel@vger.kernel.org,
-    linux-btrfs@vger.kernel.org,
-    ceph-devel@vger.kernel.org,
-    codalist@coda.cs.cmu.edu,
-    ecryptfs@vger.kernel.org,
-    linux-erofs@lists.ozlabs.org,
-    linux-ext4@vger.kernel.org,
-    linux-f2fs-devel@lists.sourceforge.net,
-    fuse-devel@lists.linux.dev,
-    gfs2@lists.linux.dev,
-    linux-um@lists.infradead.org,
-    linux-mtd@lists.infradead.org,
-    jfs-discussion@lists.sourceforge.net,
-    driver-core@lists.linux.dev,
-    linux-nfs@vger.kernel.org,
-    linux-nilfs@vger.kernel.org,
-    ntfs@lists.linux.dev,
-    ntfs3@lists.linux.dev,
-    ocfs2-devel@lists.linux.dev,
-    devel@lists.orangefs.org,
-    linux-unionfs@vger.kernel.org,
-    linux-cifs@vger.kernel.org,
-    samba-technical@lists.samba.org,
-    cgroups@vger.kernel.org
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=LzJdnqC3
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c516a1623d0so1601982166b.2
+        for <ceph-devel@vger.kernel.org>; Tue, 01 Dec 2026 17:41:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796175670; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KJiSt6rsXq5gB6XNVPyo/er+I0fPhTPOLEtpCay0fqPO17UJcdJWXm5u+OvX4yCRM9
+         M1iBlDaSwM69y4mJRA02d/EYLcGEXjlyV73RJ7+owynLqGCVuqmLUlEdiQHOrhNy5jaQ
+         8EtWwXfX4JaKuk9LKZN3zR5BB2PDi82L40JznGpAUkQ6vQyLmekI3jS2Q/PK5DejJICz
+         k3cTkhW+MakGaUKU4PIV1g9pdHBYWlRIg5l3D/0kb3awHqX8T+qVt/nCNyxjKi7DW4KV
+         1GDiqBj/MjaLUq+ffknZdhZ98+9wB//dkIvkdM4qcQ5vkFIaRF7mvJUtxUjpZBOAUS44
+         BgEQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=AIJzy1hK84uLORiWQRV/JhtBxG0IsBfkMzRVBNp2hcg=;
+        fh=AvQNAnhoRRU+gSxXhoodIquEcg2LVjTnoVQ8bQcYyn8=;
+        b=Y0/RK+qKSwhtMyRkBQbIoTqO1KdHCc392eWtKnLr84S8bfwSefQk6h+gUoyFztGMnc
+         WA9T/PhcwYPd8plD7Mse7gfrq1ld7pP1pptY2CQRsffdTfzvl+X2oiGQfRohSN1R6KED
+         QanSdwzcwO/r+YZXTpNVw5SyX2ELIv3hZPBoGKe55V9cxFvgE6o2W0w09jQL6wNPjbkk
+         xwa5AmXqttYMR2JmCBTHlS+FqFA/9Lz3PqjQT81tNzhh+AZHOPFJHiaBz5UQv2tCkPBS
+         8+Rwix3gKpx0LSvoqvSLJurX2S3e6zQcKhO1NzThzadJCLvMq7Nd+6w5yHLFU10YsbPK
+         0tdw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1796175670; x=1796780470; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AIJzy1hK84uLORiWQRV/JhtBxG0IsBfkMzRVBNp2hcg=;
+        b=LzJdnqC3IuEic5ksuju1YjydX1qN8XZbAbnPAx2uUJVa9V73b/KT2RTYZn0eCaXNBb
+         Fel5xPbbB5YmpgPeu8ppAKR2mX237AUH/88KI3M5g7ZBQsNCcYgMCxGI6X/Ud9HLUxf3
+         KE2QjPfRko6Ss+5ED7ivoDtE7xogOARwlWNBKOYVZOsRDhsfrPno7aYHHWZh5TQzhrtK
+         PODrJbu2aQvIbBTZtW5TsqbHghLjwTIhXIznxIKVC/m+CoaBfe+Ujt2Mjoba20qW7/ui
+         fZ3bcFvZvB1nz/1FlRC/YSm1UE90JRAwsZnf3yhow+G48XaXmRU9Zsumskyzzc6wqvWd
+         XBEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796175670; x=1796780470;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=AIJzy1hK84uLORiWQRV/JhtBxG0IsBfkMzRVBNp2hcg=;
+        b=ay7b4vIZnOhR5HcJlWB6RFK1bpWmgKlSalqC6QgGsG7y+ncIRorOAE0Jkx4XmX3d2R
+         e2w8eH1zjGE/HQNGg+RTlDBO+fc4oy+VxqR9TWD9jRfEHMzrS2hOuCU4sYOyfcPmzBjG
+         LIIQevNqHPl0HYxHxpLNW2bIS7AkOeFBITJMQipx+UbVYHIOdb5w9ROLFlCSoDd67Qp5
+         gs2XxN8Nh9s0aQkLdadQNCWO30dsQ/oR//2bb8TN9b4YSlj91ib7N2995lHFDABaSzqn
+         Mx3wVEGoCj28g5cX51i+rhEwzZ7IiVo5a9MwtP0jqFWQlbXAw9dY+Lp1vI/uxto9Uo7x
+         /sBA==
+X-Forwarded-Encrypted: i=1; AL+hErFSgiy1dbfAeAom4VtN6nuj06LAQIlpAygcHqkdXQD6wpNLEMLgp140MFTc1jyriUSs0Hi1a5lbFD10@vger.kernel.org
+X-Gm-Message-State: APuU4Z8+QiLT//5ZiCvlCoU7EYhEtC2c9QJBL0W4w0R092+U7uShMdK9
+	hBS4MRJ62GI91Toz3LrS7Gs8zk0lBENPIUJ5gprSD5Zedqw2DKwuiy1JbWIv1YfC8pDjzYOrSzu
+	GwuNa9PZ8Lo3GhaRMdcwiciWHP/EhzhMh9c+yS//TzA==
+X-Gm-Gg: AZFdTZd0kQ0qDh4fqTvqLCa421WUH7LInT/A0UhhLdye7RKsMg3RY4FNTzII4kmrhvh
+	88zcywHdPdP74sWwPJDthL5TtsTSqSYUZs3984PI3AFXjIFad13xcPGlILJziDUSvV/iYPk7tx2
+	gICjo9NnUxUSLskmQGA6ukHivjDgSVj0hXrWxrd7+Tn9TLWLF0sXvVKaT6j+tbZorZkF/+aj827
+	IIDwOtwbhxielL6m1LyNDbGthO9cVx2uzkJh+F7YQxRTt8VT7lGaMQpJSlD/5aWBygX9kwaldFP
+	dR4mptCOC+b26sBw+6dY283n/xcczKY10eaoTe99jl4DIzqTMcg8pIIF30fK5pzxMbPA05LSghd
+	qb3fm9rJO/cgpWILsqmbECUrF1ova73oOU7KA9OqLUJiDvmmdz9kWyBchHDkHgr3h1Yp28Mh1/g
+	iCbkz5tNoBdWL5EatRNzWiWOPu1O0=
+X-Received: by 2002:a17:906:57d0:b0:c40:d920:746f with SMTP id
+ a640c23a62f3a-c513aadedddmr2606605266b.46.1796175670130; Tue, 01 Dec 2026
+ 17:41:10 -0800 (PST)
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -173,81 +103,53 @@ List-Subscribe: <mailto:ceph-devel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261126-ceph-mdsc-mutex-optimization-v8-0-5bb2299ef4ee@clyso.com>
+ <20261130172806.129767-1-amarkuze@redhat.com>
+In-Reply-To: <20261130172806.129767-1-amarkuze@redhat.com>
+From: Xiubo Li <xiubo.li@clyso.com>
+Date: Wed, 2 Dec 2026 03:40:58 +0200
+X-Gm-Features: Aa3M54pN2TcDnfBqxbWr1TqKsYDdqFduLSdp1zvcOrQMMeAu2_OmaXxAC7FgWks
+Message-ID: <CAOJNxRLRie8YQkxoyL0tGW6d8EEmv0WkNDyn7KfGBiUXD4jn+w@mail.gmail.com>
+Subject: Re: [PATCH v8 0/5] ceph: reduce mdsc->mutex contention in the cephfs kclient
+To: Alex Markuze <amarkuze@redhat.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>, Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-hfs_iget() returns NULL both for a catalog record that is neither a
-file nor a directory and for a failed iget5_locked(). hfs_lookup() turns
-that into -EACCES and hfs_fill_super() into -EINVAL.
+Hi Alex,
 
-Return ERR_PTR(-EIO) for the unexpected record type, the error
-hfs_read_inode() returns for a bad record, and ERR_PTR(-ENOMEM) for a
-failed iget5_locked(), and pass the error on in both callers, so that
-hfs_iget() can forward the error of iget5_locked() once that returns
-ERR_PTR().
+Thanks, all three are real; I reproduced each one with fault injection
+on a KASAN + lockdep kernel. I will fix it with V9.
 
-Signed-off-by: Konstantin Adzer <info@massivetech.ru>
----
- fs/hfs/dir.c   | 2 --
- fs/hfs/inode.c | 8 +++++---
- fs/hfs/super.c | 4 +++-
- 3 files changed, 8 insertions(+), 6 deletions(-)
+BRs
+Xiubo
 
-diff --git a/fs/hfs/dir.c b/fs/hfs/dir.c
-index f6b97da19788..b6b8945712a9 100644
---- a/fs/hfs/dir.c
-+++ b/fs/hfs/dir.c
-@@ -35,8 +35,6 @@ static struct dentry *hfs_lookup(struct inode *dir, struct dentry *dentry,
- 			inode = ERR_PTR(res);
- 	} else {
- 		inode = hfs_iget(dir->i_sb, &fd.search_key->cat, &rec);
--		if (!inode)
--			inode = ERR_PTR(-EACCES);
- 	}
- 	hfs_find_exit(&fd);
- 	return d_splice_alias(inode, dentry);
-diff --git a/fs/hfs/inode.c b/fs/hfs/inode.c
-index 7e590e1308ea..b836b2f8d544 100644
---- a/fs/hfs/inode.c
-+++ b/fs/hfs/inode.c
-@@ -433,7 +433,7 @@ static int hfs_read_inode(struct inode *inode, void *data)
-  *
-  * Given the MDB for a HFS filesystem, a 'key' and an 'entry' in
-  * the catalog B-tree and the 'type' of the desired file return the
-- * inode for that file/directory or NULL.  Note that 'type' indicates
-+ * inode for that file/directory or an ERR_PTR().  Note that 'type' indicates
-  * whether we want the actual file or directory, or the corresponding
-  * metadata (AppleDouble header file or CAP metadata file).
-  */
-@@ -451,10 +451,12 @@ struct inode *hfs_iget(struct super_block *sb, struct hfs_cat_key *key, hfs_cat_
- 		cnid = be32_to_cpu(rec->file.FlNum);
- 		break;
- 	default:
--		return NULL;
-+		return ERR_PTR(-EIO);
- 	}
- 	inode = iget5_locked(sb, cnid, hfs_test_inode, hfs_read_inode, &data);
--	if (inode && (inode_state_read_once(inode) & I_NEW))
-+	if (!inode)
-+		return ERR_PTR(-ENOMEM);
-+	if (inode_state_read_once(inode) & I_NEW)
- 		unlock_new_inode(inode);
- 	return inode;
- }
-diff --git a/fs/hfs/super.c b/fs/hfs/super.c
-index 7abc0e61a222..809da672fb0f 100644
---- a/fs/hfs/super.c
-+++ b/fs/hfs/super.c
-@@ -378,8 +378,10 @@ static int hfs_fill_super(struct super_block *sb, struct fs_context *fc)
- 	res = -EINVAL;
- 	root_inode = hfs_iget(sb, &fd.search_key->cat, &rec);
- 	hfs_find_exit(&fd);
--	if (!root_inode)
-+	if (IS_ERR(root_inode)) {
-+		res = PTR_ERR(root_inode);
- 		goto bail_no_root;
-+	}
- 
- 	if (is_bad_inode(root_inode)) {
- 		iput(root_inode);
--- 
-2.56.1
-
+On Mon, 30 Nov 2026 at 18:28, Alex Markuze <amarkuze@redhat.com> wrote:
+>
+> Hi Xiubo,
+>
+> Thanks for fixing the replay wakeup and the async-create submitter
+> self-wait from v7. There are still three issues to address:
+>
+> Patch 4 drops mdsc->mutex before create_request_message() reads
+> mdsc->mdsmap->m_epoch. A map update can free that map during the read.
+> The ceph_monc_got_map() call also reads the epoch after unlocking.
+> Please capture the epoch under the mutex for both paths.
+>
+> In patch 5, a delayed forward handler can redispatch after the original
+> sender has handled RESEND, even after a safe reply has unregistered the
+> request but before GOT_RESULT is set. A delayed kick can also send a
+> request that has since been put back on a session wait list, leaving its
+> wait node linked. Please give each resend one dispatch owner, reject
+> stale work at handoff, and unlink the wait node before sending.
+>
+> Once request encoding runs outside the mutex, it can pick up the zero
+> that __unregister_request() stores in oldest_tid before publishing the
+> next TID. An MDS that interprets zero as trim-all can then discard
+> completion records the client still needs for retries. Please compute
+> the replacement before publishing oldest_tid, so removal doesn't
+> expose zero when another tracked request remains.
+>
+> Thanks,
+> Alex
