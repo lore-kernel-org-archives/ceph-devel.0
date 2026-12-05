@@ -1,96 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409906;
-	b=WMA//lelbOTuxfWBAdU92zvknZHgp9vML5oFrW2f/l0MlynSoym01Ruq9OpifXbvhGp+
-	 LTJlJBABqPrSS9xnRXY011CGTwkawZBz9IJzRTuCrMPk8DZk+xFWabmhltD15aq0OCasW
-	 i393ZXKukCh/X2GnAp6Ndh0Ok9L7yi0EBRd3ssyBKhsattfgAjVYDJPl/ilXKDzEmJR/d
-	 cbkDynO1u0miFVb7P9PPhKkE95pdBPfptNF9A34kX5FVtl1NmEzVQHSP0tvRxQKmGJIIv
-	 3JjPZkek//E+GZyC3rHGn91X1KGsep3acLXg9XqMWqgoSYL7Y4JF6+rG55FK7aLDwLA==
+	t=1796464562;
+	b=3sPgdB3Vd9jUZiqL55uRJQPgftQMviF6vPLsy3iqUg3/n7mOJW8WY0gH086YDXVe0OKb
+	 rg5DxAbT8Lk6Q9gxVmzQ9qlsxBT4dZnt+ZChUnK601+cCxIO6/DCZRdWkh7UIOSJTS2aw
+	 zcUKkfrfAM9t/Z6vONtqtcVPvzbwAvcauY1Xyg9hK5gw1ZMNSchatcasmJiVuHs6DUc15
+	 ahkzAIDSB6vtNdPZHD9WqKdSZLBPm2jad/Lhx0NOsI3iWKo0q+DPNmF3aTOc2HSWKBO9G
+	 dS8/lwhUdBlqEQ4Gd+tDvhEjjvIm8Y5Gvn6lnhS+B3N8IXUvh8eVc7sonUX6Ec7wV7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409906;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mNY0wE2vZI0TadZI7eIMBdh1ThSUt9mr81cGRI03Z6Y=;
-	b=JCFV4O+6djPGfZXvcUmM41kmJs5d7cVppVsuDm4/CVCm70Xoj1sETvkFxuJWsht44V0a
-	 6C076E+KVaWGuWUUx0J37u3rdPZdZWKzhWKb63aY7fREPsMOoHw5ClYHlcMq0KJhU4RoB
-	 KhOljwAK9B0hruIBlbTTsVvkFHZni1FJxWMkE4ggRTjDbcBOdXGn/kt3VvUc1MYphAaqM
-	 ADxVveLzkZpkBB9IbBGDzv7vnb/waoyOzNAhXeVfs4raKRBbyv6oTDBKQcSOKg94AZDlO
-	 6QvIjj+epnUx+6Wo2F6Fk/1UUv418AVB8oYEqOQvLdcrRcjBt0A1tVjWkqLIH4bEyGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464562;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=vfBSzrlt1G/X+DWmfIRmR8kCK1+r/jvmUZU3kuKa9r8=;
+	b=ZOM3dtL3yzUEpnbmN73oZIck605Ez+vTorKm6W4x/QCeKwnfMxmS4+xC1XIx8zR7Locz
+	 ROb9dRkRYMlfAFgTywcvO5TAm1n327XHY9nZA0ZzrJJD13sACpZtI1egWTvOFl/awUByZ
+	 hCZm8Xgm7HXhMnDKzw8NYrbj2OYeJwPxW0LEkGsEWKeR5pROqO9rhmLj95CHlbxPrCjUN
+	 1872OywHGieaOybgSxS1S2Qg2JuMSz4oyDdZ5XyM5oGaQU5DumvWJasZGWUfmvoafv1he
+	 SIp+DjP8iejUghKSHIuph8WMOeaBShtyAOPA5x43Ul2gP1ARlB0uEWf52/a1EZ4uwIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qv9wkzCw;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RwIvhwg9;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36CDF606A6B0
-	for <ceph-devel@vger.kernel.org>; Fri,  4 Dec 2026 18:45:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36CDF606A6B0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4055606A336;
+	Sat,  5 Dec 2026 09:56:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4055606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qv9wkzCw
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3869f03af6aso1592224eec.1
-        for <ceph-devel@vger.kernel.org>; Fri, 04 Dec 2026 10:45:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RwIvhwg9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796409905; x=1797014705; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mNY0wE2vZI0TadZI7eIMBdh1ThSUt9mr81cGRI03Z6Y=;
-        b=Qv9wkzCwqwbA4tV06udnEyy+t6kke4oO8/x+E/NlAMb6T3A9ES5as9Z4rUu6owb8vT
-         uMah6GpFX2JyxoQ6MGtL8W3QOjjlG+ypV6QtaaTR3RFKxF/p+I/2ZPF4JHajzABQ0HV1
-         oGj+pFnpcybzU2TkXMulwk2+Zsz5FuJTrSQ/4CdBf7ffx0Nx6WPnXrCgRvwKofzxcwGO
-         +NonhlBhISmmM1OzVLZ6zIPSo5QN/WstUnyIcAckr9ZO2Vfb6ybaQxUdCRpr7YE/8YxN
-         zIK/dBDwSZEL/zXYz7nFOuYpN9P9sftOOmgQ9ikTOA4AnTc9FilzYohk6iEyK64AMd1h
-         n31w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796409905; x=1797014705;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mNY0wE2vZI0TadZI7eIMBdh1ThSUt9mr81cGRI03Z6Y=;
-        b=PUSvp8fFr8vnIkfchESmJX3Zs89y8ubyRxcAeAbD9Kzn3aVTV/OthDMC35p102zugk
-         69KeIifA+oHhLZMfK26GXDTYne5NZJFPoKE5QIebiq+LIbl8xdkbaQa/OooAe830vHW8
-         fa1RwkVCeWEZ0mSNn2oLQJyNH4RlfqGnbqF+7tNMDY1u25595rrfJHSE/RlJwt0ZJaLO
-         4vbUGyBhtVhiRMiAAdeXZJ/+llw0s6AveS3SbXmsPLizOzt0+JZt3CRxHEWPzESbNXFO
-         HNC/+jE389klXMwz3zmqMKzV7X/avdabD73tcwYFTpj6fqG9h9U9pH5tzr14KJEc3EU8
-         5yWg==
-X-Forwarded-Encrypted: i=1; AL+hErHh+KeVe7q5+iaO4wHhPTGhynl4bZausx7v04Rx6OTx+n/5n97W/dLhzMDuhPtmxaX70Ve5vtEQP86E@vger.kernel.org
-X-Gm-Message-State: AB4q+uHEKfMjGkKenmtmxGmtVf0ffggEPOM3mnfIEbgNPXn7+R25lFPc
-	sw2jjeYmjyI1omzjRoPJNELwRMgaJDavfPbmlxJRWcOLPdkzBLIrbP07
-X-Gm-Gg: AZFdTZdvsuN5B1rvhsjVB/sJmb91IfIKTbnlwNH4Z3pHV6Tj9Jp64jOc3DwwHi+hj1D
-	h49x1gpMXuO0w3ukhCKRZTuaLc0kAZb1QZyc1fnYQ0xqUr3c6p0/O9Eo3We74kGIqcg9L1ITjix
-	3Hn+IALLwYXCBF8iWPp9Wgz3mJXYdaheEL/idV5SPAiwOvATBd7IhIqRSnFtMp5/nDR1bR7vPn8
-	L7/3HrNWRavGe6+/dv2BwUcwpZmXi3xRWDRKYeE78TCz7QaqoNl3fQwJgOVZ9LZF+lJwQQGb0U2
-	ruaN6zTJ1uiihvXH/PA2fr8sVWgrbB/uCN7saQiQV8KkJv0Sm7XzYh68059Smkpq2RLSQi2T7dV
-	K/gci3IfOKBffO4hcljEPoyWFcGJQc8YuZLPbo/VmPTfd2SWxR7d7rC0dP3lfASIFNg8RordxAo
-	N1UisFsCHFP/FAvZyi0T9XMiv4snvcuFPnB/DsWVWJBStIIdGNciiW1K/rbzpOwj3nAt1JRHFCh
-	9tOISX7nQnhA34TwLWgmSDIGcU6i8zu02Ajg0hVLcgb0i9MHirXsCA1G/ly/Kgttl3Ui4Rh7aRa
-	RBPktlbdNHfShfBG74ON3t/BWH4jITvgu8T1dcBG84xan/Cqm05TOVGTUMILlYeroy0=
-X-Received: by 2002:a05:693c:80dc:b0:36a:2f6c:490e with SMTP id 5a478bee46e88-38742cf7f94mr5748957eec.6.1796409905071;
-        Fri, 04 Dec 2026 10:45:05 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm11201433eec.0.2026.12.04.10.45.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:45:04 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Ilya Dryomov <idryomov@gmail.com>,
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796464562; x=1828000562;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=vfBSzrlt1G/X+DWmfIRmR8kCK1+r/jvmUZU3kuKa9r8=;
+  b=RwIvhwg9yV9q744vuKjrfTBzkkCwiv+f2slQN/7j51kRJDds38NQnRgN
+   eXWhMsKy7+FlLHE6PPQSBdbnWXN4DZTuGC4a9yLN4Aan1/Usuy2nfoSSb
+   VoeEFnzxHdY8TlFCi6Ts+jaV4EXTjhPWKTt7cWJxVXVM8fRD/urgMVJ80
+   tKqvXnwWwaA72l/NKYiUCAnOLwZhujMjcOy6DutkRpSDxxact5VY7DvMp
+   IEsbE5n36dzqIxk/Tm8Dbkdy0UH1QwbjKUsv34hIHPRHw91K7MfTAz409
+   sE9jI5lNgoO3Oz8kxBuFSFIkQIXb2J/QqWPTLW7JXN9At3pd3xOemqzhN
+   g==;
+X-CSE-ConnectionGUID: iJ4xvidNRguq21xN2XXMmQ==
+X-CSE-MsgGUID: n8Q7K9z1TNSm9oYs8OSlnA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5442076"
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="5442076"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:56:01 -0800
+X-CSE-ConnectionGUID: hgUhPYaDQZqvwuD7KwEGlA==
+X-CSE-MsgGUID: wjC3GSqwTAWISJ1qqmzvTw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="14292158"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa007.jf.intel.com with ESMTP; 05 Dec 2026 01:56:00 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xZmUm-00000001m1g-3idQ;
+	Sat, 05 Dec 2026 09:55:56 +0000
+Date: Sat, 5 Dec 2026 17:55:01 +0800
+From: kernel test robot <lkp@intel.com>
+To: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>,
+	Ilya Dryomov <idryomov@gmail.com>,
 	Alex Markuze <amarkuze@redhat.com>,
-	Xiubo Li <xiubo.li@clyso.com>
-Cc: Viacheslav Dubeyko <slava@dubeyko.com>,
-	Max Kellermann <max.kellermann@ionos.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ceph: Hold s_mutex while waking up session caps in check_new_map()
-Date: Fri,  4 Dec 2026 10:45:00 -0800
-Message-Id: <20261204184500.1685696-1-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: oe-kbuild-all@lists.linux.dev, ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Xiubo Li <xiubo.li@clyso.com>
+Subject: Re: [PATCH 2/2] ceph: don't let a mapped write overwrite other
+ clients' writes
+Message-ID: <20261204215859.a5U1Zloy-lkp@intel.com>
+References: <20261204-ceph-mmap-no-overwrite-v1-2-323689b39a29@clyso.com>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -100,71 +86,220 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-ceph-mmap-no-overwrite-v1-2-323689b39a29@clyso.com>
 
-ceph_iterate_session_caps() says that the caller must hold the session
-s_mutex. The iterator drops s_cap_lock around each callback and records
-the current cap in session->s_cap_iterator, a single slot.
-__ceph_remove_cap() leaves that cap on the list so that the iterator
-can finish removing it. This only works if one iteration runs at a
-time. Every other caller holds s_mutex: remove_session_caps(),
-ceph_trim_caps(), send_mds_reconnect(), handle_session() for
-RENEWCAPS and FORCE_RO, and the debugfs caps file.
+Hi Xiubo,
 
-check_new_map() drops s_mutex right after ceph_kick_flushing_caps() and
-then calls wake_up_session_caps(s, RECONNECT). Session messages for the
-same MDS are handled on its connection under s_mutex and can run at the
-same time, for example CEPH_SESSION_RECALL_STATE, which trims caps with
-ceph_trim_caps(). The second iteration overwrites s_cap_iterator and
-clears it when it ends, so the cap that the first iteration is working
-on loses its protection. If that cap is removed and put in the meantime,
-the first iteration then follows the list pointers of a cap that was
-already put.
+kernel test robot noticed the following build warnings:
 
-Move the mutex_unlock() below wake_up_session_caps(). The session is
-locked before mdsc->mutex here, which is the usual order, and
-wake_up_session_cb() takes neither lock.
+[auto build test WARNING on 3f90412e989cb381d4bf96260468f5c7b2d08655]
 
-The missing lock was found by a static check that turns the locking rule
-in a function's comment into a Clang context-analysis requirement on its
-callers.
+url:    https://github.com/intel-lab-lkp/linux/commits/Xiubo-Li-via-B4-Relay/libceph-add-the-CMPEXT-OSD-op/20261204-012211
+base:   3f90412e989cb381d4bf96260468f5c7b2d08655
+patch link:    https://lore.kernel.org/r/20261204-ceph-mmap-no-overwrite-v1-2-323689b39a29%40clyso.com
+patch subject: [PATCH 2/2] ceph: don't let a mapped write overwrite other clients' writes
+config: arm-allyesconfig (https://download.01.org/0day-ci/archive/20261204/20261204215859.a5U1Zloy-lkp@intel.com/config)
+compiler: arm-linux-gnueabi-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204215859.a5U1Zloy-lkp@intel.com/reproduce)
 
-Fixes: 0dc2570fab22 ("ceph: reset requested max_size after mds reconnect")
-Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
----
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261204215859.a5U1Zloy-lkp@intel.com/
 
-Notes:
-    This was found by a compiler-based check, part of research at UCSB SecLab.
-    The locking rule stated in the kernel-doc comment of the called function
-    was turned into a Clang context-analysis requirement (__must_hold) on that
-    function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
-    caller. An LLM was used only to turn the comment into a machine-readable
-    rule; the report itself comes from the compiler. The patch and changelog
-    were drafted with Claude Opus 5.5. I reviewed the patch and take
-    responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64, clang 23,
-    allmodconfig). Not runtime-tested, and I have not observed the race
-    myself.
+All warnings (new ones prefixed by >>):
 
- fs/ceph/mds_client.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+   fs/ceph/addr.c: In function 'ceph_write_kept':
+>> fs/ceph/addr.c:1517:1: warning: the frame size of 1352 bytes is larger than 1280 bytes [-Wframe-larger-than=]
+    1517 | }
+         | ^
 
-diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 3791fc627714..61fc8bb826df 100644
---- a/fs/ceph/mds_client.c
-+++ b/fs/ceph/mds_client.c
-@@ -6005,8 +6005,8 @@ static void check_new_map(struct ceph_mds_client *mdsc,
- 			mutex_lock(&mdsc->mutex);
- 			ceph_put_mds_session(s);
- 			ceph_kick_flushing_caps(mdsc, s);
--			mutex_unlock(&s->s_mutex);
- 			wake_up_session_caps(s, RECONNECT);
-+			mutex_unlock(&s->s_mutex);
- 		}
- 	}
- 
+
+vim +1517 fs/ceph/addr.c
+
+  1339	
+  1340	/*
+  1341	 * Write back the runs @ext[0..@n) of the locked @folios, which
+  1342	 * ceph_folio_keep_base() kept a copy of when they got dirty.  See there.
+  1343	 * The runs are all in one object.
+  1344	 *
+  1345	 * Send the folios whole, each run after a compare of the object's bytes
+  1346	 * against the copy, in the same request: the OSD writes a request only
+  1347	 * if no other client wrote there since.  The requests are all in flight
+  1348	 * at once.
+  1349	 *
+  1350	 * A request that lost its compare goes again with only the bytes this
+  1351	 * client changed: the bytes it did not change are left as other clients
+  1352	 * wrote them meanwhile.  That is what a merge of the folio with what is
+  1353	 * there now would write, in one more round trip, and without a read.
+  1354	 * Whole folios go out when nobody else writes, though: writes that do
+  1355	 * not cover whole blocks are more work for the OSD.  For a while after a
+  1356	 * lost compare, the changed bytes are sent right away.
+  1357	 *
+  1358	 * A byte this client set to the value it had in the copy, after another
+  1359	 * client changed it, is taken as not changed: that store is ordered
+  1360	 * before the other client's write.
+  1361	 *
+  1362	 * Returns 0 or a negative error.
+  1363	 */
+  1364	static int ceph_write_kept(struct inode *inode, struct folio **folios,
+  1365				   struct ceph_merge_ext *ext, int n,
+  1366				   struct page **pgbuf,
+  1367				   struct ceph_snap_context *snapc,
+  1368				   struct ceph_writeback_ctl *ceph_wbc)
+  1369	{
+  1370		struct ceph_inode_info *ci = ceph_inode(inode);
+  1371		struct ceph_fs_client *fsc = ceph_inode_to_fs_client(inode);
+  1372		struct ceph_client *cl = fsc->client;
+  1373		struct ceph_osd_client *osdc = &fsc->client->osdc;
+  1374		int nreq = DIV_ROUND_UP(n, CEPH_MERGE_EXTS_PER_REQ);
+  1375		struct ceph_osd_request *reqs[DIV_ROUND_UP(CEPH_MERGE_MAX_EXTS,
+  1376							   CEPH_MERGE_EXTS_PER_REQ)];
+  1377		struct page **pages, **bpages;
+  1378		unsigned long conflict = READ_ONCE(ci->i_kept_conflict);
+  1379		int i, q, f, npages = 0, nlost = 0, err = 0, err2;
+  1380	
+  1381		for (i = 0; i < n; i++)
+  1382			for (f = ext[i].first; f < ext[i].first + ext[i].nr; f++)
+  1383				npages += folio_nr_pages(folios[f]);
+  1384		if (pgbuf && npages <= CEPH_MERGE_MAX_FOLIOS) {
+  1385			/* no allocation for order-0 folios gathered in a batch */
+  1386			pages = pgbuf;
+  1387			bpages = pgbuf + npages;
+  1388		} else {
+  1389			pgbuf = NULL;
+  1390			pages = kmalloc_array(npages, sizeof(*pages), GFP_NOFS);
+  1391			bpages = kmalloc_array(npages, sizeof(*bpages), GFP_NOFS);
+  1392			if (!pages || !bpages) {
+  1393				kfree(bpages);
+  1394				kfree(pages);
+  1395				return -ENOMEM;
+  1396			}
+  1397		}
+  1398		npages = 0;
+  1399		for (i = 0; i < n; i++) {
+  1400			ext[i].pg = npages;
+  1401			for (f = ext[i].first; f < ext[i].first + ext[i].nr; f++) {
+  1402				struct folio *base = ceph_folio_base(folios[f]);
+  1403				int pg;
+  1404	
+  1405				for (pg = 0; pg < folio_nr_pages(folios[f]); pg++) {
+  1406					pages[npages] = folio_page(folios[f], pg);
+  1407					bpages[npages++] = folio_page(base, pg);
+  1408				}
+  1409			}
+  1410		}
+  1411	
+  1412		if (!time_in_range(jiffies, conflict,
+  1413				   conflict + CEPH_KEPT_CONFLICT_HOLD)) {
+  1414			struct ceph_diff_run runs[2 * CEPH_MERGE_MAX_EXTS];
+  1415			int ext_of[2 * CEPH_MERGE_MAX_EXTS];
+  1416			int total = ceph_diff_runs(ext, n, folios, runs, ext_of,
+  1417						   2 * n);
+  1418	
+  1419			if (total <= 2 * n) {
+  1420				err = total ? ceph_send_diff(inode, pages, ext, runs,
+  1421							     ext_of, total, snapc,
+  1422							     ceph_wbc) : 0;
+  1423				goto out;
+  1424			}
+  1425		}
+  1426		if (time_in_range(jiffies, conflict,
+  1427				  conflict + CEPH_KEPT_CONFLICT_HOLD)) {
+  1428			err = ceph_write_diff(inode, folios, pages, ext, n, snapc,
+  1429					      ceph_wbc);
+  1430			goto out;
+  1431		}
+  1432	
+  1433		for (q = 0; q < nreq; q++) {
+  1434			struct ceph_merge_ext *qe = &ext[q * CEPH_MERGE_EXTS_PER_REQ];
+  1435			int m = min(n - q * CEPH_MERGE_EXTS_PER_REQ,
+  1436				    CEPH_MERGE_EXTS_PER_REQ);
+  1437			struct ceph_osd_request *req;
+  1438			u64 wlen = qe[0].len, tsize;
+  1439			u32 tseq;
+  1440	
+  1441			req = ceph_osdc_new_request(osdc, &ci->i_layout,
+  1442						    ceph_vino(inode), qe[0].off, &wlen,
+  1443						    1, 2 * m, CEPH_OSD_OP_WRITE,
+  1444						    CEPH_OSD_FLAG_WRITE, snapc,
+  1445						    ceph_wbc->truncate_seq,
+  1446						    ceph_wbc->truncate_size, false);
+  1447			if (IS_ERR(req)) {
+  1448				reqs[q] = NULL;
+  1449				err = PTR_ERR(req);
+  1450				continue;
+  1451			}
+  1452			if (WARN_ON_ONCE(wlen != qe[0].len)) {
+  1453				/* a folio crosses an object boundary */
+  1454				ceph_osdc_put_request(req);
+  1455				reqs[q] = NULL;
+  1456				err = -EIO;
+  1457				continue;
+  1458			}
+  1459			tsize = req->r_ops[1].extent.truncate_size;
+  1460			tseq = req->r_ops[1].extent.truncate_seq;
+  1461			for (i = 0; i < m; i++) {
+  1462				const struct ceph_merge_ext *e = &qe[i];
+  1463	
+  1464				osd_req_op_extent_init(req, 2 * i, CEPH_OSD_OP_CMPEXT,
+  1465						       e->objoff, e->len, tsize, tseq);
+  1466				osd_req_op_extent_osd_data_pages(req, 2 * i,
+  1467								 bpages + e->pg, e->len,
+  1468								 0, false, false);
+  1469				if (i)
+  1470					osd_req_op_extent_init(req, 2 * i + 1,
+  1471							       CEPH_OSD_OP_WRITE,
+  1472							       e->objoff, e->len,
+  1473							       tsize, tseq);
+  1474				osd_req_op_extent_osd_data_pages(req, 2 * i + 1,
+  1475								 pages + e->pg, e->len,
+  1476								 0, false, false);
+  1477			}
+  1478			req->r_mtime = inode_get_mtime(inode);
+  1479			ceph_osdc_start_request(osdc, req);
+  1480			reqs[q] = req;
+  1481		}
+  1482	
+  1483		for (q = 0; q < nreq; q++) {
+  1484			struct ceph_merge_ext *qe = &ext[q * CEPH_MERGE_EXTS_PER_REQ];
+  1485			int m = min(n - q * CEPH_MERGE_EXTS_PER_REQ,
+  1486				    CEPH_MERGE_EXTS_PER_REQ);
+  1487			size_t bytes = 0;
+  1488	
+  1489			if (!reqs[q])
+  1490				continue;
+  1491			err2 = ceph_osdc_wait_request(osdc, reqs[q]);
+  1492			for (i = 0; i < m; i++)
+  1493				bytes += qe[i].len;
+  1494			ceph_update_write_metrics(&fsc->mdsc->metric,
+  1495						  reqs[q]->r_start_latency,
+  1496						  reqs[q]->r_end_latency, bytes,
+  1497						  CEPH_CMPEXT_MISMATCH(err2) ? 0 : err2);
+  1498			ceph_osdc_put_request(reqs[q]);
+  1499			if (CEPH_CMPEXT_MISMATCH(err2)) {
+  1500				/* lost the compare: send what this client changed */
+  1501				nlost++;
+  1502				WRITE_ONCE(ci->i_kept_conflict, jiffies);
+  1503				err2 = ceph_write_diff(inode, folios, pages, qe, m,
+  1504						       snapc, ceph_wbc);
+  1505			}
+  1506			if (!err)
+  1507				err = err2;
+  1508		}
+  1509		doutc(cl, "%llx.%llx %llu~%zu %d runs of folios, %d requests lost the compare\n",
+  1510		      ceph_vinop(inode), ext[0].off, ext[0].len, n, nlost);
+  1511	out:
+  1512		if (!pgbuf) {
+  1513			kfree(bpages);
+  1514			kfree(pages);
+  1515		}
+  1516		return err;
+> 1517	}
+  1518	
+
 -- 
-2.25.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
