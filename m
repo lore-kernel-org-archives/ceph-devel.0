@@ -1,100 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796476155;
-	b=McqsOpGY/euYxLbwvBEVQpSdgH1Xyb//sO7xK7EDdJOSqM7otizJU/o3zPvFzORFT9qc
-	 F648J4qYYeD7G6ROR/2UdDqFWLEuVan9P3qgeM/rSaZr09A+hVO8+FemYZQGQXmg6rMQe
-	 /OgP5LGJJqn8M3Iu9LM1bpe2RY1dapOVNjLT3YeUmuTy9/eF2OpcmiupVBVn/wpwY61e6
-	 ljfhEyu4xFikhMaAwE+0dq0dUUgfL0wKqR2hnLHCRX/I6gNpK+8GE0ENbV+BSErtjE+0J
-	 3STruwfILyt/zGbZfCJTriULakLLBGPhdlHIBwXaPiPhfpuNv5pAEwLv8CgH2N7Xc7g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796476155;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796590555;
+	b=MRPpEfojib2WyvHg6h9S+rz/hmdmEvauJk4NlxstGBUnft7VJowckAurS6/kj7HULoi8
+	 w9TIT8JveiyY5fesmdE30HbP/u8R8tfP+leT6YJEhmX9zSI8TPRdf4kk6e+yp2FaFyj0g
+	 iE17gEUpejRqNZDB5uIJtXO3FfTmDW6T9KEZY/RN8Awc5rNzO/3kGpmlqbkv5ZxKlwQxd
+	 hQjq5/BT2ImwzYowyuevz1mdzhbuiFXLIXMFHB4Nm78P4OHEuWXO0AMUf/oCMxlQOtZwu
+	 /FhS9ySwEmkLSr5EwAZAXX59lA80tF4MfiL/9tTta69NrJuSR90S0WmoJy3A+RVfv3Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796590555;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=3h2cQJYYkiQ5SCYNV7UEyyRyMQelkod2N7jCBJ47Fio=;
-	b=D5271m8puwBbG1LIrsE6hj+9EvZIuwqjfDwNp7sZSd5SSGcnnpI2KHWerOcKURfVFLXA
-	 MFYhrP5QzHcYJYDa8X+ikwmctm8Mj+9dvrAZ5fwWUGDt0vgunmznWTo/sW/L+qRelNCw2
-	 WUe0LlIcuqGDXTka70BIPKTxRNVzymcsKYa0B6xJLUMn0blmQiy8b8JaHDrmGvr4jfCaG
-	 VybHEwynCqNB5+fi02meJ6ZJeWsjCZpS+hml5XhFw9XdX5yEsgL1MBM5LFNiiXEEVSPKI
-	 4imDlnPKIGxObez7XPm/6Nt6oc4VtKRz4vCgZRLyn9bOa/coUDpPdZ+iUjkTvNXLurA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Ta2nassI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oZE8HRLek69ZSnBzMDabpW/dHkQUbCae7++Ef01OyBs=;
+	b=TwuHtXDVOHrWCdXU4mEqmNskiQKScVpr7Rt55mk7IQusQcOKTvAfiHc8jj7WqZGT9Glk
+	 aw8SjxbKt86jyd1c7jChMLMI/tFOdYmFzCt9TAACZuvoelBlJT8nR8k20nIrE0nB5JXtx
+	 MWmr3WGUVAAPEHtatkxDl54o15HQB5eUamRSSnb9Ifzef30jrrtoHesUuPXABHvtbNhYQ
+	 I4cHV877eQlCxHU1dl6UMThLWJ63SJNFBXCFAO74UPrhVWZwrDtT7YiiM+K6Mumf/BxFQ
+	 HAL/a8HL0MRNIouBvUhlgPnsCRMP+lon3grHD4hvtfLW3ARWKSTz5eXwLLagd1Cti6A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qaL0mjsT;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46295606A337
-	for <ceph-devel@vger.kernel.org>; Sat,  5 Dec 2026 13:09:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46295606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B045606A31F
+	for <ceph-devel@vger.kernel.org>; Sun,  6 Dec 2026 20:55:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B045606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Ta2nassI
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b87a92c17eso2359457a12.3
-        for <ceph-devel@vger.kernel.org>; Sat, 05 Dec 2026 05:09:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796476152; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eeIVrjybhrXgTpgOky24O5Qu7MC7u1KoJGQuvfqWRrS9qoEABdhOt3dQ7hEbRNtWSR
-         qaGkaNEvHcgmsl53d5muL15aX3xJlBjIscWb8NA2U5KwltWAR4KGNIEZePP9sks8Ps23
-         AppcePzfOawTdPq/lQivcdVw3z22q/m5ZeuJcy0omae6Lpx26ArX2rTe0bhXNPn4mnNV
-         vy6b+R9O7yUd8yR2BZF8JK31xpitjHMkkgTrJbbXM3jPHS0VlEHB+8hmVKk3DSs8A/MZ
-         YNuWCtuLUVxzQVaUyR6jZeRe65FJpRtZp0lRQCxIJ4rmU3wX2fxlmu8x7CjE8rrZrLQ4
-         /EBQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=3h2cQJYYkiQ5SCYNV7UEyyRyMQelkod2N7jCBJ47Fio=;
-        fh=/FUoumZ8ecEICQXElMOemuATczRw/iyu6OxVCAZdciU=;
-        b=hmh/noB29hlY1SzAIqp1N8oS1a6AoZo5HqRIayCNkOAscgJdoZAig+fGExVustDz9c
-         i5SmEzT14Xh97MMtnLdNcnG8noLmIrsiLz9O7Y9WLHofu+b0FrDbolbh4PCbefcBKcmd
-         rryAzbUo9BK3EfJlTcTfFARINQaQntkv0toxC1pj1YDKqDWh5fI8+Lw1RZPblIsqC76h
-         Tpg0KGMMV6LXAU++P60OjTPzmtZjmd1LzcOfZB/NkXw0snJhyk2QG8g7ulVKK2zEybgN
-         ti7oMJhni8pgkB+O+b/qBgw76+uTsVLUmR12G8akzBTPx81urX9JxKc6T331N8rx82FV
-         YZaw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qaL0mjsT
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-387486ad5abso4464349eec.0
+        for <ceph-devel@vger.kernel.org>; Sun, 06 Dec 2026 12:55:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1796476152; x=1797080952; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3h2cQJYYkiQ5SCYNV7UEyyRyMQelkod2N7jCBJ47Fio=;
-        b=Ta2nassIEdi7HnTaSzJTFdkais7EhO3XHBoxdKUi4EbiXEsyIDTldB2XiQZFLExMaN
-         TixOsv6WtjVJ4QqrlTk8Rz16Gj10NgKnvyuY5oITnJrSCloRm/7a1taTaSH/xhc4ESfE
-         2vysi9JkN9BjdF/Y8ZwC7p8BCyGXa16Y4wdoUPlTORGhsmgRaDoc5jMT6qi7zKSIuYlJ
-         SIu5MsnMz0pMz+xIprjziPmLsoOHDMYrro2xdCt1fODyH6xrer2+PITkpGcHL6Y15btU
-         ZYQJ3Coce74w1roObR3nBLN5jxYmdPPhY5KLYiqOLGOjOAlZFLc0ybnZoBS8AH+QLtiQ
-         vHEQ==
+        d=gmail.com; s=20260707; t=1796590554; x=1797195354; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oZE8HRLek69ZSnBzMDabpW/dHkQUbCae7++Ef01OyBs=;
+        b=qaL0mjsTc6ceH8M87bFCGBPVBm0zivjbevuuVbmMEyZhxHhV7HucW515qu4aseTnUd
+         eSu5IQFMU4ZqvD4W+wT3mbR8v0dgQbDo1EKYIZBNDadmuTRIVjOy7S7t9FPhOhyFgGMs
+         a0bJ31FZK7ATtII/JrZeQqXxDSLDXNOkclmo3CdTI1Do0vEDJouqzOyGebjYT1Z83uSO
+         srsRVZ3z5pFgIoeIfXuGTaLmKNM6ppAXgWUZAGJ8FzdWlu3AMyD2yJ3sxp4AzZjc7eZN
+         /5HbVKM2czE0fgMVPPJs8WGCxtnR6hVwCZiSCJjdoeweOnNqAJGJB7rtcGBgacBfnP/U
+         Sy5Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796476152; x=1797080952;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=3h2cQJYYkiQ5SCYNV7UEyyRyMQelkod2N7jCBJ47Fio=;
-        b=qfFuwoN5fpVlbpmhnS71+jW36KInRVCRhWL+WbIgPWrXf/B9XzvaZOqVZlpF85hH2H
-         L84rpPxLCd0cQJ1N08yu7NHCW86GGGuNGVq0FuWre1fseFedG4nCsIcpNCiRX4a0pmEk
-         +QudjmmaXYR3Op/Cg/HrcuIT4TDhmSi0okCinDyNVDq1pYQuH/QgWPTs7Crbiabt8cdh
-         6G2tWCAGXzeoyJqLFbjmw2YOrFHJngQhklKIgbPi1kPfNsv/nPyTzNcILEmT6cbNJpY9
-         35Ru7jQBAIdT6GiGSQGTNEQgMdUbujuBraabH77+wXkiO3BVLW9pWgDcsM+zXlWmcTMB
-         99XQ==
-X-Forwarded-Encrypted: i=1; AL+hErHc0juQj367PWR1Han7Jmwl9xqG1Bau7sk3MGVmppDUzXlVq9cHCHsJUWX+FYehTBQEj0OS3GURJ33w@vger.kernel.org
-X-Gm-Message-State: AB4q+uESUiiw89JIrWGPuZXN8VVTyZt/HzheP9EWYwrMAYptTS+01zkS
-	wSuqRiFIonbCnJjc4WdPxx+WJYDIjPyJW8SAQbwN51ZzWfmy66aWpfzunKoaTXma8ddsAvhjohm
-	c8RkXgfYjQmjnLME2wPYovaOLL0ZdXsplo3KvOyH5bQ==
-X-Gm-Gg: AZFdTZe19NzK6/8wfecPySWRY63rvDRUICHmQWT86F1djk7O3ua9jE6P8Uw5rhKKCkR
-	//Ajnct9zkCFEkw2TGPe4XqeHdLZ0YuphiaFou9x5Ea57/ULm8MY++dYz/Zz6pcGrsvXh/4d03X
-	PANKA8j/kB19uCvPTifJ2YBtInuPW81neRnIbj7xfTm6ViuXdTVC+1Aop4jlSy2YPtWVj8etVcQ
-	4lCf6BuTV1j4U1Omm9MIxM2lvlN+AUZAna1GBBBzOE61+d6+w87heBrpQMJHU3ZlB3yceo21Pdo
-	n5hehZe3sZt5nqTMVblD01M4FL7SBeDEUmtSGmQhw7pUVSQtR801VYGK9RtrIkSlB4iqdxUjpck
-	T2ogdDn+4zrSvzerUDdvrVpsJh0H1LwwvWyJzwAZ9VLtCR1yl/vTjF55fuWpmWHkuNuU8vCgk90
-	UGwmKpoxmm8MSK+jyi7H0CeQVrv5I=
-X-Received: by 2002:a05:6402:5111:b0:6bc:4863:570f with SMTP id
- 4fb4d7f45d1cf-6bcc1641c61mr3696996a12.11.1796476152513; Sat, 05 Dec 2026
- 05:09:12 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796590554; x=1797195354;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oZE8HRLek69ZSnBzMDabpW/dHkQUbCae7++Ef01OyBs=;
+        b=G+sBvtyD2bu38Y5tw2fJigt49BuSYPOJ+xE8CL1tBCwMwR6Mf1pAOsN3Y8E5vsrv9J
+         B0qdcvkJd3FRWhZawG+ItrzTOvKRt2tK2L34XRYvlWkqGhAPNKOwLX0WXuiruR4TeX2k
+         5IPbDK1Fsx/DcRsDXSbTY1Yj2zwZVXxV+d8o6eA8KBTyTQxMMq309+Gj+bdEr2kydrOR
+         1apcRD4Al9xnaBNbEOr63te4Fkcj/n0WOQSVZdaf7Y70qOFgSEzgQ4PFIj3vgTMkp2d4
+         2+qr2ywv5Ppo8tPjr7EwDVJ+GWCJ5jgQo5OSh3hc98a3F1bTEyzxHvBpfftKGIqG+ZwO
+         p6YQ==
+X-Forwarded-Encrypted: i=1; AL+hErE6NDndhWS3M1GBc6q571LVLqhERcVgLf0YdSnWw8dQaQpAdZ7HvOF6UYXZI5FKhjev7YVGCnYlehSf@vger.kernel.org
+X-Gm-Message-State: AB4q+uEivs4W/9JcUJ6r4bK/909Ol/oXiQi+EnrGJf9/OYg3vdNpb+fu
+	YIXeXoD0s0T7FtPpaX6Mb4X0dyopoVumetGk5U+KYNY3EEWTBGllx9TD
+X-Gm-Gg: AZFdTZcYO14UrXvX5tI6H3pL3mxp8TxfZnZuhOSVzgpg7+lOoXp7KLum/sQ3jg07snw
+	Jsx3n1iU38JkoDMtAff4JI1M8yhBQWdKSE9M1GQ9Cf2XrwvLNBoSVgAJoTGVCM/Eg6W9kQqjyey
+	vWOXTgj5OIB4rIDm4LxtdOC6FdhtXDUZAcBamrRQiTNe3uJxRWzrZ4iPKf0dW3z5beI1f86A+C/
+	J2mDdAFfFTLpskMYCYubsXOzHhiEA9hekzg+NHgg2GRmgoEPh7BN9hOkHw2av3fx2E0J8len2Ej
+	BLH5pYbH52mbPSCb7SVGbAEArD7zZuc1Ff4PhzhQytECV6jc2MiRmXpLZ63NBtz4jk3VgrlzpPg
+	3WDEc1tSwm+af40TAyd66fg8U/CYnaIiB5LuXmT8QaZaZS/tc6j69J6jYt22Xc8TQAm2XgpEYCz
+	14sLM9D5uoFSTgM3XjGeA5JDfJlu0gV0QMT1OXEWlfL2nI6uT+QmYX54GsZTXens3JMhdWzz8Rp
+	nZkYC7pF3fGXbb3S3v3bwmFNkYpntQsQaYoAUTPvSUCrSNoHrtYUHDj6G5K1k6dIgOZ0dZcvjI/
+	1veYb6igBkhz/Pw3ogH+8s3NfbZdXg+Q6GGfajm48HITykwo0BlCO0M=
+X-Received: by 2002:a05:7301:1827:b0:387:235e:da0a with SMTP id 5a478bee46e88-387521b827amr8273984eec.22.1796590553939;
+        Sun, 06 Dec 2026 12:55:53 -0800 (PST)
+Received: from w2lab-server.tailc55e91.ts.net ([137.132.22.254])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bcc82sm38011848eec.14.2026.12.06.12.55.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 12:55:53 -0800 (PST)
+From: Zong Cao <zong.carry@gmail.com>
+To: Ilya Dryomov <idryomov@gmail.com>,
+	Alex Markuze <amarkuze@redhat.com>,
+	Xiubo Li <xiubo.li@clyso.com>
+Cc: Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	Zong Cao <zong.carry@gmail.com>
+Subject: [PATCH 0/4] ceph: harden MDS reply and cap handling against malformed frames
+Date: Mon,  7 Dec 2026 04:55:45 +0800
+Message-ID: <20261206205549.1573571-1-zong.carry@gmail.com>
+X-Mailer: git-send-email 2.49.0
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -104,122 +97,46 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204184500.1685696-1-praneethb2002@gmail.com>
-In-Reply-To: <20261204184500.1685696-1-praneethb2002@gmail.com>
-From: Xiubo Li <xiubo.li@clyso.com>
-Date: Sat, 5 Dec 2026 14:09:00 +0100
-X-Gm-Features: Aa3M54pql7fw_85xoE7PdzqwLyxtR5nmxcokJRgGAyfPFdFdbIErHWOA2LNOmlI
-Message-ID: <CAOJNxR+e2NMFHTGL_WgHDqqQwddHai1=XkURtr0O5=Z0UdoSGw@mail.gmail.com>
-Subject: Re: [PATCH] ceph: Hold s_mutex while waking up session caps in check_new_map()
-To: Praneeth Balasubramanian <praneethb2002@gmail.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, Max Kellermann <max.kellermann@ionos.com>, ceph-devel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Praneeth,
+This series hardens the CephFS client against malformed or unexpected
+MDS replies and cap messages instead of triggering kernel BUG_ON()s:
 
-Good catch.
+  1. Reject mismatched or self-parented directory inodes in
+     ceph_fill_trace() and handle_reply() (checking !CEPH_MDS_R_ABORTED
+     before rejecting a locked parent mismatch), unlock newly
+     instantiated parent directory inodes, and fail cleanly with -EIO
+     (using iget_failed() only on still-I_NEW inodes) instead of
+     BUG_ON().
+  2. Reject LOOKUPNAME replies that carry no target inode with -EIO
+     instead of hitting BUG_ON(!rinfo->head->is_target).
+  3. Match the extra reply parser dispatch in parse_reply_info_extra()
+     to req->r_op (while preserving MDS trace/extra replay) instead of
+     dispatching purely on head->op and tripping BUG_ON(!dir_entries).
+  4. Enforce CEPH_CAP_PIN (with a rate-limited warning) on incoming
+     cap updates in handle_cap_grant() and ceph_add_cap() instead of
+     crashing in __prep_cap() with BUG_ON((retain & CEPH_CAP_PIN) == 0).
 
-The fix looks right, and I could reproduce the problem.  The changelog
-could say how the race happens, though, since check_new_map() holds
-mdsc->mutex across wake_up_session_caps() and handle_session() takes
-mdsc->mutex before s_mutex.  The window is the unlock/relock above it:
-a session message for the same MDS passes its mdsc->mutex section while
-check_new_map() has dropped mdsc->mutex, waits for s_mutex, and gets it
-when check_new_map() releases s_mutex right before the wakeup.  Only
-ceph_trim_caps() (RECALL_STATE), RENEWCAPS/FORCE_RO wakeups and debugfs
-can race this way; CLOSE, forced umount and send_mds_reconnect() take
-mdsc->mutex again before iterating.
+Each patch was assisted by an AI coding assistant in root-cause
+analysis and patch drafting, and has been reviewed and verified by the
+submitter. Tested against the reproducers on v7.4-rc5-gd14d00a5fea1
+(patch 2 was compile-tested on the combined series, as patch 1 rejects
+that reproducer's mismatched directory snapid earlier).
 
-Tested on testing (3f90412e989c), KASAN + lockdep, vstart, with msleep()
-injection to open the window:
+Zong Cao (4):
+  ceph: reject mismatched parent dir and unlock new reply dir inodes
+  ceph: reject malformed LOOKUPNAME replies instead of hitting BUG_ON
+  ceph: match extra reply parser to request op and avoid dir_entries
+    BUG_ON
+  ceph: ensure CEPH_CAP_PIN stays set on incoming cap updates
 
-- one active MDS, failover + "cache drop": base leaves s_cap_iterator
-  NULL after the trim runs inside the wakeup; patched serializes them.
-- two active ranks, a dir with caps from both: base hits
-  "kernel BUG at mds_client.c:2011!" (BUG_ON(cap->session != session))
-  in wake_up_session_caps() <- check_new_map(), after trim_caps_cb()
-  removed the cap the wakeup was on; patched is clean.  A single MDS
-  cannot crash this way: trim only removes a cap directly when another
-  MDS also issued caps on the inode.
-- patched, no injection: fsstress + 10 failovers with cache drops, no
-  lockdep/KASAN/hung-task reports.
+ fs/ceph/caps.c       | 22 +++++++++++++++++
+ fs/ceph/inode.c      | 56 +++++++++++++++++++++++++++++++++++++++-----
+ fs/ceph/mds_client.c | 11 ++++++++-
+ 3 files changed, 82 insertions(+), 7 deletions(-)
 
-Nit: "ceph: hold s_mutex ..." (lowercase).
 
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
+base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
+-- 
+2.49.0
 
-Thanks
-Xiubo
-
-On Fri, 4 Dec 2026 at 19:45, Praneeth Balasubramanian
-<praneethb2002@gmail.com> wrote:
->
-> ceph_iterate_session_caps() says that the caller must hold the session
-> s_mutex. The iterator drops s_cap_lock around each callback and records
-> the current cap in session->s_cap_iterator, a single slot.
-> __ceph_remove_cap() leaves that cap on the list so that the iterator
-> can finish removing it. This only works if one iteration runs at a
-> time. Every other caller holds s_mutex: remove_session_caps(),
-> ceph_trim_caps(), send_mds_reconnect(), handle_session() for
-> RENEWCAPS and FORCE_RO, and the debugfs caps file.
->
-> check_new_map() drops s_mutex right after ceph_kick_flushing_caps() and
-> then calls wake_up_session_caps(s, RECONNECT). Session messages for the
-> same MDS are handled on its connection under s_mutex and can run at the
-> same time, for example CEPH_SESSION_RECALL_STATE, which trims caps with
-> ceph_trim_caps(). The second iteration overwrites s_cap_iterator and
-> clears it when it ends, so the cap that the first iteration is working
-> on loses its protection. If that cap is removed and put in the meantime,
-> the first iteration then follows the list pointers of a cap that was
-> already put.
->
-> Move the mutex_unlock() below wake_up_session_caps(). The session is
-> locked before mdsc->mutex here, which is the usual order, and
-> wake_up_session_cb() takes neither lock.
->
-> The missing lock was found by a static check that turns the locking rule
-> in a function's comment into a Clang context-analysis requirement on its
-> callers.
->
-> Fixes: 0dc2570fab22 ("ceph: reset requested max_size after mds reconnect")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
-> ---
->
-> Notes:
->     This was found by a compiler-based check, part of research at UCSB SecLab.
->     The locking rule stated in the kernel-doc comment of the called function
->     was turned into a Clang context-analysis requirement (__must_hold) on that
->     function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
->     caller. An LLM was used only to turn the comment into a machine-readable
->     rule; the report itself comes from the compiler. The patch and changelog
->     were drafted with Claude Opus 5.5. I reviewed the patch and take
->     responsibility for it.
->
->     Testing: builds without new warnings with W=1 (x86_64, clang 23,
->     allmodconfig). Not runtime-tested, and I have not observed the race
->     myself.
->
->  fs/ceph/mds_client.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-> index 3791fc627714..61fc8bb826df 100644
-> --- a/fs/ceph/mds_client.c
-> +++ b/fs/ceph/mds_client.c
-> @@ -6005,8 +6005,8 @@ static void check_new_map(struct ceph_mds_client *mdsc,
->                         mutex_lock(&mdsc->mutex);
->                         ceph_put_mds_session(s);
->                         ceph_kick_flushing_caps(mdsc, s);
-> -                       mutex_unlock(&s->s_mutex);
->                         wake_up_session_caps(s, RECONNECT);
-> +                       mutex_unlock(&s->s_mutex);
->                 }
->         }
->
-> --
-> 2.25.1
->
