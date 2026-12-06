@@ -1,97 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796590593;
-	b=tjlTts+T0Oki5vn2w5v9wVLJtAWPrTtimTyTNvS43/yNjfeSJuPxL929M3AN6swPoWjI
-	 0ag+zei6rtajPUAJPcijwPMyYeRp2kmBjmkS6pnIxNyHh8Lx/RXRaKRizD9RyxkGUzFAl
-	 bHF549qk1zRdJOU+N14XH8FAT9RIyOfYuxzfdnow7zsatjXnaAvlgLSn6EUxOSJDS0bvQ
-	 QTxCftCKGTt7MLnPnCAllcBMfbePBV3TvRn52SrvE6ueA8vFM2YMjmo4Gx1wQHll8HoRP
-	 O07Bzl4C4wsheuSHPJ5UXY01Qwl8McMqtqdO6XETcTJZEKYcBzPDw+4hu64NVAo4hVg==
+	t=1796590600;
+	b=xAPOQGcbavWraufsC5Q4HCY6ZvPIiwqGH1pCSSB28MxVHPsjtgOaAEqNJEwSyNCNjSLj
+	 j8ZxboGmQhzEgS2dAikKNYr2dg0OcYafjwOY+ZewdBBEJHIktJbhKvkObqDccx/36vFZB
+	 DeApaZSNcLFIEVz5QHEkhrB27Vfwvp2XsoyrGM3hEGGj1lhPhyzR1qEoiI6nxcMPaACZw
+	 WXjs3I22rwlHCmh8MjIThSifhx4el9tAjxduFrmuAlG+6gQSJKSlM0PTlayOjJL5wy4lx
+	 kEkuj98Rn1eAZdfM6YeODw7kOnJOKS2f2VUTr1pPoKxKQrXBBfHcnaTsPjrYQV4Bt1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796590593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796590600;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pB3vIOrNuQ0vkGF8w9VVZvtEjfINbCkAnYvwisrdXSg=;
-	b=0VRxqn5PR2T08i3b0RvXchZijse7zZPwsJGs00qLiUEEN2eztNctddJr8Q7ze2+ph02A
-	 anflkQuKTiBkpmJY5OLgWcl/UqIb5FmWD+d7IbKjE03x8bEf0yND6DhmtyLdPI+3eS+0A
-	 Abx5v8zddx8hEd5J1quJLA6yQWKIEg47zYCUgwveQ2jgbg+pYaW1XoF3wRgbxP3p4A3SV
-	 Ul6terBBwJZpZUmSGJrCZ3BR04qZJLawDEj8v6hcs5fuL1H+Ki8CSWlmliNOqv0rVd0d4
-	 3ifVttaP3gq6sOV1XbsDxwZr9RfBmhS/H34UrWJCsv1tRTobXUbzja4AiWYvzae4Neg==
+	bh=HHKPbL+z4lS5iAPQ/v83YuQ9XJpi+u9Hx51wqqI1t5w=;
+	b=kHNd4cJ/WyMNP49VjLxAAI6xj3V1Uv/J7W8E8E3/475izHPvaLRzX+p339xdqJnma/A9
+	 nLmWSvblLyVYTpdqqu12arQFeFQW0quhiqkVkmKAbwpgAKvmvsnxazqcC4mSItpclr+1F
+	 56SUXNwaIgQKVsxAYGCBSlOEyUn1IkR5YyKmBWVDY95bMBnVdeiN0vJCvE8l0rUAXTgwZ
+	 dn/4A+RqiTVYWhz6tV3Ss4UG8IoBImlMFuWdrVJiu1kiBSyNvRljdacsXVP9QKrjUXYsC
+	 dmi/WP9Vm6uuN1qIiKfBzvVRca4XogmGHyWAre4feLvQ+Q6mEKIuuoHvCXvaAWzrSTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iPfocogb;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="DqZVf/CA";
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C29ED606A31F
-	for <ceph-devel@vger.kernel.org>; Sun,  6 Dec 2026 20:56:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C29ED606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C43606A321
+	for <ceph-devel@vger.kernel.org>; Sun,  6 Dec 2026 20:56:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62C43606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iPfocogb
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso5960999eec.0
-        for <ceph-devel@vger.kernel.org>; Sun, 06 Dec 2026 12:56:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DqZVf/CA
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3874cf36e63so4024989eec.0
+        for <ceph-devel@vger.kernel.org>; Sun, 06 Dec 2026 12:56:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796590592; x=1797195392; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796590600; x=1797195400; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pB3vIOrNuQ0vkGF8w9VVZvtEjfINbCkAnYvwisrdXSg=;
-        b=iPfocogbBsieRwmffRt5NJeiHGbqPIKoSfbLT73EheT+wg5ODJryBF1LheB9YEfqKd
-         ATYGprXj7M+cbWYSXiZhzoNY5CPPIZ/zURFYVFgRZVNI+4dtE8EYFFpzrH9XxOh7sbtE
-         8TnOzzeZgvL9OfnMWEe7r+NsnZHQVd/uvAfvL7x6Eo/gNLhwvaIQx/KMlDEDWtbMEEIi
-         XrYehpMIKMWFnO3sdYlelOvS5fEx+qYvEZw9bbHfrUqq6lB4LY7LF21nGYS7wRWN640J
-         5drxg1eVc/fN3F81zoNaJrf4/m/Rto1Tc4w3Cwe9snhy0SyFVT0MDj5AE18XeKpCPhQy
-         h2gg==
+        bh=HHKPbL+z4lS5iAPQ/v83YuQ9XJpi+u9Hx51wqqI1t5w=;
+        b=DqZVf/CAOMZ7BSbGkxunqW++W3Zo8VL0ueNhF7SMCNB5UAIznPTr641/769ywjXveI
+         Ev+HokJ/ms2+FrkMQlWW2CRBZNsfbNbCu2mdXIPNqirfP0QDjWyHmTCxjZxWBUUr2oyo
+         qOu/mecWH2jfBiKF2aSBoneQexnsc1uGeO92IoIHZloFxcRBl1S5TNX41ERuP3zUzNVU
+         fSm9rRjVuiDK/L8zTqAvMgoOAygCGi0FrMD3dR/8yIrDF+HD8+00dTjCzCzXO1QLyip1
+         hrYZgWRCD8u+dkvM4Ay53/RdxRc1Lyskvi4hBh+TGHO4b5cKL8wPdabQbgkmLWL+PRsQ
+         deMA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796590592; x=1797195392;
+        d=1e100.net; s=20260707; t=1796590600; x=1797195400;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pB3vIOrNuQ0vkGF8w9VVZvtEjfINbCkAnYvwisrdXSg=;
-        b=1WAd6mHU3sKg+TdTy8PBArNsdAU/aoNspoWlGmZbBBZicq8VBklrj+0yvs2F40a2jH
-         WY6ZFptvNxbQXrUPtsy4PV7ZT+avTW9RMCIaZgi1ZVP2n5x+Lal2nCQSQbEsenR2D8ZL
-         CyoEWCYM11QyhzUk5rNnsf0dNF/TlzGN9toQguEMcHDOMjmLrDUbwt0u9qV9xxuRHtJ9
-         RVF2hXRlSbfmWdNyv5mfjisIQSqyIM7IkT00gOV98/33AVDAf2Axt+Yf3wWFrEfEdjT1
-         iYDVGurQCZXKAMmFsLfIJNiVa9qjYVHmxdwrEMNxZn4vXHIDn2j8x+XRZO3UkqqUeLgY
-         GfIQ==
-X-Forwarded-Encrypted: i=1; AL+hErHOvfcQmc5LaqGwjcbCYM6ADZKW6oa/VUKYjhM9/aEFOAzGbbYxnr6G/8Z9tblT+3iK/eRUvUKotZDt@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzrDtN0J9lLvvv7dH1BJXQ9HMwaXMdQIXcd+LdsOy/opTcKb/2
-	GLFkJ3H6A19SO4zrX9sx+vd0AD7VlGKNl2qRTuiYwHZWOT3UDY23Hl08
-X-Gm-Gg: AZFdTZd0hqHmV50Upl9dfxKQ/pviRr0dM83csckCG6xpgI1+fkWyaZ9nYrJVQx1cnw2
-	uhLUkdhmVzbq/+FsJNB53N6ZPQ/DH/VYGg2l0TVtHTe7ehqjWZMAFLLbSErWg0hMQH0C6UoSnex
-	CBHUNC+PpQ+pI+nAuP9mV3LBAAzKtX3xNiCFsgIg+NcZX9btxcAqebMi9gKFua7D1aK4Zk5hx2L
-	lwY4p0pQIqHq5yzOb5223K3fF4ZWlkPJNtJRCN8DLGGSuYNyHJw+ztGGe5o4asnZW8ZZ5Up/PlM
-	AXubFSnFU+0iRVo+o8denQGigv3suM71NQ9g/wxws/e/QmGG037FAO/333hYyk5yhq+DjOqZ/9Q
-	vvUbNGpYcDVZ5kS4XQe0I8m8fR0YyCOfOdB9nQz7fThYDFlt+9hZUyBLZVkUZ69eX4v9G5cyoW7
-	v8iXGU7C8eKwo8WillBReJwdZBrbGedc7RAoVvhHQNzv7Ekil9AjP6VRu5JgO3YCDgBHU3ggXSV
-	0mdU60H3zvtYjPteEg+KjjYTTuCsv1utt/K5IqqBV2Vay1iY6C42CFeZ414MykLTG3EBCl5mD3g
-	HljAD7YtCE1apsCsLS4Kg3DSGHjTO+3RqW0d6SIo7xnx1E5x+jGixFg=
-X-Received: by 2002:a05:693c:8949:20b0:387:5b70:dd41 with SMTP id 5a478bee46e88-3875b70e1c7mr6980694eec.35.1796590591792;
-        Sun, 06 Dec 2026 12:56:31 -0800 (PST)
+        bh=HHKPbL+z4lS5iAPQ/v83YuQ9XJpi+u9Hx51wqqI1t5w=;
+        b=Cq3ms/2OsZ4q4387Nff97uWqwHHqJEJRohnZeg3v9QX4G/2/lsRXK65Xs1EU9GyW0Q
+         fSFSu1wt7NpxkTb7pWLwfzu+mMnxEOpLJxCBv2Ds5oUPjSbFP945xSFiswYdI4Ca/lAi
+         I9s8r/KFevllmoHE/XkQnM+qxGzEzMqwVFuoL0XjlHtNtfBxTLs2koYxAsO0AdoQBdhA
+         Wb/PGj33h8/5Ph44Xipob3dD789f/A7dCGkUaf+NfCa+Oi8d6nAzdPlNlNVQtyJOqz0z
+         XVvRME6m7wzDKEXIxxH+k8+erErf7JjI4ByaKuvkFM1VpDk01jL4QaZIWd4TZ+VamGKY
+         IIRQ==
+X-Forwarded-Encrypted: i=1; AL+hErHwlYwivBBYrjEv0gdYw1j/U6AW3EFXGTKXQvFBmHj0oQX4EP3W6hxwTuCb4XYSqDimL2EFkvgcZHQT@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJ+paP6ZvwMUlHvrQVDMQAbRM2crD1qxD+jJUsx3sgr0dliNgB
+	l55+it3lvl9ulXI67xxDI4cFF9r7UHYczhqk7iV2y0d4K9wLWYspPciiqrgO+krr
+X-Gm-Gg: AZFdTZdXYDFeUPTl6EuaWXDXBX5y5LM43OlbJSYidh7bpzWkaxDzfljH8p1rw+gLfe+
+	gukS+5iJnFl3/l59UkrinW/4iqo0VFkRYHfzzUATZiXa31EVWYfw+ODosj2+LRPzKWY/QrOssAi
+	k9i61eLOQiFVigNsUHsHITlGSeCqCmhcVnpDW4sD74bnukaIUTOwL4nblEmBuQkcxxrZUuftcc2
+	dK4cq95ROO9wB7fAdb4rpZvH/o8f9UQ5gkNPx+nSmxpGwwqQo4dLEPapCjpcYvt73rrC64WZd/O
+	1co25DlsRokAl8L/AiHhFzsK18JhSvwiV98yFYMMLUJ6BY5KC0SPVkGHDs+SI4XnZPbBcqxt+3w
+	+8vdYFu4x0ldkrv1nqIMjFvqFH24X44IonNat7bikvP3vvKCeYxsKvr8Y+B5yQh61vNL0q8MMC7
+	px7Pa96MNQry2o2RUTPFR27NBUtwfg61/ZSAUsZcIS/gH8j8N5YVqjR0Ahb4wKZONWaAUFCpEi+
+	d9cflVnzFXQcUz/8e0/PGG3wNS/fnOeGiPzUSgmUMCcesL+HoO2xRWhgO9p4/z5YgnJCXm7na6l
+	xr6ZlFOu1wjhSbHR2boC+ylUhJeUW2ZGm/GgH5NjgTbmFF53KKh7TWo=
+X-Received: by 2002:a05:7301:4309:b0:387:4952:474c with SMTP id 5a478bee46e88-38752142299mr8724790eec.21.1796590599467;
+        Sun, 06 Dec 2026 12:56:39 -0800 (PST)
 Received: from w2lab-server.tailc55e91.ts.net ([137.132.22.254])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm37920422eec.19.2026.12.06.12.56.29
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875221a4a3sm33932038eec.24.2026.12.06.12.56.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 12:56:31 -0800 (PST)
+        Sun, 06 Dec 2026 12:56:39 -0800 (PST)
 From: Zong Cao <zong.carry@gmail.com>
-To: Ilya Dryomov <idryomov@gmail.com>,
+To: Kaho Jiang <kj2864@nyu.edu>,
+	Ilya Dryomov <idryomov@gmail.com>,
 	Alex Markuze <amarkuze@redhat.com>,
 	Xiubo Li <xiubo.li@clyso.com>
 Cc: Viacheslav Dubeyko <slava@dubeyko.com>,
-	Yiming Zhu <zhuyiming@kuaishou.com>,
 	ceph-devel@vger.kernel.org,
 	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH] libceph: check ac->ops before dereferencing in __ceph_auth_get_authorizer()
-Date: Mon,  7 Dec 2026 04:56:26 +0800
-Message-ID: <20261206205626.1574955-1-zong.carry@gmail.com>
+Subject: Re: [PATCH v5 2/2] ceph: defer the blocklist and fence off the MDS worker
+Date: Mon,  7 Dec 2026 04:56:35 +0800
+Message-ID: <20261206205635.1575372-1-zong.carry@gmail.com>
 X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261204082344.3384434-1-zhuyiming@kuaishou.com>
-References: <20261204082344.3384434-1-zhuyiming@kuaishou.com>
+In-Reply-To: <20261202045041.130195-2-kj2864@nyu.edu>
+References: <20261202045041.130195-2-kj2864@nyu.edu>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -103,59 +103,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If monitor authentication fails or tears down ac->ops during negotiation,
-ac->ops can become NULL while an OSD or MDS connection still attempts to
-retrieve an authorizer via __ceph_auth_get_authorizer().  Unlike sibling
-helpers such as ceph_auth_is_authenticated(),
-ceph_auth_add_authorizer_challenge(), ceph_auth_verify_authorizer_reply(),
-and ceph_auth_invalidate_authorizer(), __ceph_auth_get_authorizer()
-dereferences ac->ops->create_authorizer or ac->ops->update_authorizer
-without checking ac->ops first.
+Hi Kaho and Ceph maintainers,
 
-Observed during protocol fuzzing on an instrumented v6.19 kernel
-(KASAN; Tainted: G B from an earlier KASAN event in the fuzzing run; no
-standalone single-shot reproducer exists):
+Adding another data point in support of moving session teardown off the
+synchronous snap/message handling path (and flagging a lifetime hazard in
+ceph_cleanup_snapid_map()):
 
-    Oops: general protection fault, probably for non-canonical address 0xdffffc0000000005: 0000 [#1] SMP KASAN NOPTI
-    KASAN: null-ptr-deref in range [0x0000000000000028-0x000000000000002f]
-    RIP: 0010:__ceph_auth_get_authorizer+0x1db/0x3f0
-    Call Trace:
-     mds_get_authorizer+0xf3/0x160
-     prepare_write_connect+0x422/0x880
-     ceph_con_v1_try_read+0x4ab2/0x6020
-     ceph_con_workfn+0xa26/0x1340
+During protocol fuzzing against a Linux v6.19 instrumented kernel
+(commit 44331bd6a610, KASAN; Tainted: G W from the preceding WARN_ON_ONCE
+at snap.c:1337) with mutated MDS snap trace messages, we observed a KASAN
+slab-use-after-free write in atomic_dec_and_lock() when
+ceph_cleanup_snapid_map() frees a struct ceph_snapid_map that is still
+referenced by live inodes:
 
-Return -EINVAL under ac->mutex when ac->ops is NULL instead of
-dereferencing a NULL pointer.  Compile-tested against
-v7.4-rc5-gd14d00a5fea1.
+  BUG: KASAN: slab-use-after-free in atomic_dec_and_lock+0x24/0x120
+  Write of size 4 at addr ffff888109374a68 by task mkdir/905
 
-An AI assistant was used to help draft this patch and changelog.
+  Call Trace:
+   <TASK>
+   atomic_dec_and_lock+0x24/0x120
+   ceph_put_snapid_map+0x3f/0x260
+   ceph_evict_inode+0x2e8/0x890
+   evict+0x3c2/0xad0
+   iput+0x79a/0xd30
+   dentry_unlink_inode+0x29c/0x480
+   __dentry_kill+0x1d0/0x600
+   shrink_dentry_list+0x134/0x680
+   shrink_dcache_tree+0x100/0x5e0
+   d_invalidate+0x13a/0x290
+   lookup_dcache+0x13c/0x170
+   lookup_one_qstr_excl+0x2a/0x250
+   </TASK>
 
-Fixes: cd1a677cad99 ("libceph, ceph: implement msgr2.1 protocol (crc and secure modes)")
-Fixes: ce287162d973 ("libceph, ceph: make use of __ceph_auth_get_authorizer() in msgr1")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zong Cao <zong.carry@gmail.com>
----
- net/ceph/auth.c | 4 ++++
- 1 file changed, 4 insertions(+)
+In ceph_cleanup_snapid_map() (still present on torvalds/master
+d14d00a5fea1 at fs/ceph/snap.c:1340-1344, reached via snap.c:1186-1187 ->
+mds_client.c:6898), every remaining snapid_map entry is moved to to_free
+with RB_CLEAR_NODE(p), warned on with WARN_ON_ONCE(atomic_read(&sm->ref)),
+and unconditionally passed to kfree(sm):
 
-diff --git a/net/ceph/auth.c b/net/ceph/auth.c
-index 17660bde896b..c4fd5d71ef11 100644
---- a/net/ceph/auth.c
-+++ b/net/ceph/auth.c
-@@ -315,6 +315,10 @@ int __ceph_auth_get_authorizer(struct ceph_auth_client *ac,
- 	int ret;
- 
- 	mutex_lock(&ac->mutex);
-+	if (!ac->ops) {
-+		ret = -EINVAL;
-+		goto out;
-+	}
- 	if (force_new && auth->authorizer) {
- 		ceph_auth_destroy_authorizer(auth->authorizer);
- 		auth->authorizer = NULL;
+  if (WARN_ON_ONCE(atomic_read(&sm->ref))) {
+          pr_err_client(cl, "snapid map %llx -> %x still in use\n",
+                        sm->snap, sm->dev);
+  }
+  kfree(sm);
 
-base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
--- 
-2.49.0
+When subsequent dentry invalidation evicts an inode that still holds
+ci->i_snapid_map, ceph_put_snapid_map() performs an atomic decrement
+(write) on the already-freed slab object.  (We hit 2 instances during
+fuzzing; we do not have a standalone single-shot reproducer yet.)
 
+By inspection, deferring session teardown to force_umount in this v5 2/2
+patch avoids triggering synchronous ceph_cleanup_snapid_map() teardown
+from handle_snap() on this path.  In addition, ceph_put_snapid_map() (fs/ceph/snap.c:1281-1286) already
+has an RB_EMPTY_NODE(&sm->node) branch for entries cleaned up while
+still referenced: if ceph_cleanup_snapid_map() checks
+atomic_read(&sm->ref) == 0 under mdsc->snapid_map_lock before moving
+entries to to_free (and defers both free_anon_bdev(sm->dev) and
+kfree(sm) to that final-put orphan branch in ceph_put_snapid_map() when
+ref > 0), neither the slab object nor the anonymous bdev can be freed
+while live inodes still reference sm.
+
+(An AI assistant was used to help organize this report.)
+
+Regards,
+Zong Cao
