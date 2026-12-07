@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796684584;
-	b=kXIftKYkOgN5XBLgdxA8viTjavtXMPcw9vw2vSTrFWFML+36A8bZ0TFGqJOV173In7o4
-	 uWm3zNHXvwyKTKf02Wl20Kk4lpUm55+JKjNuAZjg8XHbX7Wr+tlahFdZn8W+4T9DQTgPc
-	 R/Fx5oY7Bs4u+eFsqnUfJugfSnGbvyV2/h6y5KCR9BGHL0y6LiQs8QppbsZPfDZu25hIR
-	 +XaxiTxk7VOKc7NPYfRpp3pAgDQqtvSE9eQbysGFRX8Ma+nKY7TxoP8yDgY0hNs8KyGjQ
-	 wSLYfukF7qr1I8L7DNmWVIKY3zbIcTXP1NRmLy+7uoZVFcn3lXNdLfSBityjnnfOBTg==
+	b=NGy8a1MKF70CgamAfC2eu6A0W4pqUP4GhqjM7T1mC1e2LbeVnVBpEbFoG8aTik9Bk9YJ
+	 KyD13v6CBln9adA4dQ0MUPHkIxHTfM8FG7e4yCTAm//OTGYaMOTGpcyhQUejcKYKXHHI5
+	 c2vDqtXkCIxgrRk/mspKyWhBfGZZUeci1EKBowE3hq6vn6Gu0lFobluNfJF6BEmzO1XbL
+	 VVYxEr9YsdXS56pfmOZ398hd61QnxS0Q2JXYjOpcA4aCUq5w6NooWiPRmdECMFxMAlEq3
+	 GXUrmf3VlhPSHbUyWJmL2XGWgZQ+pmp224LD9G3QCdqApehlxOHX0Aa9346vuX+6vDA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796684584;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WBfva0R08M5N/so3gScpNvs3BgpeHyDtxZmCe2b6z18=;
-	b=DpnO19sF26KfTfe6etaqJoBf0VOswpfP9sSz0a3zE4w6bT88dUAXXbV72ZX09QL1iZTP
-	 sMcOT7l+rXs5lYJVnPuKk5VWBizO0GVKmoAS7vARRafe3YDXS84H2y43qNdrUY8nwxKSk
-	 8CA567lbHAhpKYbeiEH7ODin2ow0vhb8c+YwmWVp9aqoIeMl+XJVDuKwuEercUnQvYwWz
-	 8ClaMrhjaFOdeXKLm/I5akAJvgXdEAUyqC0ywyVhkaojexonb8RVRts++DM8BOC6cJW71
-	 vcPM/xjSC/OoEpTlDWl9Vovg3j1gbq6qTOoNQiAoEKPjqYMEdeHs8erKBKghS/K88Rg==
+	bh=KwhXrQFrCnwVqaYuq0PnrWIOiKrBV47Z6if0MleKrUk=;
+	b=WJ+iPqStVBJRdmxfVDIieYyGCE/IoDpWjp3EdMu5GVfKWeAx2waQLgS6Yw0dMoo84hgJ
+	 QMtg5w7t9tjliswd8diMqpvoEU5IZDsgmC065f3htBSjck6TMJ/LYZAKV8llou9p0A6oA
+	 plXbGNd9zMokzDW2FxpWNR8fDs85mUZbGCZdEi0pvs6+rg9gI4Cil0rZveWqhL08MY8os
+	 R9hELdvtbGQ8dfqhceJ1Z92klDvvg5Bkzj3VTQNwIqsfsg0HYP9PdNJJJCG/JjV3gt0JH
+	 q+mp7soZ1HB61AeOJ/5AZmDTpIwvup1gOD4qNRwp2E6FUkdlusjgzkJOWgqAtTrPCAw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtUFIatu;
-	arc=fail smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=az6QMcKH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54DC5606A32D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB5A606A335;
 	Mon,  7 Dec 2026 23:03:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtUFIatu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=az6QMcKH
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796684584;
-	b=KcmYcer1KuX9do6U7YcTNTztyW3Fp/bjnid/3sdiYEdhL+dmvOw6lz2TcdesRmAw/g2p
-	 Lt4pMcHsaAeYT+iUPWLPvTcVx/islP0KfZMzha0ieHNvNqHuEHSRvG/k4Cy1WQO74g3S2
-	 A7rqHqZ7z3uAWcS8y6Ex6lF2bA4+fGNv0Gj5a2SKakMQwEDOf5XYN7WSIVrcMval5HRFK
-	 GEyaJ9+vsiC/LwZZQfGdlVv5DDUoypLwTLxbMEDA7tvBNYggYHuH5Ni+7J69GacvvIUZ2
-	 FppslsgCQba64UPCzynCujxlgle/VC+K/gkXYc9Kly+i/19ZVsPwXnGHlXdqXY7+c+g==
+	b=ygy7crKFsWLJnMqIe0/z+a1PluWpKthMJrDb/UIsNhwqqXb/6EjzCN58brnCMISiQVlv
+	 cCcnBvxpcSuUs4OiKLvn6L9LfelOquDbpwjkBV767STHZQYSbhViyOOkdYDeC+mJ32tit
+	 VcAP+YMxDq7k08FdzXbvG9bra6wVtFg5bYQbEMu5xzLbCnBTn9WL3mJ1+p5V1gDTL6cMM
+	 pERXuBx/1V8ZnaF4hNJppk/Ut81ZuwBw9Gobdur0o1l1wf8+ZdlP5s2gdVVJAUrBTzqLz
+	 vRPDW68RS66jOlFvbBjsilhGWLS0vInozUR9S4KKP92OGJGleS934fDj+mvCrYg2AjQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796684584;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WBfva0R08M5N/so3gScpNvs3BgpeHyDtxZmCe2b6z18=;
-	b=Spt91H/ZYO47omx3hjPZ4kJ90llORLwyhDjdyzwcZiicfG6S+PZmMVc8sO2AdwkSpyhN
-	 Jb1E4iOG1yiA1otk0vIFTxoWlnroP8poBgoG4i6E+5aUbZRsJ8RdRnTl5h3miGWW/yfLz
-	 YtRt4dPbFGr7QOiao4Z7PrZNodQxdQt9N6u6kgNIDX2rlpMe7AfAn5YFlAzrg6dV6+45W
-	 9B5QTGaTQhPYGPaI9LQDvZj9g7O80GZsQMwzbPGbWfVctr1+jb/OTcwCwMSkxwRFUfNS6
-	 mDVUG/w5iyCL6I5lLAR83iw/woRxVGlS4ke+Y0X6YdlseXVheLLNX5BqBFnewckp6zQ==
+	bh=KwhXrQFrCnwVqaYuq0PnrWIOiKrBV47Z6if0MleKrUk=;
+	b=qyAMfTwjF9v+RRWlkzE00rQ48/fBURGvbB+TrWAU1GY10xYXfx7JBwVSibDsVOQILK5f
+	 lzW//gQOfGzeKFEQUELTQBMfaafLMkNROWsiC6+MFTfwKG/X3UK+Ux+thQndz153D8W8d
+	 GE1pponib/yY/uO/F+7pUsSfUXZKknrpt7ou1exvdtu4/v6W7rJb1/RVx6iiKBqtXHBGn
+	 ugVXtPxdcaMAxwhgnrx+Jy8k2QBC4zobm3KWKq50W28gNaeBM8yL21xm0CSSxNLIh3DQp
+	 bkyaA/CcyB7Kslny/i/6k++G0j7Sk9/Lnm/Xb5H6KsqebtPgr62RTPg+Gbt7YRT1GhQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8681D1F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id D26AB1F00A06;
 	Mon,  7 Dec 2026 23:03:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796684584;
-	bh=WBfva0R08M5N/so3gScpNvs3BgpeHyDtxZmCe2b6z18=;
+	bh=KwhXrQFrCnwVqaYuq0PnrWIOiKrBV47Z6if0MleKrUk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=EtUFIatuE8I0gcGuWMzRpwElCuSsfEGlVTtS+c5iWqbyUyCGKwuyzW7JqtfrXCyXx
-	 MVqseJIruadw3v9yvcA329CNeeJDj0OnVY2XeKlOukwQX+rdejvUAuv3DA4jV1VUJo
-	 cZIyAoY0/YigCqYaRP9GypCXufwF4MMfov6Nt1oUJb4QZHtFmu7iCXo1OdE5fqW7+N
-	 +NEfEvSFbCD0sS/MNo930ZHU8BCEgVq6NnfHYHKlnC4hkrOAeDj6fnQ8oMqcN65Y91
-	 SpAgSNl36WTptGn+Wu9l+WCKirs1QjermKl2F6guIJbHT/zvOTeuSR6Dh6CH9CDhhc
-	 Re+lkLjC9dm1g==
+	b=az6QMcKHyysqbAWbbe0aBGjgUZ0Y74PApaIRxFbF2JP9H7lMSfhE9KFdfFYF4e88I
+	 Xv5FaYpMBrcQEXuKQ96st5Yj+5Eml8keqHPHOi/SuIL2J+a4reIHdfYUajDxRulFeM
+	 R0GtO4smEbvdJ2gzjRR08W/leAUm4Mpn/Z0o/x68rxAPM3pc6qvbi1qCxxCpx4PGx1
+	 6pZr/4op2UJLP5uvHYnCqJrheAfKM+06SZrels5t/z6/LxGLWyjbUK/E/ENIVQHwse
+	 oQm9rHmY8zP5LyAq/LvhPbqt01b10pbDJygJK+no9+/+uFizUaTGKAKefoBjKZbFA+
+	 aTxSX35tUkfAg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1689250F7A;
+	by lkml.kernel.org (Postfix) with ESMTP id 6331950F87;
 	Mon,  7 Dec 2026 23:03:03 +0000 (UTC)
 From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Date: Mon, 07 Dec 2026 22:59:51 +0000
-Subject: [PATCH 1/8] libceph: free the encrypted tail of a message revoked
- on msgr2 secure
+Date: Mon, 07 Dec 2026 22:59:53 +0000
+Subject: [PATCH 3/8] libceph: don't carry a sparse read's chunk into the
+ next message on msgr1
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-b4-libceph-revoke-fixes-v1-1-9afe8acaf610@uk.ibm.com>
+Message-Id: <20261207-b4-libceph-revoke-fixes-v1-3-9afe8acaf610@uk.ibm.com>
 References: <20261207-b4-libceph-revoke-fixes-v1-0-9afe8acaf610@uk.ibm.com>
 In-Reply-To: <20261207-b4-libceph-revoke-fixes-v1-0-9afe8acaf610@uk.ibm.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -95,11 +95,11 @@ Cc: Jeff Layton <jlayton@kernel.org>, Milind Changire <mchangir@redhat.com>,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
  Alex Ainscow <aainscow@uk.ibm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796684581; l=1320;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796684581; l=1589;
  i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=fwN134z91ap2ltY56pfH5+DqTZjZfmxuVMSw9ERDnas=;
- b=6PvSUj9HkvY+kuSR8GrOZggncbUO9vO4w/wpMpNLwQWX1xkAR3bcSP1HpjTPKR3lh9/Vq/6IG
- LbfdxQDNaSkAf7mBug6OJiwISXF4iMLG6+5uZ0ObczzdvYRpratswGJ
+ bh=3O0NBRNCoIl/RlLtZ3B+st6M71lHhMAXOy0bJkFhgUE=;
+ b=Qs8FrmMIZ7J8w3QgirQ7Faiw9wrFmvCf1U4wYQuFQJViSSKN7k5P21GikiNaK985uD08PrBce
+ 2ouzzMUOjDtDkjEdJLFNoAsUgj95W4FD0opVjnJnUqodhZdEcp53qgx
 X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
  pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
 X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
@@ -110,42 +110,41 @@ Content-Transfer-Encoding: 7bit
 
 From: Alex Ainscow <aainscow@uk.ibm.com>
 
-In secure mode the tail of a message is read into a page vector of its
-own and decrypted from there; decrypt_tail() frees the vector.  A
-message revoked while its tail is read has the rest skipped instead, and
-the vector stays: the next message with a tail warns that one is still
-set and leaks it.
+While msgr1 reads a sparse read's extent count, extents or data length,
+con->v1.in_sr_kvec points into the OSD session's sparse-read state, and
+the next pass of read_partial_sparse_msg_data() goes on reading into it
+before it asks for the next piece.  Nothing clears it when the message
+is revoked or the connection faults in the middle of such a piece: the
+next sparse reply on the connection is read into it first, after the
+state has been reset and the extent array it may point into freed (by
+finish_request() or osd_fault(), or by get_reply() once "libceph: reset
+the sparse read state when a reply starts" moves the reset there).
 
-Free it when a message is revoked.
+Clear it whenever a message starts.
 
 Found and fixed with the help of Claude Code, an AI coding assistant.
 
-Fixes: 2ea88716369a ("libceph: make recv path in secure mode work the same as send path")
+Fixes: d396f89db39a ("libceph: add sparse read support to msgr1")
 Cc: stable@vger.kernel.org
 Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
 ---
- net/ceph/messenger_v2.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ net/ceph/messenger_v1.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/ceph/messenger_v2.c b/net/ceph/messenger_v2.c
-index 9a725541f89b..bbfd89dfee34 100644
---- a/net/ceph/messenger_v2.c
-+++ b/net/ceph/messenger_v2.c
-@@ -3965,6 +3965,14 @@ void ceph_con_v2_revoke_incoming(struct ceph_connection *con)
- 		WARN(1, "bad in_state %d", con->v2.in_state);
- 		break;
- 	}
-+
-+	/* the rest of an encrypted tail is skipped, not decrypted */
-+	if (con->v2.in_enc_pages) {
-+		ceph_release_page_vector(con->v2.in_enc_pages,
-+					 con->v2.in_enc_page_cnt);
-+		con->v2.in_enc_pages = NULL;
-+		con->v2.in_enc_page_cnt = 0;
-+	}
+diff --git a/net/ceph/messenger_v1.c b/net/ceph/messenger_v1.c
+index ca898b88e23e..056fa3cd63f1 100644
+--- a/net/ceph/messenger_v1.c
++++ b/net/ceph/messenger_v1.c
+@@ -628,6 +628,9 @@ static int prepare_read_message(struct ceph_connection *con)
+ 	lockdep_assert_held(&con->mutex);
+ 	BUG_ON(con->in_msg != NULL);
+ 	con->v1.in_base_pos = 0;
++	/* a revoked message or a fault may have left a sparse read's chunk */
++	memset(&con->v1.in_sr_kvec, 0, sizeof(con->v1.in_sr_kvec));
++	con->v1.in_sr_len = 0;
+ 	con->in_front_crc = con->in_middle_crc = con->in_data_crc = 0;
+ 	return 0;
  }
- 
- bool ceph_con_v2_opened(struct ceph_connection *con)
 
 -- 
 Git-155)
