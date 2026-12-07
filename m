@@ -1,78 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796614293;
-	b=ZmnH430+xH74JWralwSmWFMqNWHPlaW2D1/C56ENeiOY8s1PVdst6Mm6vKNImhjSs71P
-	 uoJdbSRng6U6BBXw62xfdV9DjWTlKl/uNuScP+++hMZuT9SkZSY3l2UzyN60qh2+uxvBO
-	 9h8+8CvH98kC4A//34YLcp7qHMqNArKjTmGAlsEqIJEVA1y0bbMgXmU1lV3oJmaAzArgY
-	 +1jFJ6GCDjC2GIpg2TVRkiMZYGTVN5qAua/h9XMNjRvs12jicmkJJISoUBBAhLjmGL7x1
-	 DBdOcwjWQ2b920q8wxhIvwKvyss8QNZutQvapvF3OPs+OFjVF/fTSp3YYyy3YmXe3wQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614293;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6Fxbv54Csvy7/NthpxuxrMgvUSBBLknwpAL96nCyflg=;
-	b=3qJe6xs5wib/IQER0RtHONgdSJRNsYbSgVJhv55/k9eyrV8QUDcD5KgtT2nJktlek+Ze
-	 dEe+JF4JSoz+d59mcLLiPwoFUqv3RyCB8IenUZCVOMe8ubjDWKEV+IszsSj7CwoXPqk7O
-	 lILPUBn6kOVT5Djr0PDLbG5scjw2583BhoYpC1Dc2SWBXoK148ETAZS7/9NBykfQpo7bC
-	 TMT7jkiYpbnNUgJ+gXO51vutY5T4Az6EapwOFacL0d83KbgEMzcuBqLjCZ1+BCqhNuJ/F
-	 RehAW33m2JZvShn7NoxsYclPme/KnOOpzoOz/snnO2hgskStM+EbnRPdQJhg0csCVng==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SuOPA6/j";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20DEC606A31D;
-	Mon,  7 Dec 2026 03:31:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SuOPA6/j
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796614292;
-	b=hi7mqwcCMFghBMrIWeG8AQws/l6ZotLI3AdUMeDnS4+YRQd3OPd8FFViPAuS9bgZuOd6
-	 K9pekijGUgCAz9+VffJ7fRzNnvsf2g+g34YkS19aWi1wxAzUGnN8RRxdN6j6lTkdV9ZWP
-	 l0FTR3lA2uAnFzB/CZM0MHitRCdi4yckX9kGm9+UaGOePh8Gi7U+qcA9+URcGV4iMhViw
-	 DE1pF+mfleXsHtyDroFeozdppfQPZ+FYyR3rw6Vv2YxdDtkgzkMgBPOM62q6O/H1AZv/R
-	 4bJ4oVgwO/5XRiadmaJZ8UG6WAvMKjr053ywUw4NoYOhjpPaml4OEhkr1+QnCoWb2Lw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796614292;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6Fxbv54Csvy7/NthpxuxrMgvUSBBLknwpAL96nCyflg=;
-	b=avEQhGTmvAZWSc3tSmppjlPpwjvuFO8BWIBokCfMmYZskYvqRDygs1BOMf0MvSKMJ4RG
-	 Kr4UZr3wyx/HNzjvn561Bc6WXfmbiueaY3wUyudcKz31pHrElKQ8sEjT3E5DGuCNeicMg
-	 ETLlF4YjWeqYjv4IGmYzqtir56OkK0jhh4Ptf5K+RMZmJbMJhj2Vcj17EEkI6xX8sU9JK
-	 62YkjVg01dcP1QovuLAom6bqAoboyb2AYLXC0okR+yjG/+Jdywh/aooVrRHPf2Gx8OIqu
-	 pyVTv7v6FzjM7XM3kEexmxJxieyizGaBNNDt3MlQl18bBsSULYetcI3LFS3CdwxiaHQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796651283;
+	b=aq3ndLyRpb/lPo7qbg+art99CXlqeu+npEoRTyGPN/wu6ohR/DPwJ82RZi/XOzdxt7vN
+	 tzlo5RlBMKuSNBpPxUw845blmpehK5F2s0ANrfiAdRpN6/X/LLQ1Ae75GptHGVJa5i18g
+	 ClxugbIy7kqOTDKOQ1VtaR2zqhfYin/wJsZsudRuRSCUMt7JCyZvW1BgFzcptw8RL21mB
+	 NtOA5vP/TNNysD5Y7RM8Nf+CGApEHNfXnsOTUVJjcNXOeaXjd9uiqAIXRxp3UHC8A0qNX
+	 o23kwHB2ZANRL/tOe73Xi6opnD+NFLU3XXs4qe3CoOojLEE433TIph0EU9dStC5UktQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651283;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FoSQmmr728cLOFU1nJXLplo4ljeDqfVEb5VU0DbL8fU=;
+	b=ry3+C8DiB6zcP9iBknbAoyCLoEyUYs5jjsxoM/G64AtLZ+iilFIJRjO87gEHrHgqOfZs
+	 qbcnFzl7hY1rsol//cAeiIGQTkrtaKJbCCDgTun8N+SLJ6sZjHNUzLC6duw3NFX9+qCCe
+	 BzaUbXf7rQXp8RwvH19PI7tGfAoHWgeD6DXe8I/irnwgDF3LemE3z0vx/27axZRZJNE4B
+	 5vBuBCMGKKe1v/mK0qu66XzYgmQtSkCpgugQ2R99C2T7wPsBHdXT/he8I/8ony2TzBzTN
+	 2M/+bIKJV/TdcagE+ayO7g6AWooVL0/TlSgvBECKDg5TK32YaVIjCCgu1sIX+6L5Nvw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=U4FLD0Yd;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="pCAEN/5A";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3DA151F0093B;
-	Mon,  7 Dec 2026 03:31:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796614292;
-	bh=6Fxbv54Csvy7/NthpxuxrMgvUSBBLknwpAL96nCyflg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=SuOPA6/j6+gFDGXEk9w7vdRtDathIBvo3AI1+DYzlXx5cw6gQjIb56FDOjirMLXJP
-	 w6/6SwX1DpiBGI5GfVxBWWFvSOmyWbPbPRD9p1vxqXGGyq85UJGP1JemDl0J5OToqI
-	 DXLnb3EE9x0oiKpfKphtcXv1RJ2neDRp0YrnDY07nBHQo19qA72qS4WPj0lM8IYn+e
-	 JMtQUYzm6aOpWPcRYYHCV2yJ5qhxkN5zUoKkiEqE5BquxygyYf9QZk2paUyC+7O71Y
-	 A+YxX7Dt/yafTN8rJZYy31Y9hfv6Tl/cioyFS5AJCfZNWdhUmiHzJAjXTxM6eIZSNT
-	 Hwl4syFbk55kA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id ADAC250A8E;
-	Mon,  7 Dec 2026 03:31:31 +0000 (UTC)
-From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
-Date: Sun, 06 Dec 2026 21:31:32 -0600
-Subject: [PATCH] ceph: do not copy unset bytes into snapshot file handles
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28462606A31D
+	for <ceph-devel@vger.kernel.org>; Mon,  7 Dec 2026 13:48:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28462606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=U4FLD0Yd;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=pCAEN/5A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796651283;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FoSQmmr728cLOFU1nJXLplo4ljeDqfVEb5VU0DbL8fU=;
+	b=U4FLD0Yd9hHKugqJpDzk90i/eb65YYAKiML7KcEKq/E8P/2FOdIRfDCUAmtIYcgURkYFp0
+	kncsH5h3kOVAaaC2u2iXR0/IsJjgCdl8EbD31kN9J5dUPRDEqGqPe68Ib3N1bXmU3dOHqn
+	8DjaV7A6dJ/KXLUwXmDkS69nO9Ui9s4=
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-690-D3GjCQwJPLiyjV41r_b8Bw-1; Mon, 7 Dec 2026 13:48:00 +0000
+X-MC-Unique: D3GjCQwJPLiyjV41r_b8Bw-1
+X-Mimecast-MFC-AGG-ID: D3GjCQwJPLiyjV41r_b8Bw_1796651280
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94a92c98adcso347474485a.1
+        for <ceph-devel@vger.kernel.org>; Mon, 07 Dec 2026 05:48:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796651280; x=1797256080; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FoSQmmr728cLOFU1nJXLplo4ljeDqfVEb5VU0DbL8fU=;
+        b=pCAEN/5AQ3NC5vEYn54p9s4kSBgtsBDo6Z1j8kOBHjR70YchMEkM3o8JWtBnL3Ms9E
+         tYgKlCQ3QUeCDZ95Yd75c+qEYrgVICoMBEewiSEj40idyoXunRgRMNKmwAJcYo+61Mkk
+         mkDHlMcKt2VwMLaI+JbbCqvbeNBN6se1jQYHmU8BS6N8G8W/YGW1nB3ZikRgbNmYQX3x
+         mIn1cMo5hpFgdhm67CLO0MTCFtaP7y5PY77BrWKqedQxtuuWP9uIMD0BGPYlzZSJzIfB
+         mtBSMKVq0YY64SPTuiXto/5Ei+TRAKP0clr/qmDr4QRXXRtwqKmqLn74cUzyudn/dVSH
+         VZ7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796651280; x=1797256080;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FoSQmmr728cLOFU1nJXLplo4ljeDqfVEb5VU0DbL8fU=;
+        b=qEauHc6V+1t98nUW1ULpkeUhEH/d6cBTPvR3TjLga/e/muw/HtvNIH/UQifWwc0hKO
+         LTmmk2i2YeyACMJx6f20/Hx0HQDDh1AG4Dqa5Ax9HHK18uXCSy6gSkFh/M04yuePZzv1
+         d5DZsYzTMBmME7NXdLqae4vgUpchp8v0Y2g2ayUgv+m567dgLpd2+yRROFBthLnMem+7
+         0nJB5m9UgSzxmxYuHrjh/aj8OSnJiCpgZUdX+XuSJlI4CfZpyOfzK2fRVaELEE7UhInl
+         TxkSPC/bZ2PgGsGys80vyM/1ikiXR0TCl0PrjT2yzeeCmoq1VW6XC+E7aSZha7dks4uh
+         zw+g==
+X-Forwarded-Encrypted: i=1; AL+hErFfbx563TyIPypF1kwvZuoHBONDiKdWarlNZyyFBkRYs+8jtJYvScxT8SwtPgx4OJxtA6csqIgn2UpP@vger.kernel.org
+X-Gm-Message-State: APuU4Z9GADNBbrIaCokmY4SWL1rlLDQgd/V5vktGafqtDyDB7vGR9278
+	3aL2Z1R4R/0Tq1OLfoukf1OtAc5B+EBDhvnKKmcLqTQRb30b2PRkFDVtlYajjjU9RQTK7TluMw6
+	bpCqbN00LnPqMCBGriv3p1OXJ3CiasRDMxaNCR8GA5gvDsNhau6SS30o3KDGLwpQ=
+X-Gm-Gg: AZFdTZcLlsxEEwGfRLBKRl0v2iJ1y2TS9H7qOuQsDhkdzjtKColkhyrTDDaBzPL8NeY
+	ZpfqaHg3nuajRkeVzsyQLS7yuPtWZ88HHy0Yse5avuuWIgCdmVn2D+nxrtnsNDGN2sfcjs8cOLP
+	OADgfs7N52Es91XzpGyf4lE9uFwDO7UqDqhn4yxnQjyLlxJknH2MChVkrYkeLlrfxGameoF4qNG
+	lS2VGexkLLVR+3WNUBRMfe2sByuDW9FxCZ4vRaKVQ5HcPmb4K5jtqEECiuTf7FAxRCDQAwaBbZ/
+	HoJiqJo08K+PYuqWJ9rLaWAOBMTZL/WKX1kPv8BcTQLuGf4oZb2C5egMesthxto2JjZnqvnaHAB
+	D2Tvdoiro0plNkiK2ng99lz3pB8BYNpVkwoAE4/a7TWfUkB02iXzqfJYlqZexRSJAiinyYf3Pfk
+	vbIJfBC4ASgAM937WzEdnS58PjNZ72hCwl5PNsy9j0ru2M4bnSVIr6EZQhFD7gSBZMKD1lBVH/D
+	bWPMWwwg91C
+X-Received: by 2002:a05:620a:44cd:b0:949:82b5:402d with SMTP id af79cd13be357-94a8277abb8mr1515663185a.12.1796651279846;
+        Mon, 07 Dec 2026 05:47:59 -0800 (PST)
+X-Received: by 2002:a05:620a:44cd:b0:949:82b5:402d with SMTP id af79cd13be357-94a8277abb8mr1515658685a.12.1796651279265;
+        Mon, 07 Dec 2026 05:47:59 -0800 (PST)
+Received: from cluster.. ([13.121.85.79])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f4b93efsm926460385a.20.2026.12.07.05.47.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 05:47:59 -0800 (PST)
+From: Alex Markuze <amarkuze@redhat.com>
+To: Xiubo Li <xiubo.li@clyso.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	=?utf-8?q?PATRICK_B=C3=89GOU?= <patrick.begou@univ-grenoble-alpes.fr>
+Subject: Re: [PATCH 0/2] ceph: tell the MDS when a closed file no longer wants Fr or Fw
+Date: Mon,  7 Dec 2026 13:47:52 +0000
+Message-Id: <20261207134752.1539059-1-amarkuze@redhat.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261127-ceph-drop-stale-wanted-v1-0-763882859c5f@clyso.com>
+References: <20261127-ceph-drop-stale-wanted-v1-0-763882859c5f@clyso.com>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -82,106 +124,21 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-kbug-l033-v1-1-017eb6b6fdd5@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAJMoFmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwMz3eyk0nTdHANjY10DkyRzC6Mk0zRjoyQloPqCotS0zAqwWdGxEH5
- xaVJWanIJyACl2loABKffZW0AAAA=
-X-Change-ID: 20261206-kbug-l033-04b782b5f32b
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Xiubo Li <xiubo.li@clyso.com>
-Cc: Viacheslav Dubeyko <slava@dubeyko.com>, "Yan, Zheng" <zyan@redhat.com>, 
- ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Anh Nguyen Hoang <anhnh.4work@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796614291; l=2976;
- i=anhnh.4work@gmail.com; s=20261127; h=from:subject:message-id;
- bh=43OxBnyMVfvUVRS9lcB8GXXvBHKcqrLw6fpnEBFFURw=;
- b=kaPtImyrx+Cz2S+WXWKzAK/hrUfSO3QQEf4FVY/Ve3fZASGKPI37Jh/zDHutg1CBwyRXX4xOB
- JofH1rURRVWCzFyK63jICCQLSdo7oxZ9RDBNC+LbpfSFtdvxZp6OkMY
-X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
- pk=9NJ/0SKqaFZmt1/I5XY11TZSNY2ys6RWB3gvqzrLHmI=
-X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261127 with
- auth_id=1662
-X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Reply-To: anhnh.4work@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Hi Xiubo,
 
-ceph_encode_snapfh() has no parent to store for the .snap directory
-and for a snapshot's top directory. In that case it does
+The wanted-only update is prepared under i_ceph_lock but sent after the
+lock is dropped. A reopen can send new write wants and respond to a revoke
+before the older close update is queued. If the issue sequence has not
+changed, the MDS can then replace the new wants with the old reduction,
+so a write can wait for caps until a later update or the renewal retry.
+Please ensure an older update cannot override newer demand, including
+across revoke responses.
 
-	sfh->parent_ino = sfh->ino;
-
-but sfh->ino is only set a few lines later. So parent_ino gets
-whatever was in the caller's buffer.
-
-fanotify allocates its buffer for this 28-byte handle with kmalloc()
-and does not clear it. A FAN_REPORT_FID event for such a directory
-then carries 8 bytes of old kernel memory in parent_ino and copies
-them to user space. An unprivileged user can read them with an inode
-mark on a directory they can open. The handle in the event also does
-not match the one name_to_handle_at() returns for the same directory.
-
-Store 0 in parent_ino. name_to_handle_at() and overlayfs pass a
-zeroed buffer, so they have always got 0 here. overlayfs keeps such
-handles on disk and compares them byte for byte, so storing 0 keeps
-all those handles unchanged.
-
-The decoder is not changed. For the .snap directory it does not use
-parent_ino. For a snapshot's top directory it sends parent_ino and
-hash to the MDS with the lookup, and handles from name_to_handle_at()
-have always carried 0 there. exportfs finds a directory's parent with
-get_parent(), not from the handle.
-
-Found by an automated code-checking tool.
-
-Fixes: 570df4e9c23f ("ceph: snapshot nfs re-export")
-Cc: stable@vger.kernel.org
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
----
-Tested on v7.4-rc4-571-g9437ee8b6cf6 (x86_64, QEMU), CephFS from a
-one-node Ceph 19 cluster. Before: FAN_REPORT_FID events for d/.snap
-and d/.snap/s1 carry leftover heap bytes in parent_ino, also for
-uid 1000 with an inode mark on d/.snap. After: parent_ino is 0 and
-the handle equals the one from name_to_handle_at().
-The other option is to store the directory's own inode number, as the
-old line seems to have meant. That would change the handles that
-name_to_handle_at() and overlayfs have produced so far.
-NFSv4 LOOKUP builds the handle over the old one, so parent_ino usually
-held the directory's own inode number there. It is 0 after this patch.
-
-This patch was drafted with AI assistance (Claude, claude-fable-5-2).
-
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1): fs/ceph/export.o; no new
-  warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- fs/ceph/export.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/fs/ceph/export.c b/fs/ceph/export.c
-index 1466c46f0691..8edad0c42475 100644
---- a/fs/ceph/export.c
-+++ b/fs/ceph/export.c
-@@ -78,7 +78,7 @@ static int ceph_encode_snapfh(struct inode *inode, u32 *rawfh, int *max_len,
- 	if (no_parent) {
- 		if (!S_ISDIR(inode->i_mode))
- 			goto out;
--		sfh->parent_ino = sfh->ino;
-+		sfh->parent_ino = 0;
- 		sfh->hash = 0;
- 	}
- 	sfh->ino = ceph_ino(inode);
-
----
-base-commit: a407f99619029b76548774af1006319f810bb345
-change-id: 20261206-kbug-l033-04b782b5f32b
-
-Best regards,
---  
-Anh Nguyen Hoang <anhnh.4work@gmail.com>
-
-
+Also, if allocating the close update fails, __prep_cap() has already
+changed mds_wanted. The requeued check can then skip the update, leaving
+the reader's old wants on the MDS and the other writer without buffered
+caps. Please keep the update retryable after allocation failure without
+losing newer wanted caps or prematurely acknowledging a revoke.
