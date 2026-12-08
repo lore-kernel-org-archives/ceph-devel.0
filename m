@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796725772;
-	b=t+dCjXmgVWgZNjjdxQ0nei5fjg8LelbYCilbPYHaoDwcQZ23VA46U3B6rFT+kZpKw1VE
-	 +ylGRc0+o8Ebk4NXCXSb01ogkqjEeVy5WWkWjTvO4LlJVpMd/tNXvyJS4yyWvGsuoCbS6
-	 4mJ/KRuFg8kQ6m7sJm4wpdrF5HdCI/AYK8kueMSVD6a4Uav/Le2qqydCePeSQxTmLPf2/
-	 ZpUe25yrH04FpOC+aA5+RllapGk1K/RsqZz4nHk/vMNmhMNkYUC59UiEy2W3hqfNZ4sxf
-	 oXrJnr+XnJAdEvjBYPXuJEBIduKTUoJevIcLbQqm6OMWh5zfSz8bpskgHU6vIghXAhA==
+	t=1796725775;
+	b=2FOpxYsucrVim3W9XWtxuoRlp8Ni30s/fA3jgS4CFX1hAV8e6kdq140i9C+w79CClHPJ
+	 Zrvyr9d/a/WAq9UlKOIECU8RnbLmOGidg+JcISN3IEKmxfqPwuzZNuE98Akprel8+see7
+	 ursRH/RM7783Qn/rVFwBiObSWceugf9q63r82iCq96PS9W33c2KVlNuJIzMBPn7Dulmz7
+	 EXIsFkkC3PtrDkeZtN5ME5boUHkTwvUksnyuyBAGM1Qt5GKaAVxnwDfCW/cti3t2LeuU7
+	 CIvta1UD0L2TQufuJ5oJRwvL6jtwqb6uB7XXSRelMq++rt+FHzBoB3thdrj8eCw63Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796725772;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796725775;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vKY6KNVVmt9KYI5+r23VxOMn3f+gefe8ftHqfnRYbFE=;
-	b=rfK9pIx+kSEzpLK7GdEzQnJ7uSNn4jCQTzLoCxcptYqe0aophjnOAlbuikYwkDcRHg9L
-	 38QdKpmNXzi77n7OCC2kOdEJZ7PtmuAKbe8WtafcldGzf3dYjBn0vaJSLFgQhs9KoeEri
-	 N21bkamzKBuqFbGrFtwr5mHbVmpF0wcQqnlLN+fX5gA986E7gujXz24hLFBAXmuFB4cuw
-	 Fp+lqAVOHmisKecHYvItY//azetqodYPEc8ZsxIsmCLJ4Mi4m+jsziZ0yuVVPshglJ8MK
-	 e5+hW7rxsElRH0M3ISoXYXQEBYmSUPBK2XkRQyF+zp0NrZxNYf1c6WUu404I/95lK7g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tMvI/NGScCpBaXTPf9W9Fk4QLp2tpUqR3Gl0zB97v54=;
+	b=UeNOEXGeWPQmhQzNVJ/SOewUNQaW8x6Idfh19jrKa3tgcBJANLgpg3vINDGsv1kA/EiG
+	 vOFcxb9c2g9O9uvUJjPwkvnBvAfjD08BYI3ayVFuBZUoIc1X4MO8YWFDSmqw5uNGj2vfR
+	 TUIUddOBD4+RASGPUDeu+0e7dlR4JJt019F/RAr2NJ16kcHd97eg6zy0njgS7ZnW74djc
+	 /+Nls618d4tGoIvYvdq6zgAH69rcKydJOq+M2EskBECq5coroROai9g7cDw4h8Yy+uRKC
+	 vAxnaXJhVTj6d9wrtvSmw3x/P6fpJ8vXBdxODQh+aL1t+SquvL23i5FCSQ3Zd3l7Kwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="iVewgT//";
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TPcIEPZh;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E23606A685
-	for <ceph-devel@vger.kernel.org>; Tue,  8 Dec 2026 10:29:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E23606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6EB9606A68F
+	for <ceph-devel@vger.kernel.org>; Tue,  8 Dec 2026 10:29:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6EB9606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iVewgT//
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce146f2b8f9so880236a12.2
-        for <ceph-devel@vger.kernel.org>; Tue, 08 Dec 2026 02:29:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TPcIEPZh
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cdb2893531bso2327305a12.1
+        for <ceph-devel@vger.kernel.org>; Tue, 08 Dec 2026 02:29:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796725764; x=1797330564; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vKY6KNVVmt9KYI5+r23VxOMn3f+gefe8ftHqfnRYbFE=;
-        b=iVewgT//6WLKdyE1b5WtD+EQon1xM+wF0ySUEPYpyvSyH/avQP7AriBBBQCO5mYQJX
-         XYO1XsiLvK/b82FKax9k0mHPQSTqC7wF8nvjVJt4RXPW90hoRcDYbRRkehNkrsiC2u9M
-         K3pX4pHUjZc0b+cRllcRERJoSAZTiuuaXDXrcxp9zREJ5KPpndeRDPk+yfwCBo19Hr9G
-         xI/dQIxac3WwtcS0zTiMu0BFPD8sLPIF7Er442ZRDctXi9WMkf/cn5nQgKJhLMEvx6XL
-         9f8YmGFaxRTQuvd1niu9S5T2DzbNJxLxn0JC8uykCsg1+EtCZB3TO2AQYoQ1FWN8zhh4
-         aF8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796725764; x=1797330564;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796725772; x=1797330572; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vKY6KNVVmt9KYI5+r23VxOMn3f+gefe8ftHqfnRYbFE=;
-        b=ASPiGTXgldNrGCy9xhSYY8bSYY6BG3X5Kf/Drs1zxdcfHw8jRNcalnjPZera5KfkJG
-         raOTfSjTebGNHwnC+i6N2I1DZm4Heso7C04bQeCOUtxoG43tJjSSvRu+B0tyFop1WKyw
-         xuf4zwTNoc8p/nUkR1T3XYKPOe4Ef4rjjw7Rb1p3cojcwIoP9AIQTi1UOcs3JJxNCAAh
-         J7yZhfTdCL4lVVIrZSrpKO6WPXcJUbUkQ0QnD724nFwTPQqtqRXdMfNejvmUkdnY0kZF
-         w2B33mDWMTivKbH/ANHFF/MQwaz6TUHqRtvrIjItK/Qs5KJvmdylgTUP26hu9h0rVnAs
-         QE3w==
-X-Forwarded-Encrypted: i=1; AL+hErHlc+LNu3vfbmMytJB82EuH5HI/oDoMe48tX4+dk8E3vVb0NdKwCK9kNEPN/PfpGP79Gmcq4SmDDNUn@vger.kernel.org
-X-Gm-Message-State: APuU4Z8TG8ZIwOdkWhcZuMlP/QFGb9n5DOyeKf8/NI0Fzr0cpCI9peY3
-	bA1S+DnoZ0JQpPedxhaMR1alXBqbGxMQ3LEAyO4eka4Aw5sqXWwbW/+FpuOucw7s
-X-Gm-Gg: AZFdTZc/gN1+UkOjUQ2CRHre+UpDfoBSGvZU5paiNTyXgycBEcWbu5AalUHbaEZfYDN
-	Z8/kNr8M68dg55q5OdDMykc65QfG7xt38mN/++Z1SuZUrcqqUsruBMn12iT4GoKDO/jHYQA7SNV
-	bG6UELPr3noBskv7eoQbwx+RLh3rWy4w8xb58Yg6N0ZDfwhu/qiH2VL4VZiKLo2id4y9XMXXaJ7
-	yEm7M9dR67TOZ9exED/8lQkT6M6u4bGS4acGPL/GUwsx2RNSbvbLeLOZkmA7V2hNq8Dz9nf6zOv
-	7sOco1X2Bovf7W1Ms9TwwNn4azaWNIvs7ZV0BhNwxZYqKkBeSPzS5PrJ2jLMxxjcYKycEbwQwvQ
-	c5tbPa/u+CNVY1vGBhsSHswZyhykutFPPDvI9WezCUkTv2RDVb3ghheLEMLkSIB01URxhxY+Lc0
-	RucNguuT5q3vV/04XO/vYKPpKmndG2m+MtBky+Us/F3i0PHluStk1QswkdcMuV4KY0fuuOK5CB6
-	b5CFN45OsExDCYG9/ZW/sDVjhcAmz6UiaZtvYZrJ/Jndd8vbpWXMwT0luW9WMFsH1pB0hLYZcAn
-	I0w8ak1+mWY/sGao/Hg1nfgrWzUXpMY1eEpc5E2aV++8TbJrsqCsXXc=
-X-Received: by 2002:a05:6a20:9f96:b0:40a:4ea9:1012 with SMTP id adf61e73a8af0-41561b2abf2mr13604853637.32.1796725764144;
-        Tue, 08 Dec 2026 02:29:24 -0800 (PST)
+        bh=tMvI/NGScCpBaXTPf9W9Fk4QLp2tpUqR3Gl0zB97v54=;
+        b=TPcIEPZh6IuI1whlppu5fc23BTjI7ZFubwqcUONfnIfjIWEh0wf5wOcL1YHsugj9fk
+         60rhF070D7SBVKMHn2SXtlNiKGykVSAyTf1dc2IjLRKrdasX1l4h2rISk48VGDbLcUvA
+         x9LFuV0PpiKIhv5p18cDMJMrXpPH4H3O54cLAhstssyCHUxpf4VfEcF+DPO0dUPrVF0c
+         VlXdjtqyFrslK7lpVCf7GHeDqdU5fK982iXA1J+D+cZjwt+TLRPPVCsCx26TtnHaKQhY
+         oD9sTlT2c4v0bzJLDqecLf+u4lwEONMzj8Xe88DMBd8aQeVVX80iI38ukfZ7K6Hh2pIm
+         G7xw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796725772; x=1797330572;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tMvI/NGScCpBaXTPf9W9Fk4QLp2tpUqR3Gl0zB97v54=;
+        b=Q+WmzvEqezgzXRfBb4jSab4TDw6nQYjPFyYGlZzF6bPtmOeeRNZGrVshZRlkqPacCw
+         8y9m4jaaStSgvqqM8j2ml8+yNIQhKbHy1Jgs+lmfJ9jYffCs/YbY5w+VvYYvbgRNt4AB
+         4NBIKRe29M/Aq7Z28C66S/NmIfRJrN2gBUR1i2Jt1iruRK3pj5MSKrAhfd/RL5e+Ev7j
+         PHA3vz666l38Hn/INt5OM7AWwJUMHDB6cpw9cOROpMe2BzaiAyJ5DZ+TH0gzMrbsf3wq
+         gA24AhScPObLxPmrQmIAqZtYBZtJKBausocs1mGVqpfWqz+kl6q0N1TlFO0O9Kwkea5P
+         4/1A==
+X-Forwarded-Encrypted: i=1; AL+hErFzSl5Zu1L0928YZd4TfYiFJO9imVaA5TRHfylY7v311Ak2BjsSzCevlq82qWgRl0oRHw4/TyIgQDjD@vger.kernel.org
+X-Gm-Message-State: APuU4Z/7tmzBzH6OWZK6xzlDhlwHRUvKc/ZEdeV1tjZoItk7ezdJPDNZ
+	J1nL1zm1iVaLwneLrD2U5auwAK/K3lEwmFqMQiH6qRdRromlNHJ49C9U
+X-Gm-Gg: AZFdTZcnY7dJCsoQov7g1NVWzZDPUEguunq9I98iz1kN2ENpiV9gQWj9PWdCUwUzMXG
+	t2+Jo8ozjZ4gn1rvMtovW6H4G6fFLbdE1Ili4qaPDq1V9hp9FT34+TJaQyc+4zDYjP+DlAL4pDn
+	5XN9Llsht6lNql7vynbDonzqUAkN+Z3SMMDRQmgkFqT0HNBrCJL8EKZh3SzFeBCV654gIA6NiN0
+	hM6BRBy2doI5plZxUiZR8dgiLFAhiRWvbHAjGasqTglHxcjdJ8Y1hJBsQeWTuaHdjl7Fcsag5dQ
+	jAJO9f/mOkDuzQooCE1cfLBFtuBtdu0qfJBtHwxwUcAxYREwXd40behFRRnAOletJv9d1Q59uyR
+	eRAnuFEQWaJgQ4/7p2p67criJ0/PEue2Lj7fAXVM+oOHJk4tR8xeihnZMpO65MM2FHZ6s6iSBbR
+	PFxWBK97jQaoiAUVPkpL3+7YTW5mx5LnfOg7aiDwj505QTvKb6AZ98SDy7VAn0eIMGOazc0haJS
+	pzPGV3wNb87s+s0DGlVVhoSTyvRvptOKopio4UhWrRi5OuUSW6G6PX6SS1t+7XNqKfu0LTE1fCX
+	UsnGkLn2m/qedIZ3LAWAkgphtrYnhXEsdst93Zrnn/AaAiUz9uGpi+Q=
+X-Received: by 2002:a05:6a21:1644:b0:3e0:b445:5612 with SMTP id adf61e73a8af0-4156164996bmr13960543637.14.1796725772046;
+        Tue, 08 Dec 2026 02:29:32 -0800 (PST)
 Received: from w2lab-server.tailc55e91.ts.net ([137.132.22.254])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce123564cc0sm6678951a12.10.2026.12.08.02.29.22
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce123564cc0sm6678951a12.10.2026.12.08.02.29.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 02:29:23 -0800 (PST)
+        Tue, 08 Dec 2026 02:29:31 -0800 (PST)
 From: Zong Cao <zong.carry@gmail.com>
 To: Ilya Dryomov <idryomov@gmail.com>,
 	Alex Markuze <amarkuze@redhat.com>,
@@ -84,10 +85,12 @@ To: Ilya Dryomov <idryomov@gmail.com>,
 Cc: Viacheslav Dubeyko <slava@dubeyko.com>,
 	ceph-devel@vger.kernel.org,
 	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH v2 0/4] ceph: harden MDS reply and cap handling against malformed frames
-Date: Tue,  8 Dec 2026 18:29:15 +0800
-Message-ID: <20261208102919.1635404-1-zong.carry@gmail.com>
+Subject: [PATCH v2 4/4] ceph: ensure CEPH_CAP_PIN stays set on incoming cap updates
+Date: Tue,  8 Dec 2026 18:29:19 +0800
+Message-ID: <20261208102919.1635404-5-zong.carry@gmail.com>
 X-Mailer: git-send-email 2.49.0
+In-Reply-To: <20261208102919.1635404-1-zong.carry@gmail.com>
+References: <20261208102919.1635404-1-zong.carry@gmail.com>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -99,66 +102,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series hardens the CephFS client against malformed or unexpected
-MDS replies and cap messages instead of hitting kernel BUG_ON()s or
-WARN_ONCE() (fatal under panic_on_warn):
+handle_cap_grant() accepts grant->caps directly from the MDS without
+checking that CEPH_CAP_PIN is set.  If a malicious or corrupt MDS sends
+a cap grant or revoke with CEPH_CAP_PIN cleared, the revocation branch
+updates cap->issued = newcaps (dropping PIN) while cap->implemented
+still keeps PIN via cap->implemented |= newcaps.
 
-  1. Reject mismatched or self-parented directory inodes in
-     ceph_fill_trace() (checking !CEPH_MDS_R_ABORTED before rejecting a
-     locked parent mismatch), convert the WARN_ONCE() in
-     ceph_get_reply_dir() to pr_warn_ratelimited_client() so unlocked
-     mismatched replies no longer trip a WARN there, unlock newly
-     instantiated parent directory inodes, and fail cleanly with -EIO
-     (using iget_failed() only on still-I_NEW inodes in
-     ceph_fill_trace() and handle_reply()).
-  2. Reject LOOKUPNAME replies that carry no target inode with -EIO
-     instead of hitting BUG_ON(!rinfo->head->is_target).
-  3. Match the extra reply parser dispatch in parse_reply_info_extra()
-     to req->r_op (while preserving empty-extra MDS trace/extra replay)
-     instead of dispatching purely on head->op and hitting
-     BUG_ON(!dir_entries).
-  4. Enforce CEPH_CAP_PIN (with a rate-limited warning) on incoming
-     cap updates in handle_cap_grant() and ceph_add_cap() instead of
-     crashing in __prep_cap() with BUG_ON((retain & CEPH_CAP_PIN) == 0).
+When ceph_check_caps() subsequently enters __prep_cap(), it computes:
 
-Changes in v2 (thanks to Xiubo Li's review and testing):
-  - Patch 1: Replace WARN_ONCE() in ceph_get_reply_dir() with
-    pr_warn_ratelimited_client() so unlocked mismatched replies no
-    longer trip a WARN there; clarify in the changelog that the second
-    dvino check is defence in depth and why iget_failed() is used over
-    discard_new_inode().
-  - Patch 2: Note in the changelog that the !parent -ESTALE branch is
-    defence in depth once patch 1 rejects mismatched locked parents.
-  - Patch 3: Add a comment above op != req->r_op in
-    parse_reply_info_extra() and document in the changelog why this
-    check must remain there to preserve empty-extra MDS replay, and
-    note !info->dir_entries as defence in depth.
-  - Patch 4: Unchanged from v1.
+  revoking = cap->implemented & ~cap->issued;
+  retain &= ~revoking;
+  BUG_ON((retain & CEPH_CAP_PIN) == 0);
 
-v1: https://lore.kernel.org/r/20261206205549.1573571-1-zong.carry@gmail.com
+Because CEPH_CAP_PIN is now in revoking, retain loses CEPH_CAP_PIN and
+the client crashes with an invalid-opcode Oops.  ceph_add_cap() has the
+same gap if an incoming cap record omits CEPH_CAP_PIN on an existing
+cap.
 
-Each patch was assisted by an AI coding assistant in root-cause
-analysis and patch drafting, and has been reviewed and verified by the
-submitter. Original v1 reproducers for patches 1, 3, and 4 passed on
-v7.4-rc5+ (d14d00a5fea1) (patch 2 was compile-tested in the combined
-series as patch 1 rejects its fixture's mismatched snapid earlier), and
-v2 changes in patches 1 and 3 were compile-tested with -Werror against
-v7.4-rc5+ (d14d00a5fea1).
+Reproduced against an unpatched v7.4-rc5+ (d14d00a5fea1, clean
+untainted boot, KASAN) using a protocol proxy that replaces an MDS
+CLIENT_CAPS grant with CEPH_CAP_PIN cleared:
 
-Zong Cao (4):
-  ceph: reject mismatched parent dir and unlock new reply dir inodes
-  ceph: reject malformed LOOKUPNAME replies instead of hitting BUG_ON
-  ceph: match extra reply parser to request op and avoid dir_entries
-    BUG_ON
-  ceph: ensure CEPH_CAP_PIN stays set on incoming cap updates
+  kernel BUG at fs/ceph/caps.c:1524!
+  Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:__prep_cap+0x13a2/0x1780
+  Call Trace:
+   ceph_check_caps+0xb41/0x19c0
+   check_delayed_caps_list+0x162/0x3e0
+   ceph_check_delayed_caps+0x107/0x1b0
+   delayed_work+0x4ad/0x930
 
- fs/ceph/caps.c       | 22 ++++++++++++++
- fs/ceph/inode.c      | 68 ++++++++++++++++++++++++++++++++++++++------
- fs/ceph/mds_client.c | 17 ++++++++++-
- 3 files changed, 97 insertions(+), 10 deletions(-)
+Enforce CEPH_CAP_PIN in both handle_cap_grant() and ceph_add_cap(),
+logging a rate-limited warning if the MDS omits it.
 
+Tested against the reproducer on v7.4-rc5+ (d14d00a5fea1).
 
-base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
+An AI assistant was used to help draft this patch and changelog.
+
+Fixes: a8599bd821d0 ("ceph: capability management")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zong Cao <zong.carry@gmail.com>
+---
+v2:
+  - Unchanged from v1.
+
+ fs/ceph/caps.c | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
+index 3527e56..35ff41b 100644
+--- a/fs/ceph/caps.c
++++ b/fs/ceph/caps.c
+@@ -704,6 +704,14 @@ void ceph_add_cap(struct inode *inode,
+ 	      ceph_vinop(inode), session->s_mds, cap_id,
+ 	      ceph_cap_string(issued), seq);
+ 
++	if (unlikely(!(issued & CEPH_CAP_PIN))) {
++		pr_warn_ratelimited_client(cl,
++					   "mds%d issued caps %s without PIN on %llx.%llx\n",
++					   mds, ceph_cap_string(issued),
++					   ceph_vinop(inode));
++		issued |= CEPH_CAP_PIN;
++	}
++
+ 	gen = atomic_read(&session->s_cap_gen);
+ 
+ 	cap = __get_cap_for_mds(ci, mds);
+@@ -3766,6 +3774,20 @@ static void handle_cap_grant(struct inode *inode,
+ 	bool revoke_wait = false;
+ 	int flags = 0;
+ 
++	/*
++	 * A live cap must always retain CEPH_CAP_PIN; clearing it from
++	 * cap->issued while cap->implemented still holds it makes
++	 * __prep_cap() strip PIN from retain and hit BUG_ON().
++	 */
++	if (unlikely(!(newcaps & CEPH_CAP_PIN))) {
++		pr_warn_ratelimited_client(cl,
++					   "mds%d cap grant %s without PIN on %llx.%llx\n",
++					   session->s_mds,
++					   ceph_cap_string(newcaps),
++					   ceph_vinop(inode));
++		newcaps |= CEPH_CAP_PIN;
++	}
++
+ 	/*
+ 	 * If there is at least one crypto block then we'll trust
+ 	 * fscrypt_file_size. If the real length of the file is 0, then
 -- 
 2.49.0
 
