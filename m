@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796773934;
-	b=QX5l464zSsO6RACCVp2NA+YIqHpLMVTMRjhiUNpk/1IfLYBi10v4twIVUH2SssfYEHWh
-	 dKH0PLXCPir+RSAkDmSHoJUFGcHUVEI74GhNZ41wlfSf7Yrr7kUIjGf4YjxNzxAZnayN2
-	 O7i6DR0jJYmYuswtkawOdKP3fqpyTP2E6QWaLLwkk1+R2cUkU+ZJljYCVqwaW0CuC2mdn
-	 i4PRGU8XMI16HLrXbUVhV3Y3EK1hHlzjmjxUpRjd0RIPWbUFwv+pHCczZONp8HoFMTKqA
-	 qZuWOQLQRNFChjGLzOaI5eLAovx024vV6PPvXl8Vsc+GPvqcESk5oIjhIUz9RcCqB4w==
+	t=1796773971;
+	b=uHcFDrfU5kJDhcFJQXe+AjeQrDGvj+b1oFaaVuXTjceeYRsaZ6mLdml66dpXyY0jIOg3
+	 g7WbS7tccqYzzuqn53gEZTIjbr7OXnhtOoJECWJDJ8fP1DHQpasAI9KBTBQaXVxww/NPk
+	 WqAWHmb7AA6Lsj7mLk/sYV6e6zQO+5SvBpMEBL3+YX+sCTXrNprRTB0S5DZ9vIGTTBV8l
+	 +L06nxo6TU+tYo0m64dEKEhtGh5dJKVjWGRDUAhT5oFRWvOKNQ+xPk5M2cLIk3lzUChkk
+	 zV5I7g7Lr3nIur67yXpeSKbBCkkdHDcQk7t6Qh/O5HfTovgv9N4YenZLsH3t2D6SY4g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796773934;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796773971;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=nIVQ5ZdASxCjm+ydeCPMeY6h1A8ieWjwGUP8+Bip03E=;
-	b=ITmeXplNlYTT3Qv9x5ig5zlkd76o9uXrJOq2aXLLL02FNCDrbdo5yO8pcZyldU3YbAzc
-	 /fYOxQkv3Ht6qsNzy33Dr3BPpZhXz1LlVIzGDr8VYDPr9DSUCcXcs961Ka4+MSBpV1sj9
-	 4ChIFlmukhvu5XzKqRWtqp7qikcza9vcWUK0S7eevmxh6PAp6OI9dcPweYkFL0h/foqcB
-	 xtiu36OGkH+p/4JbXLFz5blYpgpSA14k8RXZTz19eyRwBcgdZ/W93p01iiCGCa4QIOkbx
-	 R0z7eCCbTFEVuhqBGhrlrXdvVVk8/wGwU/6h/SEt4rJ1vcowrg4ZBFEt4nzvbU+ES6Q==
+	bh=zJLWVQrYc2lCJwpPcxavr4BgypneSQBse+6mpStuh/c=;
+	b=U/LosO6frt8wgKIpqk4dP9oMXE26RMp0018mbdqS1LbqGCk8/O6Pg5O58XPQDJ1B2D19
+	 4gVQGjRF4zWCPftYxK6H7BHpIDXO15FF7j2lt4XVOVtW8cIZ3EzdkQz6S+O+C/ll1RTXN
+	 C9rrgNpNxeENbrl1qr+hJjryB79ffGxj+qJTfvhHynw78Zk1dyGz7yZ8ccC9X5uF8YuAL
+	 DOQXo5zh+8/otHEo+KuZNAGqHPFrFtGSjsCgvSibl6jvO2+rrltq52wLUn+kJerMKVrmI
+	 OXKUMSq9rt08tPq4Jh/73Pd7EFWNlliiPBvMkn9ZEMm1cbtLZqfMyecT1mdTLpfqXSg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=clyso.com;
 	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=fRxm9cvz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=mZkuiTaT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 108EF606A32F
-	for <ceph-devel@vger.kernel.org>; Tue,  8 Dec 2026 23:52:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 108EF606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B198E606A32F
+	for <ceph-devel@vger.kernel.org>; Tue,  8 Dec 2026 23:52:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B198E606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=fRxm9cvz
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c5552751333so40367666b.3
-        for <ceph-devel@vger.kernel.org>; Tue, 08 Dec 2026 15:52:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796773932; cv=none;
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=mZkuiTaT
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6a642495d81so494716a12.2
+        for <ceph-devel@vger.kernel.org>; Tue, 08 Dec 2026 15:52:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796773969; cv=none;
         d=google.com; s=arc-20260327;
-        b=d1TJd0y+Clj2C9L3zB258JDANia9AiyHN5RAEi6gOyd7UFNiDqV63gA7WvdGYAW4Oc
-         wh+hiO4YeVVTeZoy01rS3HGo6bd1KaJPFmc7W8ZToz43DGQu3jIh7crpnZBpbLMHuSKM
-         o70TYrJ0MvezxY5kqKC1jg2dJrmzJ1eWmNx6dDMqAjBD6H5K5Trmyjtz4R4ObSzja3KH
-         BkQnFJaX1QFH2NOY5Rrg37wWx6TkntATJquW4ZTH8gkz1u1Mw08SfJ9LcvAUR8tIvuv7
-         HcfXLqw/3FTONnUCBBlQrmc9oQ4eqo9BY5aKuB9X59SxMBINNiTzIILmAbZEH/UqFfKB
-         PQtw==
+        b=Dgf4rNrvk/od1PN30kKN0T78Z26yxiusrUPVI/l7YyQ3BWFVtDsQbfv/1qEu1MNrSO
+         i9SkWs+oP/Wqq9vf7RHm3fBxeKoVh315UQbZfFwgoLiOb9ZZn2anFtRo6NLWVeO7h3Vr
+         V+K6x3vdXcocTQSN2Qy5kyDen+ObInrvxDesCPQUMmc1SnQnC746wEK8Y0K0JjiIUJ9o
+         dNVkzeRy3aC7IK6lWEr4Z6sNTMunXXHx+LSO2Yes3kzp32SUCbB0JA5kc6yULiz39T6M
+         bLyw3bAlk0WL60PXYen5oDItH4+VlxJaRJmHwAoVF6Q+JP2Rt8IhoSvZmjYPr9RFeWuM
+         Ff6A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=nIVQ5ZdASxCjm+ydeCPMeY6h1A8ieWjwGUP8+Bip03E=;
-        fh=qwTTJPFNZfn6AWPbKjimPGaTE73FAoZJGQkIkHE8o8c=;
-        b=kSAhy8+OkjbUInrLRxbHIvnBy5WhsAmll5QzuDWNQXEanDS6SOjpJv5Jws+YdsmMW5
-         /n7Qh/AKbVpMi+jigu0JnYGA3So2DHti8UCnQDXWlI8HrLAgPRCk52cusrP5dbGgpq07
-         +82jqEmEpidnOL7H+PieoHwA1ej1zHddSPVy3KI/XpArU7OlQi3pjN14B8NqkAPKbfE+
-         RsJm8zCF/p4jQoo8/Vk3pnySYuR6ZnJhIXotWkDSjXgbDZIz7LHo5Hr2lf88SRvyPoxh
-         WZVTEWGEL8cgP6ElwjM7TTkjC55XQNTg9QwogTcTKG6AB4I12rzanSrXFhVQxvCaRSOo
-         d/uw==;
+        bh=zJLWVQrYc2lCJwpPcxavr4BgypneSQBse+6mpStuh/c=;
+        fh=huBAOg/4QbePWDSijx/AVgdjfwinngSaKjESfchJSnA=;
+        b=PGC9iEkPRNetG0DTt1zRAZDWI2Lo1NJMmrf1ktD9BJh0nwTc7qEmx4D5tX4tQ+tkdX
+         TMOHdXRv+KIyKSDdeA2ge3Td5wQTAeQGXnMS/IF57SLNVpswAAKGdAVlhByWUIqE1KD5
+         fg1T5La05sx4ze+LS9vvBehzJ45u4eAOjvQ89YrSFrueB7rFHeL7pjGMIjsWjEG6CkZx
+         fpO1jyq4wCWO42nWif9lOMbvrVslSEc2tGwTMF/mAJAlvg7ArBSBIxb9n/iJiDYIbAvM
+         YQikOESKlTB+p8pQdCWSHu8IAhYIHmfYbCMFGc+MlbqAf2W1x7DEv2ttIyFcIUkPUD8j
+         Tg0A==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1796773932; x=1797378732; darn=vger.kernel.org;
+        d=clyso.com; s=google; t=1796773969; x=1797378769; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nIVQ5ZdASxCjm+ydeCPMeY6h1A8ieWjwGUP8+Bip03E=;
-        b=fRxm9cvzqkU+s5b5PK7EFvCTuwfoutkWNTWk2xxn2qZO1NwaaHvoEOq3p3MrxwS3Wy
-         QXjPaxx8McapGoDf1uYRar+KTtrDoV38Rz5jwxpdhLgrfciS1eYagqHeWd0J5+gYlhNG
-         EE2nU8zmwPMgAqO6xSdrFbxvF5DTy5ojVKQ00Cw5Ms+N7H+lCAqdPGhqt8JGPLKe/S63
-         Ux3QnOBEvMJFtELl0QGL+caeD4QeFAbfhsmoJ54UdQQbEQBlnBriU47RI5YCITDn+Iju
-         N4yFMnqGnxzmRRuKvCvQNOrVGHEKaCNJMCN38TeexEwOFAM5dl5rStowzUm3QrIqIJba
-         K/nw==
+        bh=zJLWVQrYc2lCJwpPcxavr4BgypneSQBse+6mpStuh/c=;
+        b=mZkuiTaTG6086UU//tcGZ+32Jw8XZ+uwAAwA1nj6Dj8aeRYTLAHCzfBHLL6TY94u8E
+         34dTYtK2LBLvanIlTiWO5Crz1DusSfP5M9CtGtMJAmBdgZcNyoqUEK8sGY9uUOowDHIt
+         Ye2F7BpgZ5T3frCk/V3DfvKzCakbY9J2vkTzm9MjjnisjUA6SRAbmyRKBFBReiKFoU98
+         ztobnIex6qyI/7NdZhuBmj1rG7gj7oFffmt8XgY/WrsKOH9cDy+bitnrnYIxhL12DpBt
+         pvNdg58psZfL8ONmWV/8tTpUSoGCY2Q0rN6NH6glbA6G55I4zTRgICHYU9TswCrTzPZl
+         Ex2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796773932; x=1797378732;
+        d=1e100.net; s=20260707; t=1796773969; x=1797378769;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=nIVQ5ZdASxCjm+ydeCPMeY6h1A8ieWjwGUP8+Bip03E=;
-        b=nxnvoVhn0A8ojmRgwu2Obnda6u6Q3XjLzajJ1w1D20kDpHOC6MG5GFu0pDnlpDEs1e
-         k/YLfjPpRh9Xihz1UfHllpxa2tQ6XEhwtTLDhHlm8Myf1+Af1gQ0qG/k2kMAKLCZyJ8Q
-         +tslbsZuMImI9DMt8VbJgBpQyYAX+tdiW34hXgiuaYzHz+z4Rr95hCuKtVGZLCsD/I33
-         pp01Lu9eMkyjPRt48koJu1O6J/iT/Z18vmaF4gN79Z/fXYNOI1BTy8b1tY6UzCSUra3X
-         YB417f3kQPXKU4e92KpxkbZqhqAwsAezBJhv0tdbKrDw3yqtHKPlQrYDLGss45fktuol
-         r+8A==
-X-Forwarded-Encrypted: i=1; AL+hErGvz4230ZdWHMsndtIx8ISTHRECx7+Oa/uzy+rBl2wdiWZM84iCZwI6p9UVUHROQbKNKuZmX/I6UTYd@vger.kernel.org
-X-Gm-Message-State: APuU4Z+8L2tsEJ9qOZvTyyUTGq2B8s1lRz4wwti0HdbY5zeJH6MTzizN
-	9R3JxaCfwtl01CP89xkKAmKugKoObQbB65v/I76mc4kYMlKgi/S2xg4DRxtY6JaTDRCqop56949
-	+GDYnKoLBWmbx/rbDW9ZHMDCL1Gpi1uyny5tUCMVtRw==
-X-Gm-Gg: AZFdTZeMqTIxj/5PzYN5a7lzde7JlsG3p1V6YX1K77k7X5ypsskr9sZ+yY/cqktQHWv
-	azFnRZhvsp9EDWoFJollGssKpSJnzR4fa2LAd0VH90FHtZ0B4sLZ8uGqR5Jz5qmhNVIAMINMe1R
-	zB8/gxvcKdt8lC7JWz/ZpvQsy+EQLpP0q+hVHsVPBl6o7b9sOUqU1vAzTLPIgitslpNy6EpP9W8
-	AIAKWrCPbweJbRdCgMT8vXrlnXhhbaWv0fOe2gJbfIb0VonZgDGuWj9EqgeygSaS8OM3MaMcFTb
-	3ePrwlB8Q7lZW4yr3tB3xJ0hig/2tt9LrCbAMjnxuDWuaeMIn0zKbIwCfVjVyFN4YZo6tLts2nk
-	M6EcuWXYpNQ+MdKht6ZPGiUG97m9WlV06Qv6gS5726VpGah3PGoLvT7Nb2XHUXrOf9Uj6fW1oQq
-	P4lqGNfeGyrQ9hvpW8ROr/Vt6kakg=
-X-Received: by 2002:a17:906:c34c:b0:c55:8b99:e60b with SMTP id
- a640c23a62f3a-c559666f861mr47224766b.48.1796773932402; Tue, 08 Dec 2026
- 15:52:12 -0800 (PST)
+        bh=zJLWVQrYc2lCJwpPcxavr4BgypneSQBse+6mpStuh/c=;
+        b=uWvVa9R1+/mvjMdoDiIC1Mwco2jgnC2DUN0mIuPVakpash7VdGx1ocnIUGKG3yiyS7
+         gZpoxq1h2MwJwVoKhppCcaRbc6beNkVr6oHBRcRkEnyZd2wUYBVeVbMf32qAxgQYkug0
+         04F9TvcgswzxAESWq6Z4swPNU6u6EIRGkbfJgXcoeWjuZ471WuSJa0iZ3dEquAluMOOU
+         /puUkHGICpmLA/ri2N5nx36kA3Fx7JgWX9WREgYTWVadTU1Aa9nd8erpHkUDEywyeBa1
+         19gzBg7JPUsENaX+ZZ/3uVdsSxiiMn0zEsg7/XZqjgUffCVq64CLjvtdc3Pj5zUyE+sz
+         D7jw==
+X-Forwarded-Encrypted: i=1; AL+hErHLTbQvitDjOxzbdg1VNBlmDmHbwEEDzvIiGtKUpjQnoQdXr3NjVUtkR7NqcefriU0duSX0sYHbSXS5@vger.kernel.org
+X-Gm-Message-State: AB4q+uGibawM2VZErQP2QdpHOPu74UVy9axMtyLycgzuSEruK0GY1XZq
+	+scq9E2dK9uCSHrnCeadDkGp0WzFJ71+ObZ9SAzzE1uz6GzGNQx70k01yjMlI8exmhcpdYj2aP4
+	SDtr3vxvECpwFyjmsK/mcmcsPLW5i678ZsCJTPyhj8A==
+X-Gm-Gg: AZFdTZfkBkKTBbMI7d3uUzkEHByzi3rRreAbrptW7cC908Aj3emBSgsV/IKCBIKX7Xi
+	fJkWok+Wvs62W/sLF/RrAkc2RLvfsz1SB5G+YBVjD8UT3bmi1scZfs7/wDIh1LFbrgpRjK9HE0v
+	3zjcCIYv0IFMCcQg5T4DPJ/baEv1C2xkCPDFM4T77r8ywGIneXP+yhnenXPPdYnXH/IzVP8Gtts
+	o/fyRS5vTHzdDZl/RLgbbue1xgLi2PmL/61vIYlKtLad2A10JTA8vojPl1jGqPBjWYvfaarmz3G
+	EIyk/Lxk/0u3c7z+QJG9FMWK6WENt+8iM3PlGV9KEjW9m1+TXZVPqhOHnp2JL1wkxkNuo5AwtRE
+	ZMGj8e64Ge+AlL18edYmAKc7xErQmYKkK2vjPeYNG4ay6Wmgzz1SsmPhALdQYAmjUZVY+3oOHaH
+	cghE60XrRqlRu03asHg64zhlBDZZI=
+X-Received: by 2002:a05:6402:1e91:b0:6bc:a422:faa4 with SMTP id
+ 4fb4d7f45d1cf-6be65e17775mr441724a12.23.1796773969027; Tue, 08 Dec 2026
+ 15:52:49 -0800 (PST)
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -104,14 +104,14 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-b4-libceph-revoke-fixes-v1-0-9afe8acaf610@uk.ibm.com> <20261207-b4-libceph-revoke-fixes-v1-1-9afe8acaf610@uk.ibm.com>
-In-Reply-To: <20261207-b4-libceph-revoke-fixes-v1-1-9afe8acaf610@uk.ibm.com>
+References: <20261207-b4-libceph-revoke-fixes-v1-0-9afe8acaf610@uk.ibm.com> <20261207-b4-libceph-revoke-fixes-v1-2-9afe8acaf610@uk.ibm.com>
+In-Reply-To: <20261207-b4-libceph-revoke-fixes-v1-2-9afe8acaf610@uk.ibm.com>
 From: Xiubo Li <xiubo.li@clyso.com>
-Date: Wed, 9 Dec 2026 00:52:00 +0100
-X-Gm-Features: Aa3M54rjZBHnUXKA7diyeeSA7Pml2BOzNIjEFA0ZaiGv16Rr7wZR0sgQIpgOBDU
-Message-ID: <CAOJNxR+ATqaBv_A8uL6LR0KwPfDFPrNHs6=wTnRboQYEkDoFCQ@mail.gmail.com>
-Subject: Re: [PATCH 1/8] libceph: free the encrypted tail of a message revoked
- on msgr2 secure
+Date: Wed, 9 Dec 2026 00:52:38 +0100
+X-Gm-Features: Aa3M54o1iVH8w5FIs7it80je5wOgLJzalJ96ysiEBWLruKjj6fQFhtknZ-cqGds
+Message-ID: <CAOJNxRLa=DJ2NfPR4CWHx7JG8VpgOMdzvq7jqorU9vkOZtoCPQ@mail.gmail.com>
+Subject: Re: [PATCH 2/8] libceph: count each piece of a sparse read extent
+ once on msgr2
 To: aainscow@uk.ibm.com
 Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
 	Viacheslav Dubeyko <slava@dubeyko.com>, Jeff Layton <jlayton@kernel.org>, 
@@ -121,21 +121,21 @@ Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
 Content-Type: text/plain; charset="UTF-8"
 
 On 12/7/26 23:59, Alex Ainscow wrote:
-> In secure mode the tail of a message is read into a page vector of its
-> own and decrypted from there; decrypt_tail() frees the vector.  A
-> message revoked while its tail is read has the rest skipped instead, and
-> the vector stays: the next message with a tail warns that one is still
-> set and leaks it.
->
-> Free it when a message is revoked.
+> prepare_sparse_read_cont() receives an extent into the message's data a
+> piece at a time, a page at most, but takes the whole extent off
+> data_len_remain when it sets up the first piece, and each later piece
+> again.
 
-Reproduced with the kill trigger from the cover letter on ms_mode=secure
-(setup in my reply to the cover letter): the base logged the WARNING in
-prepare_read_tail_secure() (the in_enc_pages check) 5 times.  With the
-series: none in 14727 and 11371 reads, and none in 4932 reads with slow
-replies.
+I couldn't reproduce this one: base + patches 5 and 6, and base +
+patches 3, 5 and 6, with slow replies on ms_mode=crc (5012 and 5329
+reads) gave no WARNING in revoke_at_prepare_sparse_data().  As in your
+runs my extents were all a page or smaller, so the multi-page case was
+never hit.
 
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
+From reading the code the change is right: the first piece now takes
+off only what it sets up, like the later pieces, and the revoke then
+skips exactly the rest of the extent.
+
 Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
 
 Thanks,
