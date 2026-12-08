@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796718554;
-	b=ajjoLnjBTyqxqoP3DiBCF5aYsxzCMC4UcecgS03CM+H/iJNDmuMDb5QSLXKgpZy2J8T6
-	 DH6D0Ysa8Ok88agexCFzO5K9HqlcRna22NXO8eio/GVE4jU06FhjkW6I1wtDn3ctNCvFk
-	 oAF+JL+2VKx/9/4FszdScYG8vu2JaA5S8yg2wrFRPMiMdH7v64HVsIrm6IMEQV19s4bdG
-	 oN2kbnEP1qIa6o5ynOPv4XqeD5mIslXBymDeRj8NUxeBOwltlEqyWbBSP3yDmNtGQhTzO
-	 Gf+NSWdXKCweRkwgvzxZRLhCpI7r4Ok02rvN0CMkpkHGTRuhW+sRkG7SNkk9aq0DwMA==
+	t=1796718684;
+	b=JIEkkRknmagIMppXBKNwBywEx5dSpQ0cmIv7piiWMEKLk+E7ykQrV1UnLxkHKPagtRWl
+	 DH8yoCqbRdObJfcH8MIw/WNDUAvE2cmS7TGd0CkxuASDyuQpQQacamDCvnEvVp8S2l5d5
+	 dISK0aSpHf9O/2TQS4fbEN0WVbz/KiaafQAFOG1o/fRJO7v8QxCJjpuqD68k4ggM2I0Ua
+	 IE4ytY1CSvgyESpF0YGOJF+S/ajOniJxJS1hhLgkzk3X0WlAg8gD4iE8examPHOGu4Lcj
+	 eCCbpFJpSdIeH8K586FH008JH+imrzAIVvX/hGgGQ8Gh2sQP92gpBPRTdO+RyZDNFIQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718554;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+dDHJwo1C7YJdcLZQRzktR7vv2pI1r/g9iege/MdkRg=;
-	b=BKb87MVeQJXcxrqB+tU+VrQWa2h2Ei5yp9lDJFxbDEv/Tc+Ja4+QHS1VvZ3qFibos4hz
-	 FepPA53scOyJc4kMfMow/BBNroG4dDICRjVp0mHBryMZeqbzDXH3eq5gNoxeKlFv45RW6
-	 vRLQRN0K9EjLQiPQoXkDB6SAO0L7vvEi/fHwjcSMKntn66i2YmSmh4lyc2eHpeA7Zq4qk
-	 r5XIU5qFr+yTrKrW0t8+2ocQNaOAmlu8OAjt+iKH0remJlZtqTxhuWNGSJTZYv7psHqZ7
-	 KhMn5Wt7VKDEarfyGMPMYoH/HlvqiOrucMjYO6ntwTLBD6CZo68DI2+e6+T0WWMIxOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718684;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=I5p8Obh0IujC0kVPRHxZamIKhspJWV38DuOvmoGtWRk=;
+	b=HYLycavauSduQ5L+I+ksimBxuI1TByr8dHUFROwP71Ob3ZwTU4NgEZTENUkMdqLV6Qq1
+	 l9VArPWVAJ4hJlbsOUWrrcZ+Y/0rmWx8Exl3+QH1tfr9Qjr0ZvqAMOvCMUWTdNoHZJn72
+	 nbtKrqmTD3nXw3fXSoClTa0CAcabOh+uCYB6Gpy4vHcHdsWF3qpUQU3k+lsaH6f/cXXcH
+	 zFFKpv7/kWUL2raBKMyaCRgYc7iUwfNhtr0dE9Mxbxmx+0btluseHBU+R9QR7va+f/2OJ
+	 yC0WQgIcHY66Mqd+NeVJBSjcTc+MYPcmUZMd9tHbnYWuuhpyA8kqwW6a5NFerDSSOvg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuZaDzoP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EF38606A686;
-	Tue,  8 Dec 2026 08:29:14 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuZaDzoP
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796718553;
-	b=qZKIuv/U0ll8dTOQp6oX27nv8KIezEzhlwnm6geNm97HBmgF7vdEsIzrysFkGoZaMcGQ
-	 J9kM68xdMIiwsz85YCllHO09w4dYjZCzbfRiqlT01bACBHca7keeTPGS7KpVkYL7+rAeQ
-	 7GkUCVTfu7L55P+gXL/KdkxP9Hx7dyOtzQCQgqojMEopB5UjIFvJzidXXkO/EOh82uhTN
-	 fsRjlod0kiUcHTZCH4ND5pL1Dkx6xaCMPfohSa3qzP7Y4L0yhQqSXpUdZSRLcWj/6Evu2
-	 ovtiJ0tSthOv8AmBCootDDSkcBjSX4c+FWGUTDJEpTYPMQ2PEHdFVEaruswAu/h0Ahw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796718553;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+dDHJwo1C7YJdcLZQRzktR7vv2pI1r/g9iege/MdkRg=;
-	b=zbk5j2AShS7q5B0enykvyg2xogrpvD0JmHwY3MO24Q9/PhJM42XaYtDaxHUnYxGbuRn5
-	 C6Ej+43+kFLMIvJqw40WuBh1/4W3tO0DH4WhcsFfhl+OBeagSxgLeq0cn+I9/s6twPumv
-	 WYsWWxfrJa/vWiLPcgLMAacZlm72Jb3pF9fskz2PIxOXoJ48T2A2KgnnewTVZE2aYjpgi
-	 1MNVJt68ow0f+2tRPn+9DtKKiCqafZBQlb5+HgrFQEMJs+k7+1nWV+Xfa9AhveOy9wgVS
-	 IyF//lJy8OUIojY7HwX4qDTFleA6tCPfpqv6fn8aggwMOr9DfKiJKu5M4Rx7JdIUEqg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b="nRS/zJfK";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7F1D91F00A06;
-	Tue,  8 Dec 2026 08:29:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796718553;
-	bh=+dDHJwo1C7YJdcLZQRzktR7vv2pI1r/g9iege/MdkRg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QuZaDzoP3swdi6farTB81pwf+Ru8zmeFKOy857cQ7kmk0RJNTQdKp/EEcpsr99b34
-	 IFOP1x0v+Am84KmPzI21zbUODugsUe7Vqk2zxjLdBzfQZcohGgjyDaX3a3ywT9oXa0
-	 B6BfbHebGDeMF6BOjLCAg7Th4dOLEU3kbbKdePt8ZwB58L0oVIr3jJcvb+poQFjdhM
-	 84Y6y/qaChdRPozQ14X5uJtY+kJtiTALaDMsp/5ob6iFHBsMA3d7HaHzfaWIlXNmGH
-	 PgeIDUtddWtXH8ep36ve646/YS/Blh/Is+FwNWHAH2sEujbhKQ3DOjF5IT0LYk7EbU
-	 9vVSKfDQzsD0w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0D07751206;
-	Tue,  8 Dec 2026 08:29:12 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Tue, 08 Dec 2026 09:29:02 +0100
-Subject: [PATCH v2 2/4] ceph: send a cap message again after failing to
- allocate one
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BD2E606A6B3
+	for <ceph-devel@vger.kernel.org>; Tue,  8 Dec 2026 08:31:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BD2E606A6B3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=nRS/zJfK
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b8a1f59d5eso5312332a12.3
+        for <ceph-devel@vger.kernel.org>; Tue, 08 Dec 2026 00:31:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796718681; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OQpKcTPWCM2XhBiFD6z6350VpA26dR5PiSaK6HzqHC8EuLco/x9NyFGr/0Sx8chIrA
+         5vkluGKrLg/aPgjfeTlHLvwYIIMcc25aulOqIsZZNbRQBzlC01861iORcMb6yvVpsqGB
+         i2Y0uOuQDipNXxxlyGh9yqgDDPkmcXQcWeIyCX1xarJ57yGyXElyi0CKiKsZoq7doDzm
+         UOa9dgJZDxVc62QaRoLEEQCDFOAK5rNyEVLC/S2WGb8HRhMOfs7OEo7zSS2bo9oL//Zm
+         qTiPXgzYollfg7zjQmEuZ5Q+54Qxdhca4MuOUR0WR6ziRjYmBsyowAID7EH1irlblwOx
+         SbPA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=I5p8Obh0IujC0kVPRHxZamIKhspJWV38DuOvmoGtWRk=;
+        fh=BdH7eZEpjO5KKmZiC3OQ1kpK1ssblBcUF92XELYxBmc=;
+        b=omJekNS6DyCsdYmQvhvdyEI17oqRBvCeR2I5EvGUGVDkQxQQGzzQ14eKr2Cq3mhRF3
+         a23wYbRji+AraPynDNOu4yuIo9Sl19GRdwUW24UhGI5gh4khj+uUdDQuwDhGt+xZckI9
+         rXYl/6ML1fArCfQ54pT6cjYMPbAPJthHkVGyaOuv4OUc2H4w3CN8tEQSz+7OmnG6xkJ2
+         vlgxhfBCty3PE9C5cWkuv5CkeFfaZuAG0cEuk3gdT75zfbMobTi8N4mpdt5e64bhOdMm
+         jkWc/KQPWsBsqEnI/D8q4jFba/hCazoTe+M7m9JbnGjtPspAq6DQE9CLiy0JoRynJbO3
+         wDGg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1796718681; x=1797323481; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=I5p8Obh0IujC0kVPRHxZamIKhspJWV38DuOvmoGtWRk=;
+        b=nRS/zJfKqyfKpOP7+UzUyzPTES4RSKz36plEiqY3YFZ7O4ti08VgsaiqQrlOAZ028/
+         9SRWLmvOJP14XznhzzUXoeqvgVkWuMxZLdFyso0B5eFtPkEygtDDahaSm++AXUVk/m4A
+         jCnHmEIoLercC/4L1Lf5shBMyuuClwuRMpXCWD7qmUtd3I5iLaQK8t4XDjtk0X6RmM+M
+         P0qKk9eEZZCZr8U+zuWtlOVEOQBsZZtbAZzBPvpOdUDNsyCglMjHAmii6oTmXEWTm0+d
+         Os9xdL7SrUzZYeYafADAZl/m5G2Z1JTYM4iF0W74Mcsn0rIo9j0xntdw6kyA8HzbS9IZ
+         Kx/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796718681; x=1797323481;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=I5p8Obh0IujC0kVPRHxZamIKhspJWV38DuOvmoGtWRk=;
+        b=frEhyR/omopXpznaswTn4l4It/forsMAvJH5yogSqGFiI/WKlu5+ABwgUOBkMGIFq+
+         P787o0Q89bZHli98Jlyv81PkFZG4VqrY0+kqhMWeSDGOluJoa5xRp4dhKsTgz2zEFfdC
+         2x4zPif3JTvwOVqzryCksPTpZdTMt4paZO8NNMLDv+EC9Hravay2mS3gEBgBOaBeZIWu
+         unwZryL8Jwnarr/Z3gDh8FyNqgj/UK8yRRGy3aQ36zXPGBxwDy/5sycbkb4ORdHNvo3e
+         gOJy1sqNLZecdkatbEdSS6QBUMZdRrDFbAgPUhGma10theN5Hxu60RGntqZEA8AcJIkr
+         PSuA==
+X-Forwarded-Encrypted: i=1; AL+hErH4g7eGraHu6wieo1czKT6jI3EQExlu/x7ROj/2iKyNRbwdeEaAVJsjWmTh0GBmWW6lfFn79XlK0rGy@vger.kernel.org
+X-Gm-Message-State: AB4q+uGw4Tb07zwuv9cgy9VMYmvGt0Wr6bWxbDckPsf3NMmQTgLLmZlQ
+	cvVCnn2w3/0JcWzp7yH4C1eBQTqbKhdzMd3VX7NYPovci0VsXzhuQjkwZRER/xg/gYmQ/KwQHyL
+	H65Cjc6iefcZFqHg+41ldEcWVveMOo8KFZwQ9nRzlYg==
+X-Gm-Gg: AZFdTZeVYn06rpmcZI56p2wiq74WwatHGE4UUSE/pzSKYIItvW3mSWcxmG93Wg/D2Za
+	R4mZR6UMbeGPZnwWBeOONF86eWx6M71zLi9sEvViianzJUQX69MO9kBnZ+POSth1X+a3+Wh7VDk
+	ujsnCLnmft3D97vZjQN/49eZy5ITfrvzatdUYQjsHzuKUbgOLQrIn653Tg54RSXCQABfUn3Uc86
+	MkDCB97XONHdXzLx/0WMUelVfrW9Gc1colVEG6PqFKR7E5BFIxCmIOHWHeZEfejUmBFgTJUUNQG
+	Isg+Te0GlOPymv/Fkdxbv3OTK38r8QfzQJE6dF3SGxD3rJkus6MFCijpXbdjoioBpWtaZozmFXx
+	vhyA9KvThXvUbhU7Z8jjG1fXQc86wOQtLOoo0Hj62aJW9E3Meyq2bnitOEI48VH+8T3kIlZ9+ZP
+	ejaA4exfgGNV2K39aeKk/sFw/fXMs=
+X-Received: by 2002:a05:6402:4505:b0:6bc:7784:9499 with SMTP id
+ 4fb4d7f45d1cf-6bcc1142942mr7435071a12.38.1796718681360; Tue, 08 Dec 2026
+ 00:31:21 -0800 (PST)
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -83,102 +104,64 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-ceph-drop-stale-wanted-v2-2-b18e1efea946@clyso.com>
-References: <20261208-ceph-drop-stale-wanted-v2-0-b18e1efea946@clyso.com>
-In-Reply-To: <20261208-ceph-drop-stale-wanted-v2-0-b18e1efea946@clyso.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Xiubo Li <xiubo.li@clyso.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796718549; l=3520;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=o3W5vh2dQh8CBClEBcD1HdcfZl5iAzxnHHSgYXzT4lQ=;
- b=7Bafs09ZxnAuLWamy8lVkz0qAngFsJsQWQUkkW1QQa1j4ye/RUosl/fB/T/foZJP7WWwotAlK
- e9yowC2LeyVA77fYHrZHKl8tqM8rzjm1K8QprXX6EFy6/GK2v8wggfh
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
-Content-Transfer-Encoding: 7bit
-
+References: <20261127-ceph-drop-stale-wanted-v1-0-763882859c5f@clyso.com> <20261207134752.1539059-1-amarkuze@redhat.com>
+In-Reply-To: <20261207134752.1539059-1-amarkuze@redhat.com>
 From: Xiubo Li <xiubo.li@clyso.com>
+Date: Tue, 8 Dec 2026 09:31:10 +0100
+X-Gm-Features: Aa3M54qGAYIetgp-oXhEFO6zo38xVvFGyHW9ZcH76Nts2c_85mWqs-uAqLptw84
+Message-ID: <CAOJNxRJ-zHuCexaxDOw1GMhvkYO26593kRvZFHTZuy2H7w3PeQ@mail.gmail.com>
+Subject: Re: [PATCH 0/2] ceph: tell the MDS when a closed file no longer wants
+ Fr or Fw
+To: Alex Markuze <amarkuze@redhat.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>, Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	=?UTF-8?Q?PATRICK_B=C3=89GOU?= <patrick.begou@univ-grenoble-alpes.fr>
+Content-Type: text/plain; charset="UTF-8"
 
-When __send_cap() fails to allocate the message, it only requeues the
-inode for a later check.  But __prep_cap() has already recorded the new
-'wanted' in mds_wanted and dropped the released caps from issued and
-implemented, so that check sees nothing left to tell the MDS and sends
-nothing.  The MDS keeps the old 'wanted' and the released caps, and a
-revoke may never be acknowledged.  The requeued check also runs only
-caps_wanted_delay_max seconds later.
+Hi Alex,
 
-Set CEPH_I_FLUSH_FORCE and requeue the inode at the front of the
-delayed list, so the next run of the delayed work sends a cap message
-with the current state, as it does after a deferred revoke response.
-It reports the caps still in use as implemented, so it does not
-acknowledge a revoke too early.
+Thanks, you are right on both points.  I reproduced with two noshare
+mounts and test-only injection.
 
-A flush whose message could not be allocated is still not resent: the
-ack of a later flush covers it, or a reconnect resends it, as before.
+1) With the close update delayed and a reopen for write in the
+window, the MDS took the reopen first and then the older update:
 
-Reported-by: Alex Markuze <amarkuze@redhat.com>
-Closes: https://lore.kernel.org/ceph-devel/20261207134752.1539059-1-amarkuze@redhat.com/
-Fixes: a8599bd821d0 ("ceph: capability management")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
----
- fs/ceph/caps.c  | 13 ++++++++++++-
- fs/ceph/super.h |  7 ++++---
- 2 files changed, 16 insertions(+), 4 deletions(-)
+  wanted pFscr -> pAsxXsxFxwb
+  wanted pAsxXsxFxwb -> -
 
-diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
-index 3211d2785b1e..2879f8d12c9f 100644
---- a/fs/ceph/caps.c
-+++ b/fs/ceph/caps.c
-@@ -1702,8 +1702,19 @@ static void __send_cap(struct cap_msg_args *arg, struct ceph_inode_info *ci)
- 			      " flushing %s tid %llu, requeuing cap.\n",
- 			      ceph_vinop(inode), ceph_cap_string(arg->dirty),
- 			      arg->flush_tid);
-+		/*
-+		 * __prep_cap() has already recorded the new 'wanted' and
-+		 * dropped the caps it was releasing, so a plain recheck
-+		 * would find nothing to send.  Force the next check to
-+		 * send a cap message, and run it soon.  Like the response
-+		 * to a deferred revoke, it reports the caps still in use
-+		 * as implemented, so it does not acknowledge a revoke
-+		 * too early.  A lost flush is not resent: a later flush
-+		 * acknowledges it, or a reconnect resends it.
-+		 */
- 		spin_lock(&ci->i_ceph_lock);
--		__cap_delay_requeue(arg->session->s_mdsc, ci);
-+		set_bit(CEPH_I_FLUSH_FORCE_BIT, &ci->i_ceph_flags);
-+		__cap_delay_requeue_front(arg->session->s_mdsc, ci);
- 		spin_unlock(&ci->i_ceph_lock);
- 		ceph_buffer_put(arg->old_xattr_buf);
- 		ceph_buffer_put(arg->xattr_buf);
-diff --git a/fs/ceph/super.h b/fs/ceph/super.h
-index 746ade69bfb1..3dc464f8f6c0 100644
---- a/fs/ceph/super.h
-+++ b/fs/ceph/super.h
-@@ -766,9 +766,10 @@ static inline u64 ceph_get_truncate_pagecache_size(const struct ceph_inode_info
- #define CEPH_I_ASYNC_CREATE_BIT		(12) /* async create in flight for this */
- #define CEPH_I_SHUTDOWN_BIT		(13) /* inode is no longer usable */
- #define CEPH_I_ASYNC_CHECK_CAPS_BIT	(14) /* check caps after async creating finishes */
--#define CEPH_I_FLUSH_FORCE_BIT		(15) /* a revoke's response was deferred;
--					      * force a cap message to the MDS once
--					      * the deferred work completes
-+#define CEPH_I_FLUSH_FORCE_BIT		(15) /* a revoke's response was deferred,
-+					      * or a cap message could not be
-+					      * allocated; force a cap message to
-+					      * the MDS at the next check
- 					      */
- #define CEPH_I_EVICT_ON_FINAL_IPUT_BIT	(16) /* evict at the final iput() */
- #define CEPH_I_SENDING_CAPS_BIT		(17) /* queueing a cap message */
+This predates the series: the delayed check after a write-close has
+the same window since ceph_check_caps() stopped taking s_mutex.  v2
+adds a patch that queues the cap messages of an inode one at a time
+and sends the latest 'wanted', so the delayed update now carries
+pAsxXsxFxwb and the MDS keeps it.
 
--- 
-2.53.0
+2) Confirmed too: after the failed allocation the requeued check sent
+nothing, and the writer stayed at ~50 ops/s for over 75 s.  This goes
+back to the original cap code.  v2 adds a patch that sets
+CEPH_I_FLUSH_FORCE and requeues the inode at the front, so the update
+reaches the MDS ~5 s later.
 
+v2 also skips caps holding Fc, which removes the one extra cap
+message per file v1 sent for cold reads.  Write workloads send the
+same number of cap messages as before.
 
+Thanks,
+Xiubo
+
+On Mon, 7 Dec 2026 at 14:48, Alex Markuze <amarkuze@redhat.com> wrote:
+>
+> Hi Xiubo,
+>
+> The wanted-only update is prepared under i_ceph_lock but sent after the
+> lock is dropped. A reopen can send new write wants and respond to a revoke
+> before the older close update is queued. If the issue sequence has not
+> changed, the MDS can then replace the new wants with the old reduction,
+> so a write can wait for caps until a later update or the renewal retry.
+> Please ensure an older update cannot override newer demand, including
+> across revoke responses.
+>
+> Also, if allocating the close update fails, __prep_cap() has already
+> changed mds_wanted. The requeued check can then skip the update, leaving
+> the reader's old wants on the MDS and the other writer without buffered
+> caps. Please keep the update retryable after allocation failure without
+> losing newer wanted caps or prematurely acknowledging a revoke.
