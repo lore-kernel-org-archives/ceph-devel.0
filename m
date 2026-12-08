@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796700377;
-	b=lzPJpP95o117pDG1xnmIY2mGhJ+oyFLTq7A19rMC2yoxojvJlziSLJhag7eNeueyx9Qe
-	 di29cWtGnXZPcS/V0hlBXiFJaN7S5Z+BLBecUGAJR3Dzenmec12z9u5TKMbbKLsiVr6Ht
-	 rvpNhig8TnP0iItcgZNtG2COQSHX7WBKOVDvt8n70EXE+6mS3lUVkpH6ZL9tgtrBq16kb
-	 R1r//gswoISSSlLQSWU0d6nQNYHbW8DvpNIwtPkqGADpAxmVz0o145J7bSA2augJOVrCB
-	 3NinaCPez5QUadj/aANjtYOE6gm8hwtw0t4QGd8sVhT/oSR3/avxiwpWq7RlcTe93uw==
+	t=1796705535;
+	b=PPW0g+dmPvlE6Uf/YOwLUkh5xZQImdriJIzzaK0S74DEfpcTrYFSWMZMWRuD7gPLXoOr
+	 Lw28GbqiaGfbBbxeJKonbz+GwUGQQp8MS9mSDI5g1kpxLGPPcAk8gCkHjg+BczH4H8K7R
+	 /lqgJE/10jZL4M1kPN74sDLiimlo6OlwBHhXvgOpq94FomeKduTwY/trGacjbFAKxPWVO
+	 5FKhqAuFCRkJEu7uH/viAP4tM0nDWmqtvH0pA40gu4ntHUfNfbdD8COTsKgPSam9THUbf
+	 pPUzI/i/7I5Yilfpt/Sgc3SiRXh562VrAXSAy+sHMV7Uyd83Gila5Wd0lUeiJueadrw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796700377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796705535;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XznvqadYIU83kG8f3copN/yidIs5eJZgxYM1ZGeU4Vg=;
-	b=u1mWEbcPxFLeotTnePU2ApAO1fJZ7JNEIAG8dWgMX3qt1JqOjZZMZ1YjpPr5zqS+M9eY
-	 CbPzLTs9iSfbTQcKTegIHzLXyYeLw1w+UeCnTVC6YAOqa6pKVqHrVwHNyBakUyWPjD6wQ
-	 //f2X1sgH2jMj/WXteIO5ng4XY2x/dwGeaIPLpkHzUpRtqfCgH0wzZVwDbbyI0Yfl3UNa
-	 wqtyv2G0hJrjTpUP/+9xsjsKDa1FcpEY/OnpW4Te60B5+i8Sq6S9qnmLQLVPQSV/vHRSi
-	 ehKVQDzWLvB5TQu8AU6eGBtZTcOCUxmINNr6lBXdYlzj5FvTRsP3IG4kp0BubOTptBw==
+	bh=b4aSS1wguC8iJcsJxrHep43R87c8QmpK+D3agr2ZxaE=;
+	b=DYYi+Cur/rrMiSSrBTYZs9QRpGw9UtqOcfL6z5dPF7ax4K/dq1kaLe+KHgpMLqfUCgep
+	 Id8HvQrFON+ZfeR5Z57Msk3gvbXmOlM4cqI/W7Gqo1+94d3E46nl0y2E12WC1a/3isF0E
+	 wqf5gjpIuvNsAlzK0JXBbZHxTM96z4AyW3ENXO2js38CwFJYAoEn4l6K3JHjF/uyZBjNK
+	 JIoPEeYJOTR6z3yFw4qfKW+AFMc2w9kYdgI3gcWSmNPprXYp+Ur4NHbUO7NgPRr8JiyIb
+	 fTSAakotQjhCzJkK2dTsnWltEURpw3AKaJwRIKRJ9pKV3zblErbNQmfUp5+iF6UfHIQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Em6wQtrp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEH06yaV;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90203606A32D;
-	Tue,  8 Dec 2026 03:26:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57EA7606A31D;
+	Tue,  8 Dec 2026 04:52:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Em6wQtrp
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEH06yaV
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796700377;
-	b=e1uLM3GvIuxvbXOCGOF0h/ISSOMLL+PIKyfhB7VRqXlVaY+940dwroS/pvkFVU9ffon8
-	 FSjoBqAZmSi7gqbwuAZL82o0sCmTqyvUNh2KLHDOgJwSxQd3UoT6e4TaIcqdzdPK5dOmA
-	 f5OvpiyK70Tite9I7ONBfkZze5HLitDRvZS9MMFU57semv5C+iFit73FNMla5Sj9HKDRk
-	 Aw7/1k5/GYiuQ/ZjxyV6j3VoNShbwJicZUW+cQuH9Ur5UW6hECihsniOW4HgggxHYdo56
-	 2OuJslGmKzmWY/FncTCOPsieGpoR1nz03ef5GDT0HtOH0oW+FWpxbfLMZvnEKOp/sUA==
+	t=1796705535;
+	b=mHaJMFtz7UMd4boX2dTvdF3cvqvUmwK6i3Yude3AeFVkXLS9DsifDcwe2pgiolUdVnW9
+	 ORfgbReOvgRqhwqN+yExd9T4rpUVSyUq8pjLVP89ET18RheaaMv36MZuqZt7BX2PqSNOy
+	 XqwvT+Ms9hp/sZAhucS1Hy+Zsuks4t5bOZiCer2tY6uKOub4/TsEsPY2VkWjyVCcDgrwZ
+	 pjwCTqAzV1y1zvZroiENXCzsvuGWKqxzXio0EUIeBPIuM7vFMIwAIjSFNWKrOUHTClcYn
+	 6xm3eRifAKjCg+gH9KEaPvvZc8Uo3t1CxAeTAkXsNAePYJMlqj+/HAWMvGKD1CMNy9w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796700377;
+	c=relaxed/relaxed; t=1796705535;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XznvqadYIU83kG8f3copN/yidIs5eJZgxYM1ZGeU4Vg=;
-	b=JAT6FysDrrKQye7VlX73AXjYol4k1ZrV2bBhz106ovRNn8T6gUzmtSKejVQm3gqw98px
-	 1NModSrdHCAU9hfNfEtmIZ30dLSR/Di2AJHUiZUR/egFd+bY//icATUgh6kR9OqBROMfx
-	 LqxJPoeCS41keipMeUt7jkxckvc/CpTjFhRsX+XHf9s0ACjWdYd/+6SpXCCWHkPcDiI/D
-	 pNLZY1ZCEXl9dmjGCth63OMocxtGu9HZmmkRA5JfC/fCL8GENoMt07AwKGtnqSLceDCfU
-	 Cfx8PG8REpme7fCCpEtSY/oEkJDtJKDIaIFeEJeIWkQ97ra+yRRbuaBPcSfEg5uW1XQ==
+	bh=b4aSS1wguC8iJcsJxrHep43R87c8QmpK+D3agr2ZxaE=;
+	b=F1AI6zzO//8cZkq99bdkMn7AiOsOHE0Bm4bvN/WFPiy51Id9fRxkEv3Q9SaeysMiB+0P
+	 8xWLMILsHk+2CKRX9vmLubj27PE8E/vAc6pLS5QD1j5/ToXOpjsSBM1ZDvLg9gXg6lSHQ
+	 b00CnNZaZJGpFioq0xkkA78tDBvO7io6Ca5CRDO0R0izzsOFgWaM5oHJmv47oyxsstgeb
+	 lBy1XsBJCgfEvwhkjYMDlXFXC6W1mwQVm6ncD5JU16/G4faRZ7rnJ/Ktf2p4vamHUvFep
+	 jqodqcamOsWgHTQN39wplPRbBPxh9mtWWXofvyL6Qf1egW+zJSbrRG3FS10Ixo1zI6Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4E9311F0092B;
-	Tue,  8 Dec 2026 03:26:16 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 652C61F00936;
+	Tue,  8 Dec 2026 04:52:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796700377;
-	bh=XznvqadYIU83kG8f3copN/yidIs5eJZgxYM1ZGeU4Vg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Em6wQtrpsjmhtQpChUqQSh0BBINarfPar/6cspq7HM5cHAq4bOaXKZENVFSAUEnx5
-	 OHd492xcgHOJWHer/fmz9qK8z1im3cGgyup15Ejd9xrvIQP4gV3zoBRbg+TG8cZ3u5
-	 oJMPGqDNTzIuv8MySHbzBiGZijO9iF0zlpndVLTkQ+2rvTvDdoUNQBaMiN4A+4QCop
-	 5NQsNaWk2jqJOgUlEwIY71NezyLy+O6M0WkhHd0wrcWHxGYG0ey+C01MUCYOMHWbVo
-	 eaV8mWb4G/r9HiQOozZnItlRkSdD0HjsRsCkthAGAULjnf7TGFqdrxq3vonepEdlLT
-	 a7UMmkd3f1cXQ==
+	s=k20260515; t=1796705535;
+	bh=b4aSS1wguC8iJcsJxrHep43R87c8QmpK+D3agr2ZxaE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=WEH06yaVMYWVIKS4ZzNbziVbYaQ7nsWWSuHzFZn1BmVwBgkowzADp2nuyMYvLeAed
+	 8bTIab79jvWxPuYduP2D7T57iy/E7+FgykZH2M8lTsgs4+HGZ7tvA0hUf1wPQtNmIN
+	 ytS4EA71ZXbA7QCu4kHPCZlYssu/B3YU3UXPT/XVLGgd9YI7YWFTVbbySoSU0qHvIA
+	 +Ppslkcx3VG707G+5Zu453VD9Jx/NNjZbg9Fz7DzoucGbWcArRRNGVIl6RuOD1KHYQ
+	 e0WmrY+1OGLyZBlLKx9tItrLXY04QulbBY0JMDqV7LCELzJZXOdWffcFreD9hxFU9A
+	 pzpirvxDXbI2g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C459D510F9;
-	Tue,  8 Dec 2026 03:26:15 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E7DE351134;
+	Tue,  8 Dec 2026 04:52:13 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Tue, 08 Dec 2026 04:26:08 +0100
-Subject: [PATCH] ceph: don't block the monitor dispatch on s_mutex in
- check_new_map()
+Date: Tue, 08 Dec 2026 05:52:06 +0100
+Subject: [PATCH v2 1/2] libceph: check the target tier's force resend epoch
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -84,21 +83,20 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-ceph-mdsmap-dispatch-stall-v1-1-a21fbcfb12ac@clyso.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSw6CMBAA0KuQWTsJNIifqxgW7XSgYwCbTjEmh
- LtbZfk2bwPlJKxwrzZI/BaV11LQnCqgYJeRUXwxmNp0jamvSBwDzl5nG9GLRpspoGY7TXjhdmB
- y5+5mHJQgJh7k888f/WFd3ZMp/0bY9y/ISwnMfgAAAA==
-X-Change-ID: 20261208-ceph-mdsmap-dispatch-stall-7e4fecb5692b
+Message-Id: <20261208-libceph-pg-merge-retarget-v2-1-7ea502e5aad4@clyso.com>
+References: <20261208-libceph-pg-merge-retarget-v2-0-7ea502e5aad4@clyso.com>
+In-Reply-To: <20261208-libceph-pg-merge-retarget-v2-0-7ea502e5aad4@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
  Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>
+Cc: =?utf-8?q?Niclas_M=C3=BCller?= <n.mueller@mueller-it.de>, 
+ ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796700374; l=17455;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796705531; l=3603;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=HwqPmvlZGMvHTL2lHrngoimiHCzh02WC45SMhPWDjXA=;
- b=TUcaBjXcXOGoa4pp6ywqDHnk8yM4fIWrgxYtPQ8tyZcEOmnSCzSmgwP3c7FKzlITG6xjo3DyI
- 1bUHJVU/ODWC9Cs+9PcIkGqv+LSgpqy7uTKBPhB6UiVJxDmGc5pEfZJ
+ bh=byVK31fiXd7A5uco33waUc9f//YVP6S8cGBbHy6x3JM=;
+ b=pMzlxV35g8+byca+ASLmAasZzF/jfZ6Hq+YBSqMOmtRWGfLVlFbwr4cfeL/DGCn+ilZjMCxdt
+ oAYEaNtkf10BMPgRusua7znRp+1S8HDBMnsYW4tFB7dhdl/Ak804xD+
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -109,444 +107,101 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-check_new_map() runs in the monitor client's dispatch and takes
-s_mutex when a rank's address changes, when it sends a reconnect, when
-the rank goes active and when the rank is stopped.  If s_mutex is held
-for long, every message from the monitor queues behind it: later
-mdsmaps, osdmaps and the keepalive acks.  The monitor session times
-out, and the hunt cannot help, as it reuses the blocked connection.
+calc_target() decides whether to force a resend by comparing the
+current epoch with last_force_request_resend of the request's base
+pool only.  When the request is redirected to a cache tier (read_tier
+or write_tier), the epochs at which the monitor asks clients to resend
+for that tier are never looked at.
 
-In fs/thrash/multifs the client got the mdsmap with rank 0's new
-address, but missed the up:reconnect mdsmap after it, lost the monitor
-session for 38 s, and was blocklisted:
+The monitor bumps last_force_op_resend_prenautilus, which the client
+decodes into last_force_request_resend, of the pool whose PGs change.
+A pending PG merge in the tier (pg_num_pending going down, or back up
+when the merge is cancelled) starts a new interval for the merge
+source and target PGs without changing pg_num, acting or up, so the
+force resend epoch of the tier is the only thing that tells the
+client about it.  A replica OSD drops balanced and localized reads
+sent before the new interval, as it expects the client to resend
+them, but nothing in calc_target() notices:
 
-  libceph: mon2 (1)10.20.193.120:6790 session lost, hunting for new mon
-  libceph: mon1 (1)10.20.193.120:6789 session established
-  ceph: mds0 reconnect start
-  ceph: mds0 recovery completed
-  ceph: mds0 reconnect denied
+- the base pool's last_force_request_resend is not bumped,
+- the acting set doesn't change, so legacy_change stays false,
+- pg_num doesn't change, so neither split nor merge is detected.
 
-Close the connection of a rank whose address changed without s_mutex;
-the connection has a mutex of its own.  Move everything else that
-needs s_mutex (the reconnect, the export target reconnect, kicking the
-flushing caps and cleaning up a stopped rank's session) to a
-per-session work.
+If the merge is cancelled, pg_num never changes and the read is left
+outstanding forever.
 
-As the reconnect may now wait for s_mutex while newer mdsmaps come in,
-send_mds_reconnect() checks again, under s_mutex and mdsc->mutex, that
-it is still wanted, and copies the address there.  Otherwise a rank
-that failed again meanwhile gets the reconnect while still in
-up:replay and denies it, and the dispatch may free the map the address
-is read from.
+Check the target pool's force resend epoch too, keeping the base pool
+check.
 
-Tested on a vstart cluster (3 MDS, mds_reconnect_timeout 45) with one
-kernel client doing fsync'd 4 MiB writes, failing the active rank.  A
-test-only hook holds a session's s_mutex across the failover: N
-seconds ("holdN"), or until a reply from the monitor, at most 90 s
-("mon").  "mm" fails rank 1 of two; "umount" unmounts 3 s after the
-failover with hold20.  statfs is a 3 s probe every second; reconnect
-is when it started, in seconds after the fail:
-
-  +--------+--------+-------+--------+-----------+---------+----------+
-  | case   | kernel | hunts | statfs | reconnect | evicted | writes   |
-  |        |        |       | failed | at (s)    |         | ok/fail  |
-  +--------+--------+-------+--------+-----------+---------+----------+
-  | plain  | before |     0 |      0 |       1.6 |       0 | 1141/0   |
-  |        | after  |     0 |      0 |       1.5 |       0 | 1176/0   |
-  | hold20 | before |     0 |      4 |      19.6 |       0 | 1049/0   |
-  |        | after  |     0 |      0 |      19.5 |       0 | 1039/0   |
-  | hold40 | before |     1 |      9 |      39.5 |       0 | 861/0    |
-  |        | after  |     0 |      0 |      39.5 |       0 | 864/0    |
-  | hold60 | before |     1 |     14 |      59.4 |       1 | 188/831  |
-  |        | after  |     0 |      0 |      59.4 |       1 | 184/828  |
-  | mon    | before |     1 |     20 |      89.6 |       1 | 191/191  |
-  |        | after  |     0 |      0 |       1.5 |       0 | 1258/0   |
-  | mm     | before |     0 |      0 |       2.6 |       0 | 1228/0   |
-  |        | after  |     0 |      0 |       2.6 |       0 | 1239/0   |
-  | umount | before |     0 |      4 |      19.5 |       0 | -        |
-  |        | after  |     0 |      0 |      19.6 |       0 | -        |
-  +--------+--------+-------+--------+-----------+---------+----------+
-
-A slow holder still delays the reconnect, which needs s_mutex, but the
-monitor session and statfs keep working; a holder that needs the
-monitor no longer deadlocks with the dispatch.
-
-"replay" ends the hold while a second failover is in up:replay;
-"stop" holds the session of rank 1 while max_mds goes from 2 to 1:
-
-  +--------+--------------------+-------+--------+---------+---------+
-  | case   | kernel             | hunts | statfs | evicted | writes  |
-  |        |                    |       | failed |         | ok/fail |
-  +--------+--------------------+-------+--------+---------+---------+
-  | replay | before             |     0 |      1 |       0 | 117/0   |
-  |        | reconnect in work, |     0 |      0 |       1 | 30/104  |
-  |        | no recheck         |       |        |         |         |
-  |        | after              |     0 |      0 |       0 | 124/0   |
-  | stop   | before             |     1 |      2 |       0 | 382/0   |
-  |        | after              |     0 |      0 |       0 | 351/0   |
-  +--------+--------------------+-------+--------+---------+---------+
-
-No KASAN or lockdep reports in any run.
-
-Link: https://tracker.ceph.com/issues/84003
+Cc: stable@vger.kernel.org
+Fixes: 63244fa123a7 ("libceph: introduce ceph_osd_request_target, calc_target()")
+Reported-by: Alex Markuze <amarkuze@redhat.com>
+Closes: https://lore.kernel.org/ceph-devel/20261207141958.1560962-1-amarkuze@redhat.com/
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- fs/ceph/mds_client.c | 212 ++++++++++++++++++++++++++++++++++++++-------------
- fs/ceph/mds_client.h |  10 +++
- 2 files changed, 168 insertions(+), 54 deletions(-)
+ net/ceph/osd_client.c | 33 +++++++++++++++++++++++++--------
+ 1 file changed, 25 insertions(+), 8 deletions(-)
 
-diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 3d3bd5e06a92..8066d31a3e4b 100644
---- a/fs/ceph/mds_client.c
-+++ b/fs/ceph/mds_client.c
-@@ -67,6 +67,7 @@ struct ceph_reconnect_state {
- static void __wake_requests(struct ceph_mds_client *mdsc,
- 			    struct list_head *head);
- static void ceph_cap_release_work(struct work_struct *work);
-+static void ceph_session_recover_work(struct work_struct *work);
- static void ceph_cap_reclaim_work(struct work_struct *work);
- static void ceph_mdsc_reset_workfn(struct work_struct *work);
- 
-@@ -1145,6 +1146,7 @@ static struct ceph_mds_session *register_session(struct ceph_mds_client *mdsc,
- 	atomic_set(&s->s_num_deleg_inos, 0);
- 	INIT_LIST_HEAD(&s->s_cap_releases);
- 	INIT_WORK(&s->s_cap_release_work, ceph_cap_release_work);
-+	INIT_WORK(&s->s_recover_work, ceph_session_recover_work);
- 
- 	INIT_LIST_HEAD(&s->s_cap_dirty);
- 	INIT_LIST_HEAD(&s->s_cap_flushing);
-@@ -5260,10 +5262,18 @@ static int encode_snap_realms(struct ceph_mds_client *mdsc,
-  * recovering MDS might have.
-  *
-  * This is a relatively heavyweight operation, but it's rare.
-+ *
-+ * @why: CEPH_MDS_SESSION_RECOVER_RECONNECT or _TARGET when the reconnect
-+ * was decided on from an mdsmap, -1 otherwise.  For a map-driven one the
-+ * decision is checked again here, under s_mutex and mdsc->mutex, against
-+ * the current map and session state: the map may have changed while we
-+ * waited for s_mutex.  Returns -EAGAIN when it no longer holds.
-  */
- static int send_mds_reconnect(struct ceph_mds_client *mdsc,
--			      struct ceph_mds_session *session)
-+			      struct ceph_mds_session *session, int why)
- {
-+	struct ceph_entity_addr addr;
-+	int mds_state;
- 	struct ceph_client *cl = mdsc->fsc->client;
- 	struct ceph_msg *reply;
- 	int mds = session->s_mds;
-@@ -5310,11 +5320,28 @@ static int send_mds_reconnect(struct ceph_mds_client *mdsc,
- 		err = -ENOENT;
- 		goto fail_return;
- 	}
-+	mds_state = ceph_mdsmap_get_state(mdsc->mdsmap, mds);
-+	if ((why == CEPH_MDS_SESSION_RECOVER_RECONNECT &&
-+	     (session->s_state != CEPH_MDS_SESSION_RESTARTING ||
-+	      mds_state < CEPH_MDS_STATE_RECONNECT)) ||
-+	    (why == CEPH_MDS_SESSION_RECOVER_TARGET &&
-+	     mds_state != CEPH_MDS_STATE_RECONNECT)) {
-+		mutex_unlock(&mdsc->mutex);
-+		doutc(cl, "mds%d reconnect no longer wanted (%s, mds %s)\n",
-+		      mds, ceph_session_state_name(session->s_state),
-+		      ceph_mds_state_name(mds_state));
-+		mutex_unlock(&session->s_mutex);
-+		ceph_msg_put(reply);
-+		err = -EAGAIN;
-+		goto fail_return;
-+	}
-+	/* the map may be replaced once mdsc->mutex is dropped */
-+	addr = *ceph_mdsmap_get_addr(mdsc->mdsmap, mds);
-+	old_state = session->s_state;
-+	session->s_state = CEPH_MDS_SESSION_RECONNECTING;
- 	mutex_unlock(&mdsc->mutex);
- 
- 	pr_info_client(cl, "mds%d reconnect start\n", mds);
--	old_state = session->s_state;
--	session->s_state = CEPH_MDS_SESSION_RECONNECTING;
- 	session->s_seq = 0;
- 
- 	doutc(cl, "session %p state %s\n", session,
-@@ -5341,9 +5368,7 @@ static int send_mds_reconnect(struct ceph_mds_client *mdsc,
- 		shrink_dcache_parent(mdsc->fsc->sb->s_root);
- 
- 	ceph_con_close(&session->s_con);
--	ceph_con_open(&session->s_con,
--		      CEPH_ENTITY_TYPE_MDS, mds,
--		      ceph_mdsmap_get_addr(mdsc->mdsmap, mds));
-+	ceph_con_open(&session->s_con, CEPH_ENTITY_TYPE_MDS, mds, &addr);
- 
- 	/* replay unsafe requests */
- 	replay_unsafe_requests(mdsc, session);
-@@ -5952,12 +5977,117 @@ int ceph_mdsc_schedule_reset(struct ceph_mds_client *mdsc,
- 	return 0;
- }
- 
-+/*
-+ * Run the recovery steps that check_new_map() decided on for a session.
-+ *
-+ * check_new_map() runs in the monitor client's dispatch, and all the
-+ * steps need s_mutex, which may be held for a long time: by a session
-+ * message handler, a cap walk or anything else that serializes on the
-+ * session.
-+ * While the dispatch waits for it, nothing else gets in from the
-+ * monitor: later mdsmaps, osdmaps and the keepalive acks queue behind
-+ * it.  The monitor session then times out, and the hunt for a new
-+ * monitor cannot start either, as it reuses the connection whose work
-+ * is the blocked dispatch.  The client misses the rank's up:reconnect,
-+ * and the MDS evicts and blocklists it.
-+ *
-+ * So the dispatch only queues the steps; they are done here instead.
-+ */
-+static void ceph_session_recover_work(struct work_struct *work)
-+{
-+	struct ceph_mds_session *s =
-+		container_of(work, struct ceph_mds_session, s_recover_work);
-+	struct ceph_mds_client *mdsc = s->s_mdsc;
-+	struct ceph_client *cl = mdsc->fsc->client;
-+	int mds = s->s_mds;
-+	bool reconnect, target, active;
-+	int rc;
-+
-+	/*
-+	 * check_new_map() has unregistered the session of a stopped rank:
-+	 * drop its requests and caps, then resend the requests elsewhere.
-+	 * Done even when unmounting, as check_new_map() used to.
-+	 */
-+	if (test_and_clear_bit(CEPH_MDS_SESSION_RECOVER_STOPPED,
-+			       &s->s_recover_flags)) {
-+		mutex_lock(&s->s_mutex);
-+		cleanup_session_requests(mdsc, s);
-+		remove_session_caps(s);
-+		mutex_unlock(&s->s_mutex);
-+
-+		mutex_lock(&mdsc->mutex);
-+		kick_requests(mdsc, mds);
-+		mutex_unlock(&mdsc->mutex);
-+		goto out;
-+	}
-+
-+	if (READ_ONCE(mdsc->stopping) >= CEPH_MDSC_STOPPING_FLUSHED)
-+		goto out;
-+
-+	reconnect = test_and_clear_bit(CEPH_MDS_SESSION_RECOVER_RECONNECT,
-+				       &s->s_recover_flags);
-+	target = test_and_clear_bit(CEPH_MDS_SESSION_RECOVER_TARGET,
-+				    &s->s_recover_flags);
-+	active = test_and_clear_bit(CEPH_MDS_SESSION_RECOVER_ACTIVE,
-+				    &s->s_recover_flags);
-+
-+	mutex_lock(&mdsc->mutex);
-+	if (mds >= mdsc->max_sessions || mdsc->sessions[mds] != s) {
-+		mutex_unlock(&mdsc->mutex);
-+		doutc(cl, "mds%d session unregistered, skipping\n", mds);
-+		goto out;
-+	}
-+	mutex_unlock(&mdsc->mutex);
-+
-+	/*
-+	 * send_mds_reconnect() checks again, under s_mutex and mdsc->mutex,
-+	 * that the reconnect is still wanted: a newer map, or a peer reset
-+	 * that reconnected meanwhile, may have made it moot.  A newer map
-+	 * that wants one again queues us again.
-+	 */
-+	rc = -EAGAIN;
-+	if (reconnect)
-+		rc = send_mds_reconnect(mdsc, s,
-+					CEPH_MDS_SESSION_RECOVER_RECONNECT);
-+	if (rc == -EAGAIN && target)
-+		rc = send_mds_reconnect(mdsc, s,
-+					CEPH_MDS_SESSION_RECOVER_TARGET);
-+	if (rc && rc != -EAGAIN && rc != -ESTALE && rc != -ENOENT)
-+		pr_warn_client(cl, "mds%d reconnect failed: %d\n", mds, rc);
-+
-+	if (active) {
-+		mutex_lock(&s->s_mutex);
-+		mutex_lock(&mdsc->mutex);
-+		ceph_kick_flushing_caps(mdsc, s);
-+		mutex_unlock(&mdsc->mutex);
-+		mutex_unlock(&s->s_mutex);
-+		wake_up_session_caps(s, RECONNECT);
-+	}
-+
-+out:
-+	ceph_put_mds_session(s);
-+}
-+
-+/*
-+ * Queue @what for ceph_session_recover_work().  Called under mdsc->mutex,
-+ * with @s registered.
-+ */
-+static void queue_session_recover(struct ceph_mds_session *s, int what)
-+{
-+	struct ceph_mds_client *mdsc = s->s_mdsc;
-+
-+	set_bit(what, &s->s_recover_flags);
-+	ceph_get_mds_session(s);
-+	if (!queue_work(mdsc->fsc->inode_wq, &s->s_recover_work))
-+		ceph_put_mds_session(s);
-+}
- 
- /*
-  * compare old and new mdsmaps, kicking requests
-  * and closing out old connections as necessary
-  *
-- * called under mdsc->mutex.
-+ * called under mdsc->mutex.  This runs in the monitor client's dispatch:
-+ * don't take s_mutex here, see ceph_session_recover_work().
-  */
- static void check_new_map(struct ceph_mds_client *mdsc,
- 			  struct ceph_mdsmap *newmap,
-@@ -5993,35 +6123,27 @@ static void check_new_map(struct ceph_mds_client *mdsc,
- 		      ceph_session_state_name(s->s_state));
- 
- 		if (i >= newmap->possible_max_rank) {
--			/* force close session for stopped mds */
--			ceph_get_mds_session(s);
-+			/*
-+			 * Force close the session of a stopped mds.  Its
-+			 * requests and caps are cleaned up under s_mutex,
-+			 * in ceph_session_recover_work().
-+			 */
-+			queue_session_recover(s,
-+					CEPH_MDS_SESSION_RECOVER_STOPPED);
- 			__unregister_session(mdsc, s);
- 			__wake_requests(mdsc, &s->s_waiting);
--			mutex_unlock(&mdsc->mutex);
--
--			mutex_lock(&s->s_mutex);
--			cleanup_session_requests(mdsc, s);
--			remove_session_caps(s);
--			mutex_unlock(&s->s_mutex);
--
--			ceph_put_mds_session(s);
--
--			mutex_lock(&mdsc->mutex);
--			kick_requests(mdsc, i);
- 			continue;
- 		}
- 
- 		if (memcmp(ceph_mdsmap_get_addr(oldmap, i),
- 			   ceph_mdsmap_get_addr(newmap, i),
- 			   sizeof(struct ceph_entity_addr))) {
--			/* just close it */
--			ceph_get_mds_session(s);
--			mutex_unlock(&mdsc->mutex);
--			mutex_lock(&s->s_mutex);
--			mutex_lock(&mdsc->mutex);
--			ceph_put_mds_session(s);
-+			/*
-+			 * Just close it.  The connection has its own mutex,
-+			 * and whatever is sent on it once it is closed is
-+			 * dropped, so this needs no s_mutex.
-+			 */
- 			ceph_con_close(&s->s_con);
--			mutex_unlock(&s->s_mutex);
- 			s->s_state = CEPH_MDS_SESSION_RESTARTING;
- 		} else if (oldstate == newstate) {
- 			continue;  /* nothing new with this mds */
-@@ -6032,18 +6154,9 @@ static void check_new_map(struct ceph_mds_client *mdsc,
- 		 */
- 		if (s->s_state == CEPH_MDS_SESSION_RESTARTING &&
- 		    newstate >= CEPH_MDS_STATE_RECONNECT) {
--			int rc;
--
--			ceph_get_mds_session(s);
--			mutex_unlock(&mdsc->mutex);
- 			clear_bit(i, targets);
--			rc = send_mds_reconnect(mdsc, s);
--			if (rc)
--				pr_warn_client(cl,
--					       "mds%d reconnect failed: %d\n",
--					       i, rc);
--			mutex_lock(&mdsc->mutex);
--			ceph_put_mds_session(s);
-+			queue_session_recover(s,
-+					CEPH_MDS_SESSION_RECOVER_RECONNECT);
- 		}
- 
- 		/*
-@@ -6056,14 +6169,9 @@ static void check_new_map(struct ceph_mds_client *mdsc,
- 				pr_info_client(cl, "mds%d recovery completed\n",
- 					       s->s_mds);
- 			kick_requests(mdsc, i);
--			ceph_get_mds_session(s);
--			mutex_unlock(&mdsc->mutex);
--			mutex_lock(&s->s_mutex);
--			mutex_lock(&mdsc->mutex);
--			ceph_put_mds_session(s);
--			ceph_kick_flushing_caps(mdsc, s);
--			mutex_unlock(&s->s_mutex);
--			wake_up_session_caps(s, RECONNECT);
-+			/* kick the flushing caps after the reconnect */
-+			queue_session_recover(s,
-+					CEPH_MDS_SESSION_RECOVER_ACTIVE);
- 		}
- 	}
- 
-@@ -6107,14 +6215,8 @@ static void check_new_map(struct ceph_mds_client *mdsc,
- 			}
- 		}
- 		doutc(cl, "send reconnect to export target mds.%d\n", i);
--		mutex_unlock(&mdsc->mutex);
--		err = send_mds_reconnect(mdsc, s);
--		if (err)
--			pr_warn_client(cl,
--				       "mds%d export target reconnect failed: %d\n",
--				       i, err);
-+		queue_session_recover(s, CEPH_MDS_SESSION_RECOVER_TARGET);
- 		ceph_put_mds_session(s);
--		mutex_lock(&mdsc->mutex);
- 	}
- 
- 	for (i = 0; i < newmap->possible_max_rank && i < mdsc->max_sessions; i++) {
-@@ -7047,6 +7149,8 @@ void ceph_mdsc_destroy(struct ceph_fs_client *fsc)
- 
- 	/* flush out any connection work with references to us */
- 	ceph_msgr_flush();
-+	/* and the session recovery it queued, see check_new_map() */
-+	flush_workqueue(fsc->inode_wq);
- 	/* and the OSD request callbacks that update our metrics */
- 	ceph_osdc_flush_completions(&fsc->client->osdc);
- 
-@@ -7255,7 +7359,7 @@ static void mds_peer_reset(struct ceph_connection *con)
- 	 * RECONNECT replies with CLOSE and handle_session() closes the
- 	 * session so that new requests open a fresh one.
- 	 */
--	rc = send_mds_reconnect(mdsc, s);
-+	rc = send_mds_reconnect(mdsc, s, -1);
- 	if (rc && rc != -ESTALE && rc != -ENOENT)
- 		pr_warn_client(mdsc->fsc->client,
- 			       "mds%d reconnect failed: %d\n", s->s_mds, rc);
-diff --git a/fs/ceph/mds_client.h b/fs/ceph/mds_client.h
-index ff9ba09f3b59..1cdb2e5f9f0e 100644
---- a/fs/ceph/mds_client.h
-+++ b/fs/ceph/mds_client.h
-@@ -301,8 +301,18 @@ struct ceph_mds_session {
- 	struct list_head  s_unsafe;   /* unsafe requests */
- 	struct xarray	  s_delegated_inos;
- 	atomic_t	  s_num_deleg_inos;
-+
-+	/* recovery steps check_new_map() leaves to s_recover_work */
-+	unsigned long     s_recover_flags;
-+	struct work_struct s_recover_work;
+diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
+index 22a793a4bdc8..c3c1c290f14e 100644
+--- a/net/ceph/osd_client.c
++++ b/net/ceph/osd_client.c
+@@ -1582,6 +1582,21 @@ enum calc_target_result {
+ 	CALC_TARGET_POOL_DNE,
  };
  
-+/* s_recover_flags bits */
-+#define CEPH_MDS_SESSION_RECOVER_RECONNECT	0 /* reconnect a restarted rank */
-+#define CEPH_MDS_SESSION_RECOVER_TARGET		1 /* reconnect an export target */
-+#define CEPH_MDS_SESSION_RECOVER_ACTIVE		2 /* the rank went active */
-+#define CEPH_MDS_SESSION_RECOVER_STOPPED	3 /* the rank was stopped */
++static bool target_force_resend(struct ceph_osd_client *osdc,
++				struct ceph_osd_request_target *t,
++				const struct ceph_pg_pool_info *pi)
++{
++	if (osdc->osdmap->epoch != pi->last_force_request_resend)
++		return false;
 +
- /*
-  * modes of choosing which MDS to send a request to
-  */
++	if (t->last_force_resend < pi->last_force_request_resend) {
++		t->last_force_resend = pi->last_force_request_resend;
++		return true;
++	}
++
++	return t->last_force_resend == 0;
++}
++
+ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 					   struct ceph_osd_request_target *t,
+ 					   bool any_change)
+@@ -1609,14 +1624,7 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 		goto out;
+ 	}
+ 
+-	if (osdc->osdmap->epoch == pi->last_force_request_resend) {
+-		if (t->last_force_resend < pi->last_force_request_resend) {
+-			t->last_force_resend = pi->last_force_request_resend;
+-			force_resend = true;
+-		} else if (t->last_force_resend == 0) {
+-			force_resend = true;
+-		}
+-	}
++	force_resend = target_force_resend(osdc, t, pi);
+ 
+ 	/* apply tiering */
+ 	ceph_oid_copy(&t->target_oid, &t->base_oid);
+@@ -1633,6 +1641,15 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 			ct_res = CALC_TARGET_POOL_DNE;
+ 			goto out;
+ 		}
++
++		/*
++		 * The monitor bumps the resend epoch of the pool whose
++		 * PGs change, e.g. on a pending PG merge in the tier, so
++		 * check the tier as well as the base pool.
++		 */
++		if (t->target_oloc.pool != t->base_oloc.pool &&
++		    target_force_resend(osdc, t, pi))
++			force_resend = true;
+ 	}
+ 
+ 	__ceph_object_locator_to_pg(pi, &t->target_oid, &t->target_oloc, &pgid);
 
----
-base-commit: 3f90412e989cb381d4bf96260468f5c7b2d08655
-change-id: 20261208-ceph-mdsmap-dispatch-stall-7e4fecb5692b
-
-Best regards,
---  
-Xiubo Li <xiubo.li@clyso.com>
+-- 
+2.53.0
 
 
