@@ -1,100 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796723569;
-	b=uDWRDCBfC1p7hwSmCOaoixxKgPiLqWtyWJ27xwCdfbMkwIYsnXB8PRIFCmolKOdoEhZF
-	 y06+YsJtLzFcZARZoYPUSL0vMoHF0nNGT/5/jIt02Px5bGDZL8/3ce92bKKp34249nZAv
-	 UrknLV3sCYeHsYklLbahkI59grySdtabVVO46PwbGXZNp4amxuXkWUdUBId6dyboJ6COl
-	 NL8qLaLM7qLO8SjZOl+ixiiCN7ETQTP7vaL3BWTQALnpvQ3Hx7EqYXJweLaKQQyZEu2uL
-	 pi3+2FO36/rsejFhap0rZQ5/LSyp6/eD5GU8aoa+AVlrBL0kHJbEF8iXG4XwzzVjdoA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796723569;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796725758;
+	b=NLiCAj5ROFq+fD+Jp6pqtTqLCJGKGnY9dCZaGZdKPZtAJekKzRluYfMLoo7dl1wJKLIY
+	 rCE/deAANobaSYA78HScrKoJOHrmlvMb35A8wMGj0dSsVT0gimHTGvV82sDDq7gIHugte
+	 QZDrBxM6daYi9hqbl7285WFC2zNTlfi81aRAtc3UX5jNLGy2x0+Pl+8WfalrCdPBqVpkA
+	 D7JzHx6+TArF0kzxwdYxduIWndDDK4oncAcLOu/yfnlm6qTpDHqiCtVB58AIybXGC+Trp
+	 bz0u2Ezz1mvPtljPzf+c8cerfhlH5ywqnX/0XwAvaLgd8tzlrWyu/TggKDthNLwhwHA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796725758;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=rWdQiPgArq3L/AyQk9Yua6bw7I2Dx7F2yzNHos/H2uE=;
-	b=YUtp0mIHWF+aG3uwi8rtpg3DtfyiH8aFABQSNh9eWJhjpFX5KNaHjpJziguIQhAdQxsI
-	 UTt5CUbx0LmPY8+kz64tRhKwvaFmmQtVVFXC8S6R0EuPFhgD0JiZ5OgxLOdGLlPqIuWXk
-	 ArpNddZyDwdST3eVZEz69o43+h41SY2CHGB7ejLm4syx/9YDaSOiGly5hYMfzMbYyc4gB
-	 kmferullnYsZQy+miAP5yVyeAVO+k7VJk7dFxIAOBVZEuQDVB3wJnbRzzEaDdzkrnvP2u
-	 FgUM63YS6KS89KrbqRpuqgdQwcqkAKAz9yHJVuW8aGu/EajmD5ABSkuJAD+EROzzg/Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b="Od/9nFCo";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+32i3LFcP+tnT09gx/1Ws/f7hg5jypQr9jM9TCftyFU=;
+	b=BWj9QVspTnMbAjOEkhvAL0vv2yHYqLPHAPehRZu6yY7p6TH9Fvpv4/af7iL8loWW/9B+
+	 +kDVHsTs9epR6H1rlkpx5+eQ3pg7/n5LXS+m4LA+mS7irQirApdHSfH8b4lK4b9Ox7H+U
+	 jpccWC6jWhRiaWRBv5t/A7ojCOLpBZU/fItrxg0xEC6kcLa1fa6UysJDPn7XMDGynCcBM
+	 EoFhYwiOkVAeZnR2Y7WSHcIFq7+81GpAapWaZHyA5LjM7u7bQt5d9AgEGvd/7NbHIAMIm
+	 RUJAQzkjAg2L2dLODKoDnYBmGAdRojDTwAEZJpluUuH3ooF0jN6N1FXnwlWM7SToLCA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tXy4g5JE;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B83606A31D
-	for <ceph-devel@vger.kernel.org>; Tue,  8 Dec 2026 09:52:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00B83606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB27F606A336
+	for <ceph-devel@vger.kernel.org>; Tue,  8 Dec 2026 10:29:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB27F606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Od/9nFCo
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so5393011a12.2
-        for <ceph-devel@vger.kernel.org>; Tue, 08 Dec 2026 01:52:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796723567; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Q9dakJzhPLE2+WFqPm7ple15SNTheoy01LZxpVAxlzgEi1iCS2B74LehQAEcoxI7Ta
-         ijcHis6vZH7hpKdHMDalJ8ruUfRdFZyQc3L7WmuV7HUX7gnB3PPa8LEJqK+hXpG4bDd5
-         N9j/iJ4k+bHi8qnoJ/GqXBOmgl7hEFoy9jK9gdVa2tajtKpx+trhzfcoKRWgmXylulAa
-         E98ygXx6xIGjqkhA/gk1oqtbG2mNUbFN/GHB4najYAO2A/ex2TzLUSHdwf3XeK/MxbWZ
-         r2OuWA+s2GCn7M+JOR4dMHdxlnPZe7mLoniFrlphlr6UevCBwxRtgyR1gOoBTym7jEgf
-         tTBA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=rWdQiPgArq3L/AyQk9Yua6bw7I2Dx7F2yzNHos/H2uE=;
-        fh=QP/Y1/51uRQvE/tcTBrNigEFLM24ZP113aaxs5rvwD4=;
-        b=pBgW2or3R9yjWpdZIaoMzMdJa0U8F6ESjEe9INgdPzgPJiOnGT7zcZkEt+74Pg2ZMh
-         SsdMZ4Lx0GjTrAIyP5DbFHpMegDKNY1UnBWNn/lP8tjyG1u2rcXcIqTI2EvuZMM+QnpI
-         68exWSFp/1YbzsSiiBzQo1Vo/n4kqmtnJNb6xLSAxmTT/Y5waiGIw6Ztm6r8Mu/Bhmjq
-         PGyqKpRAzVejmqggxnv/E/9qrs5WmSLNTnNPBjNBU7h7GWRYIi//McIcSE8nAMw+UR6k
-         8/S8C5rGfx9MYQdi767agWwSsx4U0NRjR8szukFr1fYG52JHyN6mf/cGMkaQ8w6H8kY8
-         PHbA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tXy4g5JE
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso335900a91.2
+        for <ceph-devel@vger.kernel.org>; Tue, 08 Dec 2026 02:29:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1796723567; x=1797328367; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rWdQiPgArq3L/AyQk9Yua6bw7I2Dx7F2yzNHos/H2uE=;
-        b=Od/9nFCoN0ZVf51fmEKcFt9rTXKriiDhOCXPAw9y6SwIgCF6Z8Red/8myiAWqhIsSf
-         Vc1YdUfI5OhVv60my1zaMdNwIse4SurB5Q2bdLPjWenG5nNIC7vp7WTEAY5vmjSsYZeF
-         psBDWtoI1p+zTWKQNGrzW2lfp0z+c3383AtQLFLgVtFMX8i5UnIbImuz61kwhGgSevlJ
-         gsLQUqMYpQVmoEi+C+3RZwtC/92bbhF7KHcrG3qZz7xeH7hToVKFkBWgVTBA5S6K4O5w
-         CrhdaxSSRWS4PTSDAiS2Id/RbfyZwyebU/oa/1qIvMgU3belrtq/If7tUX3SfpYv0ouL
-         QYgA==
+        d=gmail.com; s=20260707; t=1796725757; x=1797330557; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+32i3LFcP+tnT09gx/1Ws/f7hg5jypQr9jM9TCftyFU=;
+        b=tXy4g5JESEDJZ3gyRBGH9HdvV7MExAyBosws8+5qariAH4PK8+/KR7hBJsuxQ60wfl
+         7KRHI36E28h/svngksYNilKltCQ6+2cM4MkXAZu6c6gt3rOJZfm12/E+91AHjpoSXvFo
+         SyFiPJBywRjw9JpLFjVoYSAEY6++ZWx/S7vPjVMP7D3TKIxbB0j6h/UqQ2wDh0z9aUEy
+         a9Hwl5el2fDw4X3OCpYcvRUv4eFy4OCgN5qPaC7DhlBdKCAW9UitA7whl7RVz59Iz2Hm
+         4SOAcCUMXhtwNlSUQlk3X2bCIe+2qAUfOHYUYOAw27xPg39T5H/xbtmnUqT2AoLBEnho
+         Djbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796723567; x=1797328367;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=rWdQiPgArq3L/AyQk9Yua6bw7I2Dx7F2yzNHos/H2uE=;
-        b=CfvchxKstsnforM6jSA3gzMloQEooZKpRWD/p6ZhoCTOghcWj5jiCjZMWg5j70O6cJ
-         me0sobFo0sLFyYI97vEM6H8u6hAhspB2HpVv2O7WOwrx2RZ4MpA6XP4RZzZxeQBl+WpK
-         bJtF8juaVUrU0czq1rzZmZKBFUQ1h94MnQ1D1zIFx1aoAiAVx2u6x8t0I12l6dIoY0dC
-         sKqtmW4dnCPCF+49fabQsjZb2mBKWpkadQfgG2u+BSmRlmh1v2SNkRpvJtsBLDRaIU+l
-         ug2zLpP9ohV5mL7ofjXwchkDX8qBGxb+RLkioYvHT+PnFQezDqBxRjjrbSrjojeD6we0
-         LHPg==
-X-Forwarded-Encrypted: i=1; AL+hErHei7Ajd2QZ4y5rAAevUArcO1hTIzlGzMKcT+94wfAGjAc87f/Umi944NkAp6izqcJ/RkWtO9kHvHIb@vger.kernel.org
-X-Gm-Message-State: AB4q+uGR9rIfH5c7jTKLzA223h3GkjuceBBCsPEAy0htdBCbyAdi3hf8
-	ioKn1VFiNDKy7mDQ+2gEftxNmNBfhsHXzScK3vTPLzgIgK2Luhx8hF4EXA1PhsKYzWSmB5tHZ+n
-	KtXx/Z3GSrTE+qRDdVdihRzBYRG1gG3nymWjxnBPepw==
-X-Gm-Gg: AZFdTZccaq8zpnb4qwylAiAe0EZr+RcIyH5YpGfiF0Ln8OXqUNEM1G/tJ/Hd3UmvTLG
-	iP3DEPyVTxoqtIwqw+N9byUlkPLdQMLDH/4ydYRtVEveIb8pFV4j9CeZ4pSt3L3+twuDdTpuhPm
-	AQA4TeW8fZVI5OJv28irRT4NXanS/lBQXmM4XY6cXB3ZDK4bw31zn9DBqHYhzv5aMY0gqDZ5BXy
-	LQ9OfXL3SZQOkM7ykJNohoon7mB4PfGqDaxZKdCmJv5u0JBHj697+jiFvPbBgfvCtD2W7koLVsY
-	czVSV/wJ1TkNQBH4t4F+eaUDtLopsaESqmKxMlt0JArtVMCAqeYE1Kys0XDLGlOcNp4mxd5TEpy
-	ek8p7yOyS5bYdhUCI3OnRv3y2BefxM2g1LHjmP5Sp0sQyGuJIHSCpwJx9o3EMnhUViQ8hTEhbEM
-	SoebLktdZlly/S7Aq/ZNpb6Bl7WSk=
-X-Received: by 2002:a05:6402:24a2:b0:6bc:ab23:6f79 with SMTP id
- 4fb4d7f45d1cf-6bcc04e3684mr7846185a12.5.1796723567330; Tue, 08 Dec 2026
- 01:52:47 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796725757; x=1797330557;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+32i3LFcP+tnT09gx/1Ws/f7hg5jypQr9jM9TCftyFU=;
+        b=dOxgFJZw8sRndmHErLjHEMulnUn5b16VkKtQrFMs7CLFVoOG3xMiU3kER0r8N6xQg7
+         D2Yf0xHX0kC0UHapTqUcveNwKv2OjDg6KajAxWiQ1OeOB1AzUUnZn3Et879Nke9in4W2
+         a1H6g0FBfjG2q0a/ks5Ij7OMgUVrLn5b9c7GnnmpdLx2YTHa/NUQuqYrlWbXzeZkNiiF
+         fQpK4+M9lYAVn8bFPhwhTBv+/PaBl+nNzrM16YwSc028wBbW6FL6KbjFa5YyL7YTygG3
+         tTrSYL5RmH23oaw2IC+g8ArNOT2ELhg/GgZ+tyUMcjyzBBhph6MNz0MVNDbjjnLDfSHi
+         yBRg==
+X-Forwarded-Encrypted: i=1; AL+hErFLqnywt4E4RmvywKMQv2GHRC2iyV5FIA4+gz2sI1VTSyeSeRyIIHCcJnAYGmPoWj7Q9kL5lmC8T6BI@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxTyFvHttwejGzWg8gMx3KPXDHMM0kfEfku9tvbnk5zZ/flpDH
+	Jzj7V8+QVPb9ZKjmA5/ySDU3jrTXYS8MI6RPqdraJzPnJUqXY0kCKvh3
+X-Gm-Gg: AZFdTZdSt795ZTPsr64CMVA1Ocnr6W7QcxOhkjwZYnhsjWXXAT0mEBfJSBDHAupMOST
+	gwBebuYMPlb8VrlkX+0uSirvBg6+56O4gGD2SVMFwd5ui1pY67NImb5FrCPgSc4bHMZuspB0ohb
+	/RJHOKHVF4xbodc3Yha9ofsmuPAdubaT8QTz/AiLWPd8Hg5daFXeH7I8ttWdpIaqDvKCJrVIpsp
+	CQzDCmawe33Nb28P12U0PuUk6Z22/0vSoCqeaYbDRl3unBmrFPpFQU0E3ySAyXjZJze8O+0zTlM
+	HWk37quZJ6sAXrR8XVbUza4phYwh9lNBbhlyx8j72pKpY9hl2b0IN+7lJXvi+WBs+ipPvmXm/M8
+	6ffkAyGJKQbhxJK6y5rU1SLYOFk+Xi3lk2GSPjZcmmTByNPuNJS7rusbGpJTVyb5eahYaGAqrK4
+	aIxoM4m4gGYgRBI3Anpx4Mg+qCQdeIjk+iXZ2p7eaI5VXw6uZNaglLWm87EjofuD3WtIcXQHIa+
+	7NrVaSuiB60A8ISdk34mkAl/0nEKjuBhvYULzND87C0krclDm38ppkVwJxFHUJfubXJdTQGUbuJ
+	uuXGnpTqEOS+BA9b6NuCYu3C/5DTBx4YaABWC+5xKRUWw9mTfoa/HtA=
+X-Received: by 2002:a17:90b:58c6:b0:3b5:32db:116 with SMTP id 98e67ed59e1d1-3b5e06a0844mr10992481a91.27.1796725757295;
+        Tue, 08 Dec 2026 02:29:17 -0800 (PST)
+Received: from w2lab-server.tailc55e91.ts.net ([137.132.22.254])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bcfca72sm3656538a91.4.2026.12.08.02.29.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 02:29:16 -0800 (PST)
+From: Zong Cao <zong.carry@gmail.com>
+To: Xiubo Li <xiubo.li@clyso.com>
+Cc: Zong Cao <zong.carry@gmail.com>,
+	Ilya Dryomov <idryomov@gmail.com>,
+	Alex Markuze <amarkuze@redhat.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org
+Subject: Re: [PATCH 0/4] ceph: harden MDS reply and cap handling against malformed frames
+Date: Tue,  8 Dec 2026 18:29:13 +0800
+Message-ID: <20261208102913.1635288-1-zong.carry@gmail.com>
+X-Mailer: git-send-email 2.49.0
+In-Reply-To: <CAOJNxRJMWxNgnkkB4UntyHqQqkn_--cCT2Uj6gKuuNMM7P3LSw@mail.gmail.com>
+References: <20261206205549.1573571-1-zong.carry@gmail.com> <CAOJNxRJMWxNgnkkB4UntyHqQqkn_--cCT2Uj6gKuuNMM7P3LSw@mail.gmail.com>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -104,58 +100,40 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206205549.1573571-1-zong.carry@gmail.com>
-In-Reply-To: <20261206205549.1573571-1-zong.carry@gmail.com>
-From: Xiubo Li <xiubo.li@clyso.com>
-Date: Tue, 8 Dec 2026 10:52:36 +0100
-X-Gm-Features: Aa3M54pm8n8km624u17KtkOTfrnEjx7qiwGZOEXA9giNhsiRo8AulaYpMxq0NJk
-Message-ID: <CAOJNxRJMWxNgnkkB4UntyHqQqkn_--cCT2Uj6gKuuNMM7P3LSw@mail.gmail.com>
-Subject: Re: [PATCH 0/4] ceph: harden MDS reply and cap handling against
- malformed frames
-To: Zong Cao <zong.carry@gmail.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Zong,
+Hi Xiubo,
 
-Thanks for the series.
+Thank you for the thorough review, testing all eight fault-injection
+cases (including exercising the LOOKUPNAME is_target = 0 path at
+runtime in patch 2), and verifying the .snap remount lookups,
+open_by_handle_at() reconnects, MDS restart replay loop (9000/9000),
+and two-client fsstress workloads.
 
-Base (unpatched) vs. this series:
+I have prepared a v2 series addressing your inline comments on patches
+1 and 3:
 
-  case                                            base
-                series
-  LOOKUP reply, diri snapid mismatch (locked)     WARN inode.c:107 +
-BUG inode.c:1834  -EIO, later lookups OK
-  LOOKUP reply, diri == uncached target vino      kworker hung in
-wait_on_new_inode()  -EIO, later lookups OK
-  d_revalidate LOOKUP, uncached diri (unlocked)   WARN fs/inode.c:1987
-(iput I_NEW)    only the ceph_get_reply_dir() WARN_ONCE
-  LOOKUPNAME reply with is_target = 0             BUG inode.c:1720
-                open_by_handle_at() -> ESTALE
-  GETVXATTR reply re-tagged as READDIR, num = 1   BUG mds_client.c:513
-                -EIO ("mds parse_reply err -5")
-  CREATE reply re-tagged as READDIR               -EIO (fails earlier
-in dirfrag)      -EIO (op check)
-  cap REVOKE without PIN                          BUG caps.c:1561
-(__prep_cap)         warning, no crash
-  LINK reply target cap without PIN (add_cap)     BUG caps.c:1561
-(__prep_cap)         warning, no crash
+  1. Patch 1/4: Convert WARN_ONCE() in ceph_get_reply_dir() to
+     pr_warn_ratelimited_client() so a mismatched reply on an unlocked
+     request (such as LOOKUP from ceph_d_revalidate()) no longer trips
+     a WARN in ceph_get_reply_dir().
+  2. Patch 1/4: Clarify in the changelog that keeping the -EIO check on
+     the second dvino BUG_ON() pair in the locked dentry block is
+     defence in depth behind the early check, and explain why
+     iget_failed() is used instead of discard_new_inode() (unhashing
+     the inode via make_bad_inode() so a bogus MDS vino does not stay
+     cached); also label patch 2/4's !parent -ESTALE branch as defence
+     in depth.
+  3. Patch 3/4: Clarify in the changelog that the !info->dir_entries
+     check in parse_reply_info_readdir() is defence in depth once
+     op == req->r_op is enforced.
+  4. Patch 3/4: Add a comment above if (op != req->r_op) in
+     parse_reply_info_extra() explaining that MDS replay may return
+     head->op != req->r_op with an empty extra blob, and document in the
+     changelog why this check must remain in parse_reply_info_extra()
+     rather than moving to parse_reply_info().
 
-None of the patched runs showed KASAN, lockdep or hung-task reports, and
-umount was clean each time. Patch 2 was only compile-tested on your side,
-but the LOOKUPNAME case above does reach the new check at runtime.
+I will send out [PATCH v2 0/4..4/4] shortly.
 
-I also checked for regressions with no injection:
- - lookups inside .snap after a remount;
- - open_by_handle_at() reconnect of directories, which goes through
-   LOOKUPNAME;
- - two kill -9 / restarts of the MDS during a create/mkdir/symlink loop
-   (9000/9000 succeeded, no "parse_reply err");
- - two-client fsstress with snapshots.
-All passed.
-
-Comments on patches 1 and 3 are inline in my replies to them.
-
-Thanks,
-Xiubo
+Best regards,
+Zong Cao
