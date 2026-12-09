@@ -1,79 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796826486;
-	b=nKDgojAOjgcqAOL9LBUPiQk+ogr1N5c2U3euNZLj92pi/zPGL1yAVkQPNBRcD1Uq9f+b
-	 gB635J6cTlj7q/Ek4p54lfRaEgs16HpT2HSMZB1iR0tfWLs6iYDPAathYTfqjeoec/X4M
-	 wre5wp+jmQzOm5n36jp46JFxaFE7sDKTtjwFSCB3YTZF/TjQJ4vkb8vsexP7yyaITns4u
-	 i/uzj1uZ3rV96YKO0uRg7fugp9rB3IS2to975YEeb4T4wMv+RjM8vEChb6OZPHZy1VQ4I
-	 AJnCOoEGTkVUU+BHMlfbRTewIwq7/EWDweRxYQwZA0DjYmHk3BDUmhS4BDYt6ysM/jw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826486;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/AIpgd552hXEnkXCTYcYMgePgfwZMfEG9LH0Co0HpSQ=;
-	b=Ey69za3k6+/8T/3HG9O5GfM0nnwLDWXsnB2p4VpXsdZJEiWxOlLW2P6oOi8x5Q0iY5Ub
-	 uWli4qKeWDGB+/TJ00vel2izUrOQko9fjMKzJUdzWz9Jr9rPMBBQ66pL8q8iJZSvrpKvP
-	 F6qa2Dn281Le5eiyM2hEw08Ug0OE7xCwhsziXP7qyNkzovnqsNI1q6N6uBqsX+qatOXxH
-	 5AJwrtBL/+Rpv0q04GLvHlZpXQM3rT7sKOUYE2YsHMzKAJIbiJQkK9Fi3AtMe5SRYsXAZ
-	 4CYDuAjIYaoUkf8W4HSfhBmKnh4JLZRQIxv/e07rvi0Nnn+d2fmJgj/U4N4C9HPdcqg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuAzn3hT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43454606A31D;
-	Wed,  9 Dec 2026 14:28:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuAzn3hT
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796826485;
-	b=Nci1xv3YGeCpB7n65YiUfkTgnkoEANOLxdm06HwJulU4gHOoQK2OwXgtigmE41BEh4A2
-	 al1SOY2oZiDklc/I1pmogEjVkZGQ5h5RXx05O3V9u8ckzNbZLgefuk/AF5rsO23//Y8eO
-	 7D9DBm6Yh6HkagSGaPJHb0Iq/sLZIQV7Qk/h6zUz2BSIMez4VVuOa2oEzwZvsSkJqtmZi
-	 2hl5qd2HqmiLKQyTzleCJ+GIYE3XEiGMIjLOJIeoUKoB9wqghA8NkvfPAjZqBbOWGsUlP
-	 3FXDSW4LNOPBztNUrmWSr+Lob/C4eErhEklEh4KE3dqMUy5dXCRQIrI3QTCzdcNJv+Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796826485;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/AIpgd552hXEnkXCTYcYMgePgfwZMfEG9LH0Co0HpSQ=;
-	b=K3aQuWceGKmyJMjpGSK8dwybWWdQjsRHUPBEoxVRFKBxqHH7hYuj3W2qkw3WBdk6lg+4
-	 9BiBvj516R4OPFfrFTxpdX/q8kLEML9eilPzjUDQ+dpjABP9P8UNXkYGOZBT+j0cIiCAy
-	 WgRUAS4Mpe2EVnm1K8d7pPmAJNLSKL1tzta559Kq3DocNLAyHgbrLuDABSOPzwRHksd9S
-	 PxkdEev8TSo48tjDx27P7o+WE1n7GwtlUKzehjnAvVVHb5PEcxcrKrUpL6UlO0sCbI0Al
-	 Oce500DG+nJ5VuxxeVvbUWU5yGsh+Ic+E2HTtAGZWQJ0KTH4pdBnx/UqRJaOnJRLTXg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796826809;
+	b=DdtskKga7Bpr6dKcWlSU3Lfn3EivQbPpsE9DdWKWY01iuezBaI42g8cLaJNBIYCI38yu
+	 5My5xMu0H/d5zXBEfOABy2cwdTU/OtgVFqyFM9IoaKYhIXv/7L0XUUlOL2ElBsq17lEQH
+	 UWbr/oimNME5i2pKvw/4onYHqhS92GvohUk+yYb7YXOCW89Y5MYeaJTX10FSvwuKJy1vk
+	 nILLlueHh2toFBSlCZkQI6J9fGhD0/xg6dDw9z0j/rS0kBm+FctdycI/iySbZsMfaU6ga
+	 49nM29ynG+MBbOP70Lyfr/22aTc+lEJT2fiPswSvmyH3qcLTg6gJZV+uXuKxpVjhO0Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826809;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1muEb9jZpNTo8dFO5JS6oCR4KfzMZPmYULWXwleLTfA=;
+	b=C3Rgttotw4KiBl/61/UrX+aHD2NGx+TEp6+oTlgaVp76QystK0DqRZcCrRbtBlFf/UPx
+	 ZmBRcXGkat5UaOucvAWgqPdyNYP+I6J4hYD2ciHGkIxONwrYKVqENvKcqX4WE3xpZV4Sl
+	 ga/8w19YvaF3jBnB2S3mYSCVmuPCGAtbl7imBkZNaXrq+5JiFBqD3ZAXyAsYJMOCDVpIw
+	 oyATxGU3rnfyhXDf39qJ4dtHRrRzK6wpSrhRGMJXQ2jXn1JXYQIm7oAMN6kJG50lB7JAP
+	 Ag86mc5vmBQjhsb3lgxHNx5Rj/CrVBWc2VgxQp7qpJoAqwXqIzuVPxULbCHG89iNvMw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YsnMFSQs;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ItHfgizj;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 54B4B1F0092B;
-	Wed,  9 Dec 2026 14:28:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796826485;
-	bh=/AIpgd552hXEnkXCTYcYMgePgfwZMfEG9LH0Co0HpSQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=TuAzn3hTHir//L23HCkVodqp8mRWv19qENUbo5SwBnbooNLV64UPwAzFHpUzrwF/E
-	 Ja1jk9xXm73LVBAvxbvimdR1zBeVnIlsOJhG/PgotFwF2ZS8wW/oEMBj9HeoQZgLd/
-	 sfqCsyqxbnR+5nKE/aOB654e/OXRRuRjfuIkn4o/3uiygo8BlVwdqfn/YOvshfMcLY
-	 Rt6Q0ak2j9OVLO5pnOz4wvEIz9bkjNWs0hPf5x91TRqrDY3b3eDJ3yObxWQgfbxWOm
-	 4gaknKW4bEaqPmLe9S3ulxLLneTtkByWA/Z8g+OuCBBWC6oCUNgSLM48DxUzsNvU53
-	 54m2GIX3va4Lg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DC4B3519AB;
-	Wed,  9 Dec 2026 14:28:04 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Wed, 09 Dec 2026 14:28:02 +0000
-Subject: [PATCH v2] ceph: bound the split lists in a snap message before
- skipping them
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C4DC606A339
+	for <ceph-devel@vger.kernel.org>; Wed,  9 Dec 2026 14:33:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C4DC606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YsnMFSQs;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ItHfgizj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796826808;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1muEb9jZpNTo8dFO5JS6oCR4KfzMZPmYULWXwleLTfA=;
+	b=YsnMFSQs68Kb2zX2SR/ph+WtEHIckQRmkv112U2bwghgYRoiORJcgPOLI3N+wjDaZb0Xkh
+	37zvSzFNFKK2Hfcthltm5ni/KPA1ZWnMb/CNslt4FCnJSPpuVlZAvNXhplxo4Q8dcOkLbV
+	pbzeRL8x16xFvoYF76FLW1frzjRiWME=
+Received: from mail-ed1-f69.google.com (mail-ed1-f69.google.com
+ [209.85.208.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-647-kqZs6PgoPteDEYuZI09cgw-1; Wed, 9 Dec 2026 14:33:25 +0000
+X-MC-Unique: kqZs6PgoPteDEYuZI09cgw-1
+X-Mimecast-MFC-AGG-ID: kqZs6PgoPteDEYuZI09cgw_1796826804
+Received: by mail-ed1-f69.google.com with SMTP id 4fb4d7f45d1cf-6b8b0fffdb9so472660a12.2
+        for <ceph-devel@vger.kernel.org>; Wed, 09 Dec 2026 06:33:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796826804; x=1797431604; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1muEb9jZpNTo8dFO5JS6oCR4KfzMZPmYULWXwleLTfA=;
+        b=ItHfgizjUgjG1QLsy6GZmFMFvyuNikO1MCpLGJjS+My6L3mWoPIHkkthYfNBSnMIx6
+         fXuCItXlAv4KwUNfe96nhLFH5dy2zTYmtKdb1pqND3K9U2ocj8AIq1wyU2/qdEwfpaFZ
+         r3NCG1t4yspn+o/xVSMfu6eznBWo645B5cFK2qXrwCJ5PLt4bpyArEYoP3qpGor8vQJ3
+         5zdulvKS6JUh6QmebbFxJskOA4ox5HEHxVU0C5x/hVT28mgIxcYRHlGzlJKFhLjw8QXz
+         mgmrXnKQP5xwF8aTvWwwvyYFYIZywXfy4s8cU7vePtJqP4WvLek2KE2hd8UeSQpjDFEu
+         E9fQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796826804; x=1797431604;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1muEb9jZpNTo8dFO5JS6oCR4KfzMZPmYULWXwleLTfA=;
+        b=op3QWpLCEXYJWgIJfBOJusuGOs+WACIiJGWqQX5CWrFy0Wq5m/k55jrPphpnp2u5N+
+         Aj8pDapUqF2Nv5a9ctzDYjZA3UV/HyYox3J7iOwTsWXx3UlnuxGyoGYK2+0dEQg9Cqme
+         GWYpb1kohUPq4TEtG89A3H/qw6ez4x054mMLKj+z+3tbttOe2PkbReBqOCCIO10whzjA
+         pKtlwQxPxpBo1SrRttb0aW7TlcJFqfibh3Bgb06eTElc65YmdMa96CJ7q9ClB9PeCJO/
+         mtnOb52xhOX4ax6ts8GuSzH3TZsbe4LVdDUK5oqPk7DH4AYpX9gLbcnyNbPh9pK+uVwF
+         divw==
+X-Forwarded-Encrypted: i=1; AL+hErHQRN9be9PaKUO6Qw0hINAEk4U5IrN91Ja4HLY2fFSMDAzyZWubbHTjbgOgpCyiU7It2J8hf6mKgikN@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrnQkiiBaSaBqhsv7WUiMKeiDvFBJyFOkxKPq+uihHxWD/iI2J
+	wjMjdBGepmRNTldOYh/MRFbp0c0GJj4Q4j5vrfZyMkDs1pLsMjCGUpi5NmQ36c1BRJI+/l4AHxW
+	FcJM7O6QEVc75iAcOPFBtVUY2VsBBA2ZgUOo++HcAcLOVm6CO/5yKyhRqNzgVT+k=
+X-Gm-Gg: AZFdTZc7qa4Aj6td0Q8uYDoRkO2/ELdav4e5LDJSKfyKAg/ecb/Y3Jj0uZsgFTqfEEI
+	C+2jSvUvx5iaeTLXJ9uWYwAOOHU6BuI9A9EYh1ifCHOENa58yLUhxOskupqwqXyKGgGujCIPx9Y
+	NlOabwQYLy10+QEMPMl+ym4BiL7Vrk/j1n66FdbzZQM9jZ8zxdLs0E+7h/ximErEn+FqV2B4nnK
+	2j01SYGyPoD3pULLChrlAL7nMuJaKOuPjZyxXkdrhFY0gJI9S7jZvL21Niug/phCE5AHekzEcp0
+	rGy0PWyYuGQ+aG5hVmCOgqv3Cu/Xp5Yazw/yePBrEKjA7b5xAPw04IhwMvBN8+CDUzbAkxhGvgi
+	YTIm+XnO8PS9khNjp6j23eqJKigGhsv2oecc55sTZDfQ0brh9d2SPXiJh4Z+amYXKJS+9mIWv/i
+	XrjS/XrR3mlrfA1/lFwCDtXALHV+QiviJExpw5Qjy4epZ7l+TVZqcAbVLr2VIqPM15BJcYV/1Cc
+	OFjxlWl2yHamf+g7VD+qi9fFbNodeCFE1BS+un3PPCU64J2plvU
+X-Received: by 2002:a05:6402:e86:b0:6ba:eb4c:aa6f with SMTP id 4fb4d7f45d1cf-6be65e1a6c1mr1888221a12.10.1796826804507;
+        Wed, 09 Dec 2026 06:33:24 -0800 (PST)
+X-Received: by 2002:a05:6402:e86:b0:6ba:eb4c:aa6f with SMTP id 4fb4d7f45d1cf-6be65e1a6c1mr1888205a12.10.1796826804166;
+        Wed, 09 Dec 2026 06:33:24 -0800 (PST)
+Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be66660728sm810774a12.25.2026.12.09.06.33.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:33:23 -0800 (PST)
+From: Alex Markuze <amarkuze@redhat.com>
+To: Yiming Zhu <zhuyiming@kuaishou.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] libceph: fix NULL ac->ops dereference and hunting state on auth failure
+Date: Wed,  9 Dec 2026 14:33:22 +0000
+Message-Id: <20261209143322.2712290-1-amarkuze@redhat.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261204082344.3384434-1-zhuyiming@kuaishou.com>
+References: <20261204082344.3384434-1-zhuyiming@kuaishou.com>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -83,134 +122,7 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-ceph-snap-split-bound-v2-1-af9b14c7ed23@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNTQ6CMBBGr0JmbUnbBBBX3sOwaMsgRW2bDqCEc
- HcLHsDly/fzViCMFgku2QoRZ0vWuwTylIHplbsjs21ikFyWQvKaGQw9I6cCo/C0I9N+ci3Tnak
- 0FkZzVULahoid/Ry/t+bHNOkBzbif7Y3e0ujjcohnsff+OWbBRIp4q4pzUWusroN6IZF6Lxhz4
- /PpAc22bV/X/Cmc1AAAAA==
-X-Change-ID: 20261209-ceph-snap-split-bound-bfc7be5cb0a6
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Michael Bommarito <michael.bommarito@gmail.com>, 
- ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796826484; l=4302;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=4+rGcEKHtA1h1rz6sN0Z0+OBRP5hlNrU9M+QDQxPkiI=;
- b=gARfABHzmAkOWU3KWQpZ7OgimUDKOLcsq6sLi8lFy2K+bn3zMo/ETdUVcZkXRLxpxNoagiWD9
- WdeBplUh5qWAWV8aXzRx49+M7R1gvaGUK3t/+0th0uJfSXbUmcFw5sH
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: James Sawyer <james@jamessawyer.co.uk>
-
-ceph_handle_snap() reads num_split_inos and num_split_realms from the
-MDS message into plain ints and moves the decode cursor over both lists
-without checking them against the message:
-
-	split_inos = p;
-	p += sizeof(u64) * num_split_inos;
-	split_realms = p;
-	p += sizeof(u64) * num_split_realms;
-	ceph_decode_need(&p, e, sizeof(*ri), bad);
-
-(and the same two additions in the non-split branch).
-
-A count with the top bit set is negative, so the size_t multiply moves
-p backwards, up to 16 GiB below the message. ceph_decode_need() cannot
-catch that: ceph_has_room() checks "end >= *p && n <= end - *p", which
-holds for any p below end. ceph_update_snap_trace() then reads realm
-info through the wild pointer.
-
-Opposite-signed counts can also cancel out, leaving p back inside the
-message. The sizeof(*ri) check then passes, and the split loop reads
-split_inos[0..num_split_inos-1] past the end of the front buffer.
-
-Treat both counts as u32 and check that both lists fit in the message,
-using saturating arithmetic so 32-bit builds cannot wrap, before either
-branch moves p.
-
-Reproduced on a stock 7.0 kernel with a fake MDS. In the non-split
-case (op UPDATE, num_split_inos = 0x80000000) ceph_update_snap_trace()
-faulted with the cursor 0x400000000 below the message. In the split
-case (num_split_inos = N, num_split_realms = -N) the split loop read
-past the front buffer and faulted in ceph_handle_snap(). With this
-patch both messages are rejected with "corrupt snap message from mds0".
-
-This issue was found and the fix written with AI assistance.
-
-Fixes: 963b61eb041e ("ceph: snapshot management")
-Fixes: 4cafd0400bcb ("ceph: force updating the msg pointer in non-split case")
-Reported-by: Michael Bommarito <michael.bommarito@gmail.com>
-Link: https://lore.kernel.org/all/CAJJ9bXzUcYt5hT8ejxbFW0QwwHdQS=N_RmG8ZnU07=E2_L_P1g@mail.gmail.com/
-Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
-Notes for reviewers (not for the commit):
-- This takes over Michael Bommarito's patch from May, with his agreement
-  (https://lore.kernel.org/all/CAJJ9bXzUcYt5hT8ejxbFW0QwwHdQS=N_RmG8ZnU07=E2_L_P1g@mail.gmail.com/).
-  It follows Slava's suggestion in that thread: one combined size_add()
-  check over both lists, done before either branch moves p.
-- On the points raised on that version: it does not change the loop
-  variable i, and the counts become u32, so a negative value can no
-  longer move p backwards. I have not added a KUnit test. I'm happy to add
-  one in a follow-up if you want it.
-- Found and fixed with AI assistance, per
-  Documentation/process/coding-assistants.rst. The fake-MDS harness and the
-  stock-kernel reproductions are available on request.
----
-Changes in v2:
-- Add the missing Signed-off-by. No code change.
-- Link to v1: https://patch.msgid.link/20261209-ceph-snap-split-bound-v1-1-ce0da5859be7@jamessawyer.co.uk
----
- fs/ceph/snap.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
-index 895968ab6a1f..d9771856fd66 100644
---- a/fs/ceph/snap.c
-+++ b/fs/ceph/snap.c
-@@ -1030,7 +1030,7 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
- 	void *p = msg->front.iov_base;
- 	void *e = p + msg->front.iov_len;
- 	struct ceph_mds_snap_head *h;
--	int num_split_inos, num_split_realms;
-+	u32 num_split_inos, num_split_realms;
- 	__le64 *split_inos = NULL, *split_realms = NULL;
- 	int i;
- 	int locked_rwsem = 0;
-@@ -1051,6 +1051,16 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
- 	trace_len = le32_to_cpu(h->trace_len);
- 	p += sizeof(*h);
- 
-+	/*
-+	 * Both the split and non-split paths below step over the two
-+	 * lists, so make sure they fit in the message before either
-+	 * moves p.
-+	 */
-+	ceph_decode_need(&p, e,
-+			 size_add(array_size(num_split_inos, sizeof(u64)),
-+				  array_size(num_split_realms, sizeof(u64))),
-+			 bad);
-+
- 	doutc(cl, "from mds%d op %s split %llx tracelen %d\n", mds,
- 	      ceph_snap_op_name(op), split, trace_len);
- 
-
----
-base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
-change-id: 20261209-ceph-snap-split-bound-bfc7be5cb0a6
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
-
-
+Acked-by: Alex Markuze <amarkuze@redhat.com>
