@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796823669;
-	b=Wjcm79ZJpXtmO3BgDaGUR81xzDM/0vl/wlPX53oHJpILWEWBb/VaE7m8HZLu+vMV3Xup
-	 FDOM1BqSeDWCSu6m90HMaaQ2vwRm6knOUjMZo1RG3r+VymvygxhyPy9I7Y7y5osWpVM/6
-	 9XvSpTc5+ex7oAsbvLoZMXLHlaqMJNOVNAxsVNg2vy/bV5Foz8Eont3w2PCDBl3MBLAXV
-	 q6eVBJZIyypSdqAJsiAvZmD0R5tzWAoGbXq+6smAAC7EeS8GopYZIqejEU4ZEMjm7bFlj
-	 DpWoQAg/nTPGWBUucXLbRYXlrBg+MiJwXUxU7BZ7dLpCAu01A5gtGI0c28zJf1gboAQ==
+	b=gqIuEyVBTOA1hRSvL1AaAZ46tO7JtWkgXnYN+C9QpekwC8YyfKEm0cjLRcrYf4oR4whX
+	 inI6ltCIkacpRicWt7shzjlpBgHP+pQnaIqVMIpNvQ1A2RBXmOSHYfPcAqvmJEIjFEMuW
+	 qNx9eVgdSEFmMma//zipbHwgDNJIyZh7hOilh+VN+FByLwEVMQyd7vqfLfREr+brVTQFl
+	 dHd/PMkAwP3Mgcs/0djxgejbainzOmm0Iajs7OzlJgjRzSz2OvnrdBnP41C+4EY+z1OaX
+	 5ounfjEcOLl7k7XF8veTtN7v1YJR7UX6clFWRbV3gSS5KTlBQepSWBnMNUcsPwvk08g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796823669;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=j2Xn2YyOmPoUcR8o9zGgRJV3+6PZEtmSPNWFWQXghy0=;
-	b=4SSFREjniv9QGwdLZfH4B1Ttf6+XAPbv0s/jjder8hUtqhXvT7YiWEFoEaCvzHd4oSfd
-	 OZPAb7pd4GxXI4Og8ub4pu1Z/Zz+JFYVmW5YGbNUz2R7bIkvaQ7zUCdI2KC75m/N2au0x
-	 iw/ZHIwg/eoBcBaEk+LZyihFCsaOh0HlaI9bOZsGpN5In6bo0OmH6T3t8JdzCTyusmkv3
-	 13CtFM+eIDYbJCTSw4PBGYEA9hY96Aaf2hA7pIXlabPH9vqebT08vZItcVDhP7KOJvdTr
-	 b7foMoHUhG8DNvKz9IBRYA7bPLe7WA1X/Heu1kvRdeK2p7K/WV7hqLC/9z1AWvwJ4Ew==
+	bh=CGL/if5WeIA5Hig4ZijzOJhunHD6mr0OOE5Vo5/fyUw=;
+	b=KfWEexbst/+jlH05ZP4Cvhr4RLcBu3U9BLgVthn35xuilBOIYyq/snsesAODl+VzQi2z
+	 uA+W89mx4YBsADOkpTJW1Gz1o9ArPJ9oy9xl94Cf6ugNotzOew3hIlvhZNJXQVPXWDzCz
+	 vd51G6QZwieblZnmjTJbadvMS8SnfHBKW4Z/fGCGlplaVkcs43gkq5F1p3K8qucxEK6pH
+	 RXzNsWxxx++QvYNIKvz2Xm9hvp5fnT/JjkxdtttpIduHBF228OO6xP3JWSSM8l9a9Upcy
+	 N+9BZUqOgqfz2BEmJ1PRZn4saY031qTqhia0TQN+xt7DRk6MXPPbciOXsyfRqQQaDcA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SEOhMCpe;
-	arc=fail smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEnEzWF0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50433606A335;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A72460A6F7D;
 	Wed,  9 Dec 2026 13:41:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SEOhMCpe
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEnEzWF0
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796823669;
-	b=HYf2YtHkn67gDC78kVk4jdVHkcnsTjJJuNO6yuE/jnyp7E5litzVpGYi0XgmQC2RQLff
-	 ts5+w2mcEXrUlY0oxUd8603ciFSDlqds8USb4X1QIhQ0iufVp5RWmajyeB255Ri1zsLaE
-	 wSVt0fLEBnD5ASRt+hhL7BUGo2zOH8ON99kM/x4kIbpSlg16DPD6e4ueXBeVoSkoPWQOS
-	 bO67W0MGIl60UNUd2wWiM8YT6H9VYv8sQ8zZ2opFqbeI93yDimDpHtXoxud1nFADsGZ0t
-	 5qgmtsLRhG6QWwd4817ZvdRcQH69v+zTMvh+bsh/gHvQ+lc6wHmtzBOwgt/0aqSRZKg==
+	b=KoPzq3An8ynr+h2/MkxFM2t7XisCyrrr8tqVnBLODkFUAirvotAWADng8onvBW89pCB2
+	 OzhZlUfyL0cPejnwE4hQRVNQkTjn8yRU/99qvk/4CUGq3wgYGkYYdhHXe3NcP6h5GSTxl
+	 I9ieeXAqzkht46Hg8k3zbEAT5I6Wg1Ne+RbSUf/gUb0dvI5vTSuPjeHkE16q9k/bJcy/G
+	 BbjHyWOhNPVr3b8uFyv85ZDGJ2fHNEu6UsxjKbHtUrhCBvG8Pyo1dfPY5Rl5041E2a3en
+	 4egg1ndXuxYu9dHwJUPrtoLsDK6lLhEpBRERU0wxcWGA+ndpcofZCYcQlHSSK03+XqA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796823669;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=j2Xn2YyOmPoUcR8o9zGgRJV3+6PZEtmSPNWFWQXghy0=;
-	b=tkjF5phVtzZySMBZsPoxXoGX2dIGmZNuRfWOk/83i7atCiNWbmz9BmM+j4pjSl5nLpt2
-	 PMWLSzFSCLPdhmO74aVzkTWT2ZItNM4E+4oFEFqiTdNymFq2qdCvjZxbZCABzgVLA5qsl
-	 F3LrJOwZ/xvldNFWOtE/thduAJ3whuPJiBFQHmWzG+zWCpCp8HILTN5FR61Orqmv0Yn67
-	 v5sYvf3qQL8D61BYvvqpSwnuOLllWEnEbFS8UEZQSI6O0m0/go+yXZ76bXam8LHSKaF7A
-	 JeHCHwd+rFoAPdOIE+VivACPaJLaQqY6uG88Kgg5pFnjZEe+bmybG3AfG8I0kwsX7WA==
+	bh=CGL/if5WeIA5Hig4ZijzOJhunHD6mr0OOE5Vo5/fyUw=;
+	b=Z8xS6gY/OJgCMla5HeoCAyOqq2/zwmA3iOnVkHzlqVmXreW2r+krPEvPoeonxh1zIcuC
+	 qMSOl/B8b7cSxqjiBoAtqwxQQmcBl3v7RObYV4KOx3tAM2VvhcquHCZBfOPVQDqDP0jtT
+	 /yHp004UGGB5Btm//D5MDVaL4o1NHt9+TtWlBnmz80ZVnnkwgsIquSLiZeyUNvAZhUGAS
+	 sM1GEKVUnq5Q0mOxAr2oUXgsfxQ7hPzSL+L0BRVirDD1SKGxr47LrG8JU1iNJ0gQrE5nn
+	 s7IR63Qb7+HfUFLugIG4vGJ78jFrEsgWq6vouB8EQFnUqIBrI8UTuhsrfP7ktioH+hw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DDA4E1F00AC9;
-	Wed,  9 Dec 2026 13:41:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E36C51F0092B;
+	Wed,  9 Dec 2026 13:41:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796823669;
-	bh=j2Xn2YyOmPoUcR8o9zGgRJV3+6PZEtmSPNWFWQXghy0=;
+	bh=CGL/if5WeIA5Hig4ZijzOJhunHD6mr0OOE5Vo5/fyUw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SEOhMCpeTgCTGzWY1hEXgBgHzy0JDBveUbuA3J71ruXkd9LTXxo4h0t2K7JHpoiww
-	 4CUms/BavPBmrvW3JCsrYLMbgKmboGqPG/cqmrctHtCq740bHvT440rXeQ0BJE07kk
-	 4XQH7mBUv0/2vWuFp+hkbJMkCMkAeg50/G/cPJHH9jXag3JU2vV5wXwcH0kT8APZI/
-	 5odkQIEs9XEIh7m1ZHtVYaVn0PkLBWCZwIoeueSxue3FdlkX9zqfwAZC9p7R0vhyIH
-	 rE5op3Ep8xzmG3iiJiBjTpqE2OMrrf8os4U0Wnmg+AyvqGLccDQCHIPBokl+B9f2xO
-	 P/KVX2S3F4SIQ==
+	b=OEnEzWF0/Knqjrgi8xIA/TGUqZi+ywoz2TcQmEagV4G/v6LDZ+YdCt3VN5wfA1Fck
+	 t+lVyxvNSY4fH8wIwuBFnkBT0S+VpXFTeHphPh8Trm1omFwer6ArAQvrSOvcYAByZV
+	 1AfkpswaiM/ovSEdbgAjvnueGsEN3FMRNqu0gSuTtjEoFQHWUBPA3sG5KZPVx6QO9o
+	 k6TBWt8W9FbKJJfuz2HFFEODwHi4JpUBmy4M2qkRGpNhL22z+381J5rUAi7MybvNO8
+	 mPyin5vXW2twJzQV8mZf67ouQvike9IUQaJBtIOoxczWo451B5IE+jVbwX5QOLXCDO
+	 bxwUxaQK6/nUA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8EE71519B9;
-	Wed,  9 Dec 2026 13:41:04 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4D1D6519A0;
+	Wed,  9 Dec 2026 13:41:03 +0000 (UTC)
 From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Date: Wed, 09 Dec 2026 13:41:06 +0000
-Subject: [PATCH 23/25] libceph: support for EC direct reads in pools over
- zones
+Date: Wed, 09 Dec 2026 13:40:59 +0000
+Subject: [PATCH 16/25] libceph: add GET_INTERNAL_VERSIONS_V2 op and EC
+ direct read flags
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-libceph-ec-direct-reads-pool-migration-v1-23-855629aab191@uk.ibm.com>
+Message-Id: <20261209-libceph-ec-direct-reads-pool-migration-v1-16-855629aab191@uk.ibm.com>
 References: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
 In-Reply-To: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -94,11 +94,11 @@ Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
  linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
  Alex Ainscow <aainscow@uk.ibm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796823657; l=5817;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796823656; l=1666;
  i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=4Nygj0IcFlxjLn62kGSCi6t6GQNSuwgNhcTGB4V4qLE=;
- b=KsMzavQr45JNnhSfDFG5R6cx0Jfl4JMbz9adY6NGyIMHttL9iSZima97lacaT6TmYsjWc9woK
- gJdKvLb0OMBD/KlwdgjSnGLcl/PaJniMs7Vj4F3uVrZDC1ws/53IZln
+ bh=OrS91jBRa0fe/k1oJgXCXn2/Ct+er/AGyp+jVd03GIg=;
+ b=R5OUfP4ujzrjcHaEwMqE3AeDjnNNU4yCwpCPTJnnn2zod2u+iKlVm0s4lZFaNY1i+2dEtRm5p
+ M51vmHgf//qBMPRn6uxNYlnbk2k7Y9OaWSzPv1q8/tWt7tVop6GfMAh
 X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
  pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
 X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
@@ -109,179 +109,44 @@ Content-Transfer-Encoding: 7bit
 
 From: Alex Ainscow <aainscow@uk.ibm.com>
 
-A pool over zones holds a copy of each shard in every zone.  Choose the
-copy to read as Objecter does: with read_from_replica=localize, the zone
-whose first OSD is nearest the client's crush_location, falling back to
-the primary if a shard has no OSD there; otherwise a random zone that
-has an OSD for the shard, for each shard.  Localized reads of such pools
-go to the shards directly too.
+Mirror ceph.git: GET_INTERNAL_VERSIONS_V2 returns the versions an
+object's shard has, so that a read split across the shards of an
+erasure coded pool can check that all of its parts are from the same
+write.  CEPH_OSD_FLAG_EC_DIRECT_READ marks a read sent to a shard
+directly, rather than to the primary; FAIL_ON_EAGAIN and FORCE_OSD are
+set on the sub-reads of such a split read.
 
 Written with the help of Claude Code, an AI coding assistant.
 
-Link: https://github.com/ceph/ceph/pull/72643
 Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
 ---
- net/ceph/osd_client.c | 101 ++++++++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 93 insertions(+), 8 deletions(-)
+ include/linux/ceph/rados.h | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index 390a97d482a1..8d032710d359 100644
---- a/net/ceph/osd_client.c
-+++ b/net/ceph/osd_client.c
-@@ -1631,7 +1631,10 @@ static bool allows_nonprimary_reads(const struct ceph_pg_pool_info *pi)
- static bool ec_direct_read_pool(const struct ceph_osd_request_target *t,
- 				const struct ceph_pg_pool_info *pi)
- {
--	if (!(t->flags & CEPH_OSD_FLAG_BALANCE_READS) ||
-+	bool localize = (t->flags & CEPH_OSD_FLAG_LOCALIZE_READS) &&
-+			pi->num_zones > 1;
-+
-+	if ((!(t->flags & CEPH_OSD_FLAG_BALANCE_READS) && !localize) ||
- 	    (t->flags & CEPH_OSD_FLAG_WRITE))
- 		return false;
+diff --git a/include/linux/ceph/rados.h b/include/linux/ceph/rados.h
+index 5b5c33845301..31006b1ac54a 100644
+--- a/include/linux/ceph/rados.h
++++ b/include/linux/ceph/rados.h
+@@ -226,6 +226,9 @@ extern const char *ceph_osd_state_name(int s);
+ 									    \
+ 	f(LIST_SNAPS,	__CEPH_OSD_OP(RD, DATA, 10),	"list-snaps")	    \
+ 									    \
++	f(GET_INTERNAL_VERSIONS_V2, __CEPH_OSD_OP(RD, DATA, 34),	    \
++	  "get-internal-versions-v2")					    \
++									    \
+ 	/* sync */							    \
+ 	f(SYNC_READ,	__CEPH_OSD_OP(RD, DATA, 11),	"sync_read")	    \
+ 									    \
+@@ -413,6 +416,9 @@ enum {
+ 	CEPH_OSD_FLAG_KNOWN_REDIR = 0x400000,  /* redirect bit is authoritative */
+ 	CEPH_OSD_FLAG_FULL_TRY =    0x800000,  /* try op despite full flag */
+ 	CEPH_OSD_FLAG_FULL_FORCE = 0x1000000,  /* force op despite full flag */
++	CEPH_OSD_FLAG_EC_DIRECT_READ = 0x10000000, /* EC read of one shard */
++	CEPH_OSD_FLAG_FAIL_ON_EAGAIN = 0x20000000, /* fail op on -EAGAIN */
++	CEPH_OSD_FLAG_FORCE_OSD = 0x40000000,  /* target OSD is forced */
+ };
  
-@@ -1660,11 +1663,89 @@ static int ec_raw_to_shard(const struct ceph_pg_pool_info *pi, u32 raw)
- 	return pi->shard_mapping[raw];
- }
- 
-+/*
-+ * The zone of a pool over zones that localized reads use: the one whose
-+ * first OSD in @acting is nearest the client, zone 0 if the client has no
-+ * crush_location.
-+ */
-+static int ec_local_zone(struct ceph_osd_client *osdc,
-+			 const struct ceph_pg_pool_info *pi,
-+			 const struct ceph_osds *acting)
-+{
-+	struct ceph_options *opt = osdc->client->options;
-+	int zone_size = ceph_pool_zone_size(pi);
-+	int best_zone = 0, best_locality = INT_MAX;
-+	int zone, pos, locality;
-+
-+	if (pi->num_zones < 2 || RB_EMPTY_ROOT(&opt->crush_locs) ||
-+	    acting->size < pi->size)
-+		return 0;
-+
-+	for (zone = 0; zone < pi->num_zones; zone++) {
-+		int end = (zone + 1) * zone_size;
-+
-+		for (pos = zone * zone_size; pos < end; pos++) {
-+			if (acting->osds[pos] != CRUSH_ITEM_NONE)
-+				break;
-+		}
-+		if (pos == end)
-+			continue;
-+
-+		locality = ceph_get_crush_locality(osdc->osdmap,
-+						   acting->osds[pos],
-+						   &opt->crush_locs);
-+		if (locality >= 0 && locality < best_locality) {
-+			best_zone = zone;
-+			best_locality = locality;
-+		}
-+	}
-+	return best_zone;
-+}
-+
-+/*
-+ * The position in @acting to read data shard @shard from: its copy in
-+ * @zone, or in a random zone that has an OSD for it if @zone is -1.  -1
-+ * if there is none.
-+ */
-+static int ec_choose_read_shard(const struct ceph_pg_pool_info *pi,
-+				const struct ceph_osds *acting, int zone,
-+				int shard)
-+{
-+	int zone_size = ceph_pool_zone_size(pi);
-+	int readable[CEPH_PG_MAX_SIZE];
-+	int n = 0, z;
-+
-+	for (z = 0; z < pi->num_zones; z++) {
-+		int pos = shard + z * zone_size;
-+
-+		if (zone >= 0 && z != zone)
-+			continue;
-+		if (pos < acting->size && acting->osds[pos] != CRUSH_ITEM_NONE)
-+			readable[n++] = pos;
-+	}
-+	if (!n)
-+		return -1;
-+
-+	return readable[n > 1 ? get_random_u32_below(n) : 0];
-+}
-+
-+/* The zone to read from: the local one if localized, else -1 for any. */
-+static int ec_read_zone(struct ceph_osd_client *osdc,
-+			const struct ceph_osd_request_target *t,
-+			const struct ceph_pg_pool_info *pi,
-+			const struct ceph_osds *acting)
-+{
-+	if (t->flags & CEPH_OSD_FLAG_LOCALIZE_READS)
-+		return ec_local_zone(osdc, pi, acting);
-+	return -1;
-+}
-+
- /*
-  * The shard to send @t's read to if it lies within one chunk and the
-  * shard has an OSD, or -1.
-  */
--static int ec_direct_read_shard(const struct ceph_osd_request_target *t,
-+static int ec_direct_read_shard(struct ceph_osd_client *osdc,
-+				const struct ceph_osd_request_target *t,
- 				const struct ceph_pg_pool_info *pi,
- 				const struct ceph_osds *acting)
- {
-@@ -1686,11 +1767,11 @@ static int ec_direct_read_shard(const struct ceph_osd_request_target *t,
- 		return -1;
- 
- 	shard = ec_raw_to_shard(pi, do_div(first, k));
--	if (shard < 0 || shard >= acting->size ||
--	    acting->osds[shard] == CRUSH_ITEM_NONE)
-+	if (shard < 0)
- 		return -1;
- 
--	return shard;
-+	return ec_choose_read_shard(pi, acting,
-+				    ec_read_zone(osdc, t, pi, acting), shard);
- }
- 
- enum calc_target_result {
-@@ -1993,7 +2074,7 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 			t->spgid.shard = shard;
- 			t->used_replica = true;
- 		} else {
--			int shard = ec_direct_read_shard(t, pi, &acting);
-+			int shard = ec_direct_read_shard(osdc, t, pi, &acting);
- 
- 			if (shard >= 0) {
- 				t->osd = acting.osds[shard];
-@@ -3757,6 +3838,7 @@ static bool plan_ec_split_read(struct ceph_osd_request *req,
- 	struct ceph_osd_request_target *t = &req->r_t;
- 	struct ceph_pg_pool_info *pi;
- 	u64 off, len, last;
-+	int zone;
- 	u32 i;
- 
- 	verify_osdc_locked(osdc);
-@@ -3802,13 +3884,16 @@ static bool plan_ec_split_read(struct ceph_osd_request *req,
- 		return false;	/* a direct read of one chunk */
- 
- 	plan->count = min_t(u64, plan->k, last - plan->first + 1);
-+	zone = ec_read_zone(osdc, t, pi, &t->acting);
- 	for (i = 0; i < plan->count; i++) {
- 		u64 c = plan->first + i;
- 		u32 raw = do_div(c, plan->k);
- 		int shard = ec_raw_to_shard(pi, raw);
- 
--		if (shard < 0 || shard >= t->acting.size ||
--		    t->acting.osds[shard] == CRUSH_ITEM_NONE)
-+		if (shard >= 0)
-+			shard = ec_choose_read_shard(pi, &t->acting, zone,
-+						     shard);
-+		if (shard < 0)
- 			return false;
- 		plan->shards[raw] = shard;
- 	}
+ enum {
 
 -- 
 Git-155)
