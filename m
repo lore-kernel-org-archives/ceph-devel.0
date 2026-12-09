@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796823661;
-	b=NEid+aqpJMSqtgGwVavmCNbFAigwts163V+zvBpD66RxLp0bEIkRXeABmeY/WS5M6EuT
-	 xCXzz93rbgTGN2VWFkiJwWEFaQbhggyyB+CrzPZ3IgrrWJ7wssyJ0XnL7D6L7jIX7UYJR
-	 7d2WLAGQYLQs0xZ5rokr+Tv2rhChx3f/5falMCbE9sWih9/G6ISjAJgI3w4t0kMLYQgi8
-	 uh5FsUCCo2ByHXugexs8exwhqpgyjd9U04X+ASaVeHuxYQIqAtXZ2Fi+0FUcYN9AKO2ua
-	 dz9PV064Z9QlSm8114syAnjZbYXK+4idESgAMIxBIUNDpGBO3rfZoWIL580rCvHZhOA==
+	t=1796823663;
+	b=aC+84ketvg6fcJhirYA0b8raX0ITmogQeqkLsO+qk6OROZ4cJ7Ql+IEPOtrlkvb327Ar
+	 p4icCmQL4c3iu2+gsZEMDuMhgyutWe14KgONYZYgF9bN2Up3ql6yCOTlwT13fMiO82iY1
+	 MRX9UpIRkmStPg3fC34+bVisKNaYLh46fpnzT4YXJjkb+f4moYwOWb/2r2nIXlB21MU4O
+	 ShXwCNm5t3t5HQFR0DG3GK5D4/AB3jQQJDTriXzqASFvcNHumFPM67fz9PnAT/lqtlH6k
+	 rTn3DIngvSzFoYtuzuMFVLum7DGAotFNDEi0VgCppq0PM5K8bCxGyZBpRURrHZnSXLg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796823661;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=ErffpqOtaC/0J+jqnVzihMrp0o6d5LeKet7segMnO88=;
-	b=gjQ1BEjnfrMyyEt95kGuIAIyZbLcN/+xQ5K8XSg5+Wucv/RVhkSVLBTbTTI+RpP9otXI
-	 UxARrf/NiH6C0SbBxwxTQTROQSLyopEP5T6eEcFajS4n2DDbcx0xPFYwNZKLCg9irNozd
-	 evebxx3/BVbH0nkyMWNMAS61ystS5Tly/4DxkLreRotl6+XcUcTia32WW1eDFB6dtVuwi
-	 kbnvlZmt36lYkd6g6vfQ7T8MUsfKsKw1WDFqoV5g0DFz+WdONOmrrop3L/fKesSTk+ipJ
-	 iwDf4ETRijbhYBOen0R1Sx4KPpODXaa1WiFNh5wtwVQFwBk1WFDbA5mJ3v/ABh19bcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796823663;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xdzzMevbsa59xzwp0wGQ64zBMh1eFBbVOv4+rp31i/c=;
+	b=VCXuvV2n2hsGtAMZ2bBxNwUz2XcUJ6kn/tuHWwsfU8Jy88GnHtaNasK/UxzZVysS/S/E
+	 Qg3KAQrPguG3/mPjkbbfI1Z74iMeY3Lzdp8Xk9bgMHDgj3cwovHNEOaBiRHI4HhkG/qWZ
+	 0xB/Ht0zRtTXzYjUQc60oMTUSWy8CnCmUSkOX4LuyLOPhbB3FRg3FHSpFLh94TFprps2O
+	 Yna7bErukYpIG1uIaAdtrJDYyVTW682T4FXW/1D+WDve28BfCMIi6Xe3zGxTfv5ZJ8a8e
+	 fJCmdigR8im2SthwXW7miL63YqKO+FMfwM5oozvY84dMouUdJz5yif0tddk7oZHrMUw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQC8pTiU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9wzNinK;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0427606A31D;
-	Wed,  9 Dec 2026 13:41:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB0FE606A339;
+	Wed,  9 Dec 2026 13:41:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQC8pTiU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9wzNinK
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796823660;
-	b=OAp9y33m7SMCmbhXGjr1EwK7wulLhIfbXKARorNCzjcnBGhIqDkRNiSCG+z10qBdwV9B
-	 /1+cw9o9iz33p6N80s0C1ziSbh0Bd4h0vHEWTzEbvV5/fgiMsIKpV0y9wEsutzt9ghC16
-	 z/pOIBjMRnJWqXfnoDjcdhT2Pf+hDCQxXvu6oFlD50u9RJq/dLQ3BY2EYH2pEOGc9ppK+
-	 R7s7hObmQKKFmQBg2uqErrDyXisS6mwUWnpetZ3DUtw73kSnCXgKVAyJK6JffOgIB7Tq9
-	 IqdZ+KI+SwyArxQQ+CmBNcOBU7HkEynpGcATaKCprwBl+aStGX4O/32mTZQtn6vsksw==
+	t=1796823663;
+	b=GRMMF7oyN78VonrCtsxSNv7H6Hvure3Ch/Q4ti+3E4vYdEONpoMNQzG046V0dgpzaTps
+	 hoQbvHObetF7iVK9qEWpspMtIb9NeUORQYLYG0z7VLNPrmGIGf9PY+qeTNWXzrXBe6PCz
+	 CMCTC0pbroayaGjkbeRIRO2HcXPtzr6PVqw75GsLcFoUVt8eRrjXXWZJVHeuKxxgk4WhQ
+	 PssxVRgsiF8sBVFG361weX1rX9U3Lo7dKPuKuN0X6X3KZxYM4Ht2HmEkRetUMyUR/hS3X
+	 R9fZwhrAz9t43rZ/r4ktKssF7M0iFYvBKJrDlGl3aQeeNBoAmjzGC4wzDtGOoTBW6Yg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796823660;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=ErffpqOtaC/0J+jqnVzihMrp0o6d5LeKet7segMnO88=;
-	b=P5RVAUfZYowitWAT5ItFZSVGik7J5VS/f7jLCoMnBdhOjjGdSHpXDpvNz1BF1KQ32Yp+
-	 sK/b6alBYhd2JN3JWxHUzYNDrh8r5c8U/BEnqRrsWOYtG0tyHBqvQa/hCqdw1/EmpXWR6
-	 6fcelb/a889opKpM9mlLglY1J7Rn4qmS+ePlDlW7Jg50VqbwSHJT6Ssgw+qmYtNWvq+fz
-	 Vq46qVvS/1431Ru0wJE4FXRr4L7sfppwxy7rB93QZWVJwHWzzQQfe8fNePetzRvXtQhGF
-	 O7mFkDgP57JzV+uIIZyw4Aw4GS6sNx9D5Mzequ4+CRFIkui1mQ46SWZ/NOt9tLPCBMg==
+	c=relaxed/relaxed; t=1796823663;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xdzzMevbsa59xzwp0wGQ64zBMh1eFBbVOv4+rp31i/c=;
+	b=s31UZ9TwI1JUb8gHk2PR2VI6FSojlHmAmtlzUALTQG8T+Fw2gGNch92XsabQwgauZh9I
+	 7O3cxtcITRappY63342GL+eKS46BLAW0aDV64+6w6c2+VCFwTHSPBnA5jifMi96hX85+s
+	 gA1ywRXN224hN93JKZjVfCNps/c18gBCBDHX13+mVIdAnosiasTNhzLkdevjJA1Gbvb52
+	 NQ9QuVViFrh699L20LZOU2QgmvCN/a7zK/9jpXUcCM5NC7zE6ftTzvndViPm2MhfY3j+y
+	 A085A/KgvaGSrlq8a4hyJcB5flW46pPSf9UsMgqhFrZZhBRagBxcl/LYDvM0oQHe8hg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 309571F00936;
-	Wed,  9 Dec 2026 13:40:59 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8C47D1F00A13;
+	Wed,  9 Dec 2026 13:41:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796823660;
-	bh=ErffpqOtaC/0J+jqnVzihMrp0o6d5LeKet7segMnO88=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=TQC8pTiUMybj5CmBXIgdRAxhavZfVGBzkbgIORU3q3F7Gw+CXXTXhnmrZ2L/hpjTr
-	 7MDme35C5YsrAxlRdRMbDSwSRlCwhpp6+RTNkfACrvp0/sz/RQYTwoUeUUvplV7kkz
-	 HhOnyfWHAmt7CGLMHxPFzRD80h9oV7Fbcnd2DgWLK8pNiS0pzmUzsA7aE1ZQcATG53
-	 Qzw7XSb5oiIfDz+iXbSAHgVkuLcbxkCNJIm2Ed0nVpVpFDds7as0OZ3VATQgEYXGFI
-	 ACBRzZFRZuwx213Koi+pZoOO6S0Qqffpkz+8jnzcQRofdcCrWGkubt2ygtSA4GhFAG
-	 GvOds78dLOz3g==
+	s=k20260515; t=1796823663;
+	bh=xdzzMevbsa59xzwp0wGQ64zBMh1eFBbVOv4+rp31i/c=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=O9wzNinKoRfEqQRQGdRh5aRyWExv0n5c9J2k7Upg2tuGDrvhZhZxY5rYthXQWZ9hd
+	 fu/5o2cIinVPMJ4UCeVyr9fVOhABqgZYI4iiUt9HP01YSaKn5077i2nsqNPcBU2Fby
+	 38MT22++5XI/W1I6/CDLiyq6sRfL5RNrGPstCrweinCCDdOb14DTvEQKGx4X4x5Yqf
+	 eizxjhZZ0ePLnLJcXFpxlM08Y5Yn2kjzstY8fBCgSM27EZuI+FcnHoWg+aW70RfQ4w
+	 vSQzXq6cvyKNkXZ2oCvjejhshe4YJCdq+l0bY58j1obJ099BiMxv0mUJq6pGJvYdEX
+	 6fa6F7TgdNwlg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 897E45196B;
-	Wed,  9 Dec 2026 13:40:58 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1311751989;
+	Wed,  9 Dec 2026 13:41:02 +0000 (UTC)
 From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Subject: [PATCH 00/25] libceph: EC direct reads, pool migration and EC
- pools over zones
-Date: Wed, 09 Dec 2026 13:40:43 +0000
-Message-Id: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
+Date: Wed, 09 Dec 2026 13:40:52 +0000
+Subject: [PATCH 09/25] libceph: undo the primary-first pg_temp order of
+ optimized EC pools
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -85,12 +84,9 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/0WO2w6CMBBEf6Xps5uUBbn9iuGhLYuuisUWiAnh3
- 61g9HGSmTNnkYE8U5C1WKSnmQO7RwzJQUh70Y8zAbcxS1SYJ6hKuLOxNFyALLTsyY7gSbcBBuf
- u0PPZ6zEiQKPFY2HSwmapjLDBU8ev7ejU7DlM5hr3H/q34ek5RYNxr/0FavG9L8BkP4Oo624EG
- xaOhIUhzFSp83rGD9DoQGBd3/NYi7SrVJYgVWVlZbOubyvCxoX5AAAA
-X-Change-ID: 20261208-libceph-ec-direct-reads-pool-migration-a2c257b37c43
+Message-Id: <20261209-libceph-ec-direct-reads-pool-migration-v1-9-855629aab191@uk.ibm.com>
+References: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
+In-Reply-To: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
  Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>, 
@@ -98,347 +94,154 @@ Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
  linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
  Alex Ainscow <aainscow@uk.ibm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796823655; l=18265;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796823656; l=4352;
  i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=6Dy6MkiyAVYWBdR8QErO6tu4IcZJn89G03EgFlekrJw=;
- b=B7FkaHaAWW2YL7CiVuGX9OMCK/4NTChFOWuV8JDEsKJXqDfM8KtkcyTmqJw2sIyLEGWO27e7C
- Pth1D7Ak2QOAer37StbO9dTQ5mJbkniK8p1RsIGzX0fv7+R6MLQAhme
+ bh=wnqCAzdyfr7mlhILbBJygiSyCEju4yTY9lk13JcOSQ4=;
+ b=tqWn1DDvQE7o9lczi/jOCdX8g122I67OWqcR6G/UHi4dr7/mysTGwmaShJVoYnyb+AG7OCuDs
+ 86yj9fIYF2yA46+WOCf65J423xWWgiBG22BtTEkykCIOz2uOeGoirq0
 X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
  pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
 X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
  auth_id=1568
 X-Original-From: Alex Ainscow <aainscow@uk.ibm.com>
 Reply-To: aainscow@uk.ibm.com
+Content-Transfer-Encoding: 7bit
 
-This series brings three Ceph server features to libceph, following
-what the userspace client (Objecter) does for each:
+From: Alex Ainscow <aainscow@uk.ibm.com>
 
- - EC direct reads: a read of an optimized erasure-coded pool goes
-   straight to the shard that holds the data, and a read of several
-   chunks is split across the shards, instead of every read going
-   through the primary.
- - Pool migration: a pool can be migrated to another pool while it is
-   in use; the client follows the OSDs' redirects and the migration's
-   progress, so reads, writes and watches reach the right pool during
-   and after the move.
- - Erasure-coded pools over zones: with read_from_replica=localize and
-   crush_location, direct reads stay within the client's zone.
+Since Tentacle, the monitors store the pg_temp of an optimized EC pool
+with the shards that can be primary first and the non-primary shards
+after them, so that the primary is picked from the former.  Put the
+OSDs back in shard order once the primary is picked, and address the
+primary by its first shard in that order, as Objecter does.
 
-The Ceph design documents for these features:
+Otherwise, once its maps carry the non-primary shards, requests to such
+PGs name the wrong shard.  The OSDs correct the shard of a client
+without SERVER_TENTACLE only until the osdmap carries the current pool
+format, which with ceph PR 73794 a client with OSD_STRETCH_ZONES gets:
+libceph advertises that bit at the end of this series.  The epoch that
+adds the format makes clients resend their requests to such pools.
 
-  EC direct reads:
-    https://docs.ceph.com/en/latest/dev/osd_internals/erasure_coding/direct_reads/
-  Pool migration:
-    https://docs.ceph.com/en/latest/dev/pool-migration-design/
-  Erasure-coded pools over zones (EC stretch cluster):
-    https://docs.ceph.com/en/latest/dev/osd_internals/erasure_coding/ec_stretch_cluster/
+Written with the help of Claude Code, an AI coding assistant.
 
-The series advertises two feature bits that libceph doesn't today, both
-in patch 25: OSD_STRETCH_ZONES (bit 54), which the cluster uses to give
-a client these features, and SERVER_OCTOPUS, which bit 54's feature
-incarnation requires.  It does not advertise SERVER_PACIFIC through
-SERVER_UMBRELLA: patch 6 only defines them, as ceph.git has them, and
-nothing in the series uses them.  It does not add CRUSH MSR support
-either, which a cluster requires of its clients once it uses an MSR
-rule; that comes with the later release bits in a separate series.
-
-The first five patches fix or change mainline behaviour that the
-features rely on, and can be taken on their own.
-
- 1: libceph: check for a new interval for a read sent to a replica
-    A read sent to a replica is re-sent on a new interval only if its
-    acting set changed, but the OSDs drop it on any new interval: a read
-    in flight when, for example, min_size changes hangs.  Since v5.8
-    (117d96a04f00).
- 2: libceph: hold a write while the pool it is sent to is full
-    Three of the four checks looked only at the pool a write was made
-    for, not the one it is sent to (a cache tier, later a migration
-    target): a write to a full tier was sent anyway, and not failed with
-    -ENOSPC under abort_on_full.
- 3: libceph: treat a change of a pool's peering CRUSH rules as a new interval
-    Decodes pg_pool_t up to v31, so that "ceph osd pool stretch set" and
-    "unset" are the new interval they are on the OSDs.
- 4: libceph: decode a pool's tiering and dedup tier
- 5: libceph: read from the primary of a tier, a pool with tiers or a dedup pool
-    As Objecter does since ceph commit 52c64257587.  Since v5.8
-    (117d96a04f00).
-
-Pool format and primary-first pg_temp (patches 6 to 10).  The
-definitions of the feature bits up to SERVER_UMBRELLA, pg_pool_t v32 to
-v34, and the order in which the monitors store the pg_temp of an
-optimized EC pool.
-
- 6: libceph: define SERVER_OCTOPUS through SERVER_UMBRELLA feature bits
-    Definitions only, with the old meanings of bits 31, 50, 52, 53 and
-    54 retired.  Of these, only SERVER_OCTOPUS is advertised, by patch
-    25.
- 7: libceph: decode pg_pool_t v32 and v33
- 8: libceph: decode pg_pool_t v34
- 9: libceph: undo the primary-first pg_temp order of optimized EC pools
-10: libceph: treat enabling EC optimizations on a pool as a new interval
-
-Pool migration (patches 11 to 15).
-
-11: libceph: decode the migration watermark of a redirect reply
-12: libceph: follow pool migrations
-13: libceph: keep the migration watermarks of redirected requests
-14: libceph: show pool migrations in debugfs
-15: libceph: move linger requests on a pool migration redirect
-
-EC direct reads (patches 16 to 21).
-
-16: libceph: add GET_INTERNAL_VERSIONS_V2 op and EC direct read flags
-17: libceph: let a reply carry data for more than one op
-18: ceph: read from the primary when the object version is needed
-19: libceph: support for EC direct reads
-20: libceph: support one-shot requests to a given shard
-21: libceph: split EC direct reads across shards
-
-Zones, older OSDs and the feature bit (patches 22 to 25).
-
-22: libceph: decode pg_pool_t v35
-23: libceph: support for EC direct reads in pools over zones
-24: libceph: stop attempting EC split reads against pre-V2 OSDs
-25: libceph: advertise SERVER_OCTOPUS and OSD_STRETCH_ZONES
-
-How the features work
----------------------
-
-EC direct reads.  With read_from_replica=balance (or localize), a read
-within one chunk of an optimized EC pool is sent to the shard that holds
-it, flagged CEPH_OSD_FLAG_EC_DIRECT_READ.  If that shard cannot serve
-it, the OSD fails it with -EAGAIN and it is sent to the primary, as
-replica reads already are.  A read of several chunks is split into one
-sub-read per data shard.  Each sub-read also fetches the shard's object
-versions with GET_INTERNAL_VERSIONS_V2, and the pieces are put together
-only if every shard has a version consistent with the others, so a write
-that races the sub-reads is detected.  Otherwise, or if any sub-read
-fails, the whole read is sent to the primary.  A split read goes back to
-the primary only once all of its sub-reads have answered, as in
-Objecter.  A split read that is aborted or times out fails with that
-error, as the read sent whole would.  Sparse reads (CephFS under
-sparseread, and encrypted files) are split too: each shard's extents are
-checked and merged into the request's extent map, and any inconsistency
-sends the read to the primary.
-
-No released Ceph version, Umbrella included, gives this client EC direct
-reads without further changes on the server or in the client: they need
-ceph PR 73794 and GET_INTERNAL_VERSIONS_V2, which are only in main.
-Against Umbrella and older OSDs the client reads through the primary, as
-it does today.  A later series could fall back on
-GET_INTERNAL_VERSIONS_V1 for Umbrella OSDs, but that needs the client to
-advertise SERVER_UMBRELLA first.
-
-Against OSDs without GET_INTERNAL_VERSIONS_V2, the first split read
-that one of them rejects falls back to the primary, and split reads
-stop for the life of the client instance (patch 24), so a new mount or
-map tries again after the cluster is upgraded.  Reads of a single chunk
-carry no version op and keep working.
-
-Pool migration.  libceph decodes the migration fields of pg_pool_t and
-the watermark of a redirect reply, and sends a request for an object
-that has moved to the migration's target.  When a redirect moves a
-PG's watermark, the requests in flight for the objects it passed are
-sent again to the target, in the order they were first sent and with
-their request ids, whichever OSD they were on: the source may have
-applied one whose reply is still to come, and the target recognises
-it.  A request its pool sends again goes to the source although its PG
-has migrated, so that the source answers it from its log or redirects
-it.  Watches are moved on a redirect.  A write for a migrated object
-waits while the target is full, as for the base pool.
-
-Zones.  An optimized EC pool in a stretch cluster can place its shards
-per zone (pg_pool_t v35, num_zones).  read_from_replica=localize keeps
-direct reads in the client's zone; balance uses all zones.  A pool
-whose size is not a multiple of its number of zones is taken as a
-single zone rather than failing the decode of the whole osdmap.
-
-Dependencies
-------------
-
-The series is against the ceph-client testing branch, on top of v2 of
-the revoke fixes ("libceph: fix receiving a reply that is revoked or
-finished elsewhere").  It applies without them, but needs them at run
-time: split reads give up sub-read replies part-way through on ordinary
-osdmap changes, and every sub-read reply goes through the sparse read
-path, which makes the bugs those patches fix easy to hit.
-
-On the server side:
-
- - Patch 25 advertises bit 54 (OSD_STRETCH_ZONES, also known as
-   POOL_MIGRATION, in feature incarnation 4) in the form defined by
-   ceph PR 73794, which is under review.  With it, once the cluster's
-   require_osd_release is raised to the release that carries it, this
-   client gets pg_pool_t v35, and the OSDs allow it EC direct reads and
-   stop correcting the EC shard it names; the epoch of that change makes
-   clients resend their requests to optimized EC pools.  Until then, it
-   gets an older pg_pool_t with no split-read flag and no migration
-   fields, and reads through the primary.  I can hold patches 6 to 25
-   until that PR is merged if you prefer.
- - EC direct reads need ceph PRs 72016 and 72651 and the
-   GET_INTERNAL_VERSIONS_V2 op, all in Ceph main.
- - Pool migration needs ceph PR 69112 (merged).  Reads from replicas
-   and shards during a migration rely on ceph PR 72783 (under review):
-   without it, a replica can serve an object that has already moved.
- - Zones need ceph PR 72643 (merged).
- - Sparse reads of an EC pool through the primary report a hole as data
-   until ceph PR 71288 (under review), as in mainline today.  Encrypted
-   CephFS on an EC pool needs that PR.
-
-Not included: splitting a large read across the replicas of a
-replicated pool, which Objecter also does.  read_from_replica on a
-replicated pool still sends each read to one replica.
-
-Testing
--------
-
-All local runs used KVM guests with debug kernels (KASAN, lockdep),
-against clusters built from Ceph Reef, Squid, Tentacle, Umbrella and
-main, and from main with ceph PR 73794.  Some runs used an earlier
-revision of the series, or kernels with follow-on patches on top (CRUSH
-MSR support and later release feature bits, to be posted separately);
-each item says which.
-
- - Each patch builds with W=1, and the series also for i386.  KUnit
-   tests, kept on a separate branch and not part of this series (100
-   tests, also run with KASAN), cover the interval checks, peering CRUSH
-   rules and zone changes, a full target pool, tiered and dedup pools,
-   pools not made of equal zones, the resends on a migration redirect
-   and to a migration's source, split reads during a migration, the
-   assembly of split reads and of their extent maps, malformed shard
-   extent maps, and aborted and timed-out split reads.  Each fails
-   without the code it covers.
- - Compatibility, on an earlier revision: RBD and CephFS on replicated,
-   EC and optimized EC pools, over msgr1 and msgr2, with and without
-   read_from_replica, against every release above, and a pool migrated
-   under I/O against main with ceph PR 73794.  All pass.  EC direct and
-   split reads were taken against the PR 73794 build, and the client
-   read through the primary against the others.
-   Rolling upgrades under krbd and CephFS I/O (Reef to Squid, Squid to
-   Tentacle, Tentacle to Umbrella, Umbrella and Tentacle to main) pass.
- - Primary-first pg_temp (patch 9), on this revision's code with debug
-   output added: an optimized EC pool (2+1 and 4+2, 64 PGs) with one or
-   two OSDs down, so that 16 to 21 PGs have their primary on a shard
-   other than the first.  Against main with ceph PR 73794 the series
-   passes; without patch 9 the first write to such a PG hangs.  The same
-   with the cluster's switch to the new pool format under I/O: the
-   client moves from pg_pool_t v29 to v35 at that epoch with no failed
-   or timed-out request, and without patch 9 its requests hang after the
-   switch.  Against the released versions, which give this client v29 or
-   v30, it passes with and without patch 9.
- - Interval changes (patches 1 and 3), on an earlier revision: min_size
-   and "ceph osd pool stretch set/unset" changed 16 times under
-   read_from_replica=balance, about 3,900 reads each, on a replicated
-   pool and, for min_size, on an optimized EC pool with direct and split
-   reads: no read hangs.  Without the series, 3 to 5 reads per run ran
-   into osd_request_timeout.
- - Pool migration, on an earlier revision: a replicated and an
-   optimized EC pool migrated under a write and read-back loop with
-   read_from_replica=balance, 40 of 40 cycles each, no wrong data, and
-   direct and split reads carried on during the migration.  With only
-   the migration target full, writes waited and went on when the quota
-   was lifted; with abort_on_full they failed with ENOSPC.  With
-   replicas held behind and another client overwriting each object as
-   it moved: no stale read against a server with ceph PR 72783, 8 stale
-   reads in 16 objects against one without it.
- - Split reads racing writes, on an earlier revision: 200 split reads,
-   none torn, 71 fell back to the primary; no kmemleak report.
- - Sparse reads, on an earlier revision: an encrypted CephFS file with
-   a hole on an optimized EC 2+1 pool, read through the primary, from
-   one shard and split.  The direct and split reads are right on every
-   server; through the primary, reads inside the hole are right only
-   with ceph PR 71288.
- - Teuthology, on the Ceph lab's test nodes, with kernels carrying this
-   series and the follow-on patches: krbd/basic 12 of 12,
-   krbd/thrash 10 of 12 (the 2 failures, an object map check in
-   diff_continuous, also occur with the testing kernel), and the
-   kernel-client jobs of fs:workload 8 of 8.
- - New teuthology suites for these features are in ceph PR 74403
-   (draft): a pool migration thrasher (migration-thrash, fsx-migration),
-   watches across a migration (linger-migration), EC pools over zones
-   (zoned, zoned-replica, fsx-stretch), direct-read error paths
-   (direct-read-errors), and krbd/thrash and kcephfs with EC data pools
-   and read_from_replica.  Their workunits measure that direct and split
-   reads were actually taken, through a debugfs counter that is kept on
-   a test branch and is not part of this series.  They ran on the Ceph
-   lab's test nodes on 8 and 9 December with this revision of the
-   series, on top of v1 of the revoke fixes, against main with ceph PR
-   73794.  All passed (migration-thrash, fsx-migration, zoned,
-   zoned-replica, fsx-stretch, fsx-ec and kcephfs-ec 1 of 1,
-   linger-migration 2 of 2, direct-read-errors 8 of 8), except
-   xfstests-ec, which failed 12 of 309 tests, the same 12 that krbd's
-   xfstests job fails with the testing kernel on a replicated image, and
-   krbd/thrash at 25 of 32, the 7 failures being the diff_continuous
-   object map check.  The counters showed, for example, 354 direct and
-   111 split reads in a two-zone pool, 1,376 direct and 688 split reads
-   under the migration thrasher, and 55,104 direct and 27,552 split
-   reads under kcephfs-ec.  An earlier revision ran the same suites on
-   25 and 26 November.
-
-Not covered by a cluster test, only by KUnit: the order of requests
-re-sent from several OSDs on a migration redirect, pools whose size is
-not a multiple of their zones, a change of a pool's number of zones,
-reads of tiered and dedup pools, and a peering CRUSH rule change under
-EC direct reads (the monitors refuse "ceph osd pool stretch set" on an
-EC pool).
-
-The patches were written with Claude Code, an AI coding assistant,
-porting Objecter's handling of these features to libceph.  It also
-wrote their descriptions and the tests, and ran the tests above.
-
+Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
 ---
-Alex Ainscow (25):
-      libceph: check for a new interval for a read sent to a replica
-      libceph: hold a write while the pool it is sent to is full
-      libceph: treat a change of a pool's peering CRUSH rules as a new interval
-      libceph: decode a pool's tiering and dedup tier
-      libceph: read from the primary of a tier, a pool with tiers or a dedup pool
-      libceph: define SERVER_OCTOPUS through SERVER_UMBRELLA feature bits
-      libceph: decode pg_pool_t v32 and v33
-      libceph: decode pg_pool_t v34
-      libceph: undo the primary-first pg_temp order of optimized EC pools
-      libceph: treat enabling EC optimizations on a pool as a new interval
-      libceph: decode the migration watermark of a redirect reply
-      libceph: follow pool migrations
-      libceph: keep the migration watermarks of redirected requests
-      libceph: show pool migrations in debugfs
-      libceph: move linger requests on a pool migration redirect
-      libceph: add GET_INTERNAL_VERSIONS_V2 op and EC direct read flags
-      libceph: let a reply carry data for more than one op
-      ceph: read from the primary when the object version is needed
-      libceph: support for EC direct reads
-      libceph: support one-shot requests to a given shard
-      libceph: split EC direct reads across shards
-      libceph: decode pg_pool_t v35
-      libceph: support for EC direct reads in pools over zones
-      libceph: stop attempting EC split reads against pre-V2 OSDs
-      libceph: advertise SERVER_OCTOPUS and OSD_STRETCH_ZONES
+ include/linux/ceph/osdmap.h |  1 +
+ net/ceph/osdmap.c           | 62 +++++++++++++++++++++++++++++++++++++++++----
+ 2 files changed, 58 insertions(+), 5 deletions(-)
 
- fs/ceph/file.c                     |    9 +
- include/linux/ceph/ceph_features.h |   22 +-
- include/linux/ceph/decode.h        |   20 +
- include/linux/ceph/osd_client.h    |   28 +
- include/linux/ceph/osdmap.h        |   64 ++
- include/linux/ceph/rados.h         |    7 +
- net/ceph/debugfs.c                 |   11 +
- net/ceph/osd_client.c              | 2004 ++++++++++++++++++++++++++++++++++--
- net/ceph/osdmap.c                  |  369 ++++++-
- 9 files changed, 2406 insertions(+), 128 deletions(-)
----
-base-commit: 3f90412e989cb381d4bf96260468f5c7b2d08655
-change-id: 20261208-libceph-ec-direct-reads-pool-migration-a2c257b37c43
-prerequisite-change-id: 20261207-b4-libceph-revoke-fixes-5e27be2408a6:v2
-prerequisite-patch-id: 8bb02787d1b7f8adcc25d5289306a0268019310e
-prerequisite-patch-id: 008298cf7d8fef9b74066cf2e8bb34f04567e7d6
-prerequisite-patch-id: ffaefbcf5e748f31cec161123d53f166645d8c58
-prerequisite-patch-id: 20a74b5485f697c4a400d6853bf15c30352b4124
-prerequisite-patch-id: 783e27e9981dd3ef3f9a207c364af3ae0ef8a01b
-prerequisite-patch-id: 5ca10110b7769b82eae62d6b9f9e3d78a5fc0aa8
-prerequisite-patch-id: ce88858ac69fd2f7fd5dd41a2b5d39833979b2fc
-prerequisite-patch-id: 1789a94448ac19de3f4a8e5d5b740446870e963e
+diff --git a/include/linux/ceph/osdmap.h b/include/linux/ceph/osdmap.h
+index f3fe04645f78..63c2b3ad6fa3 100644
+--- a/include/linux/ceph/osdmap.h
++++ b/include/linux/ceph/osdmap.h
+@@ -41,6 +41,7 @@ int ceph_spg_compare(const struct ceph_spg *lhs, const struct ceph_spg *rhs);
+ #define CEPH_POOL_FLAG_FULL_QUOTA	(1ULL << 10) /* pool ran out of quota,
+ 							will set FULL too */
+ #define CEPH_POOL_FLAG_NEARFULL		(1ULL << 11) /* pool is nearfull */
++#define CEPH_POOL_FLAG_EC_OPTIMIZATIONS	(1ULL << 19) /* optimized EC */
+ 
+ #define CEPH_POOL_MAX_SHARDS		128 /* shard_id_set */
+ 
+diff --git a/net/ceph/osdmap.c b/net/ceph/osdmap.c
+index d3b2e836e1f1..c93f3b6b799e 100644
+--- a/net/ceph/osdmap.c
++++ b/net/ceph/osdmap.c
+@@ -3055,6 +3055,27 @@ static void apply_primary_affinity(struct ceph_osdmap *osdmap,
+ 	}
+ }
+ 
++/*
++ * Optimized EC pools keep pg_temp with the shards that can be primary
++ * first and the non-primary shards after them.
++ */
++static bool is_nonprimary_shard(struct ceph_pg_pool_info *pi, int shard)
++{
++	return test_bit(shard, pi->nonprimary_shards);
++}
++
++static int num_nonprimary_shards(struct ceph_pg_pool_info *pi)
++{
++	return bitmap_weight(pi->nonprimary_shards, pi->size);
++}
++
++static bool is_primaryfirst_pg_temp(struct ceph_pg_pool_info *pi,
++				    struct ceph_pg_mapping *pg)
++{
++	return (pi->flags & CEPH_POOL_FLAG_EC_OPTIMIZATIONS) &&
++	       !ceph_can_shift_osds(pi) && pg->pg_temp.len == pi->size;
++}
++
+ /*
+  * Get pg_temp and primary_temp mappings for given PG.
+  *
+@@ -3094,6 +3115,20 @@ static void get_temp_osds(struct ceph_osdmap *osdmap,
+ 				break;
+ 			}
+ 		}
++
++		/* back to shard order */
++		if (is_primaryfirst_pg_temp(pi, pg)) {
++			struct ceph_osds pf = *temp;
++			int primary = 0;
++			int nonprimary = pf.size - num_nonprimary_shards(pi);
++
++			for (i = 0; i < pf.size; i++) {
++				if (is_nonprimary_shard(pi, i))
++					temp->osds[i] = pf.osds[nonprimary++];
++				else
++					temp->osds[i] = pf.osds[primary++];
++			}
++		}
+ 	}
+ 
+ 	/* primary_temp? (shouldn't ever be a nonexistent or down OSD) */
+@@ -3143,6 +3178,9 @@ bool ceph_pg_to_primary_shard(struct ceph_osdmap *osdmap,
+ {
+ 	struct ceph_pg pgid;
+ 	struct ceph_osds up, acting;
++	struct ceph_pg_mapping *pg;
++	bool primaryfirst;
++	int shard = -1;
+ 	int i;
+ 
+ 	WARN_ON(pi->id != raw_pgid->pool);
+@@ -3155,15 +3193,29 @@ bool ceph_pg_to_primary_shard(struct ceph_osdmap *osdmap,
+ 	}
+ 
+ 	ceph_pg_to_up_acting_osds(osdmap, pi, &pgid, &up, &acting);
++
++	/*
++	 * With a primary-first pg_temp, an OSD with several shards is the
++	 * primary for its first shard that can be primary.
++	 */
++	pg = lookup_pg_mapping(&osdmap->pg_temp, &pgid);
++	primaryfirst = pg && is_primaryfirst_pg_temp(pi, pg);
+ 	for (i = 0; i < acting.size; i++) {
+-		if (acting.osds[i] == acting.primary) {
+-			spgid->pgid = pgid; /* struct */
+-			spgid->shard = i;
+-			return true;
++		if (acting.osds[i] != acting.primary)
++			continue;
++		if (shard < 0)
++			shard = i;
++		if (!primaryfirst || !is_nonprimary_shard(pi, i)) {
++			shard = i;
++			break;
+ 		}
+ 	}
++	if (shard < 0)
++		return false;
+ 
+-	return false;
++	spgid->pgid = pgid; /* struct */
++	spgid->shard = shard;
++	return true;
+ }
+ 
+ /*
 
-Best regards,
---  
-Alex Ainscow <aainscow@uk.ibm.com>
+-- 
+Git-155)
 
 
