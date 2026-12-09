@@ -1,80 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796816710;
-	b=PPQ/NIAXY9rIzthRFlMaUSQmDRFWQhwxUyM+zUytGatH4nxXLOaBaUbP84cWglc5Jr6Z
-	 AhqUXBwvVzoagWGgPLJPCr4otd6O1/zUK1sciW5VbLLxzdCUfYgIQY1498tohsqHMgyTu
-	 yxyc50XPm/luCcBjQZXv9pxoEULtbDJFiqZOqKIwKdFvR15lPFMVpjgeXMrzqicv+l+EQ
-	 SwUFLxpYh7k0QRxpLbLStnZg5dVNXDGXqCuaMPqrC25RpWrhmJKNsH72hGYuy2d82WqK/
-	 zGkUdTb0p+Qvjnbu5jywa0zrHPqbC/mMc3Yw3SiWaea9Y43sQRff8Biw5wJYzmRExZg==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796816711;
+	b=QjpU5KSAQb1UOWm/yXhBgOYh0HyRSWhSQoD5I01MBlQYdB/H2p0PgDA/O9tRB0eR1nof
+	 kFM/YLC4RIOLfgtSraX6wWXNhMZDVwBxY1kJMd2omDwDGCXRjXdigb17SqauBzN3TM8s/
+	 KpAKADplr2NrZ8k8EcWdzQpNPH1yzDPll5L90TljxVIXCNQd9D8KlfWSbec63cI7eEo46
+	 Un9+ualxYTABn/YVp+BhA1m0HSx5M1KC6oWQ+LYd6JgiakvIf+GJS0W+NRNv9uE59plIK
+	 RM6PCDbmNlk/oOkov932bBRC9ukk51AOwh70JEZOLBtRrFY309IMsz/MK8Tz8JHZiIg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816710;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=N3ydPMNZt92HoFh+DlUbXFFfSOkmfnZYJdB8O0q98o8=;
-	b=tGbLaiJ1TBaTY1AM0t3YsplOXop2kyVfFRV8f2XUie4aEK3AyKBIH7MHgRD+4gvxmD3y
-	 A0rNPA8wFE7j+9SuEe2xC07HePJi3PMhPXkKQvOdDoRjJ0BryaFgl3TZy69fdetFjRSsY
-	 4ZvmIWCDFSzO50/ADQzIcxB+acbRkrFBLc7d1E7DVevJX2FBD1p6xKlSCPH8686GOz8Fs
-	 rhlE2ZwDJ2ylsmlaz956Nqh1gydAopGD0c4njqJAuBWr1rc4f84LwdCeFIgQWB9Gaiaph
-	 gmAwRLhfrSEmuXQyT3klIw/UeMUlE6g50gKEQPCk7BZaVEkSUl7IypxQuKS5q5/jXyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816711;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RFsb/QadDXFhXVRAwF1X5l8O78Cs/xXgCj4GSFpndtI=;
+	b=j9aquih5wspLKp+Lewf3fDVh5GmpBn7euhRtOsCIvK/DguPcK2g0k7vx3BDri3eYv0/I
+	 jXRRw9x6QoSdEuYTThUx3Bv/gPGnGB5bp6vF1jOmYc6i8rx91g9Sq9VuTum74svZ69v52
+	 BJua74Qt2ZsSmswZexQ871jsjlfgMBuATNGgl2Ctylc2w06at8Nd9G7ur+oTjBFJAhf/m
+	 GjvldUxGsQF7GRUY+evlQ+sflFqpN6V4jRb20AG8Bq/8waqB8FdQobeT+nMBApOkqCyr7
+	 6pLAFpGweZPSfVKZ9ChKoPBKnY1N3Pf2srsIe8X88ng0Gc1P0jpWiPOGKk0zK9fX2ng==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0XLf7jL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=icz3h2e5;
+	arc=fail smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4421606A335;
-	Wed,  9 Dec 2026 11:45:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FFD7606A6AB;
+	Wed,  9 Dec 2026 11:45:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0XLf7jL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=icz3h2e5
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796816710;
-	b=X50kxiDZrS4XgOvtFiJ0SY7bb+a9JBwNb7qT1AH0LExg2cS1oN04wzToL0qSbe7NLaXV
-	 mOQbyBPsFZl490Td1d/xGG4FWMPKmL7A13lwyzKm4V5+tkwLX/y4elUt7eCP6HYIKP8HC
-	 Gc6gypf+LVFZc4aGUSlzn1iJNzpmf7EIasOahXPI5sl+lZX01/6lMoE3tvfXc0kZpciLs
-	 mz7hqFhlIJ72h+lnPC1op38J/a8+pZXU8QXyJdiskJLzhFBf+m1PPT+Y2AM3vzcLFQhRz
-	 EiN4fx6xLl/hQjV8doUR+AfdVGmP8BawLmN8Vfu7YO6qDugVMIcpgoImYEwpquhw/Hg==
+	t=1796816711;
+	b=sGPkaJmeFjqlhkGZ4CVAhNTBAGbsVj2UKkAs/QSCjuugTfuTu4RFjdAP9RFn5iyX8bcE
+	 1MjTOvYv5eLN9Cmh5ez4ZQ77VrHSzQfwBEqku9PxMDNY+dZYC96W8qIvZtg9GJncq1ce/
+	 buEwl4LQymCPG1SU5aCST4qCG+R91O99u13RosMMCwBAKk3e4MUYiWXEOdFIh3OgsLSan
+	 JigZgp2aHXdmQP7V2Pvat3WWjliiJwCwPDzGwIrUFus846sRNxGV2w+SqpQ8STnXrNcsB
+	 egghCSt4gpGTxtjwbf2P1K6qPrDyc/O9t/mLBdVy1ptLttu2VHa4ezvjN3pP/EWOM/g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796816710;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=N3ydPMNZt92HoFh+DlUbXFFfSOkmfnZYJdB8O0q98o8=;
-	b=pe3mY8afmzC4cI7kon0RNAt9BtmFCZeT/Etk5z6Kd8UCSq7ZH9VCyXQ5cVE+th6qv2MA
-	 gW+00xcXff8FVU8WuvObFevizeFFPF9koGbkKdrrLSngk8JDC8cOJmw9SOGbTSYbzZL/P
-	 Qn0CXeQV3NWp3NzRRTufTQN3sU65WR+OEg3aDX/yzOXBKPYlXL52yu7JmaOVB57c1yCpb
-	 p3H9mVeKtXybiejfppwoGNLXwbJwagPOWJQ/hFds2SmEiIMvI/vukHWZfd5gHXwWULFrz
-	 WmbqHiMUANqugaUucyQnwm9K3UH3Y0OBQryYOqI9h3gm8QITpK5Vc107GjipHYcBA3w==
+	c=relaxed/relaxed; t=1796816711;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RFsb/QadDXFhXVRAwF1X5l8O78Cs/xXgCj4GSFpndtI=;
+	b=emOsz+IcvIo8pxCSoeC80Upj4mqOxl8IvTvULURAnBY9lbB+VQsf7ELCnNfqKOkYvZ4w
+	 X0L/6ipx/sMHBQWaY5pVQ26jFi/C6pyesscpWe4XCYlj9mXBKS6sS/JLJThPKBTcsvALp
+	 X20y5/qJ84YbS0qqKvKkY5SiI+XUupEo40Vm91GedRsRBNLlha+/wj6ynl08dj0axLLzK
+	 CRoI9EZA7Lc9QL40Fk1JfjWnWZibMsDT/4tRA8rrRVAMwaLo31TkF2tUAelev+FFW7LNe
+	 1BohuO0Gkpab6oWWbmorhWHfM0+8MCO3M19jKLJe/bdfuUQun2gb70ONi+2xi1Q3A5A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 718051F0092B;
-	Wed,  9 Dec 2026 11:45:08 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 210FC1F00A06;
+	Wed,  9 Dec 2026 11:45:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796816710;
-	bh=N3ydPMNZt92HoFh+DlUbXFFfSOkmfnZYJdB8O0q98o8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=l0XLf7jLfC5/EOvhtX1dg8dNudh+TAi0JKw1uCkekBhMMK9cOSoAVMS33RWJIwSeL
-	 fSIjMQrSblNOgG3CfW40ekt4Z8S1Db/Uu2APm6K30NC5VvgzLOpWJ7XA/C9F1thDDZ
-	 NkDDCamgVbEN4mUpPe+ptdw+IXZqBuVTz78Vs2UFPKwCfCdr1em6guFQa1PhsE8hJ0
-	 j+dceGQ4cSuCnx0xfLKH8IfUZ/DO1GgUfrus0hMEmqQMKdNToL2UYuqDu14Z4VpIVx
-	 beq4v3uURD7jvo2qYmQLRH8+h5HTlsU8k9O75iYKU83DTODeTidbK7ZRSBU764Vq85
-	 boncfR8jbLJ0A==
+	bh=RFsb/QadDXFhXVRAwF1X5l8O78Cs/xXgCj4GSFpndtI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=icz3h2e5cT6CH016Z4FKcIfTv4IAi8iT241wpH7YC3sNAavW+tNDQRaONNM0oVsS7
+	 Mp+WQwKJoSvnOcUY2qUE1S5mb5QPTHz/6SiKhD2Y5rHV3dwY/1bkl+gTc3pB6U8NJ8
+	 HiZ9yjefiE+lwY8FoYmR8Z6BwNo+E4WkKWSg4eB34oCHoYQFu/mYjCZxJVfS/QESKo
+	 bSI6e7FYfXCPy9NfcYeK2gtlq4Y78SpaecgrxkFUFjPRyqpVPrPmBrWWfVNHjxwaNx
+	 7wOETu0P17TsbJmcJPSmmTo9ce/9rVH5dvUHsO/olH+u/UzsRXqYFZlev+6bEkCJ/6
+	 dxbi3ufrX3c4Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C5743518B5;
-	Wed,  9 Dec 2026 11:45:07 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 17D46518CD;
+	Wed,  9 Dec 2026 11:45:09 +0000 (UTC)
 From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Subject: [PATCH v2 0/8] libceph: fix receiving a reply that is revoked or
- finished elsewhere
-Date: Wed, 09 Dec 2026 09:32:39 +0000
-Message-Id: <20261209-b4-libceph-revoke-fixes-v2-0-6708829b13db@uk.ibm.com>
+Date: Wed, 09 Dec 2026 09:32:46 +0000
+Subject: [PATCH v2 7/8] libceph: revoke a request's reply before unlinking
+ it
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -85,12 +84,9 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4WNQQ6CMBBFr0Jm7ZC2QUBX3MOwaOsgI0JJC0RDu
- LsFD+Dy5b///wqBPFOAa7KCp4UDuyGCOiVgWz08CPkeGZRQuVSiQJPhi42lscXou46w4TcFPJM
- qDKlMlDqH2B49HUEs3+ofh9k8yU773G60HCbnP8f1Infv/8siUeBFN1Rqq5tcimruUjZ9al0P9
- bZtX1/2NjDRAAAA
-X-Change-ID: 20261207-b4-libceph-revoke-fixes-5e27be2408a6
+Message-Id: <20261209-b4-libceph-revoke-fixes-v2-7-6708829b13db@uk.ibm.com>
+References: <20261209-b4-libceph-revoke-fixes-v2-0-6708829b13db@uk.ibm.com>
+In-Reply-To: <20261209-b4-libceph-revoke-fixes-v2-0-6708829b13db@uk.ibm.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
  Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: Jeff Layton <jlayton@kernel.org>, Milind Changire <mchangir@redhat.com>, 
@@ -99,319 +95,96 @@ Cc: Jeff Layton <jlayton@kernel.org>, Milind Changire <mchangir@redhat.com>,
  linux-kernel@vger.kernel.org, Yiming Zhu <zhuyiming@kuaishou.com>, 
  stable@vger.kernel.org, Alex Ainscow <aainscow@uk.ibm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796816706; l=16030;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796816706; l=3079;
  i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=Mgg4HY4XAnmfOFa52ze1h1a9iNNj8YvlbeQFClAPc4M=;
- b=lVCQ7ma1kkRxMhiEjGmwg67eOnrvIOBPfaCkeKl8OJlgD94PARwSSjDzkBNSQODGoJxWropXi
- t4Nrw5Ls09wALvmOjGzE/7O2TKKSqi2E7KGqavqpSf2P3sr802eCW3w
+ bh=p5zAibYCYqA7iNuPVLAZ7ptevPPwD9wwEP9/dAw4RUM=;
+ b=U2+Fsez/LCMcZ8opcqvwdbXTFVSPyCi6D+H9SxLFsaimKD1SBGX4ryQSTOvlZrlw423tP73iu
+ F3Ng8AoEYnMAEuj3ti1BmBcrLp+mJlZFyAoZf5RGVMBwBKx9W3AySlY
 X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
  pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
 X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
  auth_id=1568
 X-Original-From: Alex Ainscow <aainscow@uk.ibm.com>
 Reply-To: aainscow@uk.ibm.com
+Content-Transfer-Encoding: 7bit
 
-These patches fix what libceph does when the message a connection is
-receiving is revoked, because its request was cancelled by a killed
-reader, aborted, timed out or sent elsewhere, and when an OSD session's
-sparse read state is reset by someone other than the connection's
-worker.
+From: Alex Ainscow <aainscow@uk.ibm.com>
 
-The worst of them are a read that completes with zeros and no error
-(patch 6) and replies received into freed memory (patches 5 and 6).
+A request leaves its OSD session when it finishes and when it is to be
+sent again elsewhere: an osdmap that starts a new interval or moves its
+PG, a redirect, -EAGAIN.  Its reply may be being received on the
+session's connection at the time.  For a sparse read the connection's
+worker looks the request up at each op of the reply
+(prep_next_sparse_read()); it doesn't find it, fails the connection with
+-EBADR, and the session is reset with every request on it sent again.
+finish_request() revoked the reply only after it had unlinked the
+request, and the other paths didn't revoke it at all.
 
- 1: libceph: free the encrypted tail of a message revoked on msgr2 secure
-    A message revoked while its encrypted tail is read leaves the tail's
-    page vector set; the next message with a tail warns and leaks it.
-    Since v5.17 (2ea88716369a).
+Revoke the reply in unlink_request(), while the request can still be
+found.  The callers hold the session's lock or osdc->lock for write,
+which get_reply() needs to hand the reply over again.  A reply that
+get_reply() handed over just before, and that the connection hasn't
+taken up as the message it receives yet, isn't the connection's to
+revoke yet: "libceph: don't receive a reply that was revoked as it was
+handed over" deals with that window.
 
- 2: libceph: count each piece of a sparse read extent once on msgr2
-    data_len_remain runs low by an extent less its first page, so a
-    reply revoked inside a multi-page extent is skipped by too little.
-    Also stops a WARN_ON in revoke_at_prepare_sparse_data() from firing
-    on a revoke while the extent count, extents or data length are
-    received, where the count is right.  Since v6.6 (ec3bc567eac1).
+Found and fixed with the help of Claude Code, an AI coding assistant.
 
- 3: libceph: don't carry a sparse read's chunk into the next message on msgr1
-    A half-read extent count, extent or data length is finished from the
-    next sparse reply, which misaligns that reply, and the piece may be
-    in an extent array that has been freed since: the reply's data is
-    then written into freed memory, several KiB of it for a large
-    extent count.  Since v6.6 (d396f89db39a).
-
- 4: libceph: skip only the rest of a revoked message on msgr1
-    A message revoked after part of its front, middle or data has
-    arrived is skipped by those bytes again: garbage tags, or a wait for
-    bytes that never come until the session is reset.  Since v2.6.34
-    (0d59ab81c3d3).  Builds on patch 3.
-
- 5: libceph: don't receive a reply that was revoked as it was handed over
-    ceph_con_in_msg_alloc() drops con->mutex while get_reply() picks the
-    reply message.  A revoke in that window does nothing, and the reply
-    is then received into the buffers of a finished request: a freed
-    bio_vec array and unpinned user pages for an O_DIRECT read, a freed
-    page vector for a sync read.  Since v2.6.37 (3d14c5d2b6e1).
-
- 6: libceph: reset the sparse read state when a reply starts
-    finish_request() and osd_fault() reset the session's sparse read
-    state, and free its extent array, under a sparse reply that the
-    worker is receiving for another request.  That read completes with
-    zeros and no error, which CephFS returns to the reader, or the
-    extent array is used after it is freed, or freed twice.  Since v6.6
-    (f628d7999727).  Applies on top of patch 5.
-
- 7: libceph: revoke a request's reply before unlinking it
-    A request that leaves its session while its sparse reply is received
-    makes the worker fail the connection with -EBADR, and every request
-    on the session is sent again.  Since v6.6 (f628d7999727).  Builds on
-    patch 6.
-
- 8: libceph: don't reset the sparse read state on a keepalive timeout
-    The same reset, in the keepalive timeout that 9d813c0e303e added.
-    Builds on patch 6.
-
-The series is against the ceph-client testing branch.  Each patch builds
-only on patches before it, in four groups.
-
-msgr2 (patches 1 and 2).  Each stands alone.
-
-msgr1 (patches 3 and 4).  Patch 4 builds on patch 3.
-
-Reply hand-over and sparse read state (patches 5 to 7).  Patch 5 stands
-alone.  Patch 6 needs patch 5 to apply, as it changes get_reply() next
-to the line that patch 5 adds.  Patch 7 builds on patch 6.
-
-Testing only (patch 8).  Patch 8 builds on patch 6.  It fixes
-9d813c0e303e, which is only in the testing branch, so it is not for
-stable and could be folded into that commit instead.
-
-Stable.  Patches 1 to 7 are for stable.  Cherry-picked in order onto
-linux-6.6.y, 6.12.y, 6.18.y and 7.3.y, they apply cleanly except patch
-4, which conflicts on one context line: a lockdep_assert_held() that
-49666e59f3e5 added in testing.  linux-6.1.y has no sparse reads: patch 1
-applies cleanly there, and patches 4 and 5 would need backports.
-
-How the bugs were reproduced
-----------------------------
-
-All local runs used KVM guests, each with a CephFS kernel mount from an
-8-OSD cluster built from Ceph main.  The kernels were Linux 7.3 and the
-ceph-client testing branch, debug builds with KASAN and lockdep, and
-each run lasted 4 minutes.  The runs used an earlier order of the
-series, in which patch 6 came before patch 5 and applied without it, and
-patch 8 was still part of patch 6; the code is the same.  Patch numbers
-below are this posting's.
-
-Where a kernel without the fix carries other patches, they are there
-because their bugs would otherwise crash the run (patch 6) or corrupt
-the msgr1 reply stream (patch 3).
-
-Each patch below names which of these techniques it needed:
-
-  Kill trigger: eight readers read the same two files with O_DIRECT
-  (dd), so that their replies queue on the same OSD connections, and one
-  reader's dd is killed with SIGKILL every 30 ms.  The killed reader's
-  request is cancelled from its own task (wait_request_timeout() ->
-  cancel_request()), outside the connection's worker, while the worker
-  may be receiving another reader's reply.  Every completed read is
-  compared with its file, and the kernel log is checked for BUG, KASAN
-  and WARNING lines.  Unless a patch says otherwise, the mount uses
-  sparseread and the files are 4 MiB.
-
-  Slow replies: for bugs that need a reply revoked while it is only
-  part-way received.  Three things make that common.  The test files are
-  written sparsely, with one write of 1, 64 or 512 bytes every 8 KiB, or
-  of one byte every 512 bytes, so a 4 MiB sparse read of them returns
-  512 or 8192 small data extents with holes between them, and each reply
-  is many small pieces.  The guest's TCP receive buffer is capped at
-  32 KiB (64 KiB in one pair of runs) with net.ipv4.tcp_rmem, so each
-  reply arrives over many socket reads.  And the OSDs inject socket
-  failures (ms_inject_socket_failures = 500), which reset connections in
-  the middle of replies.  Together these gave 58 to 587 replies revoked
-  part-way through per run.
-
-  Delay: a test-only module parameter, not part of this series, that
-  sleeps 1 ms between get_reply() and mutex_lock() in
-  ceph_con_in_msg_alloc().
-
-Patch 1 (msgr2 secure: encrypted tail)
-  Kill trigger alone, secure.  Without it: the WARNING at the
-    in_enc_pages check in prepare_read_tail_secure(), 137 times on Linux
-    7.3 and 100 times on testing.  With it (testing with every patch but
-    patch 5): none, in 7536 reads.
-  Kill trigger with slow replies (512 one-byte extents per read, 32 KiB
-    receive buffer), secure.  Without it (testing with patches 3 and 6):
-    the same WARNING 327 times, in 9271 reads.  With it (testing with
-    every patch but patch 5): none, in 9741 reads.
-  Teuthology: the secure job of the reproducer below logged the same
-    WARNING 29 times on unpatched testing.
-
-Patch 2 (msgr2 crc: sparse extent count)
-  How: kill trigger with slow replies (512-extent files), crc.
-  Without it (testing with patches 3 and 6): 4 WARNINGs in
-    revoke_at_prepare_sparse_data().  With it: none.
-  The miscount itself was not hit, as the test files' extents were a
-    page or smaller; a KUnit test that revokes at each piece of a
-    multi-page extent fails without the patch.
-
-Patch 3 (msgr1: a sparse read's chunk carried into the next message)
-  How: kill trigger with slow replies, legacy; files with 8192 one-byte
-    extents (2 runs) or 512 extents of 64 or 512 bytes (2 runs).
-  Without it (testing with patch 6): 10 to 108 invalid extent maps or
-    data lengths per run, and up to 32 failed allocations with a
-    WARNING, in 4 of 4 runs.
-  With it: none, in 4 runs.  In these runs the pieces left half-read
-    were the 4-byte count and length fields.  Xiubo Li's runs also left
-    extent arrays half-read: KASAN reported writes of 5041 to 5912 bytes
-    into the freed array in _copy_to_iter(), and none with the patch.
-
-Patch 4 (msgr1: skip only the rest of a revoked message)
-  How: kill trigger with slow replies (512-extent files), legacy.
-  Without it (testing with patches 3 and 6): 252 garbage tags and 3
-    reads that hung until the request timeout.
-  With it: none; only the injected socket failures remain.
-
-Patch 5 (a reply revoked as it is handed over)
-  How: kill trigger with the delay, crc and legacy, without sparseread,
-    512 KiB reads.  No slow replies.
-  Without it (testing with every other patch): within seconds, KASAN
-    slab-use-after-free in __ceph_msg_data_cursor_init() on the bio_vec
-    array that the killed reader freed, then a general protection fault
-    in the socket copy into a page taken from that array, and a panic.
-  With it: no report in 20711 (crc) and 20805 (legacy) reads; 83 and 67
-    replies were revoked as they were handed over.
-  Without the delay, 30 minutes of the same workload (crc, 157202 reads,
-    4580 kills) did not hit it.
-
-Patch 6 (sparse read state reset under another reply)
-  How: kill trigger only, crc and legacy.  Files of plain data show the
-    wrong reads.  Sparse files, with data in every other 4 KiB block so
-    that a 4 MiB read returns 512 extents, show what happens to memory.
-  Without it: completed reads that returned 4 MiB of zeros with no
-    error: on Linux 7.3, 9 of 296 (crc) and 489 of 6903 (legacy); on
-    testing, 94 of 1361 (crc) and 569 of 9670 (legacy), with a KASAN
-    slab-use-after-free in osd_sparse_read().  With 512 extents per
-    read, 16 of 16 runs crashed the debug kernels, and Linux 7.3 built
-    without KASAN and booted with slub_debug=FZP reported a double free
-    of the extent array twice in each run.
-  With it (testing with patch 6 only): no wrong data and no report, in
-    2064 (crc) and 7137 (legacy) reads; with 512 extents per read, no
-    crash in 8 runs (75741 reads).
-  Teuthology: the reproducer below.
-
-Patch 7 (revoke a request's reply before unlinking it)
-  How: kill trigger with slow replies (512-extent files), legacy.
-  Without it (testing with patches 3 and 6): 29 "socket error on read"
-    faults in the run, each resetting the session and sending its
-    requests again.  With it: none.
-
-Patch 8 (the same reset on a keepalive timeout)
-  Found by reading the code: the same reset as patch 6, in the keepalive
-    timeout.  On test kernels carrying this change, the keepalive
-    timeout fired 416 times in 18 runs (RBD workloads, no sparse reads);
-    each time the session was reset and the run passed with no kernel
-    report.  It never fired during a sparse reply, and the window needs
-    the OSD to resume sending just as the timeout resets the session, so
-    the bug was not reproduced.
-
-KUnit tests, kept on a separate branch and not part of this series,
-cover patches 1 to 5 and 7: the msgr2 tests fail on testing with the
-WARNINGs of patches 1 and 2, a test that cancels a request between
-get_reply() and the connection taking up its reply fails without patch
-5, and each passes with the series.
-
-Teuthology
-----------
-
-The reproducer for patch 6 is proposed for the Ceph QA suite in
-https://github.com/ceph/ceph/pull/74898:
-fs/bugs/kclient_sparse_read_cancel, one kernel-client job per ms_mode
-running the kill trigger above, which fails if a completed read differs
-from its file or the kernel logs a BUG, KASAN or WARNING line.  On the
-Ceph lab's bare-metal test nodes (smithi) with the unpatched testing
-kernel, the crc job had 2 of 277 reads return zeros, the secure job 1 of
-9766 plus 29 of the WARNINGs that patch 1 fixes, and the legacy job
-passed.  The crc job completed few reads because two OSD sessions
-faulted early in the run and their requests then stalled until the
-keepalive timeout reset the sessions at the end:
-https://pulpito-ng.ceph.com/aainscow-2026-12-02_13:31:47-fs:bugs:kclient_sparse_read_cancel-main-distro-default-smithi/
-
-With these fixes all three pass, with 10139 (crc), 9948 (legacy) and
-9637 (secure) reads:
-https://pulpito-ng.ceph.com/aainscow-2026-12-03_14:19:29-fs:bugs:kclient_sparse_read_cancel-main-wip-aainscow-kport-revoke-fixes-261203-default-smithi/
-
-The same kernel (an earlier revision of these fixes that differs by one
-brace) also ran the krbd suite (subset 0/4) and the kernel-client jobs
-of fs:thrash and fs:fscrypt; every failure either also occurs in
-baseline runs of the testing kernel or did not recur on a rerun.
-
-Ongoing testing
----------------
-
-One test will run regularly from the start: the teuthology reproducer
-above (fs/bugs/kclient_sparse_read_cancel).  Once merged, it is part of
-the Ceph fs suite and runs on the ceph-client testing kernel whenever
-teuthology's scheduled fs runs include its jobs.  It fails if patch 6's
-bug returns, and its secure job fails on patch 1's WARNING.
-
-The slow replies, the delay and the keepalive timeout that the other
-bugs need will not be part of regular teuthology runs.  Instead, KUnit
-tests that reproduce each of the bugs will be posted as a separate
-series.
-
-The workloads and the delay patch are available on request.
-
-The bugs were found with Claude Code, an AI coding assistant, while
-reviewing libceph's message revoke and request teardown paths.  It also
-wrote the patches, their descriptions and the test workloads, and ran
-the tests above.
-
+Fixes: f628d7999727 ("libceph: add sparse read support to OSD client")
+Cc: stable@vger.kernel.org
+Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
 ---
-Changes in v2:
-- Patch 5: keep the hand-over state in the connection (the pending
-  message and a withdrawn flag, cleared in ceph_con_reset_protocol())
-  instead of in the message, as Yiming Zhu suggested.  A request's reply
-  message goes with it to another OSD session when the osdmap moves the
-  request, so with the state in the message a second connection's
-  hand-over could overwrite the first one's withdrawal, and a first
-  connection that had been closed could clear the second one's
-  hand-over.  Now each connection looks at and clears only its own.
-  Retested on a KASAN kernel with a delay in the window while the
-  primary affinities of the OSDs change: v1 receives into freed memory
-  when the reply moves to another connection, v2 skips it.
-- Patch 3: the changelog now says that a half-read extent array is
-  written into after it is freed, with several KiB of the next reply's
-  data, as Xiubo Li found under KASAN.  The account of patch 3 in this
-  letter is corrected the same way.
-- Patches 6 to 8: rebased on the new patch 5, no other change.
-- Patches 1, 2 and 4: unchanged.
-- Xiubo Li's Tested-by and Reviewed-by tags added to patches 1 to 4
-  and 6 to 8.
-- Link to v1: https://patch.msgid.link/20261207-b4-libceph-revoke-fixes-v1-0-9afe8acaf610@uk.ibm.com
+ net/ceph/osd_client.c | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
----
-Alex Ainscow (8):
-      libceph: free the encrypted tail of a message revoked on msgr2 secure
-      libceph: count each piece of a sparse read extent once on msgr2
-      libceph: don't carry a sparse read's chunk into the next message on msgr1
-      libceph: skip only the rest of a revoked message on msgr1
-      libceph: don't receive a reply that was revoked as it was handed over
-      libceph: reset the sparse read state when a reply starts
-      libceph: revoke a request's reply before unlinking it
-      libceph: don't reset the sparse read state on a keepalive timeout
+diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
+index da063c24bf0c..5bf9fc6e8c17 100644
+--- a/net/ceph/osd_client.c
++++ b/net/ceph/osd_client.c
+@@ -1475,6 +1475,14 @@ static void unlink_request(struct ceph_osd *osd, struct ceph_osd_request *req)
+ 	dout("%s osd %p osd%d req %p tid %llu\n", __func__, osd, osd->o_osd,
+ 	     req, req->r_tid);
+ 
++	/*
++	 * A reply that is being received for it is of no use now, and the
++	 * connection's worker looks the request up as it goes through a
++	 * sparse reply: revoke it while the request can still be found.
++	 */
++	if (req->r_reply)
++		ceph_msg_revoke_incoming(req->r_reply);
++
+ 	req->r_osd = NULL;
+ 	spin_lock(&osd->o_requests_lock);
+ 	erase_request(&osd->o_requests, req);
+@@ -2504,18 +2512,19 @@ static void finish_request(struct ceph_osd_request *req)
+ 
+ 	req->r_end_latency = ktime_get();
+ 
+-	if (req->r_osd)
+-		unlink_request(req->r_osd, req);
+-	atomic_dec(&osdc->num_requests);
+-
+ 	/*
+ 	 * If an OSD has failed or returned and a request has been sent
+ 	 * twice, it's possible to get a reply and end up here while the
+ 	 * request message is queued for delivery.  We will ignore the
+ 	 * reply, so not a big deal, but better to try and catch it.
++	 * unlink_request() revokes the reply.
+ 	 */
+ 	ceph_msg_revoke(req->r_request);
+-	ceph_msg_revoke_incoming(req->r_reply);
++	if (req->r_osd)
++		unlink_request(req->r_osd, req);
++	else
++		ceph_msg_revoke_incoming(req->r_reply);
++	atomic_dec(&osdc->num_requests);
+ }
+ 
+ static void __complete_request(struct ceph_osd_request *req)
 
- include/linux/ceph/messenger.h |  5 +++++
- net/ceph/messenger.c           | 33 +++++++++++++++++++++++++++++++++
- net/ceph/messenger_v1.c        | 39 ++++++++++++++++++++++++++++++---------
- net/ceph/messenger_v2.c        | 15 +++++++++++++--
- net/ceph/osd_client.c          | 37 +++++++++++++++++++++++++------------
- 5 files changed, 106 insertions(+), 23 deletions(-)
----
-base-commit: 3f90412e989cb381d4bf96260468f5c7b2d08655
-change-id: 20261207-b4-libceph-revoke-fixes-5e27be2408a6
-
-Best regards,
---  
-Alex Ainscow <aainscow@uk.ibm.com>
+-- 
+Git-155)
 
 
