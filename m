@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796823666;
-	b=T5+sU9XJLcwsRc9EVa/DTdoQ2/xuIPs+HjByFm45AfGVsSrvZPL7SZmsJp+rR8GdTLDS
-	 loFqCtTDfQ3bT+eB5SU1Us+Hso1jikY6uz+r1GH8NZH97nsdPHI90ublIAOCKGwjH5MeQ
-	 0j8frb/i/qgPN61vgOX02b2somzfeVOOgpakOAe0HpjmB7dZi/XAH1YnnUfiovrhyH48E
-	 WftAuksrb3HM+PiO1i/FTwBPvxjOcM4H4tTHE9rbh1wiLzyAcrZXqhtGMnJkAI/kbcg9L
-	 SBdenJiFVT0luz3tf/oVI68IW/06Z4EgHotbWLf975oqzFuTlx3gS22M+m0+bOPjIqQ==
+	t=1796823667;
+	b=kExvIuVAqh8Py+zxJ1ShGb0QhLkP9n/VFK+hu7Ar+FjlzVpVCgmJfxo/cY/Y3BcLj2iJ
+	 DIG+3xnS5sfw8EW8izwtEKS688k7IXXItaQwYgzS1m1Weumc/LYN2EpUCm+szY9J8OZXT
+	 zbG74Qc8BfyOyKf9rY0XSm5xp3prEYbD+NCeukHRJImUfVHPcu50srAnSptVIrJUYgXUb
+	 N7gJE2CrrP/bk+b5QUoJYHsG2KQNY1wYHyqLMOTg3eAJT65SzSuKLk2iQUzZIYIaOXtzD
+	 Th952o1B3yMNHlVuoAAqQEsDZXrJPvKcLbOjxod66kFmKCe5AQoXBXJFvVz+8fNsaEg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796823666;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796823667;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=A2fWaCn6BydRbkS5cNjfHb3MYwOzcvWkkoxOK2hTkyY=;
-	b=mpRV3qMWVL1f8ckbeGBUvdtHTb90yNZeG6e2W6tWag6oxio/WiMPBGy2R6LW3rPjP7B3
-	 TzRFpNhTeBVR9Q4ORnUmmnH+yNPtoDeKo+3A/zanVqzSFaJYZkVDk167irEN7Tzdx0A/j
-	 0QZs3jHK7YSYTXOKMOrwB36su/WcYOyTrpxiYz4bYoNXRBM9Djecbs0IB9p7uwcn/3G60
-	 dmdK97uHklCYsNkcCDeHb2eez4Z6JmMyA0zyeDggtRxMQ5uyP3vecCM3ll7oprxQNNuyi
-	 vsCzQbmAyrOvAdBy2fqCb+XeIV88K49VUftuLVEWDmnXuiTB3mnfkM+frEPHYm24ZXg==
+	bh=LDFpL60VxpcXkEc2jTUK4U86FU9ggMj6anQFOTqhi+A=;
+	b=Tu0m55WEhHIJFAvED10DySIrvYD+iWsj7F5+78E1ghf83YN2HG2zmZSQLLrkX72x2Nu4
+	 8eC2oF80gGeHPwleJ+GYpVp/6An3E9/R4mgRKkH0WvzBiTy4SY8tXQwlGu5nezzrPwvT5
+	 o8YJgDCkhvlIg6JwI97m91rfwab1LTS3g85UbYE+zYXoWeGYCnwO83kKJE34iymsOiqgz
+	 r7BWdQVbKcafmeYaqNr8zXw0E0ZasTW3W6vImJPV4APDewpzIkBa0FRqhIGnNYu+Mekki
+	 eY3UvIIt+kD2bkD9OYp3iX/Fx1Af8Ng+KxwTNBVtHR2/9freU7YxjVntnxuzUo+qcHA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMw6wnR7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oiufkNkw;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4523660A2631;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF59360A380D;
 	Wed,  9 Dec 2026 13:41:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMw6wnR7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oiufkNkw
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796823666;
-	b=MsMo7WgxtnRv9+Zw13dC/fiXRCod0xaJo0uQkrPQBSHXTc+keIvVVcicf/HTIAJnO6Tq
-	 +LZuBNRZlyM2GR5sWaRYEKi6ITgBuVfD9fMWbL0wUqwgKTggJQhlW2RbLEqcnnm4CSSXi
-	 Dt2At+Fa/SwJj93B9BmIPlPXiuNRH3CaLESz/UT+AQhMMV809QNT9V8uyiAzM+lnR/WNI
-	 loHNMF/Z4lOgufCc7j0Pdf60B+5K0A7GxNtWjJG0oTZ7bHKpqoO+RdFEh48Snu6jLY5aV
-	 UvkFULNDpI9Uzic+ZV1qHmqWpGfzKSvHjsdGOUqh2a8MiYKwSbcVRo4oPgl6+Aw9UgA==
+	b=XDXPXzhNxWW7vqr0cP92ohjGgA6il8YnJd0xfWRV1IPx0lqJQi8sVphTy7xQAVDmAi6O
+	 dxu0ntznxP5ReTh+f4ej457dGyH7dL1oYGA78jnJEe/64h9VNdjVsLskFUw5FLCWkFOMd
+	 vYfrJ3jlOAo2wqHu+7WDigdO/MLsj4hQ1CE0JggcWWDd2UzGvj/U+Gv7Z276cf6v0scSl
+	 5KWqREPpXS44yq84fceHDJJmjEPliBn+hgwhvdKmdtiEVdPk+39SO/mZPRwcV1vYq92/M
+	 s5Ng3sMXbOPOC7cUz74nYjN7mLMdkmU09j87bSRMu4Z6+XEaixa3B9eGpkuAINCowJQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796823666;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=A2fWaCn6BydRbkS5cNjfHb3MYwOzcvWkkoxOK2hTkyY=;
-	b=i6RQuSdus4VKcmAxZ+D6a5fRsE4pxV0rmbip6UHk1qZhnMQaO/jCky6gNLA5BiyqfIgk
-	 4HkOcxayMxGJSgh6fmHfkQV1yGs9y+8JVIBR+/7CZg2RSrCzTZq1awBCyH2p/5W57/6A8
-	 /klgEHFPiK8HBgcUdPitsmOz3cDZm7QxJ1zkYg3oegoHK1x6fKIEQYQq9XfJKp4+hG+AH
-	 K8lCAnYTFgdhI72l2FmR92TI0fBNtP1ZJhZR7NmoiShi3dnf10rqxTYP73o2tfnce2q1D
-	 tGW/qT7v3UjovAIDr+kFPkcC+0UyaNujKZ17AmUq/hMRBgjTpmOsgPDEqjwz1RlYPYA==
+	bh=LDFpL60VxpcXkEc2jTUK4U86FU9ggMj6anQFOTqhi+A=;
+	b=NYYT0wRrxDOVsz0fUl/E/mINXjFO7qzCdGtTkhE5dTfFzUot+XEvT025DuwcAzyW/t5c
+	 0BDOY9yVyIi3tte/kDIE4bO1KDAdlA6iOnrqgDPBgn/1IFP4bzGvKtOfZa+aIrHtxT2o2
+	 niRMD3S9EZpuezZF5qGG/5jcfbCLsZhjJyAan2YN2pqVPPdUCg4gbIu++KA27GcBL3EJU
+	 IlVLoVb1hf/2m3lIiOjmHQv3jfQFuvhaEg92v4JjE/AOoqrrsCw1KHf4TWi7aMj1m0VlL
+	 8NEQa29lc3SW4M00L75EUgeqsj9q4b78K21aLzcWFaZatR7AWLotyxdmfuIUdlezf0Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 47CA71F00A07;
-	Wed,  9 Dec 2026 13:41:04 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 63E491F00A1D;
+	Wed,  9 Dec 2026 13:41:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796823666;
-	bh=A2fWaCn6BydRbkS5cNjfHb3MYwOzcvWkkoxOK2hTkyY=;
+	bh=LDFpL60VxpcXkEc2jTUK4U86FU9ggMj6anQFOTqhi+A=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mMw6wnR7R1qJQpAYjWKiZZHVLYn5Vy3BAFGbjIsRrs5PODrrU3ro/lAZYNkmMo3cV
-	 sUVeEQeAVfuFLS/BC5Bs+BLS4t55iAif/+qX4z0VYg1k4eNk53Y5gePBKrTWtJdS3i
-	 bxvtgUAKigfn3iHsThzk1+EKbBd9Q9s8Ueei3KaWxpvtOgpvOk91CwiEScamKReKtL
-	 49fQIk+nyZURqKLAB+gBsvM9SjeVt9+y7MAtlQj1MPOTYk90NFTyU1Lg/5yUQ+XfT6
-	 /m9nJitSTqrctQcqmogTxmA6hxKfND8XF30mndPKYm2RVjRltTMfN1yRhubxHgWh7w
-	 jBy5aKbOJw/EA==
+	b=oiufkNkwJpj9zQba+SOET/K63Sdoh2LvyhERWc/KG+FMbADbOZ8/c5sukbAnyFUX3
+	 DEqdwwiyx3KCa2Z36XpV0W/gXqDliOqCOY/0acEJzsFM8CIZQISkYaLr0wfsXV7GNs
+	 b81WGLREFifrQnRIopX9RlDKP0eTLbyzu543E3s5u8brq3/OzadOHrK9yIGdOjpex5
+	 FrhvSpahak0KigW3cmM+/6h9UKrlhNu7FPsTe9pMl7+idS+JmEAOLXt3OAqAuqtidJ
+	 ZfFJBbPZg4Y6a83tk+L82xP/xvu6y49aygWRXreO4qUbdDKh84AVQn8eEYgBfp3uh/
+	 KN6TNZO3Hpssg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A5BC75197E;
-	Wed,  9 Dec 2026 13:41:03 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E8AB851999;
+	Wed,  9 Dec 2026 13:41:02 +0000 (UTC)
 From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Date: Wed, 09 Dec 2026 13:41:01 +0000
-Subject: [PATCH 18/25] ceph: read from the primary when the object version
- is needed
+Date: Wed, 09 Dec 2026 13:40:57 +0000
+Subject: [PATCH 14/25] libceph: show pool migrations in debugfs
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-libceph-ec-direct-reads-pool-migration-v1-18-855629aab191@uk.ibm.com>
+Message-Id: <20261209-libceph-ec-direct-reads-pool-migration-v1-14-855629aab191@uk.ibm.com>
 References: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
 In-Reply-To: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -94,11 +93,11 @@ Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
  linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
  Alex Ainscow <aainscow@uk.ibm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796823656; l=1842;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796823656; l=1307;
  i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=4IXHFixBuby4aSUkRmd+jkd/5ioD/TEp0jPv6NGVaHU=;
- b=8r7kpD57DrY8S1ahc8Lzqxx0Aw2p1fc/7IvQutP1+CUw3yz2VL0PJIz/DfyaH+ZM+R9JEJkUg
- uvK9ihTjqtKDQCa1XJIwzJgnJN100ecMUbUVetmXLQZEqYjrKYSClBp
+ bh=7aXQgqoCo7MhqiPcj+AC8CXyvzT8gVA+2y2JunsqXS8=;
+ b=79WiT3TqvTV263siXruEvGgh7MY4/MGfeGcWT6LOvrg+xbsBE4wPcoWIJE3M3uxZF2LjSRhi1
+ UriybhoO+F5Du2tGBYjszeakIkcXw9pTC3FK+qyvjj4yhqj9vSRvwGA
 X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
  pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
 X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
@@ -109,52 +108,39 @@ Content-Transfer-Encoding: 7bit
 
 From: Alex Ainscow <aainscow@uk.ibm.com>
 
-The fscrypt read-modify-write in ceph_sync_write() and the fscrypt
-truncate (through __ceph_sync_read() with last_objver) take the object
-version from the reply to a read and assert it on the write that
-follows.  With EC direct reads, added later in this series, such a
-read can be served by a shard other than the primary or split across
-several shards, and the version in the reply is then not the object's.
-
-Clear the replica read flags on these reads, so that they always go to
-the primary.  That takes them off the replicas of a replicated pool as
-well, where the version would have been right: they are two reads in a
-truncate or a partial-block write of an encrypted file.
+List the pools that take part in a migration in the osdmap file, with
+their source, target and root, the lowest PG that has migrated and the
+PGs migrating now.
 
 Written with the help of Claude Code, an AI coding assistant.
 
 Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
 ---
- fs/ceph/file.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ net/ceph/debugfs.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/fs/ceph/file.c b/fs/ceph/file.c
-index 6d56a9b2447e..79dfe500b2be 100644
---- a/fs/ceph/file.c
-+++ b/fs/ceph/file.c
-@@ -1137,6 +1137,11 @@ ssize_t __ceph_sync_read(struct inode *inode, loff_t *ki_pos,
- 			break;
- 		}
- 
-+		/* only the primary can be trusted with the object version */
-+		if (last_objver)
-+			req->r_flags &= ~(CEPH_OSD_FLAG_BALANCE_READS |
-+					  CEPH_OSD_FLAG_LOCALIZE_READS);
+diff --git a/net/ceph/debugfs.c b/net/ceph/debugfs.c
+index 20674e5d2711..9eabaef888ea 100644
+--- a/net/ceph/debugfs.c
++++ b/net/ceph/debugfs.c
+@@ -83,6 +83,17 @@ static int osdmap_show(struct seq_file *s, void *p)
+ 			   pi->pg_num, pi->pg_num_mask, pi->flags,
+ 			   pi->last_force_request_resend, pi->read_tier,
+ 			   pi->write_tier);
++		if (pi->migration_src < 0 && pi->migration_target < 0 &&
++		    pi->migration_root < 0)
++			continue;
 +
- 		/* adjust len downward if the request truncated the len */
- 		if (off + len > read_off + read_len)
- 			len = read_off + read_len - off;
-@@ -1879,6 +1884,10 @@ ceph_sync_write(struct kiocb *iocb, struct iov_iter *from, loff_t pos,
- 				break;
- 			}
- 
-+			/* assert_ver must come from the primary */
-+			req->r_flags &= ~(CEPH_OSD_FLAG_BALANCE_READS |
-+					  CEPH_OSD_FLAG_LOCALIZE_READS);
-+
- 			/* Something is misaligned! */
- 			if (read_len != CEPH_FSCRYPT_BLOCK_SIZE) {
- 				ceph_osdc_put_request(req);
++		seq_printf(s, "pool_migration %lld src %lld target %lld root %lld lowest_migrated_pg %x migrating_pgs [",
++			   pi->id, pi->migration_src, pi->migration_target,
++			   pi->migration_root, pi->lowest_migrated_pg);
++		for (i = 0; i < pi->num_migrating_pgs; i++)
++			seq_printf(s, "%s%x", (i == 0 ? "" : ","),
++				   pi->migrating_pgs[i]);
++		seq_puts(s, "]\n");
+ 	}
+ 	for (i = 0; i < map->max_osd; i++) {
+ 		struct ceph_entity_addr *addr = &map->osd_addr[i];
 
 -- 
 Git-155)
