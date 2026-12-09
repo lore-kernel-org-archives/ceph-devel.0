@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796823668;
-	b=UPvmgLM75Qe7e04Ve/ikeuG087kPr4g9QwPpn39N3EzPrv9BV1+RJZkFXgB6g0BP4jtA
-	 y88o28vCmIMnl3OSicUu8pJ93/TxdlDA6wmxtih75tOpfkwfz1Q9GF/NP0ixYkMP6LT2O
-	 LX0g2WFly3Nc6edwMhPIcUwNYZyzUE+dM8cRnZ5fJbwmn5uTDkj7kh52CfbTNMAL3QyL9
-	 t3z008oB6wjeDPHQeXEJwNSz2su+/RhD5aui3oTFoWMv2WM/ADhnjkTkZRNS9TSFjsbNY
-	 p/AfOT2eqTVO+uIG8mwC/ocLrDF5b1tkCyMFqlA8uFJQHJ7H1fg9oos/I9fGZZ54rXg==
+	b=rBkmduePV7iLadsKD/QIc8BgM+N1xnjZliPPlaEfQQgBNC81mD7HaDQqZPIcbslVUKiv
+	 O4U6BvJALZy9VSCwSgLzXfyf54anlLFuEH2i6fxtVxdOJqDll44uJf9HSJksJS6PRqJb9
+	 t+Bgh91F7J+RViuHqlTrGy5qi27dqV+jEQnA8yS5VbUkdEtg8vs30or0z/z8kJOQvIKTE
+	 BroLqbTxmq49ncmjHXgiVdaI0EPgZ4EDepKjy8xIqsJTno5B43Y8hqYZJaTnLARILbe9d
+	 ChmssnUEw+SNfZzJvjqMnRTA8eWRSbGiHutgRn8muDwZbzz0Jw/OTweKWfaf5pVB+9g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796823668;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ni0jmvI0zsd20IzBPeHj1futA8aUWK4TKMT3JW48Zjc=;
-	b=XAeWFRxu4bxXLi70ITvJ37xtPpKAocCcjJkcGEjQNy7CDbTe5Xh19Xb75w0giSLAbXFP
-	 kXO0wD92GT6yev9ovS7/SIdANuxTKcqH3cAENvGm8/d+EAxhH6E/vNhk48dmNQ3PUunLR
-	 PKu8AvfWv44NdB2hpoKA5iRTyO2yy2pF+0lzazHQfmLiUMWx16ck31imdBO2TV8FL1+h0
-	 P3RuIaMdiggEODQyj05NJTdWCe+0vsaK3TalMBzZn04aia1Xyat+aXPIdjA05F2LJgqwa
-	 /xbhcvT+yGU3ype0x0oTd1f8lVGTaWGumnX0V72WwJDZbjsaPqbJGCJ2cbW0xyLZyig==
+	bh=UBdpQnvy+3Ekom85vSqkEW8zDfKVx5n730cAAByN2ZQ=;
+	b=EoJtAjU/KGMo2f1+ItImEhkshpH1Nop8qNDNdtcVCra3QMvSLen/3i/FH5CZ6U4smYpf
+	 QB7W6ik8ZZpG6qvLmPtyrBgIGAw1A9IDIGo7eFFF7hsPmHjv+2Q7bep+UMfHwkpdbtYd4
+	 BAFaOhF+FfAls9+n5o4d59HfFU8u5u2ddxUCS3LbP+aL/e0G55f99SSak9zO4uzTdb1VI
+	 HdSjAZQ7BY6WDGKEdVtuBJiqYYOC69OpreLQQO5Gk27lNWyEoZHqc3+S8DdyZpsS/FFdx
+	 z35sIM+SRbgg8v4VHFLHRkKSGy3FPAk/u/nEmQ7mWqn2Su880cpXraJkcSPI1HGhXIQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlYDEarO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hcONIfRX;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 458E460A5BC7;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D39F60A5BCE;
 	Wed,  9 Dec 2026 13:41:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlYDEarO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hcONIfRX
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796823667;
-	b=GKQbJwH+1rA3wV1ymSF1YqDfEe2cLLyfVKDAHJwJXxx9TJUDjc2tMqCZwwJrHAE2Zp9h
-	 0RNi5bXINrKx0Vn0yDuWO5JEjW8lDocttz8u7kBBsk6MDbLDDgaIRCtWwQ4Iq6rXdboOM
-	 W6hbtUtkQpNzNVB9Hbiis+Xfxu72v+lfyCmt/r2GYf3yPy0unC5owGi5U2b+eisYY5vcm
-	 HYyHxJyhtZAwMX0gKdwa9h3zu9QgrFH84FJ5u5KTgarMw+lLpQ2nGWMrsL3ojfR71apin
-	 uBkKKp5XQoQj5m59GBCZIsXf5XXlsGZ9qUf2DWDLF1ldCg/rzyvnLFjSjywBFyBftIg==
+	t=1796823668;
+	b=ShO+BEpncC4I7iKl6WutiCqcO8CICrJFk1Jm/lX/+haYlGiOYQ/O6YucczUKf3OW+MPF
+	 m9jAzMSJCELpeNzbQzrD2WcCZ5eUrJar1Y1qfsCILLr7KkWhO2j197C/jIO0uaWmMpl/R
+	 s/O/yh+MoCqDO6WJe6fXTsRXXiK33L0ljClonE+jZvI2NWcFzivr9/ZaBndUIfdbNBNaH
+	 9YxAtibP+9hy7tZZRIBzY+JmcR72MlD5MKkzL8AkpgpavQVNK1laigQBAjtyYy2rsLDGC
+	 1q76qvhpcIvu2mrfD4nzjP8PbZoo+cG1y832foyqHXSMNfQ4HYt59+X6usYZiJ3RxPg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796823667;
+	c=relaxed/relaxed; t=1796823668;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ni0jmvI0zsd20IzBPeHj1futA8aUWK4TKMT3JW48Zjc=;
-	b=P2uCwlX3WxMSIAqCFPC7CVY7dW51fmfn5IoTqnSjije/jKImHCOEqWyUAN354ooHRcsK
-	 9NHD0qCMyABVF3v+qUNZrJ5zbBWlr/g8/T/d87Q7x9dgJ5E8rDNNYil9XJ4COx5+kOA71
-	 UBXu8T9yLcMGEXeFFUvcqmNNckmQJNezU4Ci+Fr4Y+x2pOOQlczF0Y2LwZqYd0juyxi5k
-	 6k4OmFFYLNapMCy5VeOE+rRnwJcOddPSD1rRLflcIaGBmoQWtAx76CdjXK1VPLMD6T7ec
-	 WVev9qb+L9ynJIALPGeNs1caEfcrT3rMYic+lUMH16576pZcFPPPSUvrhPcVSrAv8iQ==
+	bh=UBdpQnvy+3Ekom85vSqkEW8zDfKVx5n730cAAByN2ZQ=;
+	b=ceVOrJj5AUGZyubf64178mnKe0tIv5lRHd4Y4FsJoREHu9p8eNwmNtNKlSGxQw9Pmok3
+	 acfD2ggPQa/JGB1SNDwFlwkic3PN0HH/G1NSIQgoNaQmy3dfseKekv5dLxFtYj3XWuRqK
+	 VlN25q0pHpjk1QhQBuf1Y7ODL2s1JXDQplSvxEtz5xD2N3W0I6BonrSZq/vhbMed3E35e
+	 XTmKTTSLoAvESylvnp/2g3Oll9v5u7YNH0KD3tPgbtV9RqjXJhWFdTkvwwp+Iuiu+5fpK
+	 vSBMQvzhGHc7tkKSwayrCTo/jqz3rjsnLMT4AMS2yTVtClxh8kk+HH9Iw2R2M1Kvdvg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4597C1F00ACD;
+	by smtp.kernel.org (Postfix) with ESMTPS id 4067D1F00A06;
 	Wed,  9 Dec 2026 13:41:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796823667;
-	bh=Ni0jmvI0zsd20IzBPeHj1futA8aUWK4TKMT3JW48Zjc=;
+	s=k20260515; t=1796823668;
+	bh=UBdpQnvy+3Ekom85vSqkEW8zDfKVx5n730cAAByN2ZQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=MlYDEarO2hTsYNisH/BxKVLFXNoLGHCVPxeYNDS9NObB//1O9kkH/hbWnRsEQZYS7
-	 fTG1lxnUr5B1g2WgRF9oGSpR72gsxorzvLUm/XfErmhXKWW+oX98rKD5Kt4cOPv6sW
-	 eQjWG5+a+f73DnUzr2T9xWeY11zHxH1Fr+NXVmdihndR8L91rBWAqYIFbL0wXrxT7L
-	 t0fICtA+H0bgFjVxf6AiU5x16/5EYNzzMRZFPS4EvuuESe3y3y5V7Kbw/hcASM1ks7
-	 PyYgjpOMFY7BSoi4itUJiVWDyo/r7F6qipYBxnR+771w/5IQTlARCVMKKq9pZOO2/g
-	 lDDpU99bEBjfw==
+	b=hcONIfRXHmd2yyhhhWGdxScLrNELb6udQZ2+8eyPNy6DYM9PZqOs/LEd9dj2t4SsV
+	 Rp/mS2vu6E6SEH17SXFIM8kXZ/yxuQMNCKzSxvT7dMymHRZ8GXF1QQZW5wT6QjMVaM
+	 whWur5g6rGoroKED+vtDOfrEfxSLT3HDEcTdowjUrrESats+fKYRxxXhAqdI6EK9aV
+	 dziF476yyYqDl7zTQmsO9yhAE7QEsnLOg90NIJkx8p4FdPTLSRsnDrwHoYB/zmOvAQ
+	 /O9gPtWVF4JskzZ3/BNyG6Ked4QTpbZ10mLvzWDlWcg9uNQlylPvj0HCkP88412FwH
+	 f5eUXozkfksMA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E8BD7519C1;
+	by lkml.kernel.org (Postfix) with ESMTP id BB562519BD;
 	Wed,  9 Dec 2026 13:41:04 +0000 (UTC)
 From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Date: Wed, 09 Dec 2026 13:41:08 +0000
-Subject: [PATCH 25/25] libceph: advertise SERVER_OCTOPUS and
- OSD_STRETCH_ZONES
+Date: Wed, 09 Dec 2026 13:41:07 +0000
+Subject: [PATCH 24/25] libceph: stop attempting EC split reads against
+ pre-V2 OSDs
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-libceph-ec-direct-reads-pool-migration-v1-25-855629aab191@uk.ibm.com>
+Message-Id: <20261209-libceph-ec-direct-reads-pool-migration-v1-24-855629aab191@uk.ibm.com>
 References: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
 In-Reply-To: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -94,11 +94,11 @@ Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
  linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
  Alex Ainscow <aainscow@uk.ibm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796823657; l=2544;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796823657; l=3917;
  i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=V60bC8E5/C6VOGNCmW+R2OhAuwUvGfF+5uVT3W2U7Y4=;
- b=+PLTUKIthqpTYvtVlJYNM7u5SICurbLvvn8VZjViQIARj3ttboeSicPypCs1gUl2wOytTX/y4
- ip7R8Erf03UDR21AarZBYoqJPnURH3nckgx6MxFUOrY3K7ELZ5sXegv
+ bh=OVbCv5vTDO+lufjtWYSqzXupQ7pfIOiqPwdv96qKSHM=;
+ b=omexwtiNc8uj4O+78WOE1sYPVAIdoet/62DtrsHiYw4z/w7Ni8Jm+SGT7UC6Ih4YUUdZq2MAv
+ AqVaCGu6vEyCqc3ktKvmsd2un79ZEJQKV7bXCAem91ZON2fG9jKkBor
 X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
  pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
 X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
@@ -109,59 +109,91 @@ Content-Transfer-Encoding: 7bit
 
 From: Alex Ainscow <aainscow@uk.ibm.com>
 
-A client gets pg_pool_t v35, pool migration and EC direct reads for one
-feature: OSD_STRETCH_ZONES, also known as POOL_MIGRATION.  It reuses
-bit 54, OSD_HITSET_GMT until Octopus, in incarnation 4, marked by
-SERVER_JEWEL, SERVER_MIMIC and SERVER_OCTOPUS, which the Luminous to
-Nautilus clients that may still send the bit as OSD_HITSET_GMT lack.
+An OSD from before GET_INTERNAL_VERSIONS_V2 fails a split read's version
+op with -EOPNOTSUPP, and the read then falls back to the primary.
+Without a latch every later split read re-attempts V2 and pays that
+extra round trip, which matters when read_from_replica=balance is set
+cluster-wide and the client is upgraded ahead of the OSDs.
 
-Define it and advertise it, together with SERVER_OCTOPUS, which it
-needs.
+Latch ec_split_v2_unsupported globally on the first -EOPNOTSUPP and send
+later split reads straight to the primary.  The latch is deliberately
+not cleared on new osdmap epochs: it lasts as long as the client
+instance, so a new mount, or an rbd map once every image that shared the
+client is unmapped, re-probes after a cluster upgrade, which is far
+simpler than per-epoch re-probing and good enough.  Single-chunk direct
+reads (no version op) are unaffected.
 
 Written with the help of Claude Code, an AI coding assistant.
 
 Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
 ---
- include/linux/ceph/ceph_features.h | 5 +++++
- 1 file changed, 5 insertions(+)
+ include/linux/ceph/osd_client.h |  1 +
+ net/ceph/osd_client.c           | 19 ++++++++++++++++++-
+ 2 files changed, 19 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/ceph/ceph_features.h b/include/linux/ceph/ceph_features.h
-index 69b655543b8a..4aa0bffa0be4 100644
---- a/include/linux/ceph/ceph_features.h
-+++ b/include/linux/ceph/ceph_features.h
-@@ -10,6 +10,7 @@
- #define CEPH_FEATURE_INCARNATION_1 (0ull)
- #define CEPH_FEATURE_INCARNATION_2 (1ull<<57)              // SERVER_JEWEL
- #define CEPH_FEATURE_INCARNATION_3 ((1ull<<57)|(1ull<<28)) // SERVER_MIMIC
-+#define CEPH_FEATURE_INCARNATION_4 ((1ull<<57)|(1ull<<28)|(1ull<<16)) // SERVER_OCTOPUS
+diff --git a/include/linux/ceph/osd_client.h b/include/linux/ceph/osd_client.h
+index 8029bfcc7c09..4d1fe36e5795 100644
+--- a/include/linux/ceph/osd_client.h
++++ b/include/linux/ceph/osd_client.h
+@@ -442,6 +442,7 @@ struct ceph_osd_client {
+ 	struct rb_root         map_checks;
+ 	struct rb_root         linger_map_checks;
+ 	struct rb_root         migration_wms; /* PG -> migration watermark */
++	bool                   ec_split_v2_unsupported; /* an OSD lacks V2 */
+ 	atomic_t               num_requests;
+ 	atomic_t               num_homeless;
+ 	int                    abort_err;
+diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
+index 8d032710d359..fb8832b0ef61 100644
+--- a/net/ceph/osd_client.c
++++ b/net/ceph/osd_client.c
+@@ -3627,7 +3627,7 @@ static void ec_split_finish(struct ceph_ec_split *sp)
+ 	bool sparse = sp->subs[0].req->r_ops[0].op == CEPH_OSD_OP_SPARSE_READ;
+ 	struct ec_split_map map = {};
+ 	int i, ok = 0, enoent = 0, abort_err;
+-	bool done, absent, resend;
++	bool done, absent, resend, opnotsupp = false;
  
- #define DEFINE_CEPH_FEATURE(bit, incarnation, name)			\
- 	static const uint64_t __maybe_unused CEPH_FEATURE_##name = (1ULL<<bit);		\
-@@ -161,6 +162,8 @@ DEFINE_CEPH_FEATURE_RETIRED(52, 1, OSD_PROXY_WRITE_FEATURES, MIMIC, OCTOPUS)
- DEFINE_CEPH_FEATURE(52, 2, SERVER_UMBRELLA)
- DEFINE_CEPH_FEATURE_RETIRED(53, 1, ERASURE_CODE_PLUGINS_V3, MIMIC, OCTOPUS)
- DEFINE_CEPH_FEATURE_RETIRED(54, 1, OSD_HITSET_GMT, MIMIC, OCTOPUS)
-+DEFINE_CEPH_FEATURE(54, 4, OSD_STRETCH_ZONES)
-+DEFINE_CEPH_FEATURE(54, 4, POOL_MIGRATION) // overlap
- DEFINE_CEPH_FEATURE(55, 1, HAMMER_0_94_4)
- DEFINE_CEPH_FEATURE(56, 1, NEW_OSDOP_ENCODING)
- DEFINE_CEPH_FEATURE(57, 1, MON_STATEFUL_SUB)
-@@ -207,6 +210,7 @@ DEFINE_CEPH_FEATURE_DEPRECATED(63, 1, RESERVED_BROKEN, LUMINOUS) // client-facin
- 	 CEPH_FEATURE_PGPOOL3 |			\
- 	 CEPH_FEATURE_OSDENC |			\
- 	 CEPH_FEATURE_MONENC |			\
-+	 CEPH_FEATURE_SERVER_OCTOPUS |		\
- 	 CEPH_FEATURE_CRUSH_TUNABLES |		\
- 	 CEPH_FEATURE_SERVER_LUMINOUS |		\
- 	 CEPH_FEATURE_RESEND_ON_SPLIT |		\
-@@ -230,6 +234,7 @@ DEFINE_CEPH_FEATURE_DEPRECATED(63, 1, RESERVED_BROKEN, LUMINOUS) // client-facin
- 	 CEPH_FEATURE_OSD_POOLRESEND |		\
- 	 CEPH_FEATURE_MDS_QUOTA |		\
- 	 CEPH_FEATURE_CRUSH_V4 |		\
-+	 CEPH_FEATUREMASK_OSD_STRETCH_ZONES |	\
- 	 CEPH_FEATURE_NEW_OSDOP_ENCODING |	\
- 	 CEPH_FEATURE_SERVER_JEWEL |		\
- 	 CEPH_FEATURE_MON_STATEFUL_SUB |	\
+ 	for (i = 0; i < sp->num_subs; i++) {
+ 		struct ceph_osd_request *sreq = sp->subs[i].req;
+@@ -3636,6 +3636,8 @@ static void ec_split_finish(struct ceph_ec_split *sp)
+ 		     __func__, req, i, sp->subs[i].shard, sreq->r_result,
+ 		     sreq->r_ops[0].rval, sreq->r_ops[1].rval,
+ 		     sreq->r_ops[0].outdata_len);
++		if (sreq->r_ops[1].rval == -EOPNOTSUPP)
++			opnotsupp = true;
+ 		if (sreq->r_result >= 0 && !sreq->r_ops[0].rval &&
+ 		    !sreq->r_ops[1].rval)
+ 			ok++;
+@@ -3643,6 +3645,18 @@ static void ec_split_finish(struct ceph_ec_split *sp)
+ 			enoent++;
+ 	}
+ 
++	/*
++	 * An OSD from before GET_INTERNAL_VERSIONS_V2.  Latch it for this
++	 * client instance and send later split reads to the primary.  The
++	 * latch is not cleared: after a cluster upgrade, a new instance (a
++	 * new mount, or an rbd map once every image that shared the client
++	 * is unmapped) probes again.
++	 */
++	if (opnotsupp && !READ_ONCE(osdc->ec_split_v2_unsupported)) {
++		WRITE_ONCE(osdc->ec_split_v2_unsupported, true);
++		pr_notice("OSDs don't support get-internal-versions-v2, EC split reads go to the primary for the lifetime of this client instance\n");
++	}
++
+ 	/*
+ 	 * A sub-read that libceph aborted or timed out, not one that an OSD
+ 	 * failed: the read would have been aborted or timed out as well, so
+@@ -3883,6 +3897,9 @@ static bool plan_ec_split_read(struct ceph_osd_request *req,
+ 	if (plan->first == last)
+ 		return false;	/* a direct read of one chunk */
+ 
++	if (READ_ONCE(osdc->ec_split_v2_unsupported))
++		return false;	/* an OSD lacks GET_INTERNAL_VERSIONS_V2 */
++
+ 	plan->count = min_t(u64, plan->k, last - plan->first + 1);
+ 	zone = ec_read_zone(osdc, t, pi, &t->acting);
+ 	for (i = 0; i < plan->count; i++) {
 
 -- 
 Git-155)
