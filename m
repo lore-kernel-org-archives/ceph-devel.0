@@ -1,116 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897408;
-	b=XPPceq3UumdI90zHemdNOeKbYdZIlOt51ih1jIyfcQyEkcQCNvPXhB/yF/4cIiJ6QHs0
-	 MQWo0LDp84WhfsOXkt8q9W8AcZEwt2qmVYBk32jP7pupD3QRQ+tU8eqd9EpUoDY8Ucwre
-	 lMKhpmhFblsjtr7y7YxMdQKH2tAh3ArSaP0LMEVfJVU3b5vHjYq2zRbKHyHb9NcavyDKL
-	 jwUA0b/EHmpttKBQMoidgSzn5f2Y4j3gBeERS8mr0XhYH+N5UX9zqK1fslLTlA6U1Ysnj
-	 9CzYAwwNaFiSNjQMuuWGyKd+8dHcpCOd3x8P8bJ98AcRyVMaoh9+Hu5lpCG1zUQXGdw==
+	t=1796898415;
+	b=Xn0oYPtAV3ECR3IEUVNK+OgvLqmyZKvg3h5ynKfCZeVqqyX6DxvJvR1uOejVCa8l71A6
+	 AwAEuJzYJ9P4sFhS/c0nSiIFukj8LRphOa9A0gL8hXpjlv00jyXmCPrTJZxGqnn+Mu4C9
+	 GCjuHTx1s71Oud2WT+trJIf+iWmee5HifRvOchQtE5/G0m20mBXRUGlktINEMMgaNJYc/
+	 RZ/EBcw8/T4gpy5Iy13nBhDUHDrNZLUAyI9R/GtRRV2oxjOk9XUIOqChjcU87CkcNjKak
+	 QYG92cse3fawz+hU51ffLwajhf+5q9MOm5DO4l9UB/VEupaIbez/PPlmBgjrlNIDsew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897408;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=YysNIuX2cXGsEZH3STsZOfrGJBubNNFroORSaZf/0/8=;
-	b=xvbA+BhkpvkcEFFjs2xasjSl1cJ1TYHce/ZuDTWbaIfC5GrPQn3GUm2UlPwjRcBjA6RR
-	 MIQo23DFwDDzGCYglH0NT1fLRoOFQmBYRVF54A+5GcGvt4Nvj1SSX3R0vI9hhOI3dzR1c
-	 GG8XfEUiNzpscZDpfo/ptIgt3lawR43zEOhGgSefKrUHkLkvAzB+2r3eO4/l0uF4epuK1
-	 qCdCE3DyTD7tyofr9HMnHqmMx0JFYMdgar55KgMaDErj8goUP+A+rsjVqybAGLzB81O9W
-	 GRlAqtIV25BhacWnPTWaI168fn8KNZHekX567LE+rbkKYH/uYOCxlDK2EETxODXLZDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898415;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=aQ0QzZ7qFXAtZZj9lJE7qOb/b+ueSY6NWozLusBuA68=;
+	b=lmHKMqU/TDvkZeiT4GmhMqtyoI9XjbMvVJy6L/RkdDBxtuwbdf8NjhJp6ZDkOOmk08rz
+	 N8tdme05veAW0Hg3sMRJmcb3pCwHh5yDXQqQZh+RbrddWQbGl4D8GeJ//RsldL4ByBo9q
+	 gUqAFbCm72pKzv4dLYqm+VbryFgC5hDrHVZXmOJWUCIxg5wdd8GwD4X7USNMHFX1eDYoI
+	 QPwr2CYF4If+jfcYTHpI4skdQv/HhaKWypkDrNqRTZLTWY5hk/KQ5EPoBS0WsGAAIMkc6
+	 TsYKrpt8hUQ/qZSJ+ULFKWwSvgPg0RlcA0Qd0MXXF8HAsuTPouIKsxq1iEg4DAcwcrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ea8tR3cT;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ry2fqNUe;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=alepacheco.dev;
+	spf=pass smtp.mailfrom=cf-bounce.alepacheco.dev;
+	dkim=pass header.d=alepacheco.dev header.i=@alepacheco.dev header.a=rsa-sha256 header.s=cf-bounce header.b=DBEgDxlu;
+	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=RljhzCgR;
+	arc=none smtp.remote-ip=104.30.0.68
+Received: from a-gi.cloudflare-email.net (a-gi.cloudflare-email.net [104.30.0.68])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 801B4606A69A
-	for <ceph-devel@vger.kernel.org>; Thu, 10 Dec 2026 10:10:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 801B4606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB95C606A31A
+	for <ceph-devel@vger.kernel.org>; Thu, 10 Dec 2026 10:26:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB95C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alepacheco.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.alepacheco.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ea8tR3cT;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ry2fqNUe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796897407;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YysNIuX2cXGsEZH3STsZOfrGJBubNNFroORSaZf/0/8=;
-	b=Ea8tR3cTjT7s09PFlXaeoWERj9q5xlsT1o8X8OS3z1hTGIg3YZl5ri5c8CAsuotcyOY71y
-	mMx1advl+MuCJweqE7a4SjgEFugmdm30RtS7SIwWnpnSjUTigeX0Ur41PHJnpLYANyi8kF
-	2DVZnJChM6yZ1TfUSIiu90xwoYQGbz8=
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
- [209.85.219.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-353-utc_A0t-Ml-y0Vwdv6pY9w-1; Thu, 10 Dec 2026 10:10:02 +0000
-X-MC-Unique: utc_A0t-Ml-y0Vwdv6pY9w-1
-X-Mimecast-MFC-AGG-ID: utc_A0t-Ml-y0Vwdv6pY9w_1796897402
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-921dd972129so37132186d6.3
-        for <ceph-devel@vger.kernel.org>; Thu, 10 Dec 2026 02:10:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796897402; x=1797502202; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YysNIuX2cXGsEZH3STsZOfrGJBubNNFroORSaZf/0/8=;
-        b=ry2fqNUeH9diALepOsyeUiLvpntbvD9LgmV2cFAqIsNVh/L+QvPBGDmpOhwd7wh/Ex
-         uwRcgl79FAxLMJlenHKE/K65TsbXwWRIl38bnGC9oRNB17QfYweX1MAjIWB8yfi8jd40
-         uJDwHLtBJq3rIyafrWmk3DHK1qgLt7WRf0bz4rW+CBK7Db7OqJzgTaMhjW1MdxeMwh1J
-         9cCvhwTm9blUgWPv+nCNPKA555T8Nnv7aj933pS3MwhbmjQ6lAYTFohGaHLMHKUjlHUT
-         VAe671vBha3u+sszgplOiqfo9z0Xrii09sQdDgsiILH67ALAmxyLVJZCvUK5OZxaDb5W
-         mR7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796897402; x=1797502202;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YysNIuX2cXGsEZH3STsZOfrGJBubNNFroORSaZf/0/8=;
-        b=mzR5XM/qcHbaDznKMts0Z/cWyr7hGwZaoiuFxPYozK6hZJMQ4rB0G3ASSQp1VXPtJ4
-         ttRhuqrZnk8nEqP/wxJUaAqb/tvEE5CIBiBmGdEH3aybp+0aYUYNtPpfgjUWGS4GMiek
-         MPffhoszUCc5QGZh9sWE38h39L9ujkxafKE9FvbenRUlOAgDbeYee5+mXLsRfkAMZJyZ
-         8o3GnOfFVwCbMv3NgPGtH/FdxzyRti7F5mNgX0JOpanZ9OwmkMoH64akCql8W0rUZ8cy
-         TN3lTAukGj1jn7PloMnaaa/XYPMiqzHrIzmP0LGqChrHc4xMp11Dpd0ksQc3R4VtyHJi
-         AeCQ==
-X-Forwarded-Encrypted: i=1; AL+hErEFYl3CK6vZQ5mfeznGMQWSUIAZN0AhgawMywCTU5+4SE0OMa5zxjG3SN17q3cmZ0yKVmZf3jikNFva@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMX21TU9ZXQjs8weKyRXlpa8kgImIUFf9CcHiOUozvrBVZjyyO
-	Fu/LwVgOb2c8WSWqBU/qDruWLgYmUA3q/fHAlJKoIDhFhXibabvMjOM6gIZDjZy2SHJ5MCKoIqL
-	+vSQUHBWOex4MmB8NjI5kf4DRpgsP0a/uA5gw70V/MQHY/vN+r73lV9EFD8u34co=
-X-Gm-Gg: AZFdTZdpQHarLuK6RwQ1eiRfwE2o3ztCMucGsE/IiZsXE/52G1AXAl6z1p8SbluJ+W4
-	tLmz+0230QU/QO0nwpDc3JkBknvdRQR7+/7KP0MkkyXxL2oFJKMTFYYKh9haVE+quOMb1JpXnMB
-	Hc5YcIFQgyg9c+14Xnh6kwoaDnAuGDZvs3X78q66AHfjSw0pJX8GI5YMlJZXU7KNEveNztqsZbM
-	H3JaDD9oVuVgKbIPWSxNjjLVkEGrO3+JTvcXmcU6cbavz8vIEpsqFjQrSXfhsfAP/PDZ71w4ROi
-	m9iNllhw+2X+323wD4re/ifD0731WiuF4w4AGsBNFheNmKxcNCUwSK94rcLWAb0/ulEPpWqc14j
-	BVebVBYPnuL4igGjov5/u4hpvvjuHBuZNvwoVqJNu2zMsWQmPO3v5Kp81gtjRToq7gBBehiHas5
-	BKZjLZdKog6SMO77jM/4c24nZbIGbFx6VFvQs5j0MkwMyct+BqBNo7rv2I/radEcP/bJU4YiDxo
-	VFjy1Lu0/3DHwi+FXYqz7MziuLPA4IfkeVn3pnpvsadshOIksse
-X-Received: by 2002:a05:6214:53c7:b0:921:33c7:9c36 with SMTP id 6a1803df08f44-923c36caddamr81033216d6.39.1796897401726;
-        Thu, 10 Dec 2026 02:10:01 -0800 (PST)
-X-Received: by 2002:a05:6214:53c7:b0:921:33c7:9c36 with SMTP id 6a1803df08f44-923c36caddamr81031936d6.39.1796897398710;
-        Thu, 10 Dec 2026 02:09:58 -0800 (PST)
-Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c319c258sm38131266d6.42.2026.12.10.02.09.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:09:58 -0800 (PST)
-From: Alex Markuze <amarkuze@redhat.com>
-To: Alejandro Pacheco <ale@alepacheco.dev>
-Cc: Ilya Dryomov <idryomov@gmail.com>,
-	Xiubo Li <xiubo.li@clyso.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] libceph: validate CRUSH tree buckets and renew rejected initial OSDMap
-Date: Thu, 10 Dec 2026 10:09:55 +0000
-Message-Id: <20261210100955.3007264-1-amarkuze@redhat.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <aOrUHg5lRM2U3HfM7Ioh20JPFp065RQ8ELce@alepacheco.dev>
-References: <aOrUHg5lRM2U3HfM7Ioh20JPFp065RQ8ELce@alepacheco.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=alepacheco.dev header.i=@alepacheco.dev header.a=rsa-sha256 header.s=cf-bounce header.b=DBEgDxlu;
+	dkim=pass (2048-bit key, unprotected) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=RljhzCgR
+DKIM2-Signature: i=1; m=1; t=1796898414; d=alepacheco.dev; mf=PGIxYXVqNXJx
+	b3JvdXhlZDZxcWM0cmM2Y3BiM3B5cTJpdWR3Zm51dWtpcWxsejI0am5hZXFAY2YtYm91bmNl
+	LmFsZXBhY2hlY28uZGV2Pg==; rt=PGNlcGgtZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==; s=
+	cf-bounce:rsa-sha256:BOIzGlSqJVZnn6Gg1n9jjB26dUPR1Pm9Omx/1FUwv46qRAKMKsaO
+	wBGiEYRcZ5jF85Wf+OWZxbFXrAe5isOisjgbSb7CJrhsCJ5hVtJ5W0E/QVwcCyMRe8fX56L+
+	40h8ZXz15aePqW2KepkUsSIAvYG6XvStMXx9nBs9u6tbVJgPkjiEjG5QGWEDPUaLmwUq9Fo9
+	YXc0YFPqXjew1fsO/5kTkeys7d18dX5mi4JCmkjcV2WqtYvza+akTViwV8mxNuGB/+3gxI9d
+	zF+T8KomcGxzkcwOH0tZSmt9XG6lR8jPM+1mY7A3Miflx+9KoScgRlsnRPOAscdE8Dll4W1m
+	iw==;
+Message-Instance: m=1; h=sha256:+k+vYCoy9Cnj/s/n9Uit8704bb+q6RiTWCYFUvr0
+	08o=:I4njCVvT1+6oD+Xf7uASOgX7Wg7DBVrVlEiSN2UDTNU=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=alepacheco.dev; c=relaxed/relaxed;
+	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796898414; x=1797503214; bh=
+	aQ0QzZ7qFXAtZZj9lJE7qOb/b+ueSY6NWozLusBuA68=; b=DBEgDxlu37vyvs8wcIEfiJwfPma
+	M/2Ng3T/wDbHtftqsWlkTcM53KwTyzTpv9xW1ZPeunzyhY0MV0LtubNFtMEp7/QA8p9QdlnwORY
+	7Qyee8GZqpBvPpHV94CJ1RlOWZNHSdcBrtHdUfaF73i5UzMSNB0lZ6CVamMQT2Si7k1g5MMcuoW
+	u72iFnES/Pzyi5Ms7YxRwfthei5fUdzVy6mM2qWc9guzWv7CemoZ4yCKSkEHtgEHy04dKeXmUV4
+	D2Wn045y8Xta+cCUYlCOuXaNrRDRLoJcjzgk8RMlKoQkARMG0P//mYlqSfW/LVqPVQVVj94XX0H
+	PUiX39R007a5oSA==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
+	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796898414; x=1797503214; bh=
+	aQ0QzZ7qFXAtZZj9lJE7qOb/b+ueSY6NWozLusBuA68=; b=RljhzCgRtGxM1F/cL07YwqjQCp6
+	gt17xjZPbEdX9K23/3l0+ZgNQ1EQsgabmDMHylnWfZdMwN4fPBdmoIewLdf65yy7dTiRDmhEuGV
+	z2dEg+eLrFxMEXj7f/dVT+J8ETLSeyJXe61hPCkRJqX5YvfQ4P3f3lF9BiQMpenZ8xiPb3bfbsr
+	bcRgxJ/+HlzaG8IUJyfqGR6m6rHOXoGjdLvSBPWT6EPeb/L5FV123Zqx1btDW+n7mrr/ND+DgBB
+	wgtb0eIWvGSJWUsrUr7n8E0r1aZHZ8ehNyGViaCMCfmRgczbhfgPqgx/EvjVPODk9Kyv4QtN6oy
+	BgnwBFQ/Z49TSKQ==;
+Feedback-ID: alepacheco.dev:5:3:Cloudflare
+From: "Alejandro Pacheco" <ale@alepacheco.dev>
+Message-ID: <83hCxKG0QABuUYWG0UjFdnpqHujydUjbqrGv@alepacheco.dev>
+Date: Thu, 10 Dec 2026 10:26:48 +0000
+Subject: [PATCH v4 0/2] libceph: validate CRUSH tree buckets and renew
+ rejected initial OSDMap
+To: "Ilya Dryomov" <idryomov@gmail.com>, "Alex Markuze" <amarkuze@redhat.com>, "Xiubo
+ Li" <xiubo.li@clyso.com>, "Viacheslav Dubeyko" <slava@dubeyko.com>, ceph-devel@vger.kernel.org
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -120,20 +85,59 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Alejandro,
+This v4 series addresses Alex Markuze's review of v3 [1]: when decoding
+the initial full OSDMap fails with -ENOMEM, the current map can still be
+valid, so advancing the initial OSDMap subscription to epoch + 1 could
+leave the mount timing out on an unchanged cluster even after memory
+pressure clears and the monitor reconnects.
 
-Waiting for a newer epoch makes sense when the initial OSDMap itself is
-invalid. If decoding fails with -ENOMEM, though, the current map can
-still be valid. Before patch 1, reconnecting to the monitor would request
-the latest full map again. With the subscription set to the next epoch,
-the mount can time out on an unchanged cluster even after memory pressure
-clears and the monitor reconnects.
+Patch 1/2 now leaves the initial OSDMap subscription at epoch 0 on
+-ENOMEM (without an immediate retry from the error handler) so a monitor
+reconnect can retry the same full map, while non--ENOMEM decode errors
+still subscribe one-shot to epoch + 1 and renew epoch 0 once an
+incremental update for a newer epoch arrives without a base map.
 
-Please leave the initial subscription at epoch 0 on -ENOMEM so a
-reconnect can retry the same map. That doesn't require an immediate
-retry from the error handler.
+Patch 2/2 is the unchanged CRUSH tree bucket validation from v2/v3
+(keeping Xiubo Li's Reviewed-by and Tested-by).
 
-Thanks,
-Alex
+Changes in v4:
+- Rebased on ceph-client testing (27102e1331bc).
+- Patch 1/2: on -ENOMEM during initial full OSDMap decode, leave the
+  initial OSDMap subscription at epoch 0 without an immediate retry so a
+  monitor reconnect retries the same map, per Alex Markuze's review.
+- Patch 2/2: no code or changelog change from v2/v3; keeps Xiubo Li's
+  Reviewed-by and Tested-by.
+
+Changes in v3:
+- Split into a 2-patch series based on ceph-client testing (3f90412e989c).
+- Patch 1/2 (new): renew initial OSDMap subscription when the initial
+  full map is rejected, per Alex Markuze's review.
+- Patch 2/2: no code or changelog change from v2; keeps Xiubo Li's
+  Reviewed-by and Tested-by.
+
+Links:
+- v1: https://lore.kernel.org/ceph-devel/pd0tifl4cmVsJYvhLtXKDQAUwW7f3ntTg3=
+E4@alepacheco.dev/
+- v2: https://lore.kernel.org/ceph-devel/HOS7shEqZmYFywmmpraekk264lIViqxNtV=
+RZ@alepacheco.dev/
+- v3: https://lore.kernel.org/ceph-devel/aOrUHg5lRM2U3HfM7Ioh20JPFp065RQ8EL=
+ce@alepacheco.dev/ [1]
+
+Alejandro Pacheco (2):
+  libceph: renew initial OSD map subscription on rejected map
+  libceph: validate CRUSH tree bucket node counts
+
+ net/ceph/crush/mapper.c |  4 ++++
+ net/ceph/osd_client.c   | 45 +++++++++++++++++++++++++++++++++++++++--
+ net/ceph/osdmap.c       |  9 +++++++++
+ 3 files changed, 56 insertions(+), 2 deletions(-)
+
+
+base-commit: 27102e1331bc102fb241ecd79091024b605a566d
+--=20
+2.53.0
+
+
