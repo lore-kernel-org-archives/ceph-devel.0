@@ -1,118 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796931241;
-	b=szhRy8MnDIbo8E24pX/OOrughMXwPpaQs/6ERflhQq1zaoD70AqSUuxgu27Xa9voi6TP
-	 9J4u3dK/uqpqR+JiME1bhnjsa/Cc1LxniAeCe0gzPuG0x2ESi+O4P5nIeJ8Eje739Heb7
-	 CwQQelUvIA4aCjxf4wiV2mQP/RMmt2xYDNJ6lQASLbNunTX/WBN54Pu0zIaYX27lqVAT+
-	 s7mBDe/+UsigkD3tVMVkUfQf/x4CISdxG3BzU7Xq31lP0xKVpDQkkv9DOWYvYVJ4se5QD
-	 dAIbGSC7nmbUbKa6SmEtCFVfOWLqp3RSAIGx7P239XmOoYm1bs+ImqkMnTVMCRqyYew==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931241;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ER7m991u7ux6UDE0ZCqKDOXhZPNb5KuWo/wBG8kdKAY=;
-	b=X7/5i8vLsg5Ic8s1B77KoHLYqZyM0XQrtI1Co3iB5hUFHuf5shq7MJ7qO5Ahq71iBkop
-	 fqpShhU+6qkhfn51b5zRhn7v4ol+E+fMxU3iYdnlQezZUhiRhcyt4qrYF2mWWjvGeewtH
-	 5xsKkyP4JlIutpQmGv8nL16hen9hyhlttYiS3B8YOqU8owt9rkOqjieeFWF/SuVkpCnQf
-	 24+twbs86jrcSA0BzEAO4KOB9DEdSDPj6aDAY4zp1pUg0AeGfyA6iHKN/V/8ngf+nPt3C
-	 K1KmtI1QvbAQwZ7vwhWlS5e9U9KhPch+nv8MS7tDmblZ95Z4uaXW2DeH1JbbuSr1/Cg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CT55fXFe;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=YKNxkNTt;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796938747;
+	b=4s0noGS3pUUTsakCMSZpWTc8//ohcAMMOTGOzx14hphdZZlw6ovDxvREYxl8BRRnfuKm
+	 ao6Nz70gfCoNQa52TMrvfHDbkxfCWxzkgsG+aWGJFEZc7dJJadmv2qHilyhfdemz9lpJX
+	 vmpwtBSje94j3bUQLVwXUI4s9Cb6wmy3YTmpsCk6ianRu0WpSMekUpYg1PmbpbTMV0v10
+	 E82O84tbxxDzP6mnLhSahJXyMig3MVoNb2nsXb8QJIeJp6edDa3jCCzryNvFVnPAYgGqC
+	 0Cq/IU1526TA/T+HTT08HGvo15WevAjD4uS07dj/9Bz+Chy2RTA7fZoiTbtom7BpMbg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796938747;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iAg09tU3w/OSuC5TwPzGlvz9OwQKKOVVf9tWwH9Qiug=;
+	b=JoADPb5OA3U1QW1FIJdSnr4GErPtbfHwbRwCgnyy1PHQbpxmBs5JPKxjN4lJQEmRcdCg
+	 bjtQ4RAxKTtWY+lx+eOUk+oC5K4cho4SuznFJgCk4GFX2WUJjNp9dpcW89mvoUfHIUTzB
+	 AzThVdKD0hy+JTAKwDOeQYVI5Uk+E6EjqKp2KK4SilPi70+33ADRhXPLHZfVAKuRT8k3K
+	 joHz+9XYpOelUd8XAD+mesp2zH6VMCCixu3KlqIvdego4lxWri6zGm1+yuquiCQOFmeQn
+	 Y/OdyHK6j8fQm/aGqkYx7mjuYctvQsdSEA304lBroRESfmn/LyrJ2e9T8TrOtFsH69A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C671LKy2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA031606A698;
+	Thu, 10 Dec 2026 21:39:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C671LKy2
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796938747;
+	b=c2OUCjbE0WHDOGuyBVheY8iALhYF6+amOON1Pa8XUP5sGuct9BRIceK5ub0KDpqt+v0q
+	 MyzGqTsEJFzzMvt5GQA0EHnNNutbQtdXqbYn7UWp3/sV6nI28lQHauTQC21J6KSFqXwC3
+	 S428lRlKgPxZetCgd4mNWer99vGMpD9mTDwpCSw8J6ifICMfXUVa5fURFeGnjD3wNh+pc
+	 PeIaw6peJNmt5ddg4plLu8v63jxtbUuQ/9YJBnNixQnX7mIEhl96bWiNeJFP/7Y3TmK0C
+	 mgCRaUB3u2vm09AtQWQ1ER0nEysdQwkGDhVjpMa22h3MSxDv8b6UwcV9BMBjR1jbWLQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796938747;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iAg09tU3w/OSuC5TwPzGlvz9OwQKKOVVf9tWwH9Qiug=;
+	b=h/BK3a/Rd990UXYOBCGlmuwv3JfDFNYkwDJWDangzVRNJlj6VnhajgTAClFybEiUBZjh
+	 81L6WumiN+OZvj3n4s4xg4if9TP6hg891gihY7hq1ytf5sGSq/vvc52obiP30mFfRh0AZ
+	 ksEb03k4z/+2mbCJOpwn2QL0TEa7/LV10wmOp9koazgW9BX2soK636nJv10SrEYRgWXoh
+	 fNYuVLNnpAhlRRvmVfShSxlUFSs0du4Jucw6zeXfizBynCmHiTFMExF/NNJdY0bbyn8ZH
+	 kMQ0yEXFH6DCr+7eR/N4lzfBpdj2VfALqtgVuXFGkjScaqdMhogkDBBpWX2mxXH1NfA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21691606A334
-	for <ceph-devel@vger.kernel.org>; Thu, 10 Dec 2026 19:34:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21691606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CT55fXFe;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=YKNxkNTt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796931241;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ER7m991u7ux6UDE0ZCqKDOXhZPNb5KuWo/wBG8kdKAY=;
-	b=CT55fXFext2QxoRWoI7+R61IrGuBc8+blIp3OekhF0R6XhJG6JOQ5wcUbvG5MXkFDGDryn
-	pXsBWwX9bRreD/0i2akI6nfFjp0DBEBMR0OswB0db42lfA/1BXIE/ZEblx7WcM7LZAawMF
-	ZX4sAsPL++tONaZEdCOxMx2wzSNjVEk=
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
- [209.85.222.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-458-4rmfHUn8MtWsb_G_x_BkGw-1; Thu, 10 Dec 2026 19:33:58 +0000
-X-MC-Unique: 4rmfHUn8MtWsb_G_x_BkGw-1
-X-Mimecast-MFC-AGG-ID: 4rmfHUn8MtWsb_G_x_BkGw_1796931238
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9308eafb465so31786785a.2
-        for <ceph-devel@vger.kernel.org>; Thu, 10 Dec 2026 11:33:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796931238; x=1797536038; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ER7m991u7ux6UDE0ZCqKDOXhZPNb5KuWo/wBG8kdKAY=;
-        b=YKNxkNTtV+5Un5imX0qbtvGKO6YB/VmofppyeIGdi8fIP93Trv07YFGJOaBowFxuYf
-         A7RJ+Za9cmHvnNeghXuiM3RARUttGyPLaqFmQKuuFOq1OIBmslxPwAAIeVcKYnNXIPXv
-         d3+T3rSGchmBpDM5ZG1MWLNdWeQpoHEqR81QR5uTUx6CrGt5y/t5DI88NwGbnww8E/tb
-         +nZJ3oqnHJFbKA029UtN93M7nprWc78OHlf0JJX92UdWg+8KCUC9bSXq6u8DY6yUJIPn
-         u/OREKibMd0P9akjBB06Kp1u51kmb1jRyfo2Hw8pRwuRHx2Xe5qnvAipd/Odl3Dsb+BR
-         BAKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796931238; x=1797536038;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ER7m991u7ux6UDE0ZCqKDOXhZPNb5KuWo/wBG8kdKAY=;
-        b=kj9iiTb8lY9b+jy+Yj0SR4gFnV1oE0jAdK0FK6tgfozVtC6B8mNnAxvHcNxodg4V2A
-         3bYoSZqvC7JSjF8irvFbbtuurSlKXYrvoL7NOukvANTavg9lVgS9YNvlKyWv9VQ4JgIq
-         VLPtiL97zxOMtvHfMAkGz1hqVNc1oyU4U3FhrLm5/tM4LIO+umjAgjyMWHM+rgGF1x1i
-         hQN3IUdGVoQYkswVFovt5hHuMKvr1pPMz+W5JzL0PThK0DBe3u/96E06DC2QoNEXYTxC
-         1yufffiNlhy4KONgRbdJiDbcen9JqHPC9+n7bVaGMJZ8Z3knxxepWrlVfdZ03VFuH625
-         3wVA==
-X-Forwarded-Encrypted: i=1; AL+hErFcrjXF5oW4df0TPMcdU4U+5MfKOdovmJ/ed8ZWD2/d5a6jGE3KsTM+ryU1Hi+14IRv2N7DaUCC8t8j@vger.kernel.org
-X-Gm-Message-State: APuU4Z+CcHicC5lyjQRaEX5os7zyRe6XEVhJmtJNCeV58Pi8f0xOThGP
-	/G1tWeC8k7SN6MyS4QtFoZ8kS6+syH1mVatqbR1SbDpXUXWsdz1NpSU0DlMbPTS3LMEpO7z1nhi
-	iB4KJDitWZ8nm7jhwP5PSMYV05PMizf8VXsQnGW73XZQLLxnCNVl30PhU6Yux+Ko=
-X-Gm-Gg: AZFdTZcEI6aeWV4JXsW7rBZU1NJG0PTpl5g+eGYLRq19QF31KmeVpePywsuIx9P2Ehi
-	ibFr3OqXbl1KXLCq7M5F9HjXPj3iH9BKAsK5efUxOY3CMiRbeyzM++7raOnz0fAIpIKjMLLRtha
-	ghdJuFBlqgKGe9bm9W06kpcVdZ7tglujxqxH4U8BHDaDvKB3TWc1ys9fFT3PjcLe8OPlBPL8UP7
-	p8UyOj4E2Kf8VLjD3WZB23v/uiHZd1drDmA6XABRjwqKvU58xCUvCxtA/t9QWBncYGrVj8Bdr2p
-	jLW0FM/UsssIv0kg52yGLtN4HIsvC5LaiqguhZrM7e4ZuVpQcZyDSNEWEPhEaoywMjDGbre4DI3
-	w2QVwSXuwN5B14TmiiREI3xbyaoDFsY8S1km5NGHQnXk0kRj4uJ8MIftuqZADGjSp3hZSwxeGEM
-	LGxAiS2ffX7KikyM/rsdNKKjDUe2AkfGdaqyu/Q2JYMFPFXPFGdVi0UaAEveFU7F3CgyqT0lxfc
-	zMexUARRr8locLWpfc4k4YrRK10njsSr9d1oqGrFzC6oFZCd/o6
-X-Received: by 2002:a05:620a:17a4:b0:949:6574:f36a with SMTP id af79cd13be357-94ac2d4d0d3mr1325840485a.38.1796931236257;
-        Thu, 10 Dec 2026 11:33:56 -0800 (PST)
-X-Received: by 2002:a05:620a:17a4:b0:949:6574:f36a with SMTP id af79cd13be357-94ac2d4d0d3mr1325835185a.38.1796931235688;
-        Thu, 10 Dec 2026 11:33:55 -0800 (PST)
-Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae50f0892sm36569185a.35.2026.12.10.11.33.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:33:55 -0800 (PST)
-From: Alex Markuze <amarkuze@redhat.com>
-To: Xiubo Li <xiubo.li@clyso.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/5] libceph: support pg_upmap_primary (the read balancer)
-Date: Thu, 10 Dec 2026 19:33:52 +0000
-Message-Id: <20261210193352.3126102-1-amarkuze@redhat.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210-b4-libceph-upmap-primary-v3-0-8d0bedf164bf@clyso.com>
-References: <20261210-b4-libceph-upmap-primary-v3-0-8d0bedf164bf@clyso.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 068BF1F00A12;
+	Thu, 10 Dec 2026 21:39:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796938747;
+	bh=iAg09tU3w/OSuC5TwPzGlvz9OwQKKOVVf9tWwH9Qiug=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=C671LKy2BELTl7lsYnKkdVnAqo8irm6xMPMBSoV0IZfCo/rEXbA09IhBFsRO6ksaq
+	 eDSpyNSzOr3sDpl1f2Xjp5aXBI/Hdfu3/nEvckTsYcfZ97zMuGzuCQVWAu8eb7pN1P
+	 Pc8jaPUvVViOcRIDEZ62+FJecuOFX+dbAhKrbNhmN4vaLko5hFNL+2Nsp415OyH3Iz
+	 lletupuNqXaN56SkjUlpr2AsrLFYnlswMYatTD2X1txurxSj6ReJoIhLd5JRsVkWhH
+	 5Q2jsy+YlYio/TNQXv1RtoiHFYX39ZKQ/Jy09aCnBMEmenQamrZSrZIo6+98HUicEg
+	 fkgQ+sYnNejBA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 59DF252324;
+	Thu, 10 Dec 2026 21:39:06 +0000 (UTC)
+From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
+Date: Thu, 10 Dec 2026 15:39:06 -0600
+Subject: [PATCH] rbd: validate striping parameters read from the image
+ header
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -122,32 +83,87 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-kbug-l2494-v1-1-50785e0361ce@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAPobG2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0MD3eyk0nTdHCMTSxNdi0QDQ8MUcyMDSwNTJaCGgqLUtMwKsGHRsRB
+ +cWlSVmpyCcgEpdpaAKsrkp1uAAAA
+X-Change-ID: 20261210-kbug-l2494-8a011d720905
+To: Ilya Dryomov <idryomov@gmail.com>
+Cc: Dongsheng Yang <dongsheng.yang@linux.dev>, Jens Axboe <axboe@kernel.dk>, 
+ Jason Dillaman <dillaman@redhat.com>, ceph-devel@vger.kernel.org, 
+ linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Zijie Zhao <zzjas98@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796938746; l=1994;
+ i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
+ bh=1JRPikGEyAjkVmohuwut0AHpPfFk5c8gq3lZFm9ItRE=;
+ b=YLr2sQoFYXDqgQd8YbyyjKRr7c4IyXvB5rhKrcjmEh2kbRcV0Ib6gebEKS3RIDbFu+ahkHOoo
+ buajfnOkABqDzw/vcHBDOPfOTdcgjj82ZI16R20SooDAhRY1KvQ857y
+X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
+ pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
+X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
+ auth_id=1816
+X-Original-From: Zijie Zhao <zzjas98@gmail.com>
+Reply-To: zzjas98@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Xiubo,
+From: Zijie Zhao <zzjas98@gmail.com>
 
-Waiting for the replacement map before reporting a pool missing
-addresses my v2 concern.
+rbd_init_layout() stores the 64-bit stripe_unit and stripe_count from
+the image header in the 32-bit ceph_file_layout fields after checking
+only for zero. A stripe_count that is a multiple of 2^32 is truncated
+to 0, and so is such a stripe_unit; a stripe_unit larger than the
+object size gives zero stripes per object. The striper then divides by
+zero in ceph_calc_file_object_mapping() or ceph_get_num_objects().
 
-In patch 3, ceph_wait_for_latest_osdmap() stores the result of
-wait_event_interruptible_timeout() in an int. On 64-bit, a successful
-unlimited wait can return LONG_MAX, which narrows to -1. RBD can then
-skip breaking the old lock even though the blocklist update succeeded.
-Please keep the wait result in a long until you've distinguished success
-from timeout and error.
+Fail the header read if stripe_count does not fit in 32 bits or
+stripe_unit is not a factor of the object size.
 
-Patch 3 guards libceph's abort-on-full path, but ceph_write_iter() still
-uses the cluster and pool FULL flags from an invalid map. If the client
-skips the incremental that clears FULL, a write can fail with -ENOSPC
-after space is available. Please recheck FULL against a valid map before
-allowing or rejecting the write.
+Found by a static analysis tool.
 
-Patch 1 still misses a stretch-pool interval change: the peering bucket
-fields can change without changing the up or acting set or advancing the
-force-resend epoch. A replica can discard an outstanding read without
-replying, but that map change won't trigger a resend. Please include
-those peering changes in the replica-read resend check.
+Fixes: b13318521776 ("rbd: allow "fancy" striping")
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+---
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-Thanks,
-Alex
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1): drivers/block/rbd.o; no
+  new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/block/rbd.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/drivers/block/rbd.c b/drivers/block/rbd.c
+index 54892ea50548..ce636108c68e 100644
+--- a/drivers/block/rbd.c
++++ b/drivers/block/rbd.c
+@@ -6706,6 +6706,16 @@ static int rbd_dev_v2_header_onetime(struct rbd_device *rbd_dev,
+ 					       &header->stripe_count);
+ 		if (ret)
+ 			return ret;
++
++		/* zero means default, see rbd_init_layout() */
++		if (header->stripe_unit && header->stripe_count &&
++		    (header->stripe_unit > rbd_obj_bytes(header) ||
++		     rbd_obj_bytes(header) % (u32)header->stripe_unit ||
++		     header->stripe_count > U32_MAX)) {
++			rbd_warn(rbd_dev, "invalid striping: su %llu sc %llu",
++				 header->stripe_unit, header->stripe_count);
++			return -EINVAL;
++		}
+ 	}
+ 
+ 	if (header->features & RBD_FEATURE_DATA_POOL) {
+
+---
+base-commit: a407f99619029b76548774af1006319f810bb345
+change-id: 20261210-kbug-l2494-8a011d720905
+
+Best regards,
+--  
+Zijie Zhao <zzjas98@gmail.com>
+
+
