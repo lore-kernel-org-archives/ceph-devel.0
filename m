@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796887652;
-	b=z6c956PuD9NLTJbiRb3U+10vL+dmBc21tLt8dHvd9sVgU76l8rTkIDS1LtdEdAxBYUxK
-	 HUAOJ2CeFpy/pg7LgAQuOiRtwyle/y5fhDJT7E/8wlG0qO7M9KKUlZoz8ommQEKEYmgHg
-	 T4W4q08gt0Tx0Ocd7MHXiy2MimfZN+iiLAg3vuYPH99A539ybRF0EgkoTkn8TKPZsH/DO
-	 BSlqbsP4PP/5mybmuyg1aNjveVBl+mKMa5cM8uC4pCf06Y86j18/dWl9O99fgviiq9V6f
-	 B4QAPLmwewNyj5ZeDgptaIQ7Je/p5QkiU4ue/Y0Tuiuvr8Fl5+7Wzpjk9rXMGPqC/xw==
+	b=4wD7OZOviuXEkm+1LEyEO+5uTOTmVjt8HH1dCPn6Mo0UynSeACpwtqVdc6sT1he+kAKV
+	 3fFhzfi/j3aA4I8HhWjXPSkv5Ga7eDOtDfZzNPlOgQXxTAFzZOpAg0+TWkfPTjbE6SfJL
+	 xKae/e5f6++XB0XPlCqXV9yMLUtsj6LWOxMDCfpwOZ1OeHlzNPDatB1Q4/FPsyfaFXeAi
+	 9W/tXEhVOrBA0xLMs5WMclxM7x4BaNSukBZkcP2sPb20SKBvZhalFSEWMcj296zCPM+6z
+	 lJVxhzPm6rzmlpNwwCllijqN8s5A/hFzNQnghpS8eGDRrWSawuCq18QZbUQysxYNsWw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796887652;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OM7grtyAm1I12uAKKQ0hVhDJw9dOU5Af458HD012G4E=;
-	b=OPZYM6bn6gdNN6BRuWQ7O2lqQnoVF0o2tmh1iR4em3b+LAXEPj6nZNFBt4ZWjNfs/moH
-	 xcn4sTSjk1Vn9Xr6zD85EXvEFGuB1SB0G+bFDLIU2JA8QIeQSrdykDYElDm45vYMfksIe
-	 N9j+TgWVkTD9LgGwJWQRhS4ndXWq9vWoI8VmubGToWM+QNPcyBfsikRh10Hjk/hudQaki
-	 6lOL1wExHxGwgzA0M3liy7CypgJU2ed4S5FtTi+D2UFtoRQRbVS1Sy8oEyLVnfPjEzszf
-	 J6EYTbpVTn7K84HekZ9gGfWwuBPYe7wlLWvbeZjhH6/hxXuVNucCar90DqjzrZ0pEjw==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=TBFpwjWFoKRz+TTzAN4qpy+a/tJCnN0jpHQ6lCyJgZw=;
+	b=hJwxcxKLtm/ZF7NCIg+LMNV08/mMqv7WSyksmxHuL8Y3ByRo5b8EBULhYx+GoIPb7X1Q
+	 NwtrESP7/d14Z9BWi5+0GvCJwVsKws+I0iaIN4VoZhgtKCHIm1X6yGg5tmjirva274EBw
+	 /AweW67eh8jVM7XDNx5SrUbxoDI7w+Nh62wgb6635eOkGrfEoYDq3A4554o/4kN0u3g3J
+	 O/npCmHZsbkWD0pFfa+ORxBbPz/3KEpP/8ne+E6jBeqTvcKaMn56bY84fIJbrFd1W/yzX
+	 cGFhd1DCc9H0xrgI83bX3nrNHjX+8pgQFssqV66P7u1IP6MsN+Ga9xRnbDLbGakohaA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsoUhX2+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T3Yo/BQ7";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6005606A31D;
-	Thu, 10 Dec 2026 07:27:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 199D2606A327;
+	Thu, 10 Dec 2026 07:27:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsoUhX2+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3Yo/BQ7
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796887651;
-	b=2WQO+GIYvi81m/Z+1bJ5DsperGNh4eeZNMZwBMY/1YuMFl4OSZpugpbXSmx8w7n7qxSd
-	 TY5Yb+wyEuqeGAr//oy17JwefNq0lBMa0wt434DWuW092Jzp+JeSlZEFYR2pcN35WNkc0
-	 vaf+yoYN4OltCC97+MA3OSPxVPcqip+OpC/dqdJNZ/9LPempeevanOXQ1nHzloQz0dsJz
-	 0IldRz69vRwpic3Bz8o+BqmLl2Es6QRNB+H8UEfkyceiUofmzFRGhd6PLSq1SKRnInMQO
-	 1XaUDgB4laUg0ABy6aCds1fYSmU1/M79f9WPAnxT7nNrvRqLxp0ncjkb7mn4anB2Cag==
+	b=HlGl3zJ/mz7cITRDQLX8nxh/dEufAu6T8vZo7zdfWSEDrQtsddw1RjARkdxOhO0846wl
+	 s7cgI+Ud8GobKjYPjCNRCdX3yW3xNjVkps8Gvqs3KP6qlQArW0LpzXp3VRcZ8td9lPyhx
+	 2oJvAwdOGKF6pXfPBU9gvN3LiYyNQCY7wyUP7sMEZkI2ophLAQR5+8rKrGDUOLVmlyQiZ
+	 oq8u3/+PSa/C1LYTSkdvZP1f6x577qKtR1Xp3MYkLfrhV61ijeJzLsGG5GJJULKLxYks4
+	 q3l+d4qfhX4sGbI1x8s86q2UxUQBhukxsvx840tXNrpdRkkyYbQ/ZhaTwzrKZUyEVTw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796887651;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OM7grtyAm1I12uAKKQ0hVhDJw9dOU5Af458HD012G4E=;
-	b=WxjZUAAkz8ApDmiiyVn462iR5IckHQxG+JkdWuS1v++l3/hjowGOrw9nDrpCAWoFC7sB
-	 8NGhUt0oCzp5UN6bAweudGJPPjARiuDBhYQZpI7ZhZrSmHETcNQXS50KgHlyzihSBw1Ov
-	 k5zRC8al+voPmEjJndOUoi0X66jMa8mfCxSeLQG8PtK9GEIwC/VjS1m6IloyBkcXzah4w
-	 ma+csztpSNQLOXGgZeJhwahuzDFma2zZjqz793kZJ8EvVhCoWUaIQJRFmHepQwKre2LAQ
-	 LZoNUwQIbO5iRwNnaaHwonLXWQP4o/hG5NNDkoceHGd7rSvu7M0CcKLs/xc0QA6SNvA==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=TBFpwjWFoKRz+TTzAN4qpy+a/tJCnN0jpHQ6lCyJgZw=;
+	b=u2c7/aRO+/RSomTGO02DbMv6P5pfhMM7K2TtAOVTlkgcN5MHa+B1jU0b4rGTTyzZp4GM
+	 IpqPwXbdB4AR1IB4PX4uE1h8/vT/4suptGf3g8/gzyyhwdGDEGcLuUFN75vhZpcv9Ewvd
+	 nZ8aKabr28f7aD5oQvgKJFh4CuUsrpsmHRf620pd082ousj50z7oPqBMveuGBOYpY5/Tk
+	 alYPphaorWAZCT6TXv5QvfdLozOFyQScVnWu9PCdGNzOGw1Aw0Wi6Dy6qdLXiN+pffIeJ
+	 4oULtDza2uwMhi/H8Ds/p0qfEn3JQkjtN2tusNNW+Xy3E1n8fS+fBV8jcRUuiu0E3iQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3DCA61F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id 383B31F0092B;
 	Thu, 10 Dec 2026 07:27:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796887651;
-	bh=OM7grtyAm1I12uAKKQ0hVhDJw9dOU5Af458HD012G4E=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jsoUhX2+NENNFpEyCa/gEntNObYCg/xIugF1zg7Jj2pA6yVqf4Unyxyt1S35oWfCJ
-	 Tge77xCQ/mDm1Y+33D7PvHYSbKfo2Ea4TdMptCnlCIBBmWR7t64ufYGqx89MU55Jja
-	 D1A7r0AL8eKG9rEfwdw6o9SApLoQbKvkQAe1XhfJTwgmf2i1h17Ic2n7FZVb9OmlIB
-	 u482cbaL4i0iMinDg4ybpX5xv8x8w8hUWxi7b7HIlu4c506uLrnvkyiSRDuFkdpmWp
-	 CuxkDt56qsPBmhSS/IUoy0Ig+FUwnDrnyobV605z05SJsbiroiUuK1PvJTaNWuZSfS
-	 hCKiu0iH/sZyA==
+	bh=TBFpwjWFoKRz+TTzAN4qpy+a/tJCnN0jpHQ6lCyJgZw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=T3Yo/BQ75lXADSCl9NI9PsT78ORbRNFX8/UfFu3PJc8KBzCrmYELGTM8Iaes7bJGr
+	 QovSg6Inh1FXdsfgqE0F8RYOoRnS/WQxiPjTfWLDLwwKq21bIsPV1L/FBUwol8Jzd4
+	 OFT2HulWd0DumFugF5pVzieVhLaDDGC3PQKLY8UTXGBkuqV8629ij7YzXOO1D5RCEI
+	 3LXpBiXymlIrH4gXle9dXBltg0WqG5D8tLAW3t7BagMyUKtaHPviUDouiV7N0CA1le
+	 I3QSMxbrFB3Sv6iOrD6sNWacHcNUR63BgzDs2cKyY5fPRjPoW3kFp/nCCY05wdCO2c
+	 x158ud9SELqDQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BF0F251E4B;
+	by lkml.kernel.org (Postfix) with ESMTP id 8F08351E50;
 	Thu, 10 Dec 2026 07:27:30 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Thu, 10 Dec 2026 08:27:26 +0100
-Subject: [PATCH v3 1/3] ceph: stop writepages once nr_to_write is used up
- again
+Subject: [PATCH v3 0/3] ceph: don't let a mapped write overwrite other
+ clients' writes
+Date: Thu, 10 Dec 2026 08:27:25 +0100
+Message-Id: <20261210-ceph-mmap-no-overwrite-v3-0-260336a2ba7d@clyso.com>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -84,78 +85,123 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-ceph-mmap-no-overwrite-v3-1-260336a2ba7d@clyso.com>
-References: <20261210-ceph-mmap-no-overwrite-v3-0-260336a2ba7d@clyso.com>
-In-Reply-To: <20261210-ceph-mmap-no-overwrite-v3-0-260336a2ba7d@clyso.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNyw6CMBQFf4V0bQ1tebryP4yL9nKRGqGkxSoh/
+ LstbtgYl5OcM7MQh1ajI6dkIRa9dtoMAcQhIdDJ4YZUN4EJT3nBeJpRwLGjfS9HOhhqPNqX1RN
+ SlSnVNgx5A0DCebTY6vcmvly/7J7qjjBFW1x02k3GzlvZs7j7G/GMplRwUVS1ErXk9RkeszNHM
+ D2JEc/3mvynhgcN5CWWlVJMNmyvWdf1A6i64cQVAQAA
+X-Change-ID: 20261204-ceph-mmap-no-overwrite-b4bbfd1e2dcc
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
  Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796887648; l=2014;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796887648; l=4933;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=86ydf6pKFgU5BD1mPwQRpo/xXbb/vNv8BA+ifYsB+vs=;
- b=Ds2HAzSdGdB7Pv4fOByUu87LmSGn3RmE92JS1HqdISSu6YC3dABGQ/xr35hj38UeNY/0KY1gA
- 2m7ZwDVBpFgCNbJzIcBYRnPje7dWcZ4+1YWnOjLeKkVz7Q48NYmt7uV
+ bh=d5nMvb6Nn0rf7pQEiEjdKjJgK/yohcwSJ8HxNSl2fXM=;
+ b=dtTJGNFaYd4alYJYZ4yXedxM2o8zRqc2tiXzQLf1zGk3mJ/yDlFD+Ryo+YvXuFNMqtYmP29ah
+ bixfXInZ531DT7iZM/M/T92ibTt0S8M68/PO95RQJYP3ZMFydu3nd79
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
  auth_id=840
 X-Original-From: Xiubo Li <xiubo.li@clyso.com>
 Reply-To: xiubo.li@clyso.com
-Content-Transfer-Encoding: 7bit
 
-From: Xiubo Li <xiubo.li@clyso.com>
+Alex pointed out in his review of "ceph: only check the caps of a clean
+file early after its last close" that a MAP_SHARED store on a client
+holding Fw but neither Fb nor Fc (the file in MIX) dirties the whole
+folio, so its writeback can overwrite a write another client has
+completed.  This happens without that patch as well; this series fixes
+it.
 
-has_writeback_done() has returned "done && index > end" since writepages
-was split into helpers, while the loop it replaced ran on "!done &&
-index <= end".  So setting ->done when wbc->nr_to_write is used up no
-longer stops a WB_SYNC_NONE writeback: it goes on to the end of the
-range, whatever chunk the flusher asked for, and holds up the
-writeback of the other inodes of the bdi meanwhile.
+Patch 1 fixes writepages going past wbc->nr_to_write, which the per
+object writeback of patch 3 made visible.  Patch 2 adds the CMPEXT OSD
+op to libceph.  Patch 3 keeps a copy of a folio dirtied that way, and
+writes back only the bytes this client changed: as WRITE ops of just
+the changed ranges when they are few, or else as whole runs of folios
+behind a CMPEXT of the copy, which falls back to the changed ranges
+when another client wrote there meanwhile.
 
-Stop when either holds, as before.
+Testing, on a vstart cluster with three kernel mounts of one fs (A, B
+and C), on KASAN + lockdep and release kernels, no splats:
+- B stores through a shared mapping while C pwrite()s disjoint bytes of
+  the same pages: before, C's bytes were lost; now none are.
+- B and C store through shared mappings and A pwrite()s, each into its
+  own 64-byte stripes, for 30s: every byte is its owner's last write.
+- After B's own writeback, B's mapping shows what C wrote afterwards,
+  and B's next store does not undo it.
+- fsx with a second client holding the file open for writing.
+- Fault injection: busy folios, allocation failures, refused and lost
+  compares, a page pinned by O_DIRECT during writeback.
 
-Seen with the next patches of this series, whose writeback of folios
-stored to through a mapping in MIX is per object: B dirties one byte in
-each page of a 64 MiB file through a mapping while C has it open for
-writing, and the flusher writes it back (KASAN + lockdep kernel,
-writeback_single_inode trace events):
+Only a client storing through a mapping while the file is in MIX pays
+for it.
 
-  |                  | Calls | Asked/call | Written/call |
-  |------------------|-------|------------|--------------|
-  | Without this fix |     1 |      13312 |        16384 |
-  | With it          |    16 |       1024 |   about 1054 |
+Link to the patch Alex reviewed: https://patch.msgid.link/20261201-ceph-cap-idle-release-clean-only-v1-1-f4bb68a744db@clyso.com
 
-(Calls of ->writepages; pages asked for in wbc->nr_to_write and written
-per call.  The chunk asked for is the flusher's, from its bandwidth
-estimate.)
-
-Plain writeback sends up to wsize per request and stops after such a
-request anyway, so there one call wrote about 25K pages with or without
-the fix, for a 256 MiB file and 13312 pages asked.
-
-Fixes: ce80b76dd327 ("ceph: introduce ceph_process_folio_batch() method")
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- fs/ceph/addr.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes in v3:
+- New patch 1: stop writepages once nr_to_write is used up, which
+  ceph_process_folio_batch() broke; with per-object writeback one
+  flusher call otherwise wrote a whole 64 MiB mapping.
+- Patch 3, from Alex's review:
+  - a folio busy while kept folios are gathered is waited for after
+    those are sent, not skipped, so fdatasync() no longer returns with
+    it dirty;
+  - -ENOMEM (and -ERESTARTSYS) of the kept folios' writeback, which
+    redirties them, is returned from ->writepages, so a WB_SYNC_ALL
+    writeback retries them;
+  - clear ->base of a lazy I/O dirty range;
+  - a kept folio written back on its own is dropped from the page cache
+    without Fc too, and a write fault that wrote back a folio of an older
+    snap context faults the current data in again.
+- Patch 3: zero the kept copy where a punched hole or a truncate zeroes
+  the folio, or those zeros went over another client's later write.
+- Patch 3: take what a request wrote into the copy, so a folio whose
+  changes are all out is done even if another request failed, and a
+  retry resends only what is not out.
+- Patch 3: a page pinned by GUP (O_DIRECT read into the mapping) may be
+  written without the folio lock: the copy takes only what was sent,
+  and such a folio stays dirty with its copy until it is unpinned;
+  before, the DMA'd bytes were lost, or the folio went out whole.
+- Patch 3: gather kept folios across folio batches and objects (up to
+  4 MiB), the requests of all objects in flight at once: v2 wrote a
+  large mapping back about 20 times slower than without the patch, and
+  random stores over 64 objects are now 2.5 times faster than with one
+  object per round trip.
+- Patch 3: charge the kept copies to the memory cgroup.
+- Patch 3: a -ENOMEM in the write fault is VM_FAULT_OOM, not SIGBUS.
+- Link to v2: https://patch.msgid.link/20261205-ceph-mmap-no-overwrite-v2-0-c57e78bb1ad1@clyso.com
 
-diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
-index de3431f28ba9..7c367f79782b 100644
---- a/fs/ceph/addr.c
-+++ b/fs/ceph/addr.c
-@@ -1474,7 +1474,7 @@ int ceph_define_writeback_range(struct address_space *mapping,
- static inline
- bool has_writeback_done(struct ceph_writeback_ctl *ceph_wbc)
- {
--	return ceph_wbc->done && ceph_wbc->index > ceph_wbc->end;
-+	return ceph_wbc->done || ceph_wbc->index > ceph_wbc->end;
- }
- 
- static inline
+Changes in v2:
+- Patch 2: move the diff run arrays of ceph_write_kept() off the stack,
+  into a scratch buffer embedded in the heap-allocated merge batch (or
+  allocated for a lone folio), fixing a -Wframe-larger-than warning on
+  32-bit arm (1456 -> 568 bytes with KASAN), reported by the kernel test
+  robot: https://lore.kernel.org/oe-kbuild-all/20261204215859.a5U1Zloy-lkp@intel.com/
+- Link to v1: https://patch.msgid.link/20261204-ceph-mmap-no-overwrite-v1-0-323689b39a29@clyso.com
 
--- 
-2.53.0
+---
+Xiubo Li (3):
+      ceph: stop writepages once nr_to_write is used up again
+      libceph: add the CMPEXT OSD op
+      ceph: don't let a mapped write overwrite other clients' writes
+
+ fs/ceph/addr.c             | 1128 +++++++++++++++++++++++++++++++++++++++++---
+ fs/ceph/file.c             |    1 +
+ fs/ceph/inode.c            |    1 +
+ fs/ceph/super.h            |    2 +
+ include/linux/ceph/rados.h |    1 +
+ net/ceph/osd_client.c      |   10 +-
+ 6 files changed, 1088 insertions(+), 55 deletions(-)
+---
+base-commit: 3f90412e989cb381d4bf96260468f5c7b2d08655
+change-id: 20261204-ceph-mmap-no-overwrite-b4bbfd1e2dcc
+
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
 
 
