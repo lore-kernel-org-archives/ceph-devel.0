@@ -1,99 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796877967;
-	b=coX3qVCr3smssaajF6Fd1zZGFIzpKeiMeopNvG+aPdHChagsb/+wg0NCp+JL6bbGxSnY
-	 zcmzienAKEstKkR8HjoXN9WfMMMTH5UDXzLtzvSppoMkETuLZYMZej9gBO+MuLp1YB7Pi
-	 yQ0xMdhevEVToDZ/GfeUPP2PPS1LlhVh2I8mZoZweQizxBe88mH6j17B/C3XKKueIvkV7
-	 Sfqd5sry2zK0ogfN5k3x5ZFwKtzNKECi6aCBZjSvKiTG4F3Q+ZYPQ0CglXaj1W+JrpAgG
-	 7P/8EAUrTH2JhgwbMrMthxi/Iuli7ScP+KGkKexzWS1N0ZpJrcuC3Cit2RXI9+duc9A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796877967;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=U5wPWZaQo845DE/qK10aW6fJYKmVkCf2eA2fh3xS24Y=;
-	b=mco4KteT/o+kpkoPEXxoUoSqIt86WsIXgKLvn9KlLeQB1Rl+5qJ9t/5ztLqH2WS6dJWL
-	 1tckKPGuswUMg+s+MRVkMX+NJe34wvSendKnCS+cxhzgSn6dhmHsJy8Fkohi5dPfBrN+q
-	 LrGj9uVvwkuH0zRq3SJpMLa1w7Xe7b+nrQYNdszweSzce8a7jQyxnM1tc70akHsQNQMhL
-	 +UM5lYlHC++pUVH2/O9gU69Kk/5996KBETSR9wbIYhb7M9f0Ln3OKNurCiNmWqVMj9VJr
-	 DpyLGG9oxd/DLB4q/0SBBwMyIN1sERJKM3E7MAaUKEZsK8RCSoAXVWUk1fqVINWS5sw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RVn+f9DH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796878215;
+	b=AUMEmaoMd3GhjOuh3tRJlVoO67DhJ7UjnT9z5HAVlxUhMAgGUQgi/vxjI4l3M9cnNpva
+	 Xo1Ju7vI0SD2lE6haIhAfAGhla4FrbpVdjxmDgPlna70kCHEWeTuYf+jhJXE6bsYW1Nxf
+	 GnVKHezzAdfFJBNysAAU2rFehsIwkmeToz2PkCjkgvHN+sr68DykZrj/mcc2bVodbiTKw
+	 /89dPGuZa+Jbq5IbxPikqDYZAt2YZ/q3exaYkevytc68ke1wP98TO6PA9MGdkxJFAR3gl
+	 4Jr+Y7sZ3CDl5qURsHnh8YuP2oNHV/QxTPdKDFEL5YaXrCchZrgx+zH9Lmsq8diAfBg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796878215;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Lh3PoCbjg9NKSJD8fz9J+mbkfxsvrTk/me37DvGxgMw=;
+	b=yWGLz1wyXInTqFiFWaxZkJWyp0G68wZ0DVgVv2ht4aC5WyIJLAxlsr1v7Z8o5yez5bqm
+	 UdomHRJnIvTVRMGSM/9vtu8Kwn/ige+n2ZCfUu+y1VfYkEF0NwormfxsDOSKGlyeeDqeb
+	 ZuLiQaUcGnv1gkbdK4LL4rf2XyOCv1wSAVsXKXYXwXlvlILJ0jZiySfKBsO+ijZYSTm+y
+	 rjYWT4ge7uRjmJTWI0QVVlhnIBfvCbKMp0tDfsVfdvymlZQVvepte+Dz5VQARrKVVZIL/
+	 Ldw9oCI5GVEG6ZdMrHz1imv+HA5CXDxWY84VfTgYH+yrjolKiBu16gip9CVxxo6Jpvw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=G0YCvVh+;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1211B606A323
-	for <ceph-devel@vger.kernel.org>; Thu, 10 Dec 2026 04:46:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1211B606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71D1F606A327;
+	Thu, 10 Dec 2026 04:50:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71D1F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RVn+f9DH
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so2077198a12.1
-        for <ceph-devel@vger.kernel.org>; Wed, 09 Dec 2026 20:46:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796877965; cv=none;
-        d=google.com; s=arc-20260327;
-        b=D9hQFWjUi6vYSZH5VeMoojBEf6ma/2EmGCY7BqgzK2v+95uJVYk9nAKVxoB9FcJ4DV
-         /JwRy99iZ0HKCu6qBNddvooz7jji4HjKWpyiLtobY6O9wFi+3viqtn/NDeXr8P/VifAY
-         0PPjF6gKuSrLGtLAhmbiq/kmUvGbwDlqd45vuqaQXRIlAvglMCnCl05TbrcMHQqVp/c0
-         J4bfB5SCYtQayCdHFukDhDEZQrgKAL/cQ5PhgJYxfKADO/nmVxVYR0W745Wg61iO3T3L
-         YMCcsj536CmNZaRdwRO0KMoxP3vD96C6a8x0/Vxl1qETKzOXmxGi/bavSz8nmWjj2b09
-         b4ZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=U5wPWZaQo845DE/qK10aW6fJYKmVkCf2eA2fh3xS24Y=;
-        fh=WqmxYc57hLivX8GhyaHLmzvYA8AEoAknk11YNvOkGYY=;
-        b=HS9kG1uFax04oXzhVBR/HGgCIYFpYrBA9emd8AMObbwy2n/1Vp0WzBck0hGMrml4X+
-         zUyVl3uxqM+2mmSuJSswEcWoGBnoOFVw8YOmAY3G6nrTdGMnzLkivN48WXSkkhTHMbhq
-         bK0Cn6a5Fk+OOI3uRk/f3G72IIMO+a+9hJNSNvDAOHSunmq2rvJ5p3cz2cui/d0xRIZS
-         ASR4L8Bx9pnGOgV+xdP881BSoaDQT6nU+mKE+HJz27vv77fCVCUcYaP6LjCov4HR5vJu
-         7i47YSMq5nqUGySobHFp1GXGJ6jQIeVFGAOpLzUSA7A7D8KGyTa5mc70HBmA2g3J6xxb
-         jsjA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796877965; x=1797482765; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=U5wPWZaQo845DE/qK10aW6fJYKmVkCf2eA2fh3xS24Y=;
-        b=RVn+f9DHzdZK7T/krl9WImSJRDHokGVlLwTMND7HRR8MWzgx2OvE8u3z0KfzuGkKFL
-         6poH3E8JE4kzJ338sK8QZW7hhSE9hLUDAk5SZTuhaZoXS3OktQSExFV1vR04EPdf0WqU
-         VYo72QXEhWRkbJpQe4kqiy8yFxPZUzJURH4jsQqzuxtyT357S6YuantuJ8YeVNmS0hy6
-         poJHF7lsPDXQNWJkQFPctiWbZONT03/eeIwpB7bHbNOxkUkAulK8OAnBRzJb5+LB6pqx
-         Dj1n9SE6SVS4Zcm3sGxREQqT0Z4miMcyT29d23BmYp3mb1Jza2XdF4RHgrw1uyccMVJw
-         twpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796877965; x=1797482765;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=U5wPWZaQo845DE/qK10aW6fJYKmVkCf2eA2fh3xS24Y=;
-        b=Yt/lK+QKS14pb70WVGr5WYLtLZDIuDjbYEaNWFmwxtPJetGTkVe0wLn711iyqpucZp
-         baqf9Ghcusr6raliSqK71kEOjiCGdZNELUHY0LeUihbVwD+LV0ZCLbwKPF8YJLOequAX
-         QPbvHbB+8XBaB/7KK5IVWVRMigsrpv76/IK0LrmVcqt/Gt1j1LYZ5TkKcoa91b/e9ysa
-         gdMlFUritPqbfEEgKOp9BYpnqaVW4zTOp1bU2s9WloQSUeGjpMnmsUUC9iDmPFUYyrf+
-         vDieDqpnPbu8cvKVsdJEEVsEnFRburYmzA4f88b1oDrmHXcM8F2hUkKpRbXvF1+b9CMM
-         8Beg==
-X-Forwarded-Encrypted: i=1; AL+hErEbf4pvas8OGNzpstesyiGAkTeHLZpCTQpMTWFEFnKMjQ3x382PZv70jvSu2yOVnRUSM3w2AAQly24C@vger.kernel.org
-X-Gm-Message-State: AB4q+uG6HsHGG39AS8s1SPlcSpfa+LhQDdBb8j+CEkurRdvZP5NNP/A5
-	gVxETNoLfRlM/pJNQyC3Oc8Wce4bfmiHucd47mcM//g8DJfNtxU1kv/F8cKikTbO0TR1BT6f0Cv
-	6bes82A9lc3MWKAEAoLXEVcSjWSqzRgc=
-X-Gm-Gg: AZFdTZeOuj/TRpIuZXkjqg3o8BPgHFDj/OqjJL9hX1gXr92vu+1OWHsu9fy6YTsMPeX
-	IZBfsAWwaqjkZgKj9ueCG7X/bGQivub2Ae/ybKPUEV+8MgiR/74ZXst3Gc7mvZRxq+MITIPC7p3
-	YL2w+OBchW11Vd1wOBwTq2mPHOv+Lye6LiPEnZvw4CPAVr9SGHdxuw4f5b9o2qKqje0dQsVY8FZ
-	FYp+Sw9e6/Bd/yFFNrPXVKCiX3D/aqlSPCgJRbJ7AALAEfHUHXFgQgpfEeWL8D8OLhgoJ28TRMT
-	QsldHZy0tmLCsktSrjjz2/PnVz712as3VlgVEZTFrekhhLTgZPooGztke+ugy65Kq19sD4Eizns
-	Fj14cPS25Mw3YzEE3TZCH0JD/rqVaxNNRGYo=
-X-Received: by 2002:a05:6402:548b:b0:6b9:c43d:893 with SMTP id
- 4fb4d7f45d1cf-6be65fa10aemr2799690a12.35.1796877965191; Wed, 09 Dec 2026
- 20:46:05 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=G0YCvVh+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Lh
+	3PoCbjg9NKSJD8fz9J+mbkfxsvrTk/me37DvGxgMw=; b=G0YCvVh+eyJ74FUrmK
+	z9Iqn5purSBcjDABzMUEnDwAUpLYv0Qt28dMFxarvEaABOARaUafPFKwTZSHuhd2
+	+Dsi+piAeSha+wJUNX7fl2OPkibDeKi+1EH7hi+julKBvGFwyrhuSelNifgTPb7M
+	yACNNYPzdiPNlrIBySzLc5asI=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgBXxKNmLxprkFmzKw--.60204S2;
+	Thu, 10 Dec 2026 12:49:43 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Ilya Dryomov <idryomov@gmail.com>
+Cc: Alex Markuze <amarkuze@redhat.com>,
+	Xiubo Li <xiubo.li@clyso.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH] ceph: validate xattr blob presence in cap messages
+Date: Thu, 10 Dec 2026 12:49:40 +0800
+Message-ID: <20261210044940.20-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -103,39 +64,85 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206-kbug-l033-v1-1-017eb6b6fdd5@gmail.com> <20261209195920.2815958-1-amarkuze@redhat.com>
-In-Reply-To: <20261209195920.2815958-1-amarkuze@redhat.com>
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Date: Thu, 10 Dec 2026 11:45:53 +0700
-X-Gm-Features: Aa3M54pBliY-yba7LNqzWHXIPRxdLSjSqnlcvVdp4LTxnu6X3Dhy7UqASrZbWZU
-Message-ID: <CABjBT5UKgGJYnpE_6cXkVx2XMqrXH43zGO3bhA8C=Zwajq6C7A@mail.gmail.com>
-Subject: Re: [PATCH] ceph: do not copy unset bytes into snapshot file handles
-To: Alex Markuze <amarkuze@redhat.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Xiubo Li <xiubo.li@clyso.com>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, "Yan, Zheng" <zyan@redhat.com>, ceph-devel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgBXxKNmLxprkFmzKw--.60204S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZw43JFW5Ar1fuFW3Ww17Jrb_yoW5WFyrpF
+	WxKryfGrs5Xasru3s2yw1jv3WFk395WFyUKrW2ywnIya15XF1fKryFk3y5Kr9F9r1DJ34q
+	9r1qqayDJF45Xa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zibdb5UUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7gdGhGsaL2eL0AAA3J
 
-On Wed, 9 Dec 2026 19:59:20 +0000, Alex Markuze wrote:
-> Please zero-initialize the whole struct ceph_nfs_snapfh after the length
-> check in ceph_encode_snapfh(), then populate the fields that apply.
+ceph_handle_caps() uses h->xattr_len from the message front to decide
+whether a cap message carries a new xattr blob, but the blob is the
+message middle segment.  The messenger only allocates msg->middle when
+the message header's middle_len is non-zero (both msgr1 and msgr2), and
+h->xattr_len is never cross-checked against it.  A CLIENT_CAPS message
+with xattr_len != 0 and middle_len == 0 therefore reaches
+handle_cap_grant() with xattr_buf == NULL:
 
-Done in v2. It clears the whole handle with memset() after the length
-check and only sets the fields that apply.
+	ci->i_xattrs.blob = ceph_buffer_get(xattr_buf);
 
-> That still encodes zero in the no-parent case, so please account for
-> the NFSv4 upgrade behavior in v2.
+and ceph_buffer_get() unconditionally does kref_get(&b->kref), so the
+client crashes.
 
-The NFSv4 change is described in the v2 changelog. I tested the patch
-with nfsd exporting CephFS.
+The sender is normally a trusted MDS, but a malicious, intermediate, or
+buggy MDS can send such a message for an inode the client has cached;
+for GRANT/REVOKE the client also needs a cap from that MDS, while the
+IMPORT path only needs the inode.  The client does not need to do
+anything.  This is a robustness fix rather than a security boundary.
 
-I kept parent_ino at 0 when there is no parent. NFSv4 LOOKUP used to
-return the inode number there, but the other callers have always got
-0. An NFSv4 client already sees both values today because READDIR on
-.snap returns 0 for a snapshot's top directory. With the patch the
-handle changes once at the update and then stays the same.
+Reject the whole message in ceph_handle_caps() before any state is
+changed when xattr_len is non-zero but the middle segment is missing or
+has a different length.  This covers GRANT, REVOKE and IMPORT.  Keep
+the NULL guard in handle_cap_grant() as defence in depth.
 
-v2: https://lore.kernel.org/all/20261210-kbug-l033-v2-1-e3d4fa4c8310@gmail.com/
+Reproduction: a patched MDS (or fault injection) needs to send a
+CLIENT_CAPS GRANT for a cached inode with xattr_len != 0 and
+middle_len == 0; mounting a KASAN kernel client and triggering a getxattr
+is not required.  The NULL dereference was not reproduced at runtime
+here; this was found by code inspection.
 
-Thanks,
-Anh
+Fixes: a8599bd821d0 ("ceph: capability management")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+ fs/ceph/caps.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
+index 3527e56..2de50ef 100644
+--- a/fs/ceph/caps.c
++++ b/fs/ceph/caps.c
+@@ -3918,7 +3918,7 @@ static void handle_cap_grant(struct inode *inode,
+ 	}
+ 
+ 	if ((extra_info->issued & CEPH_CAP_XATTR_EXCL) == 0 &&
+-	    grant->xattr_len) {
++	    grant->xattr_len && xattr_buf) {
+ 		int len = le32_to_cpu(grant->xattr_len);
+ 		u64 version = le64_to_cpu(grant->xattr_version);
+ 
+@@ -4710,6 +4710,20 @@ void ceph_handle_caps(struct ceph_mds_session *session,
+ 	if (msg->front.iov_len < sizeof(*h))
+ 		goto bad;
+ 	h = msg->front.iov_base;
++
++	/*
++	 * The xattr blob lives in the middle segment, which the messenger
++	 * only allocates when the message header says it is non-empty.
++	 */
++	if (le32_to_cpu(h->xattr_len) &&
++	    (!msg->middle ||
++	     msg->middle->vec.iov_len != le32_to_cpu(h->xattr_len))) {
++		pr_err_ratelimited_client(cl,
++			"mds%d caps msg xattr_len %u mismatch\n",
++			session->s_mds, le32_to_cpu(h->xattr_len));
++		goto bad;
++	}
++
+ 	op = le32_to_cpu(h->op);
+ 	vino.ino = le64_to_cpu(h->ino);
+ 	vino.snap = CEPH_NOSNAP;
+-- 
+2.53.0
+
