@@ -1,84 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.68
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898427;
-	b=irE15wKmrbgcxyFHKw06TOxKiXGyS56mu2zmIJD1QtC/SquIv0jnJNor0LgVhwNDdUm2
-	 SvtKoOOHLnCHDfAYlQ61RNPxRWnVgXNd/e3cE2znO52/q8ERY0gWBtwb5vvX1JuhhbIxX
-	 tzAIY+OwuwgNjWMhKKA5ffGpLtrwynWKBTWwt/Ufn6+Sbls/k2tlpZkhsWnHvwzR5lj9X
-	 wwQ04WjBoPJGu//xkNjED8ejayrZ5ITAnlW+UK7N3poCYGJksBQyZFm24+9WMvqxIJ3Rr
-	 FCUrfIQeLNS0ZkEV/YGH1SeTDuOeyPIp5JVN1MVqH3XUJZqRp2KF2SQkMfTBzPWXZ5g==
+	t=1796898445;
+	b=cpEFZmVnoW2eZOSTCIbCx/PXHmd/FKoHpjamXs54bIM7dgZG5GmiWYDyugULQIz7Q/8t
+	 DGOoppaXWa//qwTEnvFsehfmrAG9fYRALtu0JkKrv2ohAzKbrIrJVnprPYfhjdtOtDvAQ
+	 25cCCWlZzZs5NCgAGtK/wgJXYHGFMpdqME7ApinwiL7m5AZV42fb5n/HiA4Y48+ktD2Co
+	 JaDrmoWz0j0qXPEtu6ThbmAaFBHsYUMbP12jtacsOdbgDEXatwenOwezZZ5y1lA98dIao
+	 f8dui5YljCPtvqK6I0/ydL6LCHkmsarAfwvR0bHM4W67jL7Ch9XFNWkcOR9TBkKTwrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898445;
 	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XcfgpVzvMKJ4RVlQX84idUbdovxHZIyimjsxmRdDG8w=;
-	b=QTRjZA2e911ELZyV63ho+WaQ8+9E6MUF4i2HppO0DpGFRv/mfGUowMmZAwHDzoJ+JI04
-	 pN60IOG/luVevIbwP+CBNKlo4/rgUZD1lw6GLtw/aNc7OCaQJQOqtmnMC+G0UVdShrvVb
-	 pmO5Ngth3BJaNTtuFlWTwjjLzL13i9FRBIUkLVwwXOljQSbtmFetfZ5cpbpY3hNisa9Zw
-	 TrNU3R1rfinkr/45gOVyiYQEtSftc1X/+VUuytR2GkL9RuWVr6npnrDACkzbDbpe39yH8
-	 TS1hT3gjuPdV4cdP4hM1SMcqq7XLzfDFeLV6A6KGY6i+TNuulcn4Kr/cvOSfIbi/sRg==
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:References:
+	 In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=S7GeSXvMa/dG7AQ2wg3LsnFc+rIu6eZ1nvwFlP4Rilo=;
+	b=1T0tFcrPakV0+Zs1qQgYyjilwbAUVuuA1rVnYRQEhp27gTlB2RSeKJpSo6co/yTFLPXE
+	 msjMTNM119dMC4Aa0HV3rd5cXbYBlw6e8iU/KIMlo3Ea0r2Fugwgh1pP2eeictC65eDMu
+	 9ywPywB3/TZbYPM493gZZtnh1YWrEkM+59yLMHGGF5366BHHaBcnScxsPaVlvf3V+KDJ8
+	 5zdN848jXbCqjqJH4QnOx2o6LI9uAbgA4gPw3JpVZMGyWZCJBhOox8tB9L0bCFvV7Sw3I
+	 MoUx4F7zDvretUbcN+uvP7ScV2clK6XBi5aqJFI2rkAXJHa3JeW4NuW0Oe5DumG/MNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=alepacheco.dev;
 	spf=pass smtp.mailfrom=cf-bounce.alepacheco.dev;
-	dkim=pass header.d=alepacheco.dev header.i=@alepacheco.dev header.a=rsa-sha256 header.s=cf-bounce header.b=FzSiWLT8;
-	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=NJr0rG1r;
-	arc=none smtp.remote-ip=104.30.0.68
-Received: from a-gi.cloudflare-email.net (a-gi.cloudflare-email.net [104.30.0.68])
+	dkim=pass header.d=alepacheco.dev header.i=@alepacheco.dev header.a=rsa-sha256 header.s=cf-bounce header.b=DxZo6Y31;
+	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=KPZTh7jL;
+	arc=none smtp.remote-ip=104.30.0.203
+Received: from a-cad.cloudflare-email.net (a-cad.cloudflare-email.net [104.30.0.203])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB172606A31A
-	for <ceph-devel@vger.kernel.org>; Thu, 10 Dec 2026 10:27:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB172606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BFC8606A325
+	for <ceph-devel@vger.kernel.org>; Thu, 10 Dec 2026 10:27:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BFC8606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alepacheco.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.alepacheco.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=alepacheco.dev header.i=@alepacheco.dev header.a=rsa-sha256 header.s=cf-bounce header.b=FzSiWLT8;
-	dkim=pass (2048-bit key) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=NJr0rG1r
-DKIM2-Signature: i=1; m=1; t=1796898426; d=alepacheco.dev; mf=PGIxYXVqNWUz
-	bDI0NHB2Z3FtM3o2ZmpsZ2pqMnd3Z2ZhamRycjZmYnF1NngyaWhoZnFzZWFAY2YtYm91bmNl
+	dkim=pass (2048-bit key) header.d=alepacheco.dev header.i=@alepacheco.dev header.a=rsa-sha256 header.s=cf-bounce header.b=DxZo6Y31;
+	dkim=pass (2048-bit key) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=KPZTh7jL
+DKIM2-Signature: i=1; m=1; t=1796898445; d=alepacheco.dev; mf=PGIxYXVqNTI0
+	ZnB0ZWE3ZmNkY3ptaXN2ZzJlaTZ6dHhhbXlydXZmdGRmeHZqendxbXY3cXFAY2YtYm91bmNl
 	LmFsZXBhY2hlY28uZGV2Pg==; rt=PGNlcGgtZGV2ZWxAdmdlci5rZXJuZWwub3JnPg==; s=
-	cf-bounce:rsa-sha256:D/wrMBmJ1X/f31G0/A4E8Nq1OXk5fvepSz6laX2awOrM7WFMahha
-	kLoWHixOW0viPuGfB/YUVD7fjZ22KkcN9xWml7sRQGmhcvnyoAKBBaU3ernmwaiqSZNFObir
-	hcz/wqrPOs3JeRhl6+cCdti3dF3WZDxi0Ra48v9E2hfrEALQp8D5hBPPoorzW+1gXqNJ60Ut
-	2MTpVxotO2QUOjd6/rGllQypjPzScufDGGGmpBw1lrb9NxuL+f2t9z+5CGux184fearF1cI4
-	VKOQDOSCIieAcePVd4OaIrShbUyAJ+3EGgSltMkhwfrWVsD2GOMUdBCh2i/DuBQ+TJAuHzhh
-	pA==;
-Message-Instance: m=1; h=sha256:OfkE1BAMrLnXo6p4zvZMMruzwniNc0anh8xQ/k2m
-	o9c=:VI3zJpRj9UN+E4BpDldZJSk3AUl1rkEbtisybjVIFm0=;
+	cf-bounce:rsa-sha256:Wb4avqZ5bxosZK6w7mkxC44LR4cJehZL+Y7j+YU6hKAm2UXjQGxB
+	FhBG76CgV3sGUD0tZ6HBBfTvGnMEsj3suCSUMo5117EFx+3oZhew4ObtJVx/mqWm4y4u9OPT
+	ar546d8rq9QQyu06RI7pgxik20uH3hUgk9ZM3kN/IgXdZK/f/UGwrMzi55Klm/8uPF/8NQsq
+	/Otg7qgD/eeKAkDnQ9PFyMkaOAOT0Wft0N8gmPZaWHHYvT0XVsSft6YP4AnkrwtatNk6IMtc
+	3g8vn0wNfTTiWIs8uYLlWBKrl5DQvEypE7ySRCu/5eNmWMRGE0x4d52g0Mmi4M54MeaVbC73
+	OQ==;
+Message-Instance: m=1; h=sha256:FhprKSvAKnWhvxLfcbfWbmPudHzf13ZCl8y+4ht1
+	SOo=:4KCzcoo5W2A30cNwybdv6/DWAA+ODcmxfbAKtrPngls=;
 DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=alepacheco.dev; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	h=In-Reply-To:References:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
 	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
 	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796898426; x=1797503226; bh=
-	XcfgpVzvMKJ4RVlQX84idUbdovxHZIyimjsxmRdDG8w=; b=FzSiWLT80J/9i82Xv9uevj3G0eG
-	nbuDcM1XSozMW5tbwVNMcRuil3/fL36K7XVuIh8rTJpdR/QVmcfMSaEddT5/MmpvjWkItbQlxDc
-	LoeOKLHACDD4gmNlSAoerKAr9rEM//PrFy0M39RhMRyKEBJwtCqylduEvUgxL515OX/Q1MWFk5d
-	qMhTSjOZL3IIkq6U7DEYwbX/Xu1WsmIhk9JPZEAN7gLfSZ0GDjvTw/Yp+X7l/F74qBscSe2mMKb
-	c/d4h7KrpYonP7CiqiOAo1SNrZL8mnMzSVKGBEn3w19/jUmhZatcUHF3cukE7L2xZVeoXbnYmJ5
-	sUpwdcwE20CmDWg==;
+	:list-owner:list-archive:otp-token:otp-token; t=1796898445; x=1797503245; bh=
+	S7GeSXvMa/dG7AQ2wg3LsnFc+rIu6eZ1nvwFlP4Rilo=; b=DxZo6Y31zscYiB7bMj8BitJ900o
+	xY6XlMWrZDnXmk3VHjbuIyhA+ILUxs+H46D4TjKVjtU4WmqST7bATRCc/fwLbfmBItR5tfhOKNa
+	HjEsTwPacEoE4wR6wx4SMVM4Z4K17K0Ot9Qmidp/6Yuk90MflMigtag0cn/Otu/evu+MjhMfqKY
+	WFVtzhaDt5gJIbrrP4X6r9c5Lv/oAe9yaeHFc3iTQhe86tWLfk3J2DxF5rzL4NoEfrsKzlpm90A
+	US5wl/Q+jXc16gBtq20II+Uiz0V2Wveq8inK3jL8JiuvoQSSWnQyhrIGDvOxUgbNiEjqIMIM2Pq
+	XMOyM3Y8HEwAtsQ==;
 DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
-	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	h=In-Reply-To:References:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
 	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
 	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1796898426; x=1797503226; bh=
-	XcfgpVzvMKJ4RVlQX84idUbdovxHZIyimjsxmRdDG8w=; b=NJr0rG1r5ppQ5kKldnmMIhJEPOy
-	BpCNJfbruzL+NNP4Uwj57Rxa1NmbVz29uVXBx+izh/4vw8vMr07SPA/jfvg2RMP4wb2zgfCMf1/
-	nQjhG1pjrHhbA8rJ1v4dtHbGYH/mbqwtpMYlMxlS30zaeF4sIKt8+Os6sj2phOZHfgJ0YFlyaCA
-	aNvmErR45CoiyM6JJPlkvmwgL1vw/ohDgIrUJgWKmfUOFJYeekSAq75BAViiuXoBzWx7jidDMUA
-	ySQVT05Y6tuBQszehvPqFBmG5+rBubHXlTviBHXuIHTjBQhbNS4dhgoSXCdyIz3WM4tuTJASnDa
-	n+NJC12bLUmPLUA==;
+	:list-owner:list-archive:otp-token:otp-token; t=1796898445; x=1797503245; bh=
+	S7GeSXvMa/dG7AQ2wg3LsnFc+rIu6eZ1nvwFlP4Rilo=; b=KPZTh7jLIFEU1KlAt0sXMtN9/kW
+	+GIcyaRbnM8HiKBQWtHOTYLRtGvDQ7RS0S8moDcTPG7VdQG0jmYIYpf9NaKXvukkctyb9UT57DL
+	SUak0ULMknEhUmk0Rv9uOnRnpPu3hjjQ9BJzAlvaiWZa7RzED4luPAVfwy5ZC2tJfYLDPuilfGU
+	BwBZhLnI0OPJhTzIcfym4j7CE3vOwnKbzcmOWtUct4goWnqsjLCpWy/+QdlpH7gva/IYylEs7Bx
+	fZ6moVFsuu9yK/jHOnHTCgYL/K1up59cGeDM9pg/lACzAreVCPEkfHFMIj6qVpQ50EV990gighY
+	8fktxLi8qFD9+AQ==;
 Feedback-ID: alepacheco.dev:5:3:Cloudflare
 From: "Alejandro Pacheco" <ale@alepacheco.dev>
-Message-ID: <ZmUd1bBqmhYiydYho70LEkg8hdNnuPHx77vN@alepacheco.dev>
-Date: Thu, 10 Dec 2026 10:27:03 +0000
-Subject: [PATCH v4 1/2] libceph: renew initial OSD map subscription on
- rejected map
+Message-ID: <vHjWAV3SdLsRNgGeHzFdHlZ1DzWnxp5KKD1L@alepacheco.dev>
+Date: Thu, 10 Dec 2026 10:27:23 +0000
+Subject: [PATCH v4 2/2] libceph: validate CRUSH tree bucket node counts
 To: "Ilya Dryomov" <idryomov@gmail.com>, "Alex Markuze" <amarkuze@redhat.com>, "Xiubo
  Li" <xiubo.li@clyso.com>, "Viacheslav Dubeyko" <slava@dubeyko.com>, ceph-devel@vger.kernel.org
-In-Reply-To: <83hCxKG0QABuUYWG0UjFdnpqHujydUjbqrGv@alepacheco.dev>
 References: <83hCxKG0QABuUYWG0UjFdnpqHujydUjbqrGv@alepacheco.dev>
+In-Reply-To: <83hCxKG0QABuUYWG0UjFdnpqHujydUjbqrGv@alepacheco.dev>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -91,154 +89,128 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-ceph_monc_open_session() subscribes to CEPH_SUB_OSDMAP with epoch 0 and
-CEPH_SUBSCRIBE_ONETIME.  Once the monitor replies with the latest full
-OSDMap, it drops that one-shot subscription.  If ceph_osdmap_decode()
-rejects the initial full map, ceph_osdc_handle_map() jumps to bad:
-without installing a map and without renewing the subscription, while
-monc->subs[CEPH_SUB_OSDMAP] remains marked wanted.  On a stateful-sub
-monitor a corrected map published later on the same connection is never
-delivered, so the first mount can time out even after the map is fixed.
+crush_decode_tree_bucket() takes num_nodes from the OSDMap without
+checking it against the bucket size, and bucket_tree_choose() trusts it.
+The walk starts at node num_nodes / 2 and returns h.items[n >> 1] for the
+leaf it ends in, so for a non-empty bucket:
 
-Re-requesting epoch 0 immediately on decode failure would spin in a tight
-loop with the monitor resending the same bad full map until the cluster
-publishes a new epoch.  Instead, when an initial full map (epoch > 0,
-with no OSDMap installed yet) fails to decode with a non--ENOMEM error,
-subscribe one-shot to epoch + 1 so the monitor holds the subscription
-quietly until a newer epoch is published.
+- num_nodes 0 leaves node_weights as ZERO_SIZE_PTR, which the walk
+  dereferences;
+- num_nodes 1 starts the walk at node 0, where height() never returns;
+- a num_nodes larger than the items need ends the walk past h.items,
+  e.g. with one item and num_nodes 6, node 3 is both the root and a
+  leaf and h.items[1] is read.
 
-If decoding fails with -ENOMEM, the current map may still be valid, so
-leave the initial subscription at epoch 0 without an immediate retry
-from the error handler; a monitor reconnect can then retry the same
-full map once memory pressure clears instead of waiting for a newer
-epoch on an unchanged cluster.
+Ceph's builder gives a non-empty tree bucket 1 << calc_depth(size)
+nodes, a power of two with a leaf for every item (num_nodes is a u8, so
+at most 64 items).  Only an empty bucket gets 0 or 1 nodes, and an empty
+bucket is never chosen from.  Reject other node counts for non-empty
+buckets.
 
-When a newer epoch does arrive after subscribing to epoch + 1, the
-monitor's check_osdmap_sub() sends an incremental map for sub->next >=3D 1,
-which ceph_osdc_handle_map() cannot apply without a base map.  If no
-OSDMap is installed at done:, do not call ceph_monc_got_map(..., 0)
-(which would clear want); if incremental maps were seen, renew the full
-OSDMap subscription (epoch 0, one-shot) unconditionally -- including
-while the one-shot subscription is already marked wanted -- so the
-monitor replies with the corrected full map on the same connection.
+The node weights can't be checked the same way: the walk goes right
+whenever the hashed draw is at least the left child's weight, and Ceph's
+own maps don't keep an inner node equal to the sum of its children
+(crush_reweight_tree_bucket() only updates the leaves).  With three
+items in eight nodes, weights that lead right at nodes 4 and 6 end the
+walk in leaf 7 and read h.items[3].  Return CRUSH_ITEM_NONE for a leaf
+past the last item; crush_choose_firstn() and crush_choose_indep()
+already treat an item at or above max_devices as a bad item.
 
-Written with an LLM coding assistant.  Tested with KUnit on UML with
-KASAN by feeding ceph_osdc_handle_map() a rejected initial full OSDMap,
-an incremental update for the next epoch, and a corrected full OSDMap
-over the same mon_client connection, as well as an initial full OSDMap
-that fails with -ENOMEM followed by a monitor reconnect retrying the
-same epoch.
+Found and written with an LLM coding assistant.  Tested with KUnit
+tests on UML with KASAN that decode crafted full OSDMaps with
+ceph_osdmap_decode() and map PGs with ceph_pg_to_up_acting_osds(): on
+the unpatched tree the two maps above trigger slab-out-of-bounds reads
+in bucket_tree_choose(), num_nodes 0 crashes and num_nodes 1 hangs;
+with this patch the first three maps are rejected, the weighted one
+maps to no OSD, and every tree bucket shape Ceph's builder makes (1 to
+64 items) decodes and places PGs exactly as before.
+
+The h.items[3] read does not need a crafted map.  Xiubo Li hit it on a
+vstart cluster with a tree root over three straw2 hosts, where the
+root's item weight for the third host (0.3) was larger than the host's
+own weight (0.1), as a map compiled with crushtool can have: a plain
+"ceph osd crush reweight-all" left the root's node weights at
+[0, .1, .2, .1, .5, .1, .3, 0] (leaf 5 updated, node 6 and the root
+not), and krbd I/O on a pool using that root then made an unpatched
+KASAN kernel report slab-out-of-bounds reads in crush_bucket_choose().
+With this patch the same run gives no reports, every read verifies, and
+the client's CRUSH mappings for that map match crushtool's.
 
 Fixes: f24e9980eb86 ("ceph: OSD client")
+Fixes: 5ecc0a0f8128 ("ceph: CRUSH mapping algorithm")
 Cc: stable@vger.kernel.org
-Suggested-by: Alex Markuze <amarkuze@redhat.com>
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
 Signed-off-by: Alejandro Pacheco <ale@alepacheco.dev>
 ---
 Changes in v4:
-- Leave the initial OSDMap subscription at epoch 0 on -ENOMEM without an
-  immediate retry from the error handler so a monitor reconnect retries
-  the same map, per Alex Markuze's review.
-- Rebased on ceph-client testing (27102e1331bc).
+- No code or changelog change from v2/v3; rebased on ceph-client testing
+  (27102e1331bc).
 - Link to v3: https://lore.kernel.org/ceph-devel/aOrUHg5lRM2U3HfM7Ioh20JPFp=
 065RQ8ELce@alepacheco.dev/
 
- net/ceph/osd_client.c | 45 +++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 43 insertions(+), 2 deletions(-)
+Changes in v3:
+- No code or changelog change from v2; moved to patch 2/2 after the
+  initial OSDMap subscription renewal fix so the series is bisect-clean.
+- Link to v2: https://lore.kernel.org/ceph-devel/HOS7shEqZmYFywmmpraekk264l=
+IViqxNtVRZ@alepacheco.dev/
 
-diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index ad1f4e2bf..e540adb8a 100644
---- a/net/ceph/osd_client.c
-+++ b/net/ceph/osd_client.c
-@@ -4215,13 +4215,15 @@ void ceph_osdc_handle_map(struct ceph_osd_client *o=
-sdc, struct ceph_msg *msg)
- 	void *const end =3D p + msg->front.iov_len;
- 	u32 nr_maps, maplen;
- 	u32 epoch;
-+	u32 failed_full_epoch =3D 0;
- 	struct ceph_fsid fsid;
- 	struct rb_root need_resend =3D RB_ROOT;
- 	LIST_HEAD(need_resend_linger);
- 	bool handled_incremental =3D false;
-+	bool saw_incremental =3D false;
- 	bool was_pauserd, was_pausewr;
- 	bool pauserd, pausewr;
--	int err;
-+	int err =3D 0;
-=20
- 	dout("%s have %u\n", __func__, osdc->osdmap->epoch);
- 	down_write(&osdc->lock);
-@@ -4257,6 +4259,8 @@ void ceph_osdc_handle_map(struct ceph_osd_client *osd=
-c, struct ceph_msg *msg)
- 		} else {
- 			dout("ignoring incremental map %u len %d\n",
- 			     epoch, maplen);
-+			if (epoch)
-+				saw_incremental =3D true;
- 		}
- 		p +=3D maplen;
- 		nr_maps--;
-@@ -4283,14 +4287,32 @@ void ceph_osdc_handle_map(struct ceph_osd_client *o=
-sdc, struct ceph_msg *msg)
- 			dout("taking full map %u len %d\n", epoch, maplen);
- 			err =3D handle_one_map(osdc, p, p + maplen, false,
- 					     &need_resend, &need_resend_linger);
--			if (err)
-+			if (err) {
-+				failed_full_epoch =3D epoch;
- 				goto bad;
-+			}
- 		}
- 		p +=3D maplen;
- 		nr_maps--;
+Changes in v2:
+- Changelog: add Xiubo's result that "ceph osd crush reweight-all" on a
+  running cluster reaches the out-of-bounds read, and drop "Not tested
+  against a running Ceph cluster".
+- Add Xiubo's Reviewed-by and Tested-by.  No code change.
+- Link to v1: https://lore.kernel.org/ceph-devel/pd0tifl4cmVsJYvhLtXKDQAUwW=
+7f3ntTg3E4@alepacheco.dev/
+
+ net/ceph/crush/mapper.c | 4 ++++
+ net/ceph/osdmap.c       | 9 +++++++++
+ 2 files changed, 13 insertions(+)
+
+diff --git a/net/ceph/crush/mapper.c b/net/ceph/crush/mapper.c
+index 4815a1b24..2c1e032cb 100644
+--- a/net/ceph/crush/mapper.c
++++ b/net/ceph/crush/mapper.c
+@@ -219,6 +219,10 @@ static int bucket_tree_choose(const struct crush_bucke=
+t_tree *bucket,
+ 			n =3D right(n);
  	}
 =20
- done:
-+	if (!osdc->osdmap->epoch) {
-+		/*
-+		 * No initial map is installed yet: do not clear the one-shot
-+		 * subscription via ceph_monc_got_map().  If the monitor sent
-+		 * incremental maps we cannot apply without a base map, renew
-+		 * the full OSDMap subscription even if it is still wanted.
-+		 */
-+		if (saw_incremental) {
-+			ceph_monc_want_map(&osdc->client->monc, CEPH_SUB_OSDMAP,
-+					   0, false);
-+			ceph_monc_renew_subs(&osdc->client->monc);
-+		}
-+		up_write(&osdc->lock);
-+		return;
-+	}
++	/* node weights may still lead to a leaf past the last item */
++	if ((n >> 1) >=3D bucket->h.size)
++		return CRUSH_ITEM_NONE;
 +
- 	/*
- 	 * subscribe to subsequent osdmap updates if full to ensure
- 	 * we find out when we are no longer full and stop returning
-@@ -4316,6 +4338,25 @@ void ceph_osdc_handle_map(struct ceph_osd_client *os=
-dc, struct ceph_msg *msg)
- bad:
- 	pr_err("osdc handle_map corrupt msg\n");
- 	ceph_msg_dump(msg);
-+	/*
-+	 * The initial OSDMap subscription is one-shot.  On -ENOMEM the
-+	 * current map may still be valid, so leave the subscription at
-+	 * epoch 0 for a monitor reconnect to retry it without an
-+	 * immediate retry here.  On other decode errors, subscribe to
-+	 * the next epoch so the monitor notifies us once a corrected
-+	 * map is published instead of leaving the first mount stranded.
-+	 */
-+	if (!osdc->osdmap->epoch && failed_full_epoch) {
-+		if (err =3D=3D -ENOMEM) {
-+			ceph_monc_want_map(&osdc->client->monc,
-+					   CEPH_SUB_OSDMAP, 0, false);
-+		} else if (failed_full_epoch < U32_MAX &&
-+			   ceph_monc_want_map(&osdc->client->monc,
-+					      CEPH_SUB_OSDMAP,
-+					      failed_full_epoch + 1, false)) {
-+			ceph_monc_renew_subs(&osdc->client->monc);
-+		}
-+	}
- 	kick_requests(osdc, &need_resend, &need_resend_linger);
- 	up_write(&osdc->lock);
+ 	return bucket->h.items[n >> 1];
  }
+=20
+diff --git a/net/ceph/osdmap.c b/net/ceph/osdmap.c
+index 0d418af9c..d8e065e83 100644
+--- a/net/ceph/osdmap.c
++++ b/net/ceph/osdmap.c
+@@ -2,6 +2,7 @@
+=20
+ #include <linux/ceph/ceph_debug.h>
+=20
++#include <linux/log2.h>
+ #include <linux/module.h>
+ #include <linux/slab.h>
+=20
+@@ -105,6 +106,14 @@ static int crush_decode_tree_bucket(void **p, void *en=
+d,
+ 	int j;
+ 	dout("crush_decode_tree_bucket %p to %p\n", *p, end);
+ 	ceph_decode_8_safe(p, end, b->num_nodes, bad);
++	/*
++	 * Items are the odd leaves of a complete binary tree rooted at
++	 * node num_nodes / 2, so a non-empty bucket needs a power of two
++	 * number of nodes with a leaf for each item.
++	 */
++	if (b->h.size && (!is_power_of_2(b->num_nodes) ||
++			  b->num_nodes / 2 < b->h.size))
++		goto bad;
+ 	b->node_weights =3D kcalloc(b->num_nodes, sizeof(u32), GFP_NOFS);
+ 	if (b->node_weights =3D=3D NULL)
+ 		return -ENOMEM;
 --=20
 2.53.0
 
