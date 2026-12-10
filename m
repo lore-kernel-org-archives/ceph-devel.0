@@ -1,97 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796872114;
-	b=Q1mAc9hl8sd2mEgeYeQHHTxbvruSlmEDnK4MJMXH8WOOAc79L9LUNw6ssNqxEITTWnxH
-	 fZ6Fy2OmkwRZaL/7MYLxuT5L53BGfHuH6L3krg4XcLXotJ3xg/vvsApsuzNczgWwaeUnh
-	 gEAEdsRPy08KaA3YwjHxSob5E47bTL3i1igO36jN/CbMo7sxhdoHdvSAnPq5LmVBhJULK
-	 6Y599T2k3/8CNk4ucfWqFnlDVla2j7fMm7T3TqpMm50opWsJSYZRE5HAZDH2GLt5kGKeq
-	 g/F0l85YWAs2GH0M6deF74DJA1f0RWavXVntesb6ChhZhCpTBG3sMydnGwUy/GmltwQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796872114;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=r49tpQc4JGpjlPcoGNli0AVNO1iGViL967/6L+jflXE=;
-	b=T5YgbiFYhmpEK4YrLohn2YNOwlcR+tVSVEFnEzAaYG3f/fgS/1FBKtZKfGA+KRtHVGkJ
-	 I+aKLVXT16jO+6M52oF+V4gFSb6ks/5x5XbTRDygevpNWgDmUoU6d+7PyNy85H/z/N8OE
-	 U0h6iZ9jms39HEhmsZHUtLZSOA3PulA2v4EDjFxzTwPPQWknlbO3OoMhyHCbXBuwNCL4D
-	 cnznUS6QTA2fvlA14ZDC4PvE/uEEsSCrILJw8SpgfJDllGTPwgHJkXwaiIhj1xq5SsIQ0
-	 nhKaiJHcy0DLvAVO+r/g/jIJ5lhPb1Ru/yIGBcKJvltps1Uksd495/V72ggq3GyYjMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796875649;
+	b=nlkPNYIaXBpMQhgy3o4OVjRuHR+ABbdIy0pgHxTVSSA66p3X7jpD5MbO1Pd898F3bXh7
+	 5UabqouRhLVzmaQTGDuRxDWGObmQt9O8GdpayzZ76d2J1iWkxuQaT0QJd/ZCWIgC4qvi+
+	 nHIkHurEk0txdrgWJluihr2KZr2S2NRyUwug8ugzPE3djxGn2SJSx2BY2Q6p62nty7W67
+	 N9/BQrxglrtKTfQADNeFTJ5sVivpBnH1f8Uf8TmArJCum40a5UlTCdj91r7IuXhqGfnlI
+	 wM7gwI8cTSVO2/97xKL3GKC0GQcJHSUQ6W8SU4W5EPCutP2Z5ahmX+ej8ZyiSV6XroA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796875649;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=bYhfskv3Z1X8AdbvwEaA/OQGdhqH54hac8hYCtJ6mqE=;
+	b=XhBVGMnK9iZbByxvpzwvvlo/NrsY4RbFLrQgdIQp9LTuJuJqoxagRiI3V4ryRj0Rxunc
+	 C/Q38K4UcUmKgkEzLmJ7qvZEn0z2JZ1TVJ8Gqgmgu1MlqVvT8qbbUZ98MenSNa+MVb5+i
+	 vqqn1ozCpx2ZTykU9oeqTaR3jDDrJHo+KGJuxYjXPrbDJTxOiQf3Ij/fPwUU/s7jdjPFj
+	 5CUmS7piVnOan/Cu2slc49RLBe3JodZm2+Vka2TihONOGi8EQE3zeB2lqPnXWhkdAJpCv
+	 iNrrCiIXvuY83igHASpiGUIjfxnv5AQXCKGSRUbvzqL9syO1nK1v720iGJLlcgmPoBg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LMsbpQau;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F6FD606A31A
-	for <ceph-devel@vger.kernel.org>; Thu, 10 Dec 2026 03:08:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F6FD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c54f99933e8so32554666b.0
-        for <ceph-devel@vger.kernel.org>; Wed, 09 Dec 2026 19:08:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796872101; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UoLAO72bmrPFB96sWhUblQ/L0oFtz71d5F1o2quh0S/sE/rKO4zn73+Nuer4xUIUc/
-         MmBXkLbprlnjyrOFHF+wuiPxvlGGAIUaHDuw90vmIb2YAn/kPoRF7tXyBRKk+jC+9MJo
-         plXDatN94OtZX0I/jhK5NYnMIR4wru8c352gTb4pc4vaRF16IXufJgV6sPVmSWkbCsqb
-         YCjCZBSu0zVsRqv8nW+iPS4o2RLdeoHbDSGiGQJCtDQVAGpgEmIGnYgJnJAPvLzFTUBa
-         9SUCtyaMNfzBMu6oOSZ4dG5ndlezs/BFpXuVWT9K21Zxd1Mg7SdCRfuiG2IuZuY0erLw
-         596w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=r49tpQc4JGpjlPcoGNli0AVNO1iGViL967/6L+jflXE=;
-        fh=igqD3wAn0qVKfoNqdEZROfgSFQQs5fqOritN9Vg2fvk=;
-        b=Djjry5KEgmlUkwq+qAiPNc/Y3xRAuVIstD2tdxTVtQv25yBwFbtVzNz8BcolmuvzU1
-         TJHTutWTp+0Qj2xT1XqLHoRfkbx09BeuMjGU8nxDtN+os96l4izTl/u1v0fwPNQ8P28T
-         g1deeFCuL0mymsEZtd5HHaYjpDVDq57I68kvCNUtNEeu9c6YcTKD+Ji6Sd5DPBa9l67s
-         AJd3c9q9ZpxzjEZB68Dh0WFeNxkOjgOEiEvV4dbUAHgyIPfLD7CJcRuELZdnbWMVqxMD
-         jqNtQm2MYwpVytB+71CKcj7GboR9bdaI7MGjT6e9dgSMABXHu1iK2hAShsmcXFeAYopR
-         awgQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1796872101; x=1797476901; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r49tpQc4JGpjlPcoGNli0AVNO1iGViL967/6L+jflXE=;
-        b=BaKwHx9K61jA8P2KREyNBBgw2Ot2MvFiU1/iCvWjjcu4o6IW7rOihd8lSqxnca1m/F
-         kQfbZ1mBbf/CM15oN95OEEkx7de2IzUfQoisr1wmMuMY8VEVGlw3aYvPaT+qgVdsNGGH
-         ZerazO4iNCR8dDtGV9aPyFj4Hu/bZWfX1m/ACfqYJi7W1aBRAs3Y4wtQEurATk4MHAT1
-         a78CPlx80Kdfkq9h+yU2zsMMJ+eapJSaQnZXjcw/4Oh9xjMGY0C3sb55W2bKeoAWMYDQ
-         qMspul0R5zvt4gJgjdL3f576f2T4WDLy8jq5WgS5tv3knuCpJL1UfQHSP2SwgXQG5CBV
-         m9Dw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796872101; x=1797476901;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=r49tpQc4JGpjlPcoGNli0AVNO1iGViL967/6L+jflXE=;
-        b=qGtO88B/qd/Lu5VbnHRPd2sevZzNZSmGLw5snK9RoSYdeAREztSoEKMWDqpiqzW8BD
-         yyZ5d7vCN5DagJ3CFK0AnyTGTn24ISWejXxvoU7GIgU0/zof45etmAsWmU95eRMLqa7o
-         /jeYrFPf0NzlSKipNMKyqqIaNygz1DeydAj4TuoKYy+5rh1u1kermuz3pzkwbjKvhu+T
-         vGi5vajqnZCKtOK4iUGEfnUIlBbbR5NYClLmDV6oaX/XHPq8XiQcN2M6xEr+LWaOBy8P
-         Y6uti3bG+qfY59PTG67EeUWfPUb7eW97Fgu5n533NlQbNR1MY0BHMECaHnsu55qe/8al
-         yIDg==
-X-Forwarded-Encrypted: i=1; AL+hErFizMDTRxWno9Dq6mc/7+MeXXqDVaR8TCM+kYR4DVYoMSNFMXI2YVyoitKi1QWc49gnabjcPdrmQ+Bu@vger.kernel.org
-X-Gm-Message-State: AB4q+uHCMbBrF+x/a/4Eiju2FhHcllNClHQ7KhwTn0/ik7YkMXmHKGON
-	DhzWVUJV45tbgVpAGbORu32JQjRyR1GOb8tG7EYKo0kXC9dSqQ1/QomJG1Hp65LkzfUGyB+IjSA
-	gBKqMgPtHF4EQgw/XFMDq5oeCn48Aq/JfRyUGqDEPDw==
-X-Gm-Gg: AZFdTZdcQ3AK3igedlz/LOnO+hN1q3QCkPG2Gw6MXVkScjP41u9Dq7BnmalCSAEn5DA
-	KuMQkYsPAoYACcB6fhcEwBrxWnkm93WX+QcBpiWvmMwpse9sJ3qrbmnxEBkv3uJCqX0QT/73IlF
-	L9ZcqUVKxvhlm/b7jAebpVBOUlojpA9ytEKpA+o3Lu0B2Qy0FpZgPW6UJd3r7bJLHgSGllEj+Jq
-	skBj7T4M5lBZ1Xge64Wj35KoB5pOwzua9rm5yzrkzf1qArCCqEegCJld9E5Q8cmZK4ASqB6pii4
-	jNJ8q0JA9kam7LIwEC6ck/9fum5fixM0BmQ7l3Ps+RTi4OBU3bxEji78C9+Upw2wLJbkX/oA+be
-	tLXexjwQckUcAtH1Z3lWwg+utB6qHAsE1+jtWZa/d9Q0+WtcIwvHoosnLnDK2l2yW2c+NVMSjxp
-	BDP7jn50ToarZfF7mxucFBqfeueQw=
-X-Received: by 2002:a17:907:3f8c:b0:c51:5589:355f with SMTP id
- a640c23a62f3a-c5595cf161fmr390955166b.5.1796872101268; Wed, 09 Dec 2026
- 19:08:21 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D319606A31A;
+	Thu, 10 Dec 2026 04:07:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D319606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=LMsbpQau
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=bY
+	hfskv3Z1X8AdbvwEaA/OQGdhqH54hac8hYCtJ6mqE=; b=LMsbpQauQZMKOKfW3o
+	emynLuWRTQKmRb12tolUHLBEV/ZF2LHWcw/x5xgvaaL+lKmS9vJagLH+tMj7Z/po
+	2BVWdK1k17DaRe9rIYb07dfHrjIXG/36bIqThL9Dxip6QoWBYV3E/6v1gtiQD/uX
+	mJ4Smkaa8MeooBr1C14rWtK8Y=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgAHJ3xVJRprhyXuKw--.16843S2;
+	Thu, 10 Dec 2026 12:06:47 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Ilya Dryomov <idryomov@gmail.com>
+Cc: Alex Markuze <amarkuze@redhat.com>,
+	Xiubo Li <xiubo.li@clyso.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH] ceph: validate split array counts in snap messages
+Date: Thu, 10 Dec 2026 12:06:43 +0800
+Message-ID: <20261210040643.20-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -101,43 +64,87 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203-b4-libceph-upmap-primary-v2-0-8a15d2fc7318@clyso.com> <20261209183557.2791871-1-amarkuze@redhat.com>
-In-Reply-To: <20261209183557.2791871-1-amarkuze@redhat.com>
-From: Xiubo Li <xiubo.li@clyso.com>
-Date: Thu, 10 Dec 2026 04:08:10 +0100
-X-Gm-Features: Aa3M54rdKpZzMWbXoYIqwADPNZvQnxU5MW2G2sCly3uxCFYgIbuihdmOiHm0evU
-Message-ID: <CAOJNxR+=iVazB7ycTtnBAAkgVpU+hFkEPJ0QTjM4QyN0qGG9PA@mail.gmail.com>
-Subject: Re: [PATCH v2 0/4] libceph: support pg_upmap_primary (the read balancer)
-To: Alex Markuze <amarkuze@redhat.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgAHJ3xVJRprhyXuKw--.16843S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJw47GF4DGw1UXr48Ww18uFg_yoW5Cr1xpF
+	WDWa4UCFWkGFsI9w12q3W8Kas8C3ykWFy2yry5try7Aan0gw1Sy3W8K345JFy2kr1xC342
+	9rn0gF45KF1YyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zibdb5UUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7he--WsaJVeDZAAA3f
 
-Hi Alex,
+struct ceph_mds_snap_head carries num_split_inos and num_split_realms
+followed by two arrays of __le64.  ceph_handle_snap() reads both counts
+into signed ints:
 
-On Wed, Dec 9, 2026 at 18:35 Alex Markuze <amarkuze@redhat.com> wrote:
-> I'd expect the client to wait until it has installed the full map
-> before reporting the pool missing. I'd be interested in how you see
-> that case fitting into the pause you describe.
+	int num_split_inos, num_split_realms;
 
-You are right, and it is not limited to new pools: the epoch is bumped
-before new_pools is decoded, and __decode_pools() drops a pool whose
-entry fails to decode, so a failed change to an existing pool makes it
-look deleted at the epoch the monitor reports as the latest.  With v2
-I reproduced it on krbd: writes got EIO, reads returned zeroes, the
-header watch was lost, and mapping another image failed with "pool
-does not exist".
+	num_split_inos = le32_to_cpu(h->num_split_inos);
+	num_split_realms = le32_to_cpu(h->num_split_realms);
 
-In v3 nothing is decided about a missing pool while the map is
-invalid: the pool checks wait for the full map, such requests stay
-linked to the homeless OSD so they are scanned again, and
-ceph_wait_for_latest_osdmap() waits for the full map too.  All of the
-above then complete correctly once the full map is installed, and a
-really deleted pool still fails with ENOENT right away.
+and both the SPLIT and the non-SPLIT branch skip the arrays with
 
-v3 also stops taking an older full map or the FULL flags of the
-invalid map while it waits, and adds a fix for osdmap_set_max_osd()
-leaving the OSD arrays shorter than max_osd on -ENOMEM.
+	p += sizeof(u64) * num_split_inos;
+	p += sizeof(u64) * num_split_realms;
 
-Thanks,
-Xiubo
+before validating anything.  sizeof(u64) has type size_t, so a count
+with the top bit set, e.g. 0x80000000, is converted to
+0xffffffff80000000 before the multiplication.  The product is computed
+modulo 2^64 and the pointer is adjusted by 2^64 - 2^34, i.e. p moves
+back 16 GiB instead of forward.
+
+ceph_has_room() only checks end >= p and n <= end - p, so a pointer
+below the message passes: end - p is then a large positive value and
+ceph_update_snap_trace() decodes the first snap realm from
+front.iov_base + sizeof(*h) - 16 GiB.  Depending on the target address
+this faults, or silently decodes unrelated kernel memory as realm
+state and perturbs the client's snapshot bookkeeping.
+
+A malicious or compromised MDS can trigger this with a 24-byte
+unsolicited CEPH_MSG_CLIENT_SNAP (op = UPDATE or SPLIT; split and
+trace_len are irrelevant) against any client that has a session with
+it.  The client does not need to do anything.
+
+Validate both arrays with size_mul()/size_add() before advancing p.
+Negative counts and the 32-bit size_t multiplication overflow saturate
+and are rejected, and valid messages have both arrays inside the
+message.  This is the same style as the size_add()/size_mul() fix for
+the snapid array counts in ceph_update_snap_trace().
+
+Verified by code inspection and by a standalone program that
+reproduces the 0x80000000 -> -16 GiB pointer adjustment; no KASAN
+runtime reproduction was performed.
+
+Fixes: 963b61eb041e ("ceph: snapshot management")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+ fs/ceph/snap.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
+index 895968a..229f1ae 100644
+--- a/fs/ceph/snap.c
++++ b/fs/ceph/snap.c
+@@ -1054,6 +1054,19 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ 	doutc(cl, "from mds%d op %s split %llx tracelen %d\n", mds,
+ 	      ceph_snap_op_name(op), split, trace_len);
+ 
++	/*
++	 * The split inode and realm arrays follow the header.  The counts
++	 * above are signed ints, so a crafted value with the top bit set
++	 * would move p backwards when the arrays are skipped and defeat the
++	 * message end checks in ceph_update_snap_trace().  Bound both
++	 * arrays before advancing p; size_mul()/size_add() saturate on
++	 * overflow, which also catches negative values.
++	 */
++	ceph_decode_need(&p, e,
++			 size_add(size_mul(num_split_inos, sizeof(u64)),
++				  size_mul(num_split_realms, sizeof(u64))),
++			 bad);
++
+ 	down_write(&mdsc->snap_rwsem);
+ 	locked_rwsem = 1;
+ 
+-- 
+2.53.0
+
