@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796971801;
-	b=g7MDt8VfGECqD267SXEUzfW7dejXFgDMNH+xhSFLZgdzuJQl2cVPxXZu4ClWOIq5WRwJ
-	 DRBrJZpMkpZs8lI/Fn12S2GdhTVylpaF0dh284pAlOdWHdd3xKuWiWt+NEWbwMMgDif+o
-	 YdO3uEjZ22Ld5BQGMgnyrc3SyxLhvkWbaaQBO1dV7Dx3H84xsz6ccpUsZCDJShQfWIsUK
-	 B5qv8122tAjTRQsg/rsW9VLE2B+cXaBKMl7CfZc6+eWVjGauy1YIgHQjO5VhxIfBvI5+k
-	 nzL1ELdxa1RpDtU+zoNc76RIFYt+BvAaGnb/642kvIiy0YuPRSgchRZahmPAsgA4nkA==
+	t=1796971800;
+	b=E8p4mTZlDAde7QCu7ze+OcsYSWQtqd2VFLhWe0fcmf/+JBXOUgQWEOZJbOUs5Jd00hlW
+	 vogp9X7ZFa3HQuELxITywaHuhK32x3LBzagzFI5wUWZeBcOW+nCjoL65Bd61yjhetI2eM
+	 oyolDuNC1bua5v9bpgg1C5FnYYIhAM1a5AsMtN0zg5aFjaYUxmcAac/1fcw8HH2OE1Fms
+	 1B0aY0zYfQUt1fa2+3oQbVC1yhB4b+vqwdiWgwikYuDKX8Vxt18rnuxNz9fjguyZXnjq8
+	 0Y1RDgdcSaM4qno5uHgRwE+T6JZCOgB6pJqEGC8Y5xj5t6PuXlRn5BgYQC+3AreNoyQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796971801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796971800;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qArtn+OHh+hhFd7jR7f9CnP0g15xpOvLcZnw0FlmMCQ=;
-	b=gYwi8PA7ICwqpgoAR3uRbTrXce1qqR39y9SbS0st+C8RYbHIG6rRbylSU5f4ezq30xGs
-	 Vghil9J5g/akcetnrngDl1lf5+Ngi505EN9qTjr/2DJYGYf+UvsyTZDk09EW6e97oVDGD
-	 1vZKUB6rTouQaVhXcQBZqCE0CTDp32v5sGczATGVQjw6/w8pOmhxfwDz8t3kuDuQoPU4O
-	 Ssmka/HXZmCTefvGK0Qq/caqE+LOieKWsYLXkwJaFG9RJYO9QfhLXfk8eq6FgKJQ8a68e
-	 vu+DteXJ2iYMCKI8hkAW4XIOfZuPJ/LWeUC40f9Mab2ZgvTVXQSGkQFez4TfI+a0zSw==
+	bh=c53Ha9SUYy58wEHO30A33D3nFkscPCnVpOBQUg1jE1k=;
+	b=PeSV+Iozuct3OQwU2dvSZMHKteN/TANmm0F6xGF4NEBv7GI0IDWU9R1BGQja3y4o7yxS
+	 e31JCT9Ey+nOuopZDWcgHiHr6HcHZ5Ip+lphmzjpt3vpfnAzY3wiPMr5TfhNSDsTQ1YvX
+	 yXMojI2XqFVdb74RIgTEMGGzUqh0A8HIuWt0JJKjkNYdgo8xL3R7T7V7aSW0LkuwUJoxr
+	 BexIjtUQnTtvrPDO4RCC1mtRiphzYKUAl8Bp0Zdnl9nh/xN6gcLjNHkilgj7/BMuECy15
+	 kfiYvZqfk1twr4JYnZlPMSNAoJlOnk6fy3VD7r3IJlNGq53lo3SVdrT7CC6KEUhHl1Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FLge0ecb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WhBOqqrB;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65447606A6A6;
-	Fri, 11 Dec 2026 06:50:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F4EE606A692;
+	Fri, 11 Dec 2026 06:50:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FLge0ecb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WhBOqqrB
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796971801;
-	b=VACXbBRVIUpEFOiyt7ggeITfNw7PABML1EVtLKTLZcrICmQp3o4mffyB11cN4uE5pTUm
-	 xFMehGRZFlWv5r2SwBXpTML8rE2vLWeQ3oo/zzxq5Y7SgAbORRziuTEuzdTWb9VlrR/VB
-	 VLAYbzfCexWm4+Dhfl1x6PqbmPIveS4/dWW6yHGGOQ7p8apxIGAgSFmruxs4Gfis76BpE
-	 bL0Os4HcOrV4gvO7hAPJhFbGh7CaPdvNKkpmdx63PkVxwjmXh6mecCNCqHWb8qZID3VYh
-	 BqIcHzTcJDz2j8vnKBD+nSCBdjaCi6nUFeBHOQzPnnNF6JRZCktSkF5Cu8bR7vu06hA==
+	t=1796971799;
+	b=hGS2EGtu2XuLYlji2NvUq36DzIx2PBPRlkYzDZWa1uVts9E+b2iGPE87f7mtUnn7BqYD
+	 dQKnQQD4NJP2uFh0dA8JnaG1RH1SmM4gqKAhMSpjRmoybStLaCeerJyx8rxPtsC1N/5z5
+	 9JPBCvusOZb5tqSMjZC8nX3lt21H/lN5I9erPsmzRBO41EE2zPVy9i2sVqYWsgitZ2pwp
+	 IzVl+82xLShi4N/iMk9z5bLDRO8uxqyu3xmRtuluL0lz53CSvRqmki8dJv5cmxxDoorCr
+	 j3RbHH+/gl56PQE0C5I/vypd6WpJPzvXkCDtD8yg2+M5Ex0zsJ1jtjwy/975KVG+uIg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796971801;
+	c=relaxed/relaxed; t=1796971799;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qArtn+OHh+hhFd7jR7f9CnP0g15xpOvLcZnw0FlmMCQ=;
-	b=tXxCrI1jbOQWwqCgWly+GkX2XRV+xWxaoyCJ1sN639kavCqz4mzHJ5eK8nKuIey2+tiT
-	 VuuMbHSVl27sxFU1ADLtqVYa+h3jTQZFZC+nt0Qr+ujTWm/uJRFuOxfqg8tCM5z7P4dTK
-	 zuhz9tyE1qhxGywr05+TB90VD++BlkUeoCdXMLFQ7KHyut5JXpAHdqIXz/0e7wa2ph2r3
-	 KRZ5V+MVFaDJ83yXCIAS+3YolAwGEcQcgnDQZavCBy/IMfwE4baiXkIQ6XJmFC7cs5yXv
-	 mtVhZWFwnmfuA3HpArWqTFm0yEDFCyq+ba2o6QqZS1NmRZ3+7jVUPA+8PWCLgKO1ruw==
+	bh=c53Ha9SUYy58wEHO30A33D3nFkscPCnVpOBQUg1jE1k=;
+	b=gWuBJtrgFY8olfgj5ZjNYMkqBJbNswh3QoySGabQrtgagcj/snOUaca2MhbIsRsVCvi0
+	 +QIiNYwt7MY8eu4iFpFNVlMuy2goG53k9XqfYumh0eNRondPUSFsZOpmx2zC0ARU7BhoA
+	 vOwWwAyWtQLlmEOXeCC61d0cilCfvNj7bHy1mRPxhxCe4kYdUqpM3lqBrN7+Z4SZkIb/6
+	 zfy+IfUmR+AoJjCk3FGPPjcc1Jexu8TntQy/yM5OoTBmY6qb5V5JCu9S9+mMuW7LqpH1/
+	 kzwZGWcrJ5ucjbbWtaEcyeVoxGcR2C6X30+ded5sDAfsr4As3dIVv0TBxADycTzxEXA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2F6E51F00A10;
-	Fri, 11 Dec 2026 06:49:58 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id C537E1F00A06;
+	Fri, 11 Dec 2026 06:49:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796971800;
-	bh=qArtn+OHh+hhFd7jR7f9CnP0g15xpOvLcZnw0FlmMCQ=;
+	s=k20260515; t=1796971799;
+	bh=c53Ha9SUYy58wEHO30A33D3nFkscPCnVpOBQUg1jE1k=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FLge0ecb/2Up3aDnGsayHivr1t+ZlT0H0CsMn0+dEI1W7mfnC3vzY3Hsazp7WnjzL
-	 3sFsUiQcMJnrIVGIHwBepJgBICknkmsS+SYW+2V3uQb9tUm+dREmC9V9NpfOqTCXek
-	 ZtPiz793QCr3nvGyi3TXQ99uRPiu3mMX0usMwDInoyr+k/c9ip4FDY+VvPj8TaoAXi
-	 Bb2KuyviUL/gqj/304EkJ29md7jpdu/5JUWHR0u6wcvAad4ptPwyHRUPICRMP4XdTe
-	 n7HTRbjsZb4kMl2lQ6gBiP5MYe+6e5GspKGPEkUBWIju2cScFxkZOtU73FZvBZKsgl
-	 XUx3jICFhLTNw==
+	b=WhBOqqrBZ6lPTnyWmbVme01gaXipOpTFQvY5cJ9N86quGynundxoZkXAKSUY6FpAC
+	 2oZtvslhyiCXxr43igVOv9SP6G9LfVL1SV1CGpeDBAMZNAiqvJCp4Elb1aEApRNAvG
+	 pHakRzHVr+H1zD9Ptb6Be9STG48VqZZ9I6THvR+zbF7FPwJEGPfxwtm2yN99VDmg1u
+	 Yflk9oaSUtN86bGq74By1n4qwOXzHjk11NCy5MxF8/MpmFzsoeNlV/8GNdFzhaHMA3
+	 SlU9lNC2ESx8hfcVkAXFhHH6AkAy4UUiN9J87UOgaXp8hQccRBrZiO8Av6LFo8UnMT
+	 fG6WVPZEIECnA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B0E14525A0;
+	by lkml.kernel.org (Postfix) with ESMTP id 52DC652598;
 	Fri, 11 Dec 2026 06:49:57 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Fri, 11 Dec 2026 07:49:51 +0100
-Subject: [PATCH v4 4/6] ceph: serialize O_APPEND writes across clients on
- Fx
+Date: Fri, 11 Dec 2026 07:49:49 +0100
+Subject: [PATCH v4 2/6] ceph: send the cap messages of an inode in the
+ order they were prepared
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-ceph-append-excl-v4-4-33158ce731d2@clyso.com>
+Message-Id: <20261211-ceph-append-excl-v4-2-33158ce731d2@clyso.com>
 References: <20261211-ceph-append-excl-v4-0-33158ce731d2@clyso.com>
 In-Reply-To: <20261211-ceph-append-excl-v4-0-33158ce731d2@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -92,11 +92,11 @@ To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Anthony D'Atri <anthony.datri@gmail.com>, Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796971794; l=22433;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796971794; l=10955;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=rVJxjm5csBpKqIKBzPs84R/K8xysCOSZ1UpFc6xnCOo=;
- b=Bi9gjXxRuhNSBTjAj1NiqMrjc4gW34OAXcqIG/XEJabZVuAdBLfn4O7JZbp4tqjVYyVYAfAjX
- eMycloFDg6RBHjt3P4QhCo/nUhOvrN062EgLHFHVHT5/QngfhTqN5W3
+ bh=IFXEtZ/f7YEsSVOiEbYEaV/ueixavJc17xkxAlABijA=;
+ b=UeD7uTneA9ZURB5DnxsVq2TlEfxBuQngNF8VuEnevdaVfEELTaUKzYgcGEbAVf9xaq2QRYcqA
+ zkjc1K0Cfx7Cz7Hsxm3P3dBdPlMqx00aNoGA4oIqksqXGySUyy/3IBy
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -107,584 +107,278 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-An O_APPEND write takes its offset from the cached i_size, but with two
-clients writing a file the filelock is in MIX and both hold Fw, so a
-client may append at an end of file that another client has already
-moved, and overwrite what that client appended.  Re-reading i_size
-after ceph_get_caps() does not help there: neither client waits for
-caps, and the other client's size reaches us only after it flushed its
-caps.
+__prep_cap() runs under i_ceph_lock: it drops the released caps from
+cap->implemented and moves the dirty caps to flushing.  __send_cap()
+then allocates and sends the message after the lock was dropped, so
+two threads that check the caps of an inode at the same time, e.g. one
+putting its last cap refs and one handling a revoke, can send their
+messages in the opposite order.
 
-The MDS can now hand Fx to O_APPEND writers one at a time, in request
-order (CEPHFS_FEATURE_APPEND_EXCL): a client asks for its turn with
-CEPH_CLIENT_CAPS_APPEND in a cap update, the MDS gathers the other
-writers' Fw first, so that their size updates are applied, and sends
-the size with Fx.  While a client holds Fx no other client can write
-the file, so i_size is the true end of file.
+The later message no longer has the dirty caps, nor the caps that the
+earlier one gives up.  If it reaches the MDS first, the MDS sees those
+caps released with nothing dirty, finishes its gather and may hand the
+caps to another client before the flush with our new size and mtime
+arrives.  Seen with two clients appending to a file with O_DIRECT: the
+MDS completed the gather of Fw on an update with dirty=-, sent Fx with
+the old size to the other client, and the flush with the new size
+arrived 1 ms later; the other client wrote over our last record.
 
-When the auth MDS supports it, let an O_APPEND write need Fx as well as
-Fw, and ask the auth MDS for a turn while it waits.  Ask once per turn,
-and again only if the auth cap moved (an export or an MDS restart may
-have lost the request) or after CEPH_GET_CAPS_WAIT_TIMEOUT: the waiter
-is woken by every cap message, and answering each of them with another
-request would flood the MDS.
+Number the messages of an inode in __prep_cap() and let __send_cap()
+send them in that order.  No message may get lost on an allocation
+failure either: a lost flush lets the next message reach the MDS
+without the dirty caps all the same, and a lost ack of a revoke leaves
+the MDS waiting for good.  Allocate them with __GFP_NOFAIL.  As
+__send_cap() may now wait for the earlier messages of the inode,
+try_flush_caps() holds a reference to the session across it, as
+ceph_check_caps() does.
 
-The MDS revokes Fx as soon as the next client asks for a turn, maybe
-before the waiting write could take its cap refs.  Keep a revoked Fx,
-with Fw and Fb, until then, or the turn would be lost before it was
-used.  The write's Fx and Fw refs then hold the hand-over back until
-it is done, and the cap flush that releases Fw carries the new size.
-Only the write that was waiting when Fx came may use it while it is
-being revoked: a later one, e.g. this client's next write while the
-revoke waits for our dirty data to be written back, gives the turn up
-and asks for a new one, or the other clients would never get theirs.
-So does a write that needs more max_size than it has, which the MDS
-cannot grant while it takes Fx back.
+The cap release that a request carries can overtake the flush as well:
+ceph_encode_inode_release() reports cap->implemented, which no longer
+has the caps that a message not sent yet gives up.  With the flush of a
+client that gave its O_APPEND turn up held back, an unlink of a hard
+link of the file from that client reached the MDS before the flush,
+and the MDS finished its Fw gather on the release with the old size.
+Remember which caps the messages not sent yet dropped, and keep them
+in the cap releases until those messages are sent; the MDS ignores
+the caps that it no longer issues.
 
-The flush paths (try_flush_caps() and the flush replay) keep that Fx as
-well, as ceph_check_caps() does, unless the write gave the turn up.  A
-write that gives the turn up returns the unused Fx at once, even if Fb
-must wait for its writeback: nothing would wake it to try again when
-that completes.  The waiter asks for its turn, and gives back a turn it
-yielded, each time before it sleeps: try_get_cap_refs() may yield just
-before, and nothing else would wake it.  A write that stops waiting
-(e.g. on a signal) and an MDS reconnect clear the request, so the next
-write asks again.
-
-Once it holds Fx, the write moves to i_size as before; if that range
-needs more max_size, it drops its refs and asks again instead of
-writing less.  As the end of file may have moved while the write
-waited, it also checks RLIMIT_FSIZE and s_maxbytes again for the new
-position, which generic_write_checks() could not do, and the quota.
-
-The feature is checked when the write starts, but the auth cap may move
-to an MDS without it while the write waits for Fx, e.g. on an export or
-after a failover to an older MDS.  That MDS may keep the filelock in
-MIX and never send Fx.  So the waiter checks the auth session again
-whenever it wakes up: once that session is open without APPEND_EXCL, it
-stops asking for a turn and the write falls back to Fw only, as with an
-older MDS.
-
-Link: https://tracker.ceph.com/issues/7333
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- fs/ceph/caps.c               | 237 +++++++++++++++++++++++++++++++++++++++++++
- fs/ceph/file.c               |  57 +++++++++--
- fs/ceph/inode.c              |   3 +
- fs/ceph/mds_client.c         |   2 +
- fs/ceph/mds_client.h         |   4 +-
- fs/ceph/super.h              |  14 +++
- include/linux/ceph/ceph_fs.h |   1 +
- 7 files changed, 309 insertions(+), 9 deletions(-)
+ fs/ceph/caps.c  | 92 +++++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ fs/ceph/inode.c |  3 ++
+ fs/ceph/super.h |  9 ++++++
+ 3 files changed, 101 insertions(+), 3 deletions(-)
 
 diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
-index 54112b9bd8cd..29973d467808 100644
+index cc8748f7e0bd..0fe826c5eb09 100644
 --- a/fs/ceph/caps.c
 +++ b/fs/ceph/caps.c
-@@ -1046,6 +1046,44 @@ static bool __ceph_is_any_revoking(const struct ceph_inode_info *ci)
- 	return false;
- }
+@@ -716,6 +716,8 @@ void ceph_add_cap(struct inode *inode,
+ 		cap->mds = mds;
+ 		cap->mds_wanted = 0;
+ 		cap->mseq = 0;
++		cap->unsent_drop = 0;
++		cap->unsent_ticket = 0;
  
-+/*
-+ * The caps that an O_APPEND write waiting for its turn keeps while the
-+ * MDS revokes them, see ceph_get_append_caps().
-+ */
-+#define CEPH_APPEND_TURN_CAPS	(CEPH_CAP_FILE_EXCL | CEPH_CAP_FILE_WR | \
-+				 CEPH_CAP_FILE_BUFFER)
-+
-+/*
-+ * Whether the auth MDS is known not to serialize O_APPEND writes: an
-+ * O_APPEND write that started on an MDS with CEPHFS_FEATURE_APPEND_EXCL
-+ * may be waiting for Fx when the auth cap moves to an MDS without it.
-+ * That MDS can keep the filelock in MIX and never send Fx, so the write
-+ * must fall back to Fw, see ceph_get_append_caps().  The features come
-+ * with the session open (also after a reconnect), so only trust them
-+ * once the session is open.
-+ */
-+static bool __ceph_append_excl_unsupported(struct ceph_inode_info *ci)
-+{
-+	struct ceph_cap *auth = ci->i_auth_cap;
-+
-+	lockdep_assert_held(&ci->i_ceph_lock);
-+
-+	return auth &&
-+	       READ_ONCE(auth->session->s_state) == CEPH_MDS_SESSION_OPEN &&
-+	       !test_bit(CEPHFS_FEATURE_APPEND_EXCL, &auth->session->s_features);
-+}
-+
-+static int __ceph_append_turn_caps(struct ceph_inode_info *ci,
-+				   int implemented)
-+{
-+	lockdep_assert_held(&ci->i_ceph_lock);
-+
-+	if (ci->i_append_waiting && !ci->i_append_yield &&
-+	    (implemented & CEPH_CAP_FILE_EXCL))
-+		return implemented & CEPH_APPEND_TURN_CAPS;
-+	return 0;
-+}
-+
- int __ceph_caps_used(struct ceph_inode_info *ci)
+ 		cap->ci = ci;
+ 		__insert_cap_node(ci, cap);
+@@ -1386,6 +1388,7 @@ struct cap_msg_args {
+ 	umode_t			mode;
+ 	bool			inline_data;
+ 	bool			wake;
++	u32			ticket;		/* send order, see __send_cap() */
+ 	bool			encrypted;
+ 	u32			fscrypt_auth_len;
+ 	u8			fscrypt_auth[sizeof(struct ceph_fscrypt_auth)]; // for context
+@@ -1546,7 +1549,7 @@ static void __prep_cap(struct cap_msg_args *arg, struct ceph_inode_info *ci,
  {
- 	int used = 0;
-@@ -1587,6 +1625,12 @@ static void __prep_cap(struct cap_msg_args *arg, struct ceph_inode_info *ci,
+ 	struct inode *inode = &ci->netfs.inode;
+ 	struct ceph_client *cl = ceph_inode_to_client(inode);
+-	int held, revoking;
++	int held, revoking, dropped;
+ 
+ 	lockdep_assert_held(&ci->i_ceph_lock);
+ 
+@@ -1563,6 +1566,7 @@ static void __prep_cap(struct cap_msg_args *arg, struct ceph_inode_info *ci,
+ 	clear_bit(CEPH_I_FLUSH_BIT, &ci->i_ceph_flags);
+ 
+ 	cap->issued &= retain;  /* drop bits we don't want */
++	arg->ticket = ci->i_cap_msg_next++;
+ 	/*
+ 	 * Wake up any waiters on wanted -> needed transition. This is due to
+ 	 * the weird transition from buffered to sync IO... we need to flush
+@@ -1583,7 +1587,12 @@ static void __prep_cap(struct cap_msg_args *arg, struct ceph_inode_info *ci,
  	 */
  	used = ceph_adjust_caps_used_for_lazyio(ci, used, cap->issued,
  						cap->implemented);
-+	/*
-+	 * Nor ack the revoke of an O_APPEND turn before the write waiting
-+	 * for it took its cap refs, see ceph_check_caps(): the flush paths
-+	 * would otherwise do so.
-+	 */
-+	used |= __ceph_append_turn_caps(ci, cap->implemented);
- 	dropped = cap->implemented & ~(cap->issued | used);
++	dropped = cap->implemented & ~(cap->issued | used);
  	cap->implemented &= cap->issued | used;
- 	if (dropped) {
-@@ -2308,6 +2352,13 @@ void ceph_check_caps(struct ceph_inode_info *ci, int flags)
- 	 */
- 	issued = __ceph_caps_issued(ci, &implemented);
++	if (dropped) {
++		cap->unsent_drop |= dropped;
++		cap->unsent_ticket = arg->ticket;
++	}
+ 	cap->mds_wanted = want;
  
-+	/*
-+	 * An O_APPEND write that asked for Fx must be able to use it: do
-+	 * not let the revoke for the next appender, which may come right
-+	 * with the grant, complete before the write took its cap refs.
-+	 */
-+	used |= __ceph_append_turn_caps(ci, implemented);
+ 	if ((ci->i_ceph_flags & CEPH_I_FLUSH_FORCE) != 0 && !__ceph_is_any_revoking(ci))
+@@ -1681,6 +1690,43 @@ static inline int cap_msg_size(struct cap_msg_args *arg)
+ }
+ #endif /* CONFIG_FS_ENCRYPTION */
+ 
++/*
++ * __prep_cap() updates cap->implemented and moves the dirty caps to
++ * flushing under i_ceph_lock, but the message goes out after the lock
++ * was dropped.  Another thread may prepare a later message for the same
++ * inode meanwhile, which then no longer has the dirty caps nor the caps
++ * we are giving up: if it went out first, the MDS would see those caps
++ * released with nothing dirty, finish its gather and hand them (with an
++ * out of date size, say) to another client before our flush arrived.
++ * Send the messages of an inode in the order they were prepared.
++ */
++static void __cap_msg_wait_turn(struct ceph_inode_info *ci, u32 ticket)
++{
++	wait_event(ci->i_cap_msg_wq,
++		   READ_ONCE(ci->i_cap_msg_sent) == ticket);
++}
 +
- 	revoking = implemented & ~issued;
++/*
++ * The caps that cap messages not sent yet dropped from cap->implemented.
++ * Requests must not ack these in their cap releases, see
++ * ceph_encode_inode_release().  Caller holds i_ceph_lock.
++ */
++static int __cap_unsent_drop(struct ceph_inode_info *ci, struct ceph_cap *cap)
++{
++	if (cap->unsent_drop &&
++	    (s32)(ci->i_cap_msg_sent - cap->unsent_ticket) > 0)
++		cap->unsent_drop = 0;
++	return cap->unsent_drop;
++}
++
++static void __cap_msg_done(struct ceph_inode_info *ci)
++{
++	spin_lock(&ci->i_ceph_lock);
++	ci->i_cap_msg_sent++;
++	spin_unlock(&ci->i_ceph_lock);
++	wake_up_all(&ci->i_cap_msg_wq);
++}
++
+ /*
+  * Send a cap msg on the given inode.
+  *
+@@ -1691,9 +1737,21 @@ static void __send_cap(struct cap_msg_args *arg, struct ceph_inode_info *ci)
+ 	struct ceph_msg *msg;
+ 	struct inode *inode = &ci->netfs.inode;
+ 	struct ceph_client *cl = ceph_inode_to_client(inode);
++	gfp_t gfp = GFP_NOFS;
  
- 	want = file_wanted;
-@@ -2497,6 +2548,13 @@ void ceph_check_caps(struct ceph_inode_info *ci, int flags)
- 				goto ack;
+-	msg = ceph_msg_new(CEPH_MSG_CLIENT_CAPS, cap_msg_size(arg), GFP_NOFS,
++	/*
++	 * Do not drop a cap message: __prep_cap() already took the caps it
++	 * gives up out of cap->implemented, and the dirty caps it flushes
++	 * out of i_dirty_caps, so no later message would carry them.  A
++	 * lost flush (e.g. of a new size) lets the MDS hand the caps to
++	 * another client with the old size; a lost ack of a revoke (or a
++	 * lost request for an O_APPEND turn) leaves the MDS, and the
++	 * other clients waiting on it, waiting for good.
++	 */
++	gfp |= __GFP_NOFAIL;
++	msg = ceph_msg_new(CEPH_MSG_CLIENT_CAPS, cap_msg_size(arg), gfp,
+ 			   false);
++	__cap_msg_wait_turn(ci, arg->ticket);
+ 	if (!msg) {
+ 		pr_err_client(cl,
+ 			      "error allocating cap msg: ino (%llx.%llx)"
+@@ -1703,6 +1761,7 @@ static void __send_cap(struct cap_msg_args *arg, struct ceph_inode_info *ci)
+ 		spin_lock(&ci->i_ceph_lock);
+ 		__cap_delay_requeue(arg->session->s_mdsc, ci);
+ 		spin_unlock(&ci->i_ceph_lock);
++		__cap_msg_done(ci);
+ 		ceph_buffer_put(arg->old_xattr_buf);
+ 		ceph_buffer_put(arg->xattr_buf);
+ 		return;
+@@ -1710,6 +1769,7 @@ static void __send_cap(struct cap_msg_args *arg, struct ceph_inode_info *ci)
+ 
+ 	encode_cap_msg(msg, arg);
+ 	ceph_con_send(&arg->session->s_con, msg);
++	__cap_msg_done(ci);
+ 	ceph_buffer_put(arg->old_xattr_buf);
+ 	ceph_buffer_put(arg->xattr_buf);
+ 	if (arg->wake)
+@@ -2505,12 +2565,27 @@ static int try_flush_caps(struct inode *inode, u64 *ptid)
+ 			goto out;
  		}
  
-+		/* an O_APPEND write asks for its turn */
-+		if ((flags & CHECK_CAPS_APPEND) && cap == ci->i_auth_cap &&
-+		    !(cap->implemented & CEPH_CAP_FILE_EXCL)) {
-+			doutc(cl, "asking for the O_APPEND turn\n");
-+			goto ack;
++		/*
++		 * The messages below may wait for the earlier cap messages
++		 * of the inode (__send_cap()), and the session may be
++		 * closed and freed meanwhile: hold it, as
++		 * ceph_check_caps() does.
++		 */
++		session = ceph_get_mds_session(session);
++		if (!session) {
++			spin_unlock(&ci->i_ceph_lock);
++			goto out;
 +		}
 +
- 		/* things we might delay */
- 		if ((cap->issued & ~retain) == 0)
- 			continue;     /* nope, all good */
-@@ -2535,6 +2593,10 @@ void ceph_check_caps(struct ceph_inode_info *ci, int flags)
+ 		if (ci->i_ceph_flags &
+ 		    (CEPH_I_KICK_FLUSH | CEPH_I_FLUSH_SNAPS)) {
+ 			if (ci->i_ceph_flags & CEPH_I_KICK_FLUSH)
+ 				__kick_flushing_caps(mdsc, session, ci, 0);
+ 			if (ci->i_ceph_flags & CEPH_I_FLUSH_SNAPS)
+ 				__ceph_flush_snaps(ci, session);
++			spin_unlock(&ci->i_ceph_lock);
++			ceph_put_mds_session(session);
++			spin_lock(&ci->i_ceph_lock);
+ 			goto retry_locked;
+ 		}
  
- 		mds = cap->mds;  /* remember mds, so we don't repeat */
+@@ -2525,6 +2600,7 @@ static int try_flush_caps(struct inode *inode, u64 *ptid)
+ 		spin_unlock(&ci->i_ceph_lock);
  
-+		if ((flags & CHECK_CAPS_APPEND) && cap == ci->i_auth_cap &&
-+		    !(cap->implemented & CEPH_CAP_FILE_EXCL))
-+			mflags |= CEPH_CLIENT_CAPS_APPEND;
-+
- 		__prep_cap(&arg, ci, cap, CEPH_CAP_OP_UPDATE, mflags, cap_used,
- 			   want, retain, flushing, flush_tid, oldest_flush_tid);
- 
-@@ -3162,6 +3224,35 @@ static int try_get_cap_refs(struct inode *inode, int need, int want,
- 
- 	have = __ceph_caps_issued(ci, &implemented);
- 
-+	if ((need & CEPH_CAP_FILE_EXCL) && ci->i_append_waiting &&
-+	    !(implemented & CEPH_CAP_FILE_EXCL) &&
-+	    __ceph_append_excl_unsupported(ci)) {
-+		doutc(cl, "%p %llx.%llx auth mds%d has no APPEND_EXCL\n",
-+		      inode, ceph_vinop(inode), ci->i_auth_cap->mds);
-+		ret = -EOPNOTSUPP;
-+		goto out_unlock;
-+	}
-+
-+	if ((need & CEPH_CAP_FILE_EXCL) && ci->i_append_waiting) {
-+		if (!(implemented & CEPH_CAP_FILE_EXCL) ||
-+		    (have & CEPH_CAP_FILE_EXCL)) {
-+			ci->i_append_yield = false;
-+		} else if (!(have & CEPH_CAP_FILE_EXCL) &&
-+			   !ci->i_append_yield) {
+ 		__send_cap(&arg, ci);
++		ceph_put_mds_session(session);
+ 	} else {
+ 		if (!list_empty(&ci->i_cap_flush_list)) {
+ 			struct ceph_cap_flush *cf =
+@@ -5365,7 +5441,17 @@ int ceph_encode_inode_release(void **p, struct inode *inode,
+ 			rel->seq = cpu_to_le32(cap->seq);
+ 			rel->issue_seq = cpu_to_le32(cap->issue_seq);
+ 			rel->mseq = cpu_to_le32(cap->mseq);
+-			rel->caps = cpu_to_le32(cap->implemented);
 +			/*
-+			 * Fx is being revoked for the next appender, but it
-+			 * stays ours until we ack, see ceph_check_caps().
-+			 * Not if we need more max_size: the MDS cannot
-+			 * grant that while it takes Fx back, so give the
-+			 * turn up and ask for a new one.
++			 * Do not ack what a cap message not sent yet gives up,
++			 * e.g. Fw dropped together with the flush of a new
++			 * size: this request could overtake that message, and
++			 * the MDS would finish its gather and hand the cap to
++			 * another client with the old size.  The cap message
++			 * acks it once it got there, and the MDS ignores what
++			 * it no longer issues.
 +			 */
-+			if (endoff > (loff_t)ci->i_max_size)
-+				ci->i_append_yield = true;
-+			else
-+				have |= implemented & CEPH_APPEND_TURN_CAPS;
-+		}
-+	}
-+
- 	if (have & need & CEPH_CAP_FILE_WR) {
- 		if (endoff >= 0 && endoff > (loff_t)ci->i_max_size) {
- 			doutc(cl, "%p %llx.%llx endoff %llu > maxsize %llu\n",
-@@ -3391,6 +3482,65 @@ int ceph_try_get_caps(struct inode *inode, int need, int want,
- 	return ret;
- }
- 
-+/*
-+ * An O_APPEND write is waiting for Fx: ack a revoke of the turn it gave
-+ * up, and ask the auth MDS for a turn if we have none.  Ask once per
-+ * turn; again only if the auth cap moved (an export or an MDS restart
-+ * may have lost the request) or after CEPH_GET_CAPS_WAIT_TIMEOUT.  We
-+ * are woken by every cap message, often with no news for us, and must
-+ * not answer each of them with another request.
-+ */
-+static void ceph_append_kick(struct ceph_inode_info *ci)
-+{
-+	struct ceph_cap *auth;
-+	int implemented, flags;
-+
-+	for (int i = 0; i < 2; i++) {
-+		flags = 0;
-+		spin_lock(&ci->i_ceph_lock);
-+		__ceph_caps_issued(ci, &implemented);
-+		auth = ci->i_auth_cap;
-+		if (implemented & CEPH_CAP_FILE_EXCL)
-+			ci->i_append_asked = 0;  /* that turn came */
-+		if (ci->i_append_waiting && auth) {
-+			if (!(implemented & CEPH_CAP_FILE_EXCL)) {
-+				/* try_get_cap_refs() will fall back to Fw */
-+				if (__ceph_append_excl_unsupported(ci)) {
-+					spin_unlock(&ci->i_ceph_lock);
-+					return;
-+				}
-+				if (!ci->i_append_asked ||
-+				    ci->i_append_asked_mds != auth->mds ||
-+				    ci->i_append_asked_mseq != auth->mseq ||
-+				    time_after(jiffies, ci->i_append_asked +
-+					       CEPH_GET_CAPS_WAIT_TIMEOUT)) {
-+					ci->i_append_asked = jiffies ?: 1;
-+					ci->i_append_asked_mds = auth->mds;
-+					ci->i_append_asked_mseq = auth->mseq;
-+					flags = CHECK_CAPS_AUTHONLY |
-+						CHECK_CAPS_APPEND;
-+				}
-+			} else if (ci->i_append_yield &&
-+				   !(auth->issued & CEPH_CAP_FILE_EXCL)) {
-+				/*
-+				 * Give the unused Fx back now, even if Fb
-+				 * must wait for our writeback: nothing
-+				 * wakes us when that completes.
-+				 */
-+				flags = CHECK_CAPS_AUTHONLY |
-+					CHECK_CAPS_FLUSH_FORCE;
-+			}
-+		}
-+		spin_unlock(&ci->i_ceph_lock);
-+		if (!flags)
-+			return;
-+		ceph_check_caps(ci, flags);
-+		if (flags & CHECK_CAPS_APPEND)
-+			return;
-+		/* the revoke may be acked now: ask for a new turn */
-+	}
-+}
-+
- /*
-  * Wait for caps, and take cap references.  If we can't get a WR cap
-  * due to a small max_size, make sure we check_max_size (and possibly
-@@ -3451,6 +3601,15 @@ int __ceph_get_caps(struct inode *inode, struct ceph_file_info *fi, int need,
- 					break;
- 				}
- 
-+				/*
-+				 * Ask for an O_APPEND turn, or give up the
-+				 * one try_get_cap_refs() may just have
-+				 * yielded, before we sleep: the MDS waits
-+				 * for that, and nothing else would wake us.
-+				 */
-+				if (need & CEPH_CAP_FILE_EXCL)
-+					ceph_append_kick(ci);
-+
- 				/*
- 				 * If a cap update is lost after
- 				 * mds_wanted was raised, waiting
-@@ -3551,6 +3710,84 @@ int ceph_get_caps(struct file *filp, int need, int want, loff_t endoff,
- 	return __ceph_get_caps(inode, fi, need, want, endoff, got);
- }
- 
-+/*
-+ * Whether the auth MDS serializes O_APPEND writes, see
-+ * ceph_get_append_caps().
-+ */
-+bool ceph_append_excl_supported(struct ceph_inode_info *ci)
-+{
-+	bool ret;
-+
-+	spin_lock(&ci->i_ceph_lock);
-+	ret = ci->i_auth_cap &&
-+	      test_bit(CEPHFS_FEATURE_APPEND_EXCL,
-+		       &ci->i_auth_cap->session->s_features);
-+	spin_unlock(&ci->i_ceph_lock);
-+	return ret;
-+}
-+
-+/*
-+ * Get the caps for an O_APPEND write.
-+ *
-+ * The end of file that the write was placed at may be out of date: two
-+ * clients appending to a file both hold Fw with the filelock in MIX,
-+ * and nothing makes one wait for the other.  Ask the MDS for Fx
-+ * instead (CEPH_CLIENT_CAPS_APPEND).  It hands Fx to the appending
-+ * clients one at a time, in request order, after it gathered the
-+ * other writers' Fw so that their size updates are applied, and sends
-+ * that size with Fx.  While we hold Fx no other client can write the
-+ * file, so i_size is the true end of file.
-+ *
-+ * The MDS revokes Fx again as soon as another client asks for a turn,
-+ * maybe before we could take our cap refs: keep a revoked Fx (with Fw
-+ * and Fb) until then, see ceph_check_caps().  Our Fx and Fw refs then
-+ * hold the hand-over back until the write is done, and the cap flush
-+ * that releases Fw carries our new size.
-+ *
-+ * Returns -EOPNOTSUPP if the auth cap moved to an MDS without
-+ * CEPHFS_FEATURE_APPEND_EXCL while we waited: the caller must then get
-+ * Fw only, as with an older MDS.
-+ */
-+int ceph_get_append_caps(struct file *filp, int want, loff_t endoff,
-+			 int *got)
-+{
-+	struct ceph_inode_info *ci = ceph_inode(file_inode(filp));
-+	int ret, issued, implemented;
-+
-+	spin_lock(&ci->i_ceph_lock);
-+	/*
-+	 * A revoked Fx belongs to the write that waited for it.  A new
-+	 * write that finds Fx being revoked already, e.g. the next one of
-+	 * this client while the revoke waits for our dirty data, must let
-+	 * the revoke complete and wait for a turn of its own, or the
-+	 * other clients would never get one.
-+	 */
-+	issued = __ceph_caps_issued(ci, &implemented);
-+	if (!ci->i_append_waiting &&
-+	    (implemented & ~issued & CEPH_CAP_FILE_EXCL))
-+		ci->i_append_yield = true;
-+	ci->i_append_waiting++;
-+	spin_unlock(&ci->i_ceph_lock);
-+
-+	ret = ceph_get_caps(filp, CEPH_CAP_FILE_WR | CEPH_CAP_FILE_EXCL, want,
-+			    endoff, got);
-+
-+	spin_lock(&ci->i_ceph_lock);
-+	if (--ci->i_append_waiting == 0)
-+		ci->i_append_yield = false;
-+	/*
-+	 * Our turn came, or we gave up waiting and the MDS may drop or
-+	 * have dropped the request: the next write asks again.
-+	 */
-+	ci->i_append_asked = 0;
-+	spin_unlock(&ci->i_ceph_lock);
-+
-+	/* ack a revoke that we held back for this write */
-+	if (ret < 0)
-+		ceph_check_caps(ci, CHECK_CAPS_AUTHONLY);
-+	return ret;
-+}
-+
- /*
-  * Take cap refs.  Caller must already know we hold at least one ref
-  * on the caps in question or we don't know this is safe.
-diff --git a/fs/ceph/file.c b/fs/ceph/file.c
-index 94b17adc408b..e74ebf3b3509 100644
---- a/fs/ceph/file.c
-+++ b/fs/ceph/file.c
-@@ -2465,9 +2465,10 @@ static ssize_t ceph_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	ssize_t count, written = 0;
- 	int err, want = 0, got;
- 	bool direct_lock = false;
-+	bool append_excl = false;
- 	u32 map_flags;
- 	u64 pool_flags;
--	loff_t pos;
-+	loff_t pos, lcount;
- 	loff_t limit = max(i_size_read(inode), fsc->max_file_size);
- 
- 	if (ceph_inode_is_shutdown(inode))
-@@ -2534,18 +2535,30 @@ static ssize_t ceph_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 		want |= CEPH_CAP_FILE_BUFFER;
- 	if (fi->fmode & CEPH_FILE_MODE_LAZY)
- 		want |= CEPH_CAP_FILE_LAZYIO;
-+	if (iocb->ki_flags & IOCB_APPEND)
-+		append_excl = ceph_append_excl_supported(ci);
-+get_caps:
- 	got = 0;
--	err = ceph_get_caps(file, CEPH_CAP_FILE_WR, want, pos + count, &got);
-+	if (append_excl)
-+		err = ceph_get_append_caps(file, want, pos + count, &got);
-+	else
-+		err = ceph_get_caps(file, CEPH_CAP_FILE_WR, want, pos + count,
-+				    &got);
-+	if (err == -EOPNOTSUPP && append_excl) {
-+		/* the auth cap moved to an MDS without APPEND_EXCL */
-+		append_excl = false;
-+		goto get_caps;
-+	}
- 	if (err < 0)
- 		goto out;
- 
- 	/*
--	 * For O_APPEND writes we may have waited for Fwx exclusive caps
--	 * while the previous Fwx holder (another client) extended the
--	 * file.  i_size has been updated via the cap grant message from
--	 * the MDS, but ki_pos is still the old EOF.  Re-read i_size here
--	 * (no extra MDS round-trip needed) and adjust ki_pos to the true
--	 * EOF.  Since we hold Fwx, no other client can change the file.
-+	 * For O_APPEND writes we may have waited for caps while another
-+	 * client extended the file, so ki_pos may be an old EOF.  Re-read
-+	 * i_size here and adjust ki_pos.  With append_excl we hold Fx: no
-+	 * other client can change the file, and i_size is the true EOF
-+	 * that the MDS sent with Fx.  Without it this only helps if the
-+	 * cap grant we waited for brought the other client's size.
- 	 */
- 	if (iocb->ki_flags & IOCB_APPEND) {
- 		loff_t cur_eof = i_size_read(inode);
-@@ -2556,6 +2569,17 @@ static ssize_t ceph_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 			      inode, ceph_vinop(inode), pos, cur_eof);
- 			iocb->ki_pos = cur_eof;
- 			pos = cur_eof;
-+
-+			/*
-+			 * generic_write_checks() checked RLIMIT_FSIZE and
-+			 * s_maxbytes against the old position.
-+			 */
-+			lcount = iov_iter_count(from);
-+			err = generic_write_check_limits(file, pos, &lcount);
-+			if (err)
-+				goto out_caps;
-+			iov_iter_truncate(from, lcount);
-+
- 			if (pos >= limit) {
- 				err = -EFBIG;
- 				goto out_caps;
-@@ -2563,6 +2587,12 @@ static ssize_t ceph_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 			iov_iter_truncate(from, limit - pos);
- 			count = iov_iter_count(from);
- 
-+			if (ceph_quota_is_max_bytes_exceeded(inode,
-+							     pos + count)) {
-+				err = -EDQUOT;
-+				goto out_caps;
-+			}
-+
- 			/*
- 			 * ceph_get_caps() validated the old endoff
- 			 * against i_max_size; adjusting ki_pos forward
-@@ -2571,6 +2601,17 @@ static ssize_t ceph_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 			 * necessary.
- 			 */
- 			spin_lock(&ci->i_ceph_lock);
-+			if (pos + count > (loff_t)ci->i_max_size &&
-+			    append_excl) {
-+				/*
-+				 * Ask for more max_size with the new
-+				 * range; we keep the turn if Fx is not
-+				 * being revoked.
-+				 */
-+				spin_unlock(&ci->i_ceph_lock);
-+				ceph_put_cap_refs(ci, got);
-+				goto get_caps;
-+			}
- 			if (pos + count > (loff_t)ci->i_max_size) {
- 				loff_t max_size = ci->i_max_size;
- 
++			rel->caps = cpu_to_le32(cap->implemented |
++						__cap_unsent_drop(ci, cap));
+ 			rel->wanted = cpu_to_le32(cap->mds_wanted);
+ 			rel->dname_len = 0;
+ 			rel->dname_seq = 0;
 diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
-index e1552414a232..80f7985569f3 100644
+index e26ab19f3083..e1552414a232 100644
 --- a/fs/ceph/inode.c
 +++ b/fs/ceph/inode.c
-@@ -710,6 +710,9 @@ struct inode *ceph_alloc_inode(struct super_block *sb)
- 	ci->i_fx_ref = 0;
- 	ci->i_wrbuffer_ref = 0;
- 	ci->i_wrbuffer_ref_head = 0;
-+	ci->i_append_waiting = 0;
-+	ci->i_append_yield = false;
-+	ci->i_append_asked = 0;
- 	atomic_set(&ci->i_filelock_ref, 0);
- 	atomic_set(&ci->i_shared_gen, 1);
- 	ci->i_rdcache_gen = 0;
-diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index b8e97d7ebac6..1f7f8580a890 100644
---- a/fs/ceph/mds_client.c
-+++ b/fs/ceph/mds_client.c
-@@ -5038,6 +5038,8 @@ static int reconnect_caps_cb(struct inode *inode, int mds, void *arg)
- 	cap->issue_seq = 0;  /* and issue_seq */
- 	cap->mseq = 0;       /* and migrate_seq */
- 	cap->cap_gen = atomic_read(&cap->session->s_cap_gen);
-+	/* a restarted MDS lost the O_APPEND turn requests, see ceph_append_kick() */
-+	ci->i_append_asked = 0;
- 
- 	/*
- 	 * Note: CEPH_I_ERROR_FILELOCK is not set during reconnect.
-diff --git a/fs/ceph/mds_client.h b/fs/ceph/mds_client.h
-index ff9ba09f3b59..750cc72d53a6 100644
---- a/fs/ceph/mds_client.h
-+++ b/fs/ceph/mds_client.h
-@@ -38,8 +38,9 @@ enum ceph_feature_type {
- 	CEPHFS_FEATURE_HAS_OWNER_UIDGID,
- 	CEPHFS_FEATURE_MDS_AUTH_CAPS_CHECK,
- 	CEPHFS_FEATURE_SUBVOLUME_METRICS,
-+	CEPHFS_FEATURE_APPEND_EXCL = 25,
- 
--	CEPHFS_FEATURE_MAX = CEPHFS_FEATURE_SUBVOLUME_METRICS,
-+	CEPHFS_FEATURE_MAX = CEPHFS_FEATURE_APPEND_EXCL,
- };
- 
- #define CEPHFS_FEATURES_CLIENT_SUPPORTED {	\
-@@ -57,6 +58,7 @@ enum ceph_feature_type {
- 	CEPHFS_FEATURE_HAS_OWNER_UIDGID,	\
- 	CEPHFS_FEATURE_MDS_AUTH_CAPS_CHECK,	\
- 	CEPHFS_FEATURE_SUBVOLUME_METRICS,	\
-+	CEPHFS_FEATURE_APPEND_EXCL,		\
- }
- 
- /*
+@@ -675,6 +675,9 @@ struct inode *ceph_alloc_inode(struct super_block *sb)
+ 	ci->i_prealloc_cap_flush = NULL;
+ 	INIT_LIST_HEAD(&ci->i_cap_flush_list);
+ 	init_waitqueue_head(&ci->i_cap_wq);
++	ci->i_cap_msg_next = 0;
++	ci->i_cap_msg_sent = 0;
++	init_waitqueue_head(&ci->i_cap_msg_wq);
+ 	ci->i_hold_caps_max = 0;
+ 	INIT_LIST_HEAD(&ci->i_cap_delay_list);
+ 	INIT_LIST_HEAD(&ci->i_cap_snaps);
 diff --git a/fs/ceph/super.h b/fs/ceph/super.h
-index f7c43fd75978..da38741a1c0a 100644
+index 0986d5a5ef3e..e337bcfb3843 100644
 --- a/fs/ceph/super.h
 +++ b/fs/ceph/super.h
-@@ -254,6 +254,7 @@ struct ceph_cap {
- #define CHECK_CAPS_FLUSH        2  /* flush any dirty caps */
- #define CHECK_CAPS_NOINVAL      4  /* don't invalidate pagecache */
- #define CHECK_CAPS_FLUSH_FORCE  8  /* force flush any caps */
-+#define CHECK_CAPS_APPEND      16  /* ask the auth MDS for an O_APPEND turn */
- 
- struct ceph_cap_flush {
- 	u64 tid;
-@@ -529,6 +530,16 @@ struct ceph_inode_info {
- 	int i_pin_ref;
- 	int i_rd_ref, i_rdcache_ref, i_wr_ref, i_wb_ref, i_fx_ref;
- 	int i_wrbuffer_ref, i_wrbuffer_ref_head;
+@@ -240,6 +240,12 @@ struct ceph_cap {
+ 	};
+ 	u32 seq, issue_seq, mseq;
+ 	u32 cap_gen;      /* active/stale cycle */
 +	/*
-+	 * An O_APPEND write is waiting for its turn (Fx) from the MDS, see
-+	 * ceph_get_append_caps(); i_append_yield: it gave that turn up.
++	 * caps dropped from implemented by cap messages not sent yet, and
++	 * the ticket of the last of them, see ceph_encode_inode_release()
 +	 */
-+	int i_append_waiting;
-+	bool i_append_yield;
-+	/* when and where it last asked for a turn, see ceph_append_kick() */
-+	unsigned long i_append_asked;
-+	int i_append_asked_mds;
-+	u32 i_append_asked_mseq;
- 	atomic_t i_filelock_ref;
- 	atomic_t i_shared_gen;       /* increment each time we get FILE_SHARED */
- 	u32 i_rdcache_gen;      /* incremented each time we get FILE_CACHE. */
-@@ -1471,6 +1482,9 @@ extern int __ceph_get_caps(struct inode *inode, struct ceph_file_info *fi,
- 			   int need, int want, loff_t endoff, int *got);
- extern int ceph_get_caps(struct file *filp, int need, int want,
- 			 loff_t endoff, int *got);
-+extern bool ceph_append_excl_supported(struct ceph_inode_info *ci);
-+extern int ceph_get_append_caps(struct file *filp, int want, loff_t endoff,
-+				int *got);
- extern int ceph_try_get_caps(struct inode *inode,
- 			     int need, int want, bool nonblock, int *got);
- 
-diff --git a/include/linux/ceph/ceph_fs.h b/include/linux/ceph/ceph_fs.h
-index d70bbce1a1b2..d3f4953f12df 100644
---- a/include/linux/ceph/ceph_fs.h
-+++ b/include/linux/ceph/ceph_fs.h
-@@ -773,6 +773,7 @@ extern const char *ceph_cap_op_name(int op);
- #define CEPH_CLIENT_CAPS_SYNC			(1<<0)
- #define CEPH_CLIENT_CAPS_NO_CAPSNAP		(1<<1)
- #define CEPH_CLIENT_CAPS_PENDING_CAPSNAP	(1<<2)
-+#define CEPH_CLIENT_CAPS_APPEND			(1<<3) /* O_APPEND turn wanted */
- 
- /*
-  * caps message, used for capability callbacks, acks, requests, etc.
++	int unsent_drop;
++	u32 unsent_ticket;
+ 	unsigned long last_used;
+ 	struct list_head caps_item;
+ };
+@@ -477,6 +483,9 @@ struct ceph_inode_info {
+ 	struct ceph_cap_flush *i_prealloc_cap_flush;
+ 	struct list_head i_cap_flush_list;
+ 	wait_queue_head_t i_cap_wq;      /* threads waiting on a capability */
++	/* cap messages prepared and sent, see __send_cap() */
++	u32 i_cap_msg_next, i_cap_msg_sent;
++	wait_queue_head_t i_cap_msg_wq;
+ 	unsigned long i_hold_caps_max; /* jiffies */
+ 	struct list_head i_cap_delay_list;  /* for delayed cap release to mds */
+ 	struct list_head i_cap_snaps;   /* snapped state pending flush to mds */
 
 -- 
 2.53.0
