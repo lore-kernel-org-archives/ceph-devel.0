@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796977872;
-	b=gNxq6OwSW8yjAmCQH7Lsie4p3j5YDNP3RJknpfZCi5U9XBelGhvKh+Rg0DepzoUydEIg
-	 yGRccazq/uzv0mr5l7jaKZLf9JZstqP8H81cbLcI1CUIMRSq/0+nlzTnbkcwm3ScEFeAm
-	 ob3uHYBmyuQSfPu+cKjiDZlSj9d/tCPbUFSz0lIXwB1aFinAgn1rYTI9GqxQGnMdWwzxh
-	 GFHmTrUz/n/X6wSUbABjaUP8ZELapPjL2r4fx+W5mwXy6sbCePDF3mlyCZYvj+66Sypsa
-	 yjy9jpQMcqQbRGNr3Rk5u56A0uUlShYA4zO5YSRGBXe/ewjZkcB1kGuvxiZFEYfC7zQ==
+	t=1796978407;
+	b=IRZqeorEAQb/LnlgtcD93ux6LTpLaJlyj3sFtDJLvHoWoyPE21ljTU8uRr9zdv1llpQ4
+	 TuNitEKvD9PMjgDVTi9o55LfsS6vEFHhTORGZmTEErJFAIzE75eyJEN8ESR23btWRmufF
+	 gF2lQBV6VI6fcPI54cqX3j1wvPF3nW7H3TKDsx5t2UHZ/bnqwOZLVIsGcVQYJH6UN3k+3
+	 /N7KkgeUkJjJ6kkK7hwxpZvz80XRz/olgNLGCUDj9Yvs6g1JOQ1qEpNEsC18CIqXCHLsR
+	 vit8Ms8zEWxzsXpUA4+VL5UPFFrF5PbVe2Ue7aN2eO57B8MD/bk6nrFEy8mk9iX1BMQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796977872;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=4HyU/3ZKamV3xQoJcbILYdhVGYmCnw1iUG6AAytNOCc=;
-	b=uGtt40fdEwF1xkuyPLrlypKWCrbFdL6+Nt9eQ/qDvj6dy1FvtayT5fH6aj2Um/QETXg/
-	 vVVVF3IlpiJl97Xo95SC5vX2AuEhpHB7jiKaQN87YFoEJCt32ny1CS6XwY8ML4ids/2A/
-	 NQ9ACRE95rgADC4Yw/gEUrUWl1t5JJGsNfALEK+L/IaRtwgNlEHstPNrTdRX1psz/QEj5
-	 xth6pvs1UMaiWvNPgqj9pgdfZ3xRH2EDVOPKT0+d3KcUkWgAsF2xfPC79yGaWEMPPJyxt
-	 C2ppH21iIYSLWhfwCc2+TvICTqW3eLPmUxzk846jCpXpiTx0MPZvpaAxCtyFz7Gb9wA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796978407;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=LO1QN0jQYEDXIBxjfzez89VoqKAua4cPYleS+XxMkDs=;
+	b=tcD1ZOg306r+NEA5gUD8L2ZvenEyzzmxZYtlGUaFSYXtyi9szDOs0Y20CW2RKifxxEZv
+	 KFacj+IOQiMFxYmAABf4VpbB/tLr5MDyFTxxHEBDg0n1aFgvR+arcgEn8lerLFsRIEX1U
+	 lfOdA8q3VmzvUn4aS0sMc54a0jKl7H1adweAFIzEPH82+EZM3Lsm3D8KQPTSg9FBKjtss
+	 5ghDVeefofCuYsj/baSogIvKslXH4gYzBhWr+APgWAGjThqeoa4LrGQnS6SrBfhC9uA0G
+	 xc1pQ6yzeBH1HV3GPxq41ZmZ59ijlCwHkDbwunOtmbW2muiuf/vKfxbeBpSlpt2qy6w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=RtCEYI2a;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMDBH6Nq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0198606A33A;
+	Fri, 11 Dec 2026 08:40:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMDBH6Nq
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796978406;
+	b=UvOswI1/vUHBOe1SbKBtJtRu9IBme1CvI7En+aYr23Cg3r046QQ1mE3XiF18mS5ahTd1
+	 QtuJTA3pR4LnC6LAi4Xi4cZuwPIEurmnlNOqVsDRy1/ZN1x8w2lswr/5/aaD8da9kRGw7
+	 A0n6WWyfXpPz2KVSA9qsKZx2V8LwjJ7naNX4lShr7+adtEd4xnM5W1IWrtoLJoHwQPrP9
+	 93zp6zV46W5fXUCtZom0gW4ifFutePUOabFwXDsnjHRrrfDFRo5cU+ljOIOvGP7A3NcBa
+	 K+hHhIyfEjCcC10SwVyIWsz1abvSOcD8tmVCsXOieVf71Mfu2bMotAwMaz+TXnHNy3A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796978406;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=LO1QN0jQYEDXIBxjfzez89VoqKAua4cPYleS+XxMkDs=;
+	b=g/sA1xQLtk9nqUi4Ug+c2MDq0oAdZemT8fTrIfioZoE9EzGbDDGG1zOzLpTCSHZKmBYE
+	 6IrhU6/GzBgVZ9I3ZcpibqhhlxM4p6prxCowaXSh7NrLMlyFzJE/3QCxZq+kb3LQz8Gp3
+	 nRys3F7eycPVfoVEDFmaDBE7B9uhonqMTw3oI2cc7kq+b8/37Wrc3k1na1uOSoJcgL6rE
+	 cC3YOQaqNlKAN0BxSikzyZX7pH6GUJsdQwSyGyiqnOq+cYK9TI18R1YadDg9GfKEiOrFj
+	 m0e4tRwujO8QV9lJE1R6HkFsH2MXm/dxPPtSPCnnYddknvDveCFhn8VWx4/p0NKnZng==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9842E606A327
-	for <ceph-devel@vger.kernel.org>; Fri, 11 Dec 2026 08:31:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9842E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=RtCEYI2a
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5578d07096so61953066b.1
-        for <ceph-devel@vger.kernel.org>; Fri, 11 Dec 2026 00:31:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796977870; cv=none;
-        d=google.com; s=arc-20260327;
-        b=S7nDPSnuqn+MAeceQz9Vhf6mUCg8zCU7cwdT22ik9Q/XITnx6O0XUIZ/SD8Xpc4Svn
-         2nJCBY0VkPEYFCIturJaga55vgpJBJnLY7OPzG3HhvLrExQ0+jVY3vy/cvBMh/IqhzGQ
-         l3KVW8PoLydUpO0C1Ui3zEbfhBl5xWDIWkM4K/LRmHgweaLLCQN2XBy4tDU2gjfeYUbI
-         C5xSwuMsvgttcvdn2dTXxiGcvTtM6q54+yg+Sx0ffUEQ5HZH8KZ3VHqVBU3It6ZHozy8
-         7vNa8OExS1XAFBF79aTIx1eNuftGADMM9Si6xrWHQuYVrwYMCwVJhdi85yKnBklUbYVt
-         tGpw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=4HyU/3ZKamV3xQoJcbILYdhVGYmCnw1iUG6AAytNOCc=;
-        fh=7D3F7t2Pv6Ect14zYR3XakOeYf1goxoPeutx3jzFLqg=;
-        b=dCMep3YPLQ2UGAeK/NyU8tr/xEuN5hcflSM2nTStkNN7Rbz/RP9y/5rVbXB3kPeeIB
-         KxYSCKgVpOzlRtJyIO2rT4VZTaHUPEj+jpFmTXF7y8b0gVnxmmXZG1lh/EpdJkiNdNKy
-         O40IV7/bEzwcDoLV0JYAzF3s2Hc1PBWs21AGqNS0sx+DzcfLvfdjrLseo46F31pyXML6
-         cNThnM1Ll933eawa7x90ezx/dzP+Xl3M5w1lyebShG4XoPvdEEd0hdTs3s3eRufIZFJ6
-         GGATzZBHPWDHlbpZraxL/0323qFYRS5XyditXPDf/CVA1vLeVWKBAnbRKiVSaEOn/Qe7
-         qshA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1796977870; x=1797582670; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4HyU/3ZKamV3xQoJcbILYdhVGYmCnw1iUG6AAytNOCc=;
-        b=RtCEYI2at8w9E3yKkKmtR71TtkZBC0vsSMvFdk2EsMvD5c6lFnnFQ4jnm5S/94FfJ0
-         GO2B1m9XKFHWfVylpFYDzUNDHp3MvaRtxjT2oqsLjkHkxPxGVIeQBKEk2TRPBENvl2vI
-         SjwrsvKd3KaYCOhwHIv8ftHcwJNOw6x4FUgcKWYSV8Eg/wHk0X7FDoOMqVYMjPTLmDfF
-         xEffh0yQmXQNYswXqmICdOW1Qw04CBKXlE43WSUNT0ZMZUv2yeVzXLgSVl77cQ90JPsX
-         PjSn82ghLlLkDPAmU1NM1VKuMFpdjePIQi0VWimZFKhOzkwQje2XynW61cPvcF2wivjn
-         gy7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796977870; x=1797582670;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=4HyU/3ZKamV3xQoJcbILYdhVGYmCnw1iUG6AAytNOCc=;
-        b=dTsAkamOws/FO+EFLPHm9Ld+u4VggoWfMsEPeJYetJBuC5BCMO3kjHmXn435fIYQIU
-         a5HLETSXQ1QGE5qy7Q+J4ZG6fCLFdgm9lB/FnTqjUKd1ZQM13+v+W20L+EnHtvNSONVz
-         UVhbQx/yQ0z2VuIGCMqBq1uej431zt5zJ5pFfCMa/FOXYilNURJJhyVjmq4a9V4QZ94h
-         dc66hZKv/7PkA9GBbgIEzbKynD2nyXoPIPy/2jtgZksjcc05btS/wLlE8HmauB3Oybsb
-         bd8q8DT8bheTmNPBzEeVmDJhAtTS89EG7HzjFTlYVygl03cdhEJ2EEt0i/A0xDSnQ/xj
-         iMIA==
-X-Forwarded-Encrypted: i=1; AL+hErEhyiDq8br0AvX51+NuSPapNn5g0UpVs7uR4mSpmwfQ46LhUWDUtpoNUezq3nWtwr8LobA6ZbiwIia5@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBY2blFj3sab/E4GqWys5i3kL24Ad8BA7GRpJrpaX4z7G82ubH
-	KukmXyXpVUohzkKkju0XDZi9ajPzNR5YrFhgGONKbvHSjAl88nfXkFxGd94g53bTfZPHSj/eNSs
-	rihxH6Q8NED7E8WXMAwUtZabPRaxapOBVULBI5UlUJw==
-X-Gm-Gg: AZFdTZc0kItXZHY3WN0zTNZ2SWAf9Qe9I/4c5TwHOZSl80sv38jLPLj4nObHvSxh6B4
-	gmw9RK8IpsRppZOAEPo83lbS/OXniGkAXPxamyRl5uzWccU+bPbkRahcItkppFmFggqlbnr70sc
-	djzoakFgKIMSFAaqdAPijFedmLSgHUR02uV+a0gYebsRnm5O1qsiJ6PvsGo23twqqJfbqUzxAaS
-	4fFcoW2IVh8USYkMy151EDqTa0buq9IejJpXdqqdwV6qHf2GjyhDlynZ2zLmF0dpzFD8rKBTu2K
-	LYTZO78VGHtb+ZjPPjsfU1V24m1cWC7qRxheXRF9g3hT2QbLoXDhmefWaciz9ofEqVD14vbubXA
-	7MLj4n3wAh7613oagZsl4PuNsWjNBU+J+6wE2vtYytshMiIitewYL2Qam9dR7av7nDArvZIOf3t
-	Pq7rCzRTDeFqcQdgqsJS6HroRcJ0M=
-X-Received: by 2002:a17:907:2d2a:b0:c55:96c1:b1ec with SMTP id
- a640c23a62f3a-c55d6f04a04mr73420166b.16.1796977869754; Fri, 11 Dec 2026
- 00:31:09 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0367A1F00A06;
+	Fri, 11 Dec 2026 08:40:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796978406;
+	bh=LO1QN0jQYEDXIBxjfzez89VoqKAua4cPYleS+XxMkDs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=lMDBH6NqHmk8T37ZCkO0H9lC3CF3ClnHt/D9QfNAklwDJCGaCo3y6nfIjt+6r5Loi
+	 K3vnG3Dt69lq7c1P4J/FtvEfpyTy0jLhORE/OUJ9g1vavuIgSk85L0eKNvOwxN9Ch7
+	 ClYhpG53jVZVPVOc3BH8Lp0vvFAju/rvYqf8L6H6wwH3HjAUix1rkK7BwcDXM8m+k6
+	 Ehrm0QEGbYLChv1ih8YMvvdxygNwqyR8M5Mo1G+FjU/nTC4vCcD8gIeUcjr6/GeE+j
+	 wjcSxlriFgsz94GIYUiojTKoRHKmGAxkdzPETTQn9Gn40cQM8gjwRJVIT6R0+yf2Qa
+	 D3mFc2YrPPxlw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4F7E85270A;
+	Fri, 11 Dec 2026 08:40:05 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Subject: [PATCH 0/4] ceph: fixes for session teardown and request resend
+Date: Fri, 11 Dec 2026 09:39:52 +0100
+Message-Id: <20261211-ceph-session-reset-fixes-v1-0-63caba1e7917@clyso.com>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -104,135 +83,89 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210134637.2780469-1-max.kellermann@ionos.com>
-In-Reply-To: <20261210134637.2780469-1-max.kellermann@ionos.com>
-From: Xiubo Li <xiubo.li@clyso.com>
-Date: Fri, 11 Dec 2026 09:30:58 +0100
-X-Gm-Features: Aa3M54p7M5KqFDFrXHQbLGvIWgIgV1Sz9V35RlBCGQKe9lWiFUModdK26MB5ynQ
-Message-ID: <CAOJNxR+VgZCzPBTqaVmVM0meSaihrJe4Hires_3fU5u+kqfaMA@mail.gmail.com>
-Subject: Re: [PATCH 1/2] ceph: validate the split lists in ceph_handle_snap()
-To: Max Kellermann <max.kellermann@ionos.com>
-Cc: idryomov@gmail.com, amarkuze@redhat.com, ceph-devel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQqDMBBFryKzdqAJ1VKvIi7S5EenC5WMloJ4d
+ 6MuH++/v5EiCZSaYqOEn6hMYwZTFuQHN/ZgCZnJPmxtrDHsMQ+s0HPICYqFo/yh/HKxeiJULr4
+ D5XxOuESu2+5mXT9f+OX8o30/AEqsZsp8AAAA
+X-Change-ID: 20261211-ceph-session-reset-fixes-7af54ed5af9d
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796978402; l=2756;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=NPovz64UFnj4bzoLTg+ksJAPEaTLNmrDTTKm1ci4JB0=;
+ b=g+ie1IfiZd6znuqxnWrtApsIYUZjbaBBHBcaqw9A83v6gQs5gGXfHCaOj4o3Wu2A4NEe+iSbc
+ RotxwzsNudmAjmf/BAbA4N/FGLYAr6dcfLJvQGId0VTYfvlUOkNncZD
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
 
-Hi Max,
+These fix problems found by stress testing the kernel client against
+two active MDSs, with MDS failovers, dir pin flips, manual session
+resets and fsstress.
 
-On Thu, Dec 10, 2026 at 02:46:36PM +0100, Max Kellermann wrote:
-> num_split_inos and num_split_realms are decoded into int.  A count
-> with the high bit set moves p backwards, so a corrupt snap message
-> makes ceph_handle_snap() and ceph_update_snap_trace() read before the
-> message buffer.
+Patch 1 keeps cap messages and replies from adding a cap to, or
+queueing a cap release on, a session that another thread tore down
+while they waited for its s_mutex.  The cap was leaked, or, when the
+session was freed first, used after free.
 
-I could reproduce this.  With an UPDATE whose num_split_inos is
-overridden to 0xfffffff0 the unpatched kernel reports
+Patch 2 encodes num_retry from a count of attempts that is never
+reset, so that the MDS answers a resent request from its completed
+requests instead of running it a second time.
 
-  BUG: KASAN: slab-out-of-bounds in ceph_update_snap_trace+0xdf0/0x12a0 [ceph]
-  Read of size 4 at addr ffff8881562513c4 by task kworker/2:0/34
+Patch 3 keeps a reply or forward that comes on a new session before
+its open, and handles it once the session is open, instead of
+decoding it without the session features and failing the request with
+-EIO.
 
-and with this patch the message is rejected for every count I tried
-(0xffffffff, 0xfffffff0, 0x7fffffff, 0x20000000, 1000000 and
-0xffffffff/1 for inos/realms, for both UPDATE and SPLIT):
+Patch 4 resends a request to the MDS it was sent to after a session
+reset, so that it does not end up running on two ranks at once and
+never complete.
 
-  ceph: [...]: corrupt snap message from mds0
+The series is tested on top of "ceph: remove a closed session's caps
+before unregistering it" [1]; without that patch the same stress run
+hits the BUG_ON() it fixes within minutes.  Testing was done on a
+KASAN + lockdep kernel with 8 minute runs (two mounts, two active MDSs
+and a standby, MDS failovers, dir pin flips, manual session resets,
+flock interrupts and fsstress), and for patch 1 also with bursts of
+manual resets, max_mds 2 -> 1 -> 2 shrinks and a delay injected before
+s_mutex is taken.  Without patch 1 that run shows caps added to and
+cap releases queued on unregistered sessions and a KASAN
+slab-use-after-free in __ceph_remove_cap(); with it, none, and no
+ceph_cap left at rmmod.
 
-Regular snapshots (SPLIT with split_realms, UPDATE, DESTROY) still work.
+Not addressed here: a manual reset can tear down a session whose MDS
+is in up:replay or up:resolve, or gets there while the reset drains;
+the MDS then gets no reconnect from the client and evicts it.  This
+was seen twice in these runs.
 
-One remark, not a blocker: a bad count now ends in "bad" with the
-sessions left open, while a bad trace sets close_sessions.  A SPLIT that
-is dropped this way leaves the inodes in the old realm, and in my test a
-write after the snapshot then showed up in the snapshot.  Setting
-close_sessions for the two new failures would be consistent with what
-ceph_update_snap_trace() errors do.
+[1] https://lore.kernel.org/ceph-devel/20261210-b4-ceph-capfix-session-close-v1-1-d7b52853cf3e@clyso.com/
 
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+Xiubo Li (4):
+      ceph: don't add caps to a session that has been torn down
+      ceph: send a resent request as a retry
+      ceph: handle replies that come before the session open after it
+      ceph: resend a request to the MDS it was sent to after a session reset
 
-Thanks
-Xiubo
+ fs/ceph/caps.c       |  14 +++
+ fs/ceph/inode.c      |  14 +++
+ fs/ceph/mds_client.c | 244 +++++++++++++++++++++++++++++++++++++++++++++++----
+ fs/ceph/mds_client.h |   9 ++
+ 4 files changed, 266 insertions(+), 15 deletions(-)
+---
+base-commit: 27102e1331bc102fb241ecd79091024b605a566d
+change-id: 20261211-ceph-session-reset-fixes-7af54ed5af9d
 
-On Thu, 10 Dec 2026 at 14:46, Max Kellermann <max.kellermann@ionos.com> wrote:
->
-> num_split_inos and num_split_realms are decoded into int.  A count
-> with the high bit set moves p backwards, so a corrupt snap message
-> makes ceph_handle_snap() and ceph_update_snap_trace() read before the
-> message buffer.
->
-> Decode both counts as u32 and skip both lists with ceph_decode_skip_n()
-> for every op, before taking snap_rwsem.
->
-> Fixes: 963b61eb041e ("ceph: snapshot management")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
-> ---
->  fs/ceph/snap.c | 32 +++++++++++++-------------------
->  1 file changed, 13 insertions(+), 19 deletions(-)
->
-> diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
-> index 895968ab6a1f..479ee2357870 100644
-> --- a/fs/ceph/snap.c
-> +++ b/fs/ceph/snap.c
-> @@ -1030,9 +1030,9 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
->         void *p = msg->front.iov_base;
->         void *e = p + msg->front.iov_len;
->         struct ceph_mds_snap_head *h;
-> -       int num_split_inos, num_split_realms;
-> +       u32 num_split_inos, num_split_realms;
->         __le64 *split_inos = NULL, *split_realms = NULL;
-> -       int i;
-> +       u32 i;
->         int locked_rwsem = 0;
->         bool close_sessions = false;
->
-> @@ -1054,6 +1054,17 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
->         doutc(cl, "from mds%d op %s split %llx tracelen %d\n", mds,
->               ceph_snap_op_name(op), split, trace_len);
->
-> +       /*
-> +        * Skip both lists even for non-split messages: the MDS can include
-> +        * split_realms in an UPDATE.
-> +        */
-> +       split_inos = p;
-> +       ceph_decode_skip_n(&p, e,
-> +                          array_size(num_split_inos, sizeof(*split_inos)), bad);
-> +       split_realms = p;
-> +       ceph_decode_skip_n(&p, e,
-> +                          array_size(num_split_realms, sizeof(*split_realms)), bad);
-> +
->         down_write(&mdsc->snap_rwsem);
->         locked_rwsem = 1;
->
-> @@ -1066,10 +1077,6 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
->                  * (with caps) and child realms that belong to the new
->                  * child.
->                  */
-> -               split_inos = p;
-> -               p += sizeof(u64) * num_split_inos;
-> -               split_realms = p;
-> -               p += sizeof(u64) * num_split_realms;
->                 ceph_decode_need(&p, e, sizeof(*ri), bad);
->                 /* we will peek at realm info here, but will _not_
->                  * advance p, as the realm update will occur below in
-> @@ -1136,19 +1143,6 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
->                                 continue;
->                         adjust_snap_realm_parent(mdsc, child, realm->ino);
->                 }
-> -       } else {
-> -               /*
-> -                * In the non-split case both 'num_split_inos' and
-> -                * 'num_split_realms' should be 0, making this a no-op.
-> -                * However the MDS happens to populate 'split_realms' list
-> -                * in one of the UPDATE op cases by mistake.
-> -                *
-> -                * Skip both lists just in case to ensure that 'p' is
-> -                * positioned at the start of realm info, as expected by
-> -                * ceph_update_snap_trace().
-> -                */
-> -               p += sizeof(u64) * num_split_inos;
-> -               p += sizeof(u64) * num_split_realms;
->         }
->
->         /*
-> --
-> 2.53.0
->
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
+
+
