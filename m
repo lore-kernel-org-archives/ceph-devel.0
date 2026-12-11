@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796971977;
-	b=GI+XMcXfgoADYXIoNqi9ykwzWfi9LeOt4218PZKGVF/kHoMinAr6cwD6bnZM04Hr4UyK
-	 xUVG9gzCG25ca+SseDzxsYpxREPdL8T9sGtjE8GL36MZvMrBf76DMTU37RS3BXLs7M2gG
-	 g3ibJAQw8i6/MW7DlQ0co9PCCnScLYs0pmQwT2KUTNzWotO4HFs6OLUk6ZQ1d1BxXy6QE
-	 pBrN8eyD0+odknF7s1ppM8+CKeWAgdJ1pqQhzTJt58TM0iHVgYQF2DMH/7Y35QWCIGSXi
-	 EXbu7CKy+myU3bIjY4Bo5qTZHmFo3V1EOUvR9WLZe3Sw52mLTw9j6gLQabShbT3PY4A==
+	t=1796972610;
+	b=DmYmDjUzILpAVnAuievExr0+IRI27XSfFulBnwLguSqzkU/IkKSsT20kVW3KYsBzF2pw
+	 7gUBfi784RV0Quyji7EBGg24EBuLTm3HEeehvTcr05euTn1Mlv1Ocmky1GZFHkbdpcsdp
+	 ubgEmgUcmMNVoPpQacZ67zg2TFSGZ5u2c3PCXfcU8lUjqZ50gNWKtMX42EqOPwbKVmBhA
+	 hKRIlszlU10OM3KeRPdLDkgkh4XBg0qH4MDpolmcTTlseJ/SRYsTW3+GzFyEfNkCGBono
+	 IqQv3pVZuHb0o0cCzc/GrT6p3ThNgNbDup8h69uPzN32jasNLRYdKtGu9oSS9wYHRKQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796971977;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=9Fwrc5bR4RAwtiGYxjMXJr0pyBZlhw6QNKj75LNMp0g=;
-	b=u8CFa37+lrwy9Z3RAkHt0bhcMmwe7a4OvhKFLhAzauxsc3Fg6zO/hZ7BSCbzKYewz07P
-	 etLgUgYplSB7T1Kkbir0InRvZIYeyUPY1e4zIP9/57jQA29AOPpEYom6OyRjXT/++Evj1
-	 IPYvDtr1MrMa7tzQH5B2f2GWyKgBIBmBtRZfQN6e46KXe5OTO0DuH1EgB56yuuSaygp3L
-	 symLV4KxBhv2pWWaXurQSHrPd3JqPO7Ri4FCKCzGmwhwS2hYFq20KhGYzVuFS6k8yA+cs
-	 dLIzwRAZDpIX9hjncefh0BSddQ/bmd3WKr2PiM2wFfPKaUeAiB11B2Ywz01MXlqgPiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972610;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6I0OWj5yKlEo7Povvis4a4+2+LWUwwfEkhNqWSVckMw=;
+	b=JN8bOpgHfshf78msFVnvUDU7P42b7P/PHiSBc2cAilPklMrbFHHp45uWaiWpXQa6P4SZ
+	 6dC9F7inpwRwGwvkD+IPZz9TFsPAivlRRsXdwp48zP4Vyn+cK9B6720VPQ/1xetCkSp/q
+	 VjzYQxGoCLbIP5esAu0zWTIdJVKdf0KykdwotI3OhsYVcA3M/ki6VPvVvDZyyZROWqz7u
+	 DCcZhDHJVtSvQ126lkBxMd+ZEyM9kSteyXJKuJuwZCxfrez6aXKFvqOGfLceFnzRJZRZy
+	 YhmYjWcJMracFI/HI5dba/PwEvUpkuO4icilH0Tt2VBEhYv/i3H/n4ZSOohWbSBoO1Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=YtWrPFJc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHD8zboL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE3D6606A32D;
+	Fri, 11 Dec 2026 07:03:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHD8zboL
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796972610;
+	b=JHdPB9JTpoyOWSMbr+nFni2C6vq1PWAcKuXw0C4Cb+9fn8YxmBPZYfm3VcRjt3FHAze3
+	 hEza1asA4HTICTOqtmiju3lnLE07sudqyZ5+FC5N+3WKxAra8Kh+iNbbkvn/fFN5OqZDZ
+	 Yrx7Xz6fJlMXpmJtosjcLilvI+tTUsDBqC24cIjMugeFKaFMx8wV6wzHy2pxKtR8xsNfp
+	 DmZ0pZlZ6ywV3LwNsHA3L2TSxPYqMuAeZLwob+FnIRnl+jY+2QtIfvlnRAYkuL83Zzv9t
+	 s4tYTwxDsyo9Evom8MVL04dTbzsGmT/b8FVJAjVH33vj+01YgEbuBrg4ZK0QAFVLAIg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796972610;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6I0OWj5yKlEo7Povvis4a4+2+LWUwwfEkhNqWSVckMw=;
+	b=Z283XvaHiP/hfr/UFqpMhkqEWnulyZIpUMNDHw2vKMuUPnfXjKa4rd5iR5NO4ZjglDTj
+	 9aghL3/7ucHUFguLPe7Q15VCqIrRBfXhoAhViNlBuPwAml61vXzA8JLELZICMbWj0Tj8J
+	 t3Uku4SdcFVGG8Y5o3IcIdlVYbGzxZxGnNi8RXUaDwU0iM1SkHlT3FMPZVhUomf416JDi
+	 2ch5FGDCMEy+B/9AZXZu73ew8LO2nYMehxqtuKycVhHEMEv66J04lGxO9fVbrMIYesuGr
+	 g0YB5T6NDN04zhd6yin7qaAtMf24T7mtOxfJ1uVQn26vG7nsWae09ScIoyhn/VaY1jw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36219606A329
-	for <ceph-devel@vger.kernel.org>; Fri, 11 Dec 2026 06:52:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36219606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=YtWrPFJc
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso671035a12.1
-        for <ceph-devel@vger.kernel.org>; Thu, 10 Dec 2026 22:52:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796971974; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nKFRe5EE0MPMe/GRX/JdECLZvPQDD+K+izwTkUyCe6byxbXzo7kgpxpmXzblT6zkOy
-         enPhbAZNs8i4XEfn1PDDd499rPrZAEAOMleSbJBaLi+BEBijsk70IVDXNSTqJ/+XaxHa
-         LBeO62zZyhVXAoS32QsjPHA3Z7z6n8w+QdLpgAs0pWfMjbAoFU/KBF7UfMZRiVU3T5AL
-         QBMeZ2TMRM/JW+1TcjWw3McUrkPBG7JylDeUw9zQqTdEMbRMkByF/eNMjbsdTjQUUocr
-         drLxN9SbPB9DgUgzk9cBP2pvyz34sMvQSUPx9M9KO2ZJWuAqY9O6q0pprHd/Z8EGCum+
-         SV4A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=9Fwrc5bR4RAwtiGYxjMXJr0pyBZlhw6QNKj75LNMp0g=;
-        fh=JbfqsO7oepYhVwOuC8zjMX8Q7YRS9qRC/RaNTnsmkQ0=;
-        b=T1Al3kyz+PPzz78KAxkqXGeMRcFXsCN7jPikfhcK7ZwUhmhhH+GaWrJxhwZ0XFUDne
-         9WphnOI43c/fYepYZJxKanoC4xwevoq27eq4LerIRUW0uQwp8gNuZ9LsXmeUoT3CofbZ
-         SDWuDYVdOYnUyK5c9Dw2WnwXzoA2S7PZwRn1jAoIAX6cJ/DWu8JWGim++fdpZkND9Izu
-         MtTM/pPZrAG8WnhC/L6/Ai1fyOr9ZiDzfHc/88MSfsLpg4LrfFDZswkEgXv7D5nkNQGP
-         9YY+8dUWx74sxZNvbwt7niHIpFOiEFiwkcgJXW7dtS7e3qGDXUoTJsod0FAS3Ie3TQQr
-         ZsPg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1796971974; x=1797576774; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9Fwrc5bR4RAwtiGYxjMXJr0pyBZlhw6QNKj75LNMp0g=;
-        b=YtWrPFJcYmxhWorgyUmGAvxV346fu5fA+/22MJebudpFPJevrRAfT39r0EopSfLdg/
-         LI4eMNpT/2Gpl2yN6P9OQJt83ohhMzGIRjGJa1DXjXrf+Qt20cNmjo50TfhrkMDh/cRD
-         8nIIMvkrV2yi2DLPKgFMEQVhBBG89w8iirRQFXeK7rdnoYBs/Oas8c7uf0teLxBLwir0
-         XuO4rOQVpYMboj+upEDmMfTBRbgeGZRq3QTucm/molaUEa2J18iYSQwRvMLJ10QejNg8
-         Z+dmMuvEnkcz6+caBynAifZiPL9lt7Kc/XoDXUdvJ4evy78Bt/Ii/piJ7aoCEKnnb6t4
-         l3Og==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796971974; x=1797576774;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9Fwrc5bR4RAwtiGYxjMXJr0pyBZlhw6QNKj75LNMp0g=;
-        b=jzGAyPnYH+48a1bUb0zslaxzPPM6rWduddu06NFY4xzguahsif5qnCktnNe5yAtpWN
-         hId1+K5DdatBSiFHQzitOn0kEaurWAKGz9w3dVhP1/jYh1RUD//N7XmJVvGpptNdnXV7
-         S2fhAG3EiWd+m8z061kLlOWnyKURaSsaJ89OES+uh7nJcr1hxzAmY0FIkYjvdcTYkXzg
-         5STISj5b1BZl88Rmlrhy6a2KvFW8sv6jIo6FoKkGlnUjcGMu4t/OpPrhe7zWEDs6MOqy
-         aTucoG2i/XtYOADTd1PwyafblSKL5Fsj4TfZEDeN0IBLVDs8/n8CeUdLxXYgircHczKG
-         hOmQ==
-X-Forwarded-Encrypted: i=1; AL+hErF6VE/gB/2XhK8/VfjFPnZZRlV7jpKAjhLVD57XF5jV5bHSAp1MkC9u5PjnDDWTSKNWzWOJG4l/KIy3@vger.kernel.org
-X-Gm-Message-State: AB4q+uFH8Y4yPDefneEd7a7QLkSDm3u2/XrdmJFIeJkOwF5IStS09juQ
-	Oj6X6Mz6Zv2mdI8TE+7E9sebUdruShZeocYo4awiHSmbj8l2ZHxVin/sgUSPddcmvwEluvNm/vv
-	8mEW/Qz81V2/rPvmExGc3yyX4G6HCgtqP42wW63XmTg==
-X-Gm-Gg: AZFdTZclP3eZFf01qvvq58tWRR0SyOBbAthegeytrJ6DQeCpogdhfGQdPAztfJGrdmN
-	BmRgB+kWHRLX50Kwf0/uiaqI6yjW38t3Y/UdoBFqDCH44O2K1vlMsuc8W0wbadyqfcde0SyxXig
-	IzS1MZmeXDKcPSHL5vq7WSEJVxjCnpmHf/BJh+9GTB/hunHgx3gC3LnqPGIW65it949tQeuq5mw
-	pWou+YryXph/9cJaY53+HToR6QSxYI+YK70uMijts+8+Fgo+IpjrpZ4PT4Cc3vLU0MQdfyDWGvS
-	XqU4gAsjQ56+bJVomY5Uw51gL/ztEjCA9d9dPhlVjjCizGpVcgflePyzFYQLu70mvAud2irb+84
-	R52AQVCnxfpuQXgFbQjVt0ZMiBl0jtJnuReWhqJGznSEhK199YXReKBx7j7qU0eEwRz1VYA3CQa
-	GbHilrUgyBc4MAOb/8fCVPPZVxkFc=
-X-Received: by 2002:a05:6402:1f14:b0:6c0:8c15:2fba with SMTP id
- 4fb4d7f45d1cf-6c16bc13cdfmr942822a12.24.1796971974281; Thu, 10 Dec 2026
- 22:52:54 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9A6E11F00A07;
+	Fri, 11 Dec 2026 07:03:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796972610;
+	bh=6I0OWj5yKlEo7Povvis4a4+2+LWUwwfEkhNqWSVckMw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=kHD8zboLxU4FqDwk5dJPqbAY6Sxfq7uGG5RLbIPEsBT1x5p70dvtP6/X2PMSnEL40
+	 Lug/07dBmKXg8m62kf7z8u3F4JLXfwFtr4bSIhxRoMFSSckmhWuSRrOSbPbRTwnBAK
+	 vhCZDYGFOCOPZPcBzBjYceO9aZoRCPTaISuCp38qAxNuWPlHAVa0KCwLSCb/us4dFe
+	 6vxZz/TGh0n9zfhee89kfOZxugMaUE54NYHv62LK0OAG0x/ftuQP7AxrpThLrLoL6K
+	 0siITvJHdYTxCJHvHYqjMukIWXdZ3rbYfD5iwdn4LUzjo8Rh8jv4vqNk+RdTNv7lhP
+	 wHFw+X1XA3xSw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2B98F525CE;
+	Fri, 11 Dec 2026 07:03:29 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Fri, 11 Dec 2026 08:03:14 +0100
+Subject: [PATCH v2 1/4] libceph: let a dispatcher tell whether its
+ connection was closed since
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -104,60 +83,135 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202-ceph-append-excl-v3-0-68fdbef33f32@clyso.com> <20261209135122.2663178-1-amarkuze@redhat.com>
-In-Reply-To: <20261209135122.2663178-1-amarkuze@redhat.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-ceph-mdsmap-dispatch-stall-v2-1-34a0793914af@clyso.com>
+References: <20261211-ceph-mdsmap-dispatch-stall-v2-0-34a0793914af@clyso.com>
+In-Reply-To: <20261211-ceph-mdsmap-dispatch-stall-v2-0-34a0793914af@clyso.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972606; l=3923;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=2sUGcdAoXJRdnQ6BYwIZatfyhqOzyuRa7LX1C74Ly90=;
+ b=TeS3a7COCJqbMD5QwEfiyD437rnPfQRPCxDdXuTEKB6bba9dIYYksUBw3kCGDfKuBpnmiHmkK
+ NzCdj+8ZBdyBy+/sO8TUVSkFfbHJ7hI5CnuJBWArd5IhANe0Ieg1Pk1
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
+
 From: Xiubo Li <xiubo.li@clyso.com>
-Date: Fri, 11 Dec 2026 07:52:42 +0100
-X-Gm-Features: Aa3M54ph2RZqx9jCCsmfVpy9ayB4HrQy47WtzMiixt2q7EFFQNVhIYxE5w4dza4
-Message-ID: <CAOJNxRLhFz+7KV9r=4iD8BTTmaHAOgP7eh00-E7Nesoqwcd1EQ@mail.gmail.com>
-Subject: Re: [PATCH v3 0/3] ceph: serialize O_APPEND writes across clients
-To: Alex Markuze <amarkuze@redhat.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, "Anthony D'Atri" <anthony.datri@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
 
-Hi Alex,
+The connection worker drops con->mutex before it hands a message to
+ops->dispatch(), or a peer reset to ops->peer_reset().  A
+ceph_con_close() (and ceph_con_open() to a new address) can run in
+that window, and the callback cannot tell that the message it is
+handling belongs to the session that close ended.
 
-Thanks, you are right.  Reproduced on a vstart cluster (two kernel
-mounts, KASAN + lockdep) and fixed in v4.
+CephFS needs this once the MDS reconnect is no longer done from the
+monitor dispatch: a reply or cap message from the old MDS daemon must
+not be applied after the reconnect to the new one was built.
 
-> Please order embedded releases that acknowledge Fw behind the matching
-> size-bearing flush on the same MDS connection. If that ordering isn't
-> established, leave Fw unacknowledged in the request.
+Count the closes in con->gen, under con->mutex, and record the count
+in con->dispatch_gen when a message or reset is taken for dispatch.
+ceph_con_dispatch_stale() compares the two.
 
-With a test hook holding back a flush that carries dirty Fw, an unlink
-of a hard link of the file from the same client sent a release with
-pAsxXsxFcb, and the MDS finished its excl->xsyn gather on size 4096,
-2 ms before the flush with size 8192 arrived.
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+ include/linux/ceph/messenger.h | 19 +++++++++++++++++++
+ net/ceph/messenger.c           |  2 ++
+ net/ceph/messenger_v1.c        |  1 +
+ net/ceph/messenger_v2.c        |  1 +
+ 4 files changed, 23 insertions(+)
 
-v4 leaves the caps unacknowledged, for every cap an unsent message
-gives up, not only Fw (Fx has no dirty bit, and was acked early the
-same way): ceph_encode_inode_release() keeps reporting them until that
-message is sent.  With the same hook the release now carries
-pAsxLsXsxFsxcrwb and the gather finishes after the flush, on size 8192.
-A release that arrives late is masked by the caps the MDS has issued,
-so reporting too much is harmless.
+diff --git a/include/linux/ceph/messenger.h b/include/linux/ceph/messenger.h
+index 37ac7c21a922..52d96f5a6893 100644
+--- a/include/linux/ceph/messenger.h
++++ b/include/linux/ceph/messenger.h
+@@ -497,6 +497,15 @@ struct ceph_connection {
+ 
+ 	struct mutex mutex;
+ 
++	/*
++	 * Bumped by ceph_con_close() under #mutex.  #dispatch_gen is the
++	 * value it had when the message (or peer reset) being handed to
++	 * ops->dispatch (->peer_reset) was received: the connection worker
++	 * runs one at a time, so it's stable while that callback runs.
++	 */
++	u32 gen;
++	u32 dispatch_gen;
++
+ 	/* out queue */
+ 
+ 	/**
+@@ -615,6 +624,16 @@ extern void ceph_con_open(struct ceph_connection *con,
+ 			  struct ceph_entity_addr *addr);
+ extern bool ceph_con_opened(struct ceph_connection *con);
+ extern void ceph_con_close(struct ceph_connection *con);
++
++/*
++ * Called from ops->dispatch or ops->peer_reset: true if the connection
++ * was closed (and perhaps reopened) after the message or reset was
++ * received, i.e. it is from the session that ceph_con_close() ended.
++ */
++static inline bool ceph_con_dispatch_stale(struct ceph_connection *con)
++{
++	return READ_ONCE(con->gen) != con->dispatch_gen;
++}
+ extern void ceph_con_send(struct ceph_connection *con, struct ceph_msg *msg);
+ 
+ extern void ceph_msg_revoke(struct ceph_msg *msg);
+diff --git a/net/ceph/messenger.c b/net/ceph/messenger.c
+index 71def09ff362..726bcfe1b137 100644
+--- a/net/ceph/messenger.c
++++ b/net/ceph/messenger.c
+@@ -611,6 +611,7 @@ void ceph_con_close(struct ceph_connection *con)
+ 	ceph_con_reset_protocol(con);
+ 	ceph_con_reset_session(con);
+ 	cancel_con(con);
++	WRITE_ONCE(con->gen, con->gen + 1);
+ 	mutex_unlock(&con->mutex);
+ }
+ EXPORT_SYMBOL(ceph_con_close);
+@@ -1460,6 +1461,7 @@ void ceph_con_process_message(struct ceph_connection *con)
+ 		con->peer_name = msg->hdr.src;
+ 
+ 	con->in_seq++;
++	con->dispatch_gen = con->gen;
+ 	mutex_unlock(&con->mutex);
+ 
+ 	dout("===== %p %llu from %s%lld %d=%s len %d+%d+%d (%u %u %u) =====\n",
+diff --git a/net/ceph/messenger_v1.c b/net/ceph/messenger_v1.c
+index 97834245321f..64f1bd51134f 100644
+--- a/net/ceph/messenger_v1.c
++++ b/net/ceph/messenger_v1.c
+@@ -886,6 +886,7 @@ static int process_connect(struct ceph_connection *con)
+ 		prepare_read_connect(con);
+ 
+ 		/* Tell ceph about it. */
++		con->dispatch_gen = con->gen;
+ 		mutex_unlock(&con->mutex);
+ 		if (con->ops->peer_reset)
+ 			con->ops->peer_reset(con);
+diff --git a/net/ceph/messenger_v2.c b/net/ceph/messenger_v2.c
+index 3e57db6e3e69..a2a6a46ad09f 100644
+--- a/net/ceph/messenger_v2.c
++++ b/net/ceph/messenger_v2.c
+@@ -2843,6 +2843,7 @@ static int process_session_reset(struct ceph_connection *con,
+ 		ceph_pr_addr(&con->peer_addr));
+ 	ceph_con_reset_session(con);
+ 
++	con->dispatch_gen = con->gen;
+ 	mutex_unlock(&con->mutex);
+ 	if (con->ops->peer_reset)
+ 		con->ops->peer_reset(con);
 
-Concurrent O_DIRECT appenders on two mounts lost no record with v4.
+-- 
+2.53.0
 
-Thanks,
-Xiubo
 
-On Wed, 9 Dec 2026 at 14:51, Alex Markuze <amarkuze@redhat.com> wrote:
->
-> Hi Xiubo,
->
-> The ticket in patch 2 orders __send_cap(), but not releases embedded in
-> MDS requests. ceph_encode_inode_release() copies the whole implemented
-> mask even when the request drops an unrelated cap. If __prep_cap() has
-> cleared Fw and the size-bearing flush hasn't been queued yet, the
-> embedded release can reach the MDS first. The MDS can then grant the
-> next writer Fx with the old EOF, and that append can overwrite the
-> previous one.
->
-> Please order embedded releases that acknowledge Fw behind the matching
-> size-bearing flush on the same MDS connection. If that ordering isn't
-> established, leave Fw unacknowledged in the request.
->
-> Thanks,
-> Alex
