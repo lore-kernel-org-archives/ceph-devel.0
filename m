@@ -1,78 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796950495;
-	b=T/ygKMggVEVHrRyRyDcrI0TlFYz/zYqijfSfNxkLLwZ9QjR7uUbLllZGxL9Qui8PGVk7
-	 YXwBrx+Z74oKKqdccQ2Vkvci04ReB4QrsHnoQ/fiLSzPnW07hwCQwlQPardIGkhfbBgcV
-	 +OYT8d832Cb+PxNzYZFX2lWnANL7Y0Byk8bx1en5Qyl41qdNmMmo6jsOsVkTzqZPFqnNV
-	 sDuHI8Ob17gy06O2cSSGe7y9xUfquacdx2fKczVlRleFpieflrC8ViJPXCbQrP9gPbPiL
-	 FAWLqp7dvrGtQ6OYr4nNbMRQcUgETlkB7/z+3qgGhwnxl5T1kZZDtBhpwqXBUFpmImg==
+	b=OAT2XNb4yZodZFKCmX8katK77NaQfShqH/xA2PQx14Cp0FAatPss+nk5xqQSWcqrDUjh
+	 dO6ILIopPUDwCXr0tso8SQw5RpHRlLeNSzsn6nMlWLXaE4xRr4sSotdA+ZMm7s3cjr/VR
+	 m7/o0eqjAyD4GhVg4vQ3NaUpAU4hRULqfCFxikvYS/Zx5FCvgcDrnK555fsvPxvYpeaiX
+	 Q/i2GY8o8IFN5r+7ir+Gas7zdD6bO2oW4pMUyNTb0U9eZ2uJP7c53fZONE+ULo86J4bj6
+	 355eKpVzTLHMQuMGRicUHJmGnDpBUUhDo7hAkBBw/omK/OHSo9cnzsXQX8O0U+VqTBw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796950495;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wHKJq7uORQh+StsXv4TS0mG+vQ8ZcrbN8qEnqnIge1s=;
-	b=wjz4v1lRvS470bBPWxVRea20XL1enfB94nuUgUB5r/U/Wy18MUHX9Z8DiNJEItO68QOc
-	 XkDYqFBEkb+OwrTrOWBqweRgGOX/Sn748UeRX1HyYv7MWHVcAJg1DF/dAwbOrWKPam1T9
-	 N7cuwvHC9OboqyVUsUpLbRe2Y+R+5GAduWBm3RUoTxkgWxYvrBPQMqthxuL4hBGReAILt
-	 zIbFRB9FOtz6Hz5DhT3QV8nefH+jMrKwsJALX1DzG1bR0KdRufk4xFrvG4NYUKHk+si2+
-	 3Sh9Q1+FMsk2d2u7c9FGX29YlPOYYr8xr8K8aq8vF442zcEYl9Lh9wAWOO6wfRWfooA==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=HxbgLxGHMJ6f3tPB5glW/4ma3gL0rDvfu60MLAO3YKI=;
+	b=NwsIilKofBIGV/YSKIWFSvLSjEleBOuA6oX0zviKYQu6iCTBbq182HievdZwlByzisoM
+	 Q6BeVsAncwakNhCDOeSLizMr5O/V2oE0C8etZ5ADpbhpGjzfdo6SYJBVUT9+RFB74iN/U
+	 fdiaveZaFV6A6xQwYnwVSo0qXlldgDd0gWmRzGoGA0IP08v+hoUE6vbXJi9jdNi6NOBWU
+	 +RLYbnZspKxZn+xtTxIkNKTZrTqjqTTHZM0ovG2BCsMhXWO2SRpU1okkH0ItX7EMB/4Ic
+	 X4PrToCX2kcz7clcp0KxTJSPTP8iccbs/x3ZpTDn68mAvA1LAyeyvJNHBo7+meotScA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAbQN410;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9ua2YwK;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BC33606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BCCF606A327;
 	Fri, 11 Dec 2026 00:54:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAbQN410
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9ua2YwK
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796950494;
-	b=Sa+u0U8HG2d5RV8jiuteoVC2gGAXnnHVq0ERQz+ANaQeCrIKqCj/IU5gX8plWJfYotau
-	 hdhxviMxdQCDDDRctowOnuPznsJDKNltOyNX21CPwhUAbrkjMwp82YpBqRZi7KojHUNba
-	 giM4R1mNkQjhleEBHXPNO3Xj7fRa97W2Y1A/HOE0i/iakMrnzGuq5ZzCjXjIqJJlykp3w
-	 MJVXSmcuM99n1wUsgb//dEzgSd7J60wRU5ykXvHfQ3KRFowp2tZwc3QK1E9Kub8MWYpBu
-	 H1cEYoDxs1E3Xjkig8+aJBZ+91aC0+4uxSIPdiEOtfxhs/eNMl0zpcbroeli+UtVlwA==
+	t=1796950495;
+	b=fRjoth/D+BHpxde0JfIbWxBxF49Z7Hd8jyYS/9KV3TzCV1YngMqeaL1OfzLhQv/QwDYw
+	 h2n2EA0ho/Zpv5zHb1PACnCQs53iENcNSeduKOTobm85ZEf13+0UUQpMaDL4RD87Xd2lE
+	 DMjschViuvZ3fi42t/zxjURYgu11ScFCt5B+7KD/lYzem7O8u7FRV66tAEBsKopw8JqQ8
+	 xfng0iyYOn650+PNTskHjGoiFzfJEmP5ENqJ1Z1mR/JtNjhVp0R2OQ+DX4CNxR91DjRTs
+	 dsA+tFQrDyp7E19VDG/ViyyAli5nFnQYI2f7fEkTsNNWkLube9V3gupUi0fpB9p6vPw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796950494;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wHKJq7uORQh+StsXv4TS0mG+vQ8ZcrbN8qEnqnIge1s=;
-	b=fGs27GvssVWHgqUv9vBlYnZmPUJam4VgnT8IDgdKAyYh/njbJcun0oIfM/yYuWakC/JM
-	 PWekDg252kcC7Iagc/tgRTt2GBifnf4gNPrAt86+V0YgX7Pop/qkmJDe1xDd0Xl9w7mKs
-	 I7eEHPMMUkdcUx/M/66glgh7fsxNH4hRfvYjbD8ik94i/hFjGelNXZAYeAb3/dmJU8BUQ
-	 lNGQTx9FVv0mxeVKZtwHBSeY3ignzstTxOm5jrH9hG6B9c3hy0Uffj4alh0fBL/MN4Jh5
-	 Pk2h3VCWSqXFUa8nRBRBLiU3EurA8hOWloIopJEICpm069hrKgIIVPxtcADjHLfMKPw==
+	c=relaxed/relaxed; t=1796950495;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=HxbgLxGHMJ6f3tPB5glW/4ma3gL0rDvfu60MLAO3YKI=;
+	b=U78KzturwZzteQZ4DZZdEYR1ZLQmiBRAMbTRtZrDjdxxnq2uLhVNk5PBcxU/WATKSmBr
+	 OqvFQ+/DFz40hAJ0eR1vQyMpdmQkothw9oywwKtzIWYpctVVtVH1fDN9268PguaYzyPaf
+	 Jz+7PydacQAvc4Lf3cwEVRslH6wq2nMxahRUyeU1hMZqZsFr4lSey8R3zktomcoF+AhrF
+	 SyKT9BqDGVBV3zZld/12cK4gzDMOAFpnXYIgnvVsOo29nTl6PeunFF/jQrYTgd4EU//41
+	 1Zr7B+s8Y+Q/ROQQsPAWWKvZpIMeUfT3u3oERSmgBNp3fFmG4MlEBJpyM/efYWqYnsA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 32EC41F00A04;
+	by smtp.kernel.org (Postfix) with ESMTPS id 30E031F0093B;
 	Fri, 11 Dec 2026 00:54:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796950494;
-	bh=wHKJq7uORQh+StsXv4TS0mG+vQ8ZcrbN8qEnqnIge1s=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=oAbQN410k33Gq4qRi3xKejpgTKbylJG8KX22XjyRJS7Bm9ldZztmMFJQ4EgY6cFvJ
-	 BUv1uAlNQ7uJ7sOfFju+GKiG183M8TTzeAvgjRF8kTd5M8eoLet5RaVSoarGpJJe2M
-	 OhSy9vk+LPsDaeHmc6bb0hjY7SyP53I5G9IRIByxkScbbGgRaQLl6toXbRXlhrhbjQ
-	 y6glpAbbjs08xBC5PxakfPZ71y/iEBDCaEPg6jNTp3+y5sDlQkrQEUCvDXnIuWcilo
-	 A7hcpnjDVhKztdLZM/oZKBZQ6GS5P5Z9M6bEt0/6HRO4scIZ2d3y0LRnFysmM/pWDF
-	 D0C1W+vlFHstg==
+	s=k20260515; t=1796950495;
+	bh=HxbgLxGHMJ6f3tPB5glW/4ma3gL0rDvfu60MLAO3YKI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=D9ua2YwKSvVCm/9mLBoHz6CLJ9Qp1XJG5ptM7SKJZPXGYXjODmRTnBkdFc8xXFv+9
+	 kAVdcpmJ/gilpY6TIvfQ+4TWWPoAtPRnO7V3MQ1rnoon5WW+neCBexOQ2vTiGBk0so
+	 eApqQDckVXFhp/vYbsu4SlOH6TWsSS8hOkBDs5lw1NJqfzRdZIxC6LDbdogssCnjmB
+	 KYXwhe/PDEBPrA8n6VudbDZ79UuJS+eNfCyTKJ9AgOWAtqNsaurVCFILSAkHNrk1QE
+	 8fULfkt5Bp6KNgRK/OVg8jRp1M/G/08aMrE2ncp4YRMZiVja5v+ATrYS2pMLEntrDA
+	 DRs9GzXzjJf7g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B674D523D7;
+	by lkml.kernel.org (Postfix) with ESMTP id 87D38523D9;
 	Fri, 11 Dec 2026 00:54:53 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Fri, 11 Dec 2026 01:54:49 +0100
-Subject: [PATCH v10 1/6] ceph: remove the unused r_sent_on_mseq
+Subject: [PATCH v10 0/6] ceph: reduce mdsc->mutex contention in the cephfs
+ kclient
+Date: Fri, 11 Dec 2026 01:54:48 +0100
+Message-Id: <20261211-ceph-mdsc-mutex-optimization-v10-0-ce044bae2619@clyso.com>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -83,119 +85,122 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-ceph-mdsc-mutex-optimization-v10-1-ce044bae2619@clyso.com>
-References: <20261211-ceph-mdsc-mutex-optimization-v10-0-ce044bae2619@clyso.com>
-In-Reply-To: <20261211-ceph-mdsc-mutex-optimization-v10-0-ce044bae2619@clyso.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43RzWrDMAwA4FcpPs/D8m+8095j7OAfZfVYmhCno
+ V3pu8/pYA3pwbsIJKRPAl1IxjFhJi+7CxlxTjn1h5IAe9qRsHeHD6QplgLhjGtmQNCAw552MQf
+ aHSc80X6YUpe+3VQmqUEjndfeh8aTQgwjtul089/ef/N89J8YpsVcOvYpT/14vh0ww9L3z1UzU
+ EatQ+UCCBWEfA1f59w/h74jy6qZrzFVwfiCMWzAG64Nf8DEHWsAKpgoWGQCAKQE2z5gco3xCiY
+ L1gYnvJGat/YBU2usqWCqYCYKoZxwEJnfYnqFcVvBdMGk1lboEHy0cYuZPwyAswpmCuYkIhqGj
+ IlmizVrTFewpmDKe86txbagW8zesRIqmF0eYAxYb4JslVlj1+v1ByIkJ/ZDAwAA
+X-Change-ID: 20260713-ceph-mdsc-mutex-optimization-7e74ab6bbc8b
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
  Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796950491; l=3137;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796950491; l=4231;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=/Jwdm+T/XRzLfMlNZ0Zl3WekWXuG3Z1HUiYFK+eM4Sk=;
- b=7GJLlAs6bIiVlvGKQL/4+ltAXdRJWtj82+J0MLhUrY3JhXGBMKSTO1xXpxaVQ0EVUZa9fZAN5
- a/K4dXxCb2WBClJmao8ybOkm2jhq9VxD4R20rXSJ+CZ+fMFyMrSBCc4
+ bh=nvJQCutMCIYWvmnaTCQ/QCAmZhzFS/ZFI262zTfjTM4=;
+ b=zMrY0bf9HzEFXN8RyiNm6CWY/qtJVb0eK9IRWBoxkp4bTLiuG7qDTbhF7k7oVGK31/gD00Au9
+ R4+gT+7/T4kA6Vr/fdE3NhTHpK3Upnn/rTBkNcDmiu9zVsSyXp/CHS8
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
  auth_id=840
 X-Original-From: Xiubo Li <xiubo.li@clyso.com>
 Reply-To: xiubo.li@clyso.com
-Content-Transfer-Encoding: 7bit
 
-From: Xiubo Li <xiubo.li@clyso.com>
+This series cuts mdsc->mutex hold times on the request-submit and
+reply-handling paths from hundreds to tens of microseconds, mainly by
+building MDS request messages without the mutex.
 
-__prepare_send_request() stores the target cap's mseq in
-req->r_sent_on_mseq, but the cap returned by ceph_get_cap_for_mds()
-is read after i_ceph_lock is dropped and may already be freed.
-Nothing reads the field, so remove it, and ceph_get_cap_for_mds(),
-its only user.
+  1. Remove the unused r_sent_on_mseq.
+  2. Drop the async unlink inode reference when the request is never
+     submitted.
+  3. Access oldest_tid with READ_ONCE()/WRITE_ONCE().
+  4. Replace the request_tree rbtree with an xarray.
+  5. Publish an attempt only where it is queued on the connection,
+     under mdsc->mutex.
+  6. Build the request message without mdsc->mutex: the dispatch owner
+     (CEPH_MDS_R_DISPATCHING) builds it unlocked and queues it only if
+     the request still owns that attempt.
+
+Older bugs in the same code, which the stress runs for this series
+hit with and without it, are fixed in a separate series.
+
+Concurrent readdir + stat on a 5000-file directory (32 threads),
+bpftrace:
+
+                 before         after
+  __do_request   354-2327 us    10-68 us    (34x)
+  handle_reply   51-416 us     10-32 us    (13x)
+  submit_request 89-211 us     10-41 us    (5x)
+
+test_i_caps (aggregate cache test):
+
+  | Test                | Before   | After    | Improvement |
+  |---------------------|----------|----------|-------------|
+  | stat storm ST       | 692k/s   | 1,420k/s | +105% (2.1x)|
+  | stat storm MT       | 722k/s   | 1,373k/s | +90%  (1.9x)|
+  | open/close          | 403k/s   | 524k/s   | +30%        |
+  | stat hot (cache)    | 353k/s   | 540k/s   | +53%        |
+  | readdir             | 877/s    | 832/s    | ~0%         |
+  | Total time          | 195s     | 121s     | -38%  (1.6x)|
+
+Testing: vstart clusters with 2-3 active MDSs, MDS failovers, manual
+session resets, SIGKILLed waiters, flock interrupts and fsstress, on
+PROVE_LOCKING + DEBUG_LIST and KASAN kernels, with delays injected
+into the unlocked build and injected replay build failures: no
+lockdep, list, refcount or KASAN reports from this series.  Test code:
+https://tracker.ceph.com/issues/80086
+https://tracker.ceph.com/issues/80084
 
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- fs/ceph/caps.c       | 10 ----------
- fs/ceph/mds_client.c | 10 ----------
- fs/ceph/mds_client.h |  1 -
- fs/ceph/super.h      |  2 --
- 4 files changed, 23 deletions(-)
+Changes in v10:
+- New patches 1 and 2 (Alex).
+- Drop "add wait_list_lock for wait-list serialization": every user
+  already held mdsc->mutex.
+- New patch 5: oldest_client_tid and the SETFILELOCK wait flag are
+  written where the attempt is queued (Alex).
+- Patches 4 and 5 of v9 are combined into patch 6 (Alex); it now
+  queues an attempt only if it is still admissible, keeps the original
+  message for replays of unsafe requests, and makes syncfs, fsync and
+  ceph_mdsc_wait_request() wait for the dispatch owner.
+- patch 6: an attempt built while a reconnect started is not queued;
+  the request waits on s_waiting until the session is open, with the
+  rank hint it had, and is woken also when the CLIENT_RECONNECT
+  cannot be built; a replay whose build fails is resent once the
+  session is open; an async create or unlink returns -EJUKEBOX only on
+  its submitter's first dispatch, and a later dispatch waits for the
+  session; a forwarded async create whose old session was closed has
+  no auth cap left to move.
+- Link to v9: https://patch.msgid.link/20261202-ceph-mdsc-mutex-optimization-v9-0-f7719b7c4f57@clyso.com
 
-diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
-index cc8748f7e0bd..2431e48a62ff 100644
---- a/fs/ceph/caps.c
-+++ b/fs/ceph/caps.c
-@@ -456,16 +456,6 @@ struct ceph_cap *__get_cap_for_mds(struct ceph_inode_info *ci, int mds)
- 	return NULL;
- }
- 
--struct ceph_cap *ceph_get_cap_for_mds(struct ceph_inode_info *ci, int mds)
--{
--	struct ceph_cap *cap;
--
--	spin_lock(&ci->i_ceph_lock);
--	cap = __get_cap_for_mds(ci, mds);
--	spin_unlock(&ci->i_ceph_lock);
--	return cap;
--}
--
- /*
-  * Called under i_ceph_lock.
-  */
-diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 1f63ef0736de..67d759fd6e7c 100644
---- a/fs/ceph/mds_client.c
-+++ b/fs/ceph/mds_client.c
-@@ -3568,7 +3568,6 @@ static int __prepare_send_request(struct ceph_mds_session *session,
- 				  struct ceph_mds_request *req,
- 				  bool drop_cap_releases)
- {
--	int mds = session->s_mds;
- 	struct ceph_mds_client *mdsc = session->s_mdsc;
- 	struct ceph_client *cl = mdsc->fsc->client;
- 	struct ceph_mds_request_head_legacy *lhead;
-@@ -3596,15 +3595,6 @@ static int __prepare_send_request(struct ceph_mds_session *session,
- 	}
- 
- 	req->r_attempts++;
--	if (req->r_inode) {
--		struct ceph_cap *cap =
--			ceph_get_cap_for_mds(ceph_inode(req->r_inode), mds);
--
--		if (cap)
--			req->r_sent_on_mseq = cap->mseq;
--		else
--			req->r_sent_on_mseq = -1;
--	}
- 	doutc(cl, "%p tid %lld %s (attempt %d)\n", req, req->r_tid,
- 	      ceph_mds_op_name(req->r_op), req->r_attempts);
- 
-diff --git a/fs/ceph/mds_client.h b/fs/ceph/mds_client.h
-index ff9ba09f3b59..1ead78c72da7 100644
---- a/fs/ceph/mds_client.h
-+++ b/fs/ceph/mds_client.h
-@@ -422,7 +422,6 @@ struct ceph_mds_request {
- 	int               r_attempts;   /* resend attempts */
- 	int               r_num_fwd;    /* number of forward attempts */
- 	int               r_resend_mds; /* mds to resend to next, if any*/
--	u32               r_sent_on_mseq; /* cap mseq request was sent at*/
- 	u64		  r_deleg_ino;
- 
- 	struct list_head  r_wait;
-diff --git a/fs/ceph/super.h b/fs/ceph/super.h
-index ea6f0af6c86b..8a441e9ec09c 100644
---- a/fs/ceph/super.h
-+++ b/fs/ceph/super.h
-@@ -1420,8 +1420,6 @@ void ceph_kick_flushing_inode_caps(struct ceph_mds_session *session,
- 				   struct ceph_inode_info *ci);
- extern struct ceph_cap *__get_cap_for_mds(struct ceph_inode_info *ci,
- 					  int mds);
--extern struct ceph_cap *ceph_get_cap_for_mds(struct ceph_inode_info *ci,
--					     int mds);
- extern void ceph_take_cap_refs(struct ceph_inode_info *ci, int caps,
- 				bool snap_rwsem_locked);
- extern void ceph_get_cap_refs(struct ceph_inode_info *ci, int caps);
+---
+Xiubo Li (6):
+      ceph: remove the unused r_sent_on_mseq
+      ceph: drop the async unlink inode reference if the request is not submitted
+      ceph: use READ_ONCE/WRITE_ONCE for oldest_tid
+      ceph: replace the request_tree rbtree with an xarray keyed by r_tid
+      ceph: publish a request attempt when it is queued on the connection
+      ceph: build MDS request messages without mdsc->mutex
 
--- 
-2.53.0
+ fs/ceph/Kconfig      |    1 +
+ fs/ceph/caps.c       |   20 +-
+ fs/ceph/debugfs.c    |    6 +-
+ fs/ceph/dir.c        |   11 +
+ fs/ceph/locks.c      |   11 +-
+ fs/ceph/mds_client.c | 1191 ++++++++++++++++++++++++++++++++++++++++++--------
+ fs/ceph/mds_client.h |   80 +++-
+ fs/ceph/super.h      |    2 -
+ 8 files changed, 1111 insertions(+), 211 deletions(-)
+---
+base-commit: 27102e1331bc102fb241ecd79091024b605a566d
+change-id: 20260713-ceph-mdsc-mutex-optimization-7e74ab6bbc8b
+
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
 
 
