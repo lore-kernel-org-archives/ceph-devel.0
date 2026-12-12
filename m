@@ -1,74 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797085970;
-	b=zLoqzJoGsxVV49IpySxRmj1CIxfwDgSTDaK+eMEn2AKTxQZQvOgHiF79yFKsmjD+8A4Q
-	 pHZBvNp20WhQkX4uYO8OocdaptOgX7svTGaLrG3mz53rCZf3EggCWgmIYTivC7rLYZGH6
-	 OK0LGb/9ZeGeuyxghdK/p70bubXBAIDNCrrstm+/T1Y2cvQG6H/FYaVQz0MQuBQhOGpIP
-	 2YHi4UGCnjyFO56Fv8HkbqLkPqG3zkgnb449t/Dx0Vf5Th3yRGIwbTYdbpw8+b05KYFN1
-	 yC8Js+iVuF+t3te229JlEShstOScmVdef2jcyw/Us5ENLtaPf3C7sMKYf+xfrMLJyuA==
+	t=1797119651;
+	b=YD2eaZQ+4BoizeF1SzICM3FEeM0LU+6hSL1jCF5Kf1L6sV7cw30ZOcvHtUbsOlNe5uxV
+	 /Ib0bYxzyuCRK7wyRNFod9QBUUIWHEOs+wVcR1EVPsV5WUWpcIzRbiMTXiEMI+bCSAlcu
+	 3c/Md12IvlMtMqKmclcgFvc9jLu2t057j7oEIUIv5Mool3uFLY8VNVGGYAoNOs8F0f55d
+	 hPHz6PGlwTMpv+68daKFucveyAo9x59gIwiCepj15BFrQbJfZheGag9HdbwJdQtg0AiDR
+	 46dGU6IU7FsTwuEKlkR6PYdtP8CSmg++yDwzZNU2EuFF9xsCF5R3J+RKk7E2H7Kcpbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797085970;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-ThriftRelayHost:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
-	bh=sZxNk4mgeKxB5N53sSabbDfHD4IX/knBkFBbwDs25F8=;
-	b=Ddryu+D5jtwm2SlaIDfVSm36LLQJhI0tKgQ+e4afWNI1a5cqFnrLpIvrDBmzbjfdZnGk
-	 52LfKMqW1F/qxMuL81oFvaChb//2yEMVPNuEsRmazIkktOo4QmFQhB1pyG17Z30spOvIE
-	 Cp731Y+E7KIcCUcIa7twLbQ8rMbVvHQEj4s+j+SMzEFSL50dDn6u9+byz0Wm4HP11qaYQ
-	 NCoTux4QuTFoRSFx/wG+sns3+CrZhzB/nrbBUUk+onGEcIg71elvrr/T+gNQRLFKZXOf4
-	 2+TqVcqqX4n7Fe2R+54btRW1cB2SZeLRMjI/jbb3668q+i8ID22H0Yn34Y+FFG03ikQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797119651;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=lKEnvTJxIyMs4cIi0fzKBeFnG/F4S9OyKqBi8hP42js=;
+	b=Xt4YWlzdUJpO6+pdI3zKY3sYhXiPWp5p6lOIWdwFKtpRwc4WcaDyzQ37xKKHgWWeaxWB
+	 /vkHBHk+JCyNocuB4Xnt8RJIjUbogZCK8q6ob0VoXpwFsiLG3jsSRhWU3FMq/p/MHnAHh
+	 kq/yLRZDcaeItC3m0uIaU9woclV1+crlL9mD1rHDlnLPkS/ihfBPpc7y54vgIV6ewRIyl
+	 guf86zz3uinulSlQ61VKr3usGxAnM01es+X6K4mK2x3LwkU2UeZIcWA0+yKNuGNxbziLg
+	 p1nIBGKTc+zXMA/UDYjPjyGkolD3y2whYJC0wOY/REG52zibnigm8A1Q609orH3Q64A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=TatBIdSH;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ry9M+PIG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E85E4606A325
-	for <ceph-devel@vger.kernel.org>; Sat, 12 Dec 2026 14:32:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E85E4606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36263606A31D
+	for <ceph-devel@vger.kernel.org>; Sat, 12 Dec 2026 23:54:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=TatBIdSH
-Received: from pps.filterd (m0528009.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCBuCJM1889906
-	for <ceph-devel@vger.kernel.org>; Sat, 12 Dec 2026 06:32:49 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=sZxNk4mgeKxB5N53sSabbDfHD4IX/knBkFBbw
-	Ds25F8=; b=TatBIdSHanO/ydFLYyggUERiO5JrCMRy6L545ERGmPpyJXju26TwN
-	cCxBXdPTnMcQJNWHmkPS1ucqmzVhp0L1tUa8x/j75NIkT1TY5XloSNJRfIMUOmt3
-	OiZrH0MEEK0n2aPpkpjWbNOwCRV7mBgqWNI+hYjcO2aecEgrQJKEMmKvsRq8ge0T
-	XSO6nWlTJEdHTKHFBeC2F60ddnhYKLpdSVP2ryBB2yAwO4Rcs4WoZvD+yzWbXQxo
-	eSTua1BDob5+S4v7NVfjjGpEbiqyXrGdWzfwSM6VchSk8AwU7qOs4EWx8URlrDdA
-	dpmYPbSIsza5lUSGKLPGVdGDxNUt/HS0Q==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jgygk9gpb-3
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <ceph-devel@vger.kernel.org>; Sat, 12 Dec 2026 06:32:49 -0800 (PST)
-Received: from twshared53479.51.prn1.facebook.com (2620:10d:c085:208::7cb7) by
- mail.thefacebook.com (2620:10d:c08b:78::c78f) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Sat, 12 Dec 2026 14:32:36 +0000
-X-ThriftRelayHost: devvm45918.cco0.facebook.com
-Received: by devvm45918.cco0.facebook.com (Postfix, from userid 235578)
-	id 7D2CF31F9CE8F; Sat, 12 Dec 2026 06:32:33 -0800 (PST)
-From: James Burton <jamesburton@meta.com>
-To: <idryomov@gmail.com>, <amarkuze@redhat.com>, <xiubo.li@clyso.com>
-CC: <ceph-devel@vger.kernel.org>
-Subject: [PATCH 1/1] libceph: validate AES padding and challenge length
-Date: Sat, 12 Dec 2026 06:32:27 -0800
-Message-ID: <20261212143231.2876056-1-jamesburton@meta.com>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261212142147.08125f55bbd2@meta.com>
-References: <20261212142147.08125f55bbd2@meta.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ry9M+PIG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE40E1F01562
+	for <ceph-devel@vger.kernel.org>; Sat, 12 Dec 2026 23:54:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797119650;
+	bh=lKEnvTJxIyMs4cIi0fzKBeFnG/F4S9OyKqBi8hP42js=;
+	h=From:Date:Subject:To:Cc;
+	b=Ry9M+PIGIOhmHJ4rWP7SDo0c0mGMMXJhHa/XjDAmsTZvcTqV4+IDiiseKt6DBj13z
+	 9dQHenL8swqglttkIyOK7i1ghRHvVn5PYb6lNUWMWcvahDbVHKHi8qH61PncDvq59o
+	 faPxSPghlE0cG3DYASohccERbFshkk62y6/wkeBKNc6FUQo2BZWXRQimuZt4I0BCgv
+	 cDrzH49VUUlpz5dyePtVYRv0HLaakLGBXDPHSTMRddV5Lvc4QiX3aXY9xw3BCKBTLY
+	 yMPCLOKqVd5l3E3QmyE7iM28anXk+bYrn2+f7l6k1rwVR6RKbNqYqMY+VS28NkhK8G
+	 NHn2ZWdE/jXuw==
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3a13bd8d7so1378339e87.0
+        for <ceph-devel@vger.kernel.org>; Sat, 12 Dec 2026 15:54:10 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErErN+zp0kCbfaRtfHTgNpHNno1/vHExt/UBFcrpVH319Kw1axnnYXqnN1cAnBjXcOqLcWboSsufYSsb@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUUDvetADSR2p7jE6DqOQXUnzzW5z6kRC2taWGDf2lXu0UQYt5
+	9n4OfdnrdPURargIgGyLbd957CKHL0O1iiVWhZnstrW0dNIesp0ynoo+bH/yjmcTf9Nl+ZITPNW
+	XAQzGHALc7HnzGWrNZ9Ua4LJ07ya8lzY=
+X-Received: by 2002:a05:6512:32ce:b0:5c1:5a40:ad5 with SMTP id
+ 2adb3069b0e04-5c515e2e6ccmr663121e87.5.1797119649584; Sat, 12 Dec 2026
+ 15:54:09 -0800 (PST)
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -78,109 +59,121 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA1NyBTYWx0ZWRfX4ozMr8kH1rA5
- QMPswQ9CNyZ+uW7x9H01AgAerq+ssBgjQg1OUUDJX1HVq0BjWf2dG4HmUI8UgVgT0fYKiNe+QE+
- yPLKDrQW9I3p20DOU8ZWde+t0GH+ExU=
-X-Proofpoint-ORIG-GUID: FQzOxidYfEt_lbeYIWVt3GKLfMhiRdBz
-X-Proofpoint-GUID: FQzOxidYfEt_lbeYIWVt3GKLfMhiRdBz
-X-Authority-Analysis: v=2.4 cv=I5bw19gg c=1 sm=1 tr=0 ts=6b1d5b11 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=U_y8lYiYyhHBU5rMqhb2:22 a=VwQbUJbxAAAA:8 a=VabnemYjAAAA:8
- a=hLd231icgxhy2FOW8dcA:9 a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA1NyBTYWx0ZWRfXySzmVcrZo1MC
- nEvbicpZ60PX3og+c+o8O9U4ky9gnh8ovSkV8D26g1EpLB80jKUdB88rdTMVcbx0o2lSUHOoBal
- sMuPIlnFAcr8j8T0U7cOVi2eTdRMt4YBMo8olmtEMr4IuN2RXBRMXtU88eQM47M24ni9w8GDp0p
- W6r8ta7CyMMjlNYt0JLQBhEKbIsGT5SJAtrYZb5E1lAg3+zC7BhF53qKC0t2BFp8FE/WRPUq+/c
- hzJNcLJ/4rTBBtYeOZQsikR4iY2N8aqtfo3KHQj1u1P4SyYB2UnnnY/axM9cXd3BLER8NIL1EWE
- 3NoP8Av2ote7XqO04v9GOs5ngKIIDVIXOKrAUIdwuDqH7QmXPu849xnmfrun0x+ZYEgcpTMlz6F
- PZmtLBrE6P3kXSHGK4kF9/XnIyh+yj/57iJEf3475rt5KoGN/CQN9wnYt7wmEr+3FBZZv/XyOrM
- hMK2AGyAfqEbkH5XBKQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
+From: Xiubo Li <xiubli@kernel.org>
+Date: Sun, 13 Dec 2026 00:53:57 +0100
+X-Gmail-Original-Message-ID: <CAOuZWzyunL4L8zO0vd+ELBshg9fSEWx5ke6AAwWmc9JhzqZz4w@mail.gmail.com>
+X-Gm-Features: Aa3M54rQOsuPyeBmDmdVyHApaYvepakZGNgHb_Pjg6bUiQ0MED6N0At06WoyOZI
+Message-ID: <CAOuZWzyunL4L8zO0vd+ELBshg9fSEWx5ke6AAwWmc9JhzqZz4w@mail.gmail.com>
+Subject: Re: [PATCH 0/5] ML-KEM and X-Wing support
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	ceph-devel@vger.kernel.org, Ard Biesheuvel <ardb@kernel.org>, 
+	"Jason A . Donenfeld" <Jason@zx2c4.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Ryan Appel <ryan.appel.333@gmail.com>, Chris Leech <cleech@redhat.com>, 
+	Ilya Dryomov <idryomov@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Legacy AES decryption accepts a ciphertext when only its last plaintext
-byte names an in-range padding length. The authorizer-challenge decoder
-also accepts bytes after the expected structure version and 64-bit
-challenge.
+On Mon, May 25, 2026 at 01:43:58PM -0500, Eric Biggers wrote:
+> This series applies to v7.1-rc5.  It is a proof-of-concept that won't be
+> merged until there is an in-kernel user.  Multiple people have been
+> asking about this though, so I wanted to get ahead of the curve and
+> provide something that people can experiment with if needed.
 
-A peer that can replace the challenge can learn the final plaintext byte
-of any chosen AES block under the service session key. A 256-value test
-produced sixteen replies and recovered the known byte in a test cluster.
+Hi Eric,
 
-Validate every AES padding byte and reject trailing authorizer-challenge
-data. Legacy AES encryption already emits PKCS#7 padding with every byte
-equal to its length, and current Ceph service authorizer challenges
-contain exactly the version and challenge fields. Keep -EPERM for bad
-crypt padding and -EINVAL for the malformed challenge, matching the
-surrounding error paths.
+The Ceph kernel client (libceph, used by CephFS and krbd) would be such
+a user.  We have a libceph series, built on this one, that adds a
+forward-secret and post-quantum key exchange to the msgr2 "secure"
+connection modes.  The userspace side is under review in Ceph:
 
-Automated assistance identified the issue and helped prepare the patch.
-Code review and a test in a QEMU guest verified the result.
+  https://github.com/ceph/ceph/pull/74488
 
-Fixes: a45f795c65b4 ("libceph: introduce ceph_crypt() for in-place en/dec=
-ryption")
-Fixes: 6daca13d2e72 ("libceph: add authorizer challenge")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Burton <jamesburton@meta.com>
----
- net/ceph/auth_x.c | 2 ++
- net/ceph/crypto.c | 9 +++++----
- 2 files changed, 7 insertions(+), 4 deletions(-)
+The kernel patches are not posted yet; they depend on this series.
 
-diff --git a/net/ceph/auth_x.c b/net/ceph/auth_x.c
-index 50a79e8aa656..c692036d0da5 100644
---- a/net/ceph/auth_x.c
-+++ b/net/ceph/auth_x.c
-@@ -886,6 +886,8 @@ static int decrypt_authorizer_challenge(struct ceph_c=
-rypto_key *secret,
-=20
- 	ceph_decode_skip_8(&dp, dend, e_inval);  /* struct_v */
- 	ceph_decode_64_safe(&dp, dend, *server_challenge, e_inval);
-+	if (dp !=3D dend)
-+		goto e_inval;
- 	dout("%s server_challenge %llu\n", __func__, *server_challenge);
- 	return 0;
-=20
-diff --git a/net/ceph/crypto.c b/net/ceph/crypto.c
-index de7496791c91..4e6fab36dfeb 100644
---- a/net/ceph/crypto.c
-+++ b/net/ceph/crypto.c
-@@ -6,6 +6,7 @@
- #include <linux/scatterlist.h>
- #include <linux/sched.h>
- #include <linux/slab.h>
-+#include <linux/string.h>
- #include <crypto/aes.h>
- #include <crypto/krb5.h>
- #include <crypto/skcipher.h>
-@@ -309,15 +310,15 @@ static int ceph_aes_crypt(const struct ceph_crypto_=
-key *key, bool encrypt,
- 		*pout_len =3D crypt_len;
- 	} else {
- 		pad_byte =3D *(char *)(buf + in_len - 1);
--		if (pad_byte > 0 && pad_byte <=3D AES_BLOCK_SIZE &&
--		    in_len >=3D pad_byte) {
--			*pout_len =3D in_len - pad_byte;
--		} else {
-+		if (pad_byte <=3D 0 || pad_byte > AES_BLOCK_SIZE ||
-+		    in_len < pad_byte ||
-+		    memchr_inv(buf + in_len - pad_byte, pad_byte, pad_byte)) {
- 			pr_err("%s got bad padding %d on in_len %d\n",
- 			       __func__, pad_byte, in_len);
- 			ret =3D -EPERM;
- 			goto out_sgt;
- 		}
-+		*pout_len =3D in_len - pad_byte;
- 	}
-=20
- out_sgt:
+What libceph does with it:
 
-base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
---=20
-2.53.1-Meta
+- Every secure msgr2 connection (CephX authenticated, AES-GCM) gets an
+  ephemeral key exchange inside the auth handshake.  The client sends
+  one key share per group it offers, the server picks one group and
+  answers with its share (a ciphertext for the KEMs), and the shared
+  secret is mixed into the connection secret with the CatKDF of ETSI
+  TS 103 744.  The key shares are covered by the existing pre-auth
+  signature, so a peer that strips or replaces them is refused.
 
+- Groups: X25519, X-Wing, SecP256r1MLKEM768 and SecP384r1MLKEM1024
+  (the draft-ietf-tls-ecdhe-mlkem hybrids), and ML-KEM-1024 alone.
+  X-Wing is the default, as you suggest.  The others are there because
+  of the compliance rules our users have to follow: BSI TR-02102 lists
+  only the two NIST-curve hybrids for TLS (neither X25519 nor X-Wing),
+  and CNSA 2.0 asks for ML-KEM-1024.
 
+- The kernel is only ever the client, so it calls xwing_keygen(),
+  xwing_decaps(), mlkem{768,1024}_keygen() and mlkem{768,1024}_decaps().
+  The server side is the Ceph daemons, which use OpenSSL 3.5's ML-KEM,
+  so every handshake is also an interop check against an independent
+  implementation.
+
+Two things we ran into with the API, and one small thing:
+
+1. The ML-KEM functions are in the CRYPTO_INTERNAL namespace.  The two
+   NIST-curve hybrids and ML-KEM-1024 alone are built by the caller,
+   from ML-KEM and the ecdh-nist-p256/p384 kpp algorithms, so libceph
+   has to import that namespace.  Would you consider exporting the
+   ML-KEM functions for general use, or adding the two TLS hybrids next
+   to X-Wing?  Other users that follow the TLS group list will likely
+   need the same.
+
+2. keygen/encaps/decaps allocate their workspace with GFP_KERNEL.
+   libceph sets up connections on the writeback path of krbd and CephFS,
+   so we call them under memalloc_noio_save(), which works fine.  It
+   may be worth saying in the kerneldoc that they allocate with
+   GFP_KERNEL, not only that they might sleep.
+
+3. Minor: when the public key is malformed, mlkem{768,1024}_encaps()
+   return -EBADMSG and zero the ciphertext but leave @ss as it was,
+   while mlkem_decaps() and xwing_encaps() fill @ss with random bytes
+   on failure, as a "safer default".  I checked this with a small KUnit
+   case (a public key whose first coefficient is 0xfff).  It does not
+   matter for callers that check the return value, but the same
+   behaviour everywhere would be nicer.
+
+I found nothing else wrong when reading the code against FIPS 203 and
+draft-connolly-cfrg-xwing-kem-10.
+
+Testing, with this series on top of the ceph-client testing branch
+(v7.4-rc2), KASAN and lockdep enabled:
+
+- The mlkem and xwing KUnit suites pass (not tested with fips=1).
+
+- The kernel client against Ceph daemons using OpenSSL 3.5, with each
+  of the five groups, in secure (AES-128-GCM) or secure-aes256
+  (AES-256-GCM) mode: CephFS and krbd I/O with the data verified, and
+  the daemons see the expected group on every connection.
+
+- CephFS and krbd with SecP384r1MLKEM1024: fio with crc32c verify,
+  OSD and MDS restarts under I/O, 30 minutes of socket failure
+  injection on every daemon (each reconnect runs the key exchange
+  again), 20 clients with 74 connections set up at once, and 300
+  mount/umount plus 100 rbd map/unmap cycles that switch between
+  SecP384r1MLKEM1024, SecP256r1MLKEM768, X-Wing and crc.  No data
+  corruption.  A bpftrace trace of the libceph allocations over the
+  churn run found nothing leaked, and an earlier run counted ~150k key
+  share allocations, all freed.
+
+- xfstests -g quick and 30 minutes of fsstress on CephFS over
+  secure-aes256 + SecP384r1MLKEM1024: the same results as with an
+  unencrypted mount.  An earlier round did the same with X-Wing.
+
+- A man-in-the-middle proxy that strips the key exchange feature bit
+  from the banner, drops all key shares or drops only the ML-KEM one
+  is refused every time.
+
+dmesg stayed clean throughout: no KASAN report, lockdep splat, WARN or
+hung task.
+
+Feel free to add, for the series:
+
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
+
+Thanks,
+Xiubo
