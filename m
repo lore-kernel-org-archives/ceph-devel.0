@@ -1,61 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797024093;
-	b=T+C5NU16u2tmHNlINoi/AytPBIrM4gcKUJVFVzgBigwU5f4UgHZfkhtwpHLVnW/BEgjg
-	 lIqPaeSOzgGdpnHPqINdA90a8jdaB/3ntY2WNWJ/jIE5O7xj3XLUxSNR7TEagwWSc1Iod
-	 xgZM+zNatJcLnnyvpJKFXeWqz/1PY+QfTwIFgbhmqixShjJpKnD+HwRY3HxOI9cJf/4UP
-	 8237mjU9KKyLZTvF89CG+TiZp9IidRkhYMnQSxL0XHdsoV4994eVUK5lteNrfkrO9SsKt
-	 d0Crbbcqrc7ql52ZqUav/gXET8zvAvF3Kebr4JtFBHi8Tce6wPBi8ymIVBoT9ZdLO3A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024093;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SjA8qJwGhrd0lbVU6/BRfV/oi3aI89VKtaDdIarfxGM=;
-	b=Mfa+4XLuenaBttlhWBNI/lAuwgVbLpG/sa9xj21tdxlujJxM3bGoAhQWmW643SBchklg
-	 tFsRt8HIZDdl+7K3y+zoEqeUh2Vs6zvJNFfbBoDTWOSaI264BArbQuAhSuP/6G+ky9ubv
-	 ZGdylMs/Zv0BmJvYv1DcOMKaei9cambst21MsfuhIQhM9IqEC7KBJEz7QeeyYOkCIbgSZ
-	 VZ1ZId4RCOJ7RAyhs9IMkEkVb11wCyY6kAPLNd6GPW+2ftEMhzyFGGQEBxial94b2870n
-	 vC7vkfyGK9GEPBfUuXQiu8cEwQTf86OVFIVfILCfO1PtN0lxXriC0Gofu01H4GLz+IQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FOTrw6dP;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797068529;
+	b=uaFtSBSWXIMoJL6SXTmbM0ti5s9XS8v8QDMcsaby37AJ1PQcgfrj2K8a1ofFkeMolecw
+	 3C1/JrSScHXv4KvhgxVur5FqZXjb6vtHTKIdkjwEROWualHoOhqioU6HKV3m+VknPlar3
+	 Ce+5MCShNKbVnXjUuI/3iDR+oEya2nZwxQY/HJQLyl3jNZuIvqA/g1HVapYCzMxuUF/u+
+	 2nEqcnfF0FsgyjRijv6SYqCh29gnwn71kdiseRNxyN2qX1gNEJClcqa3cqoLyl+APQD7Y
+	 ENbTNfj6qxxm0vxtTynIYNpYPcrM8KPkLJw+qni+ccvEQ0yUJunwID02lw6rCQfzjbA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797068529;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=evB125NjadiQzM4CAG8OIp+bj9YaVpGQ6gxzPI0rNiI=;
+	b=2891tQyX6eAly9wz2PkZb+HdnM2DB88i6QK6dedGsqjKff69bNow+YTNZuOrvq3YgwbA
+	 WB/XnE0y5gD12y4rXQCXVuk3y0ioBgeK0enPVNv/E8ae1xbRfsgfLZLTJbZZPPMnN15q4
+	 0Lst5aRY8dpcWkhF8n4G77uP9lsnPZQVs1zaLMwirZD890SZGWU0xtqIdX6zvRi812hcV
+	 PVeZH00J9fwWbqHVaSGUhrxS0PMfkaXtIsBM7o3/q6QHFQwu1XTlIWiDmymqPdRUSf9IQ
+	 6qFzkXwv1wVUjqqi/N/wGUdTz0a5xmYK3FmMB5pjCMk39hqHNFWDj/yPGXUUHSBIOjQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuX0kcQe;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3697606A31A;
-	Fri, 11 Dec 2026 21:21:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B73606A31A;
+	Sat, 12 Dec 2026 09:42:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FOTrw6dP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 346011F01562;
-	Fri, 11 Dec 2026 21:21:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuX0kcQe
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797068528;
+	b=JuTDl15J7wXHgB2OovPTfCrsknoSVvBoI1u+MwuVmUo5cS1sB78hwKUkCFPaiiPZyZbX
+	 ixiTG/6gF46GhHDuIZZYdEvagycEpOSt5yInVyJ1vndJFcH9UCyDgGYEzbEoJoI7gflb+
+	 4GQISnXNdgZwbY6NB6mEY4fg03wwt2XkOARbE3xpw/w6DxbAXAQcpYz8SjI7YUAoytw0V
+	 EK2wX0S2/jMv/OtZTtMnlHrqB6wDt2CEle41R6fUoJ8aSuo+xvyfFUrbUURxcUp0Ozw3I
+	 +D4iL6qSz2cdeI7C5Vw/eSARHlRIE3r6HM5CEzft2tm6nBnOsTNApPCKzwxNpMrhVEg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797068528;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=evB125NjadiQzM4CAG8OIp+bj9YaVpGQ6gxzPI0rNiI=;
+	b=VRYH0TuRGeiJ/g4mv1+XMgupQsZIDX8lvqePpWKbXBEs1PEYHAxVLEjZGSYH8HFOnZqU
+	 K4V41L97tvbvnv9vQE/nZJfszocPJDiuGpTRsYlyoNrnmMDmogj9JgRLa7oQz0G0Z9KDA
+	 1hDCLd9CGik+l18oPLSyYHXbTkvDeK5/TcTMB3TlFqiip10uUiOxIguWemcL1awaoMmPD
+	 oK1lK6ODCDdYvToPoL2b8npeM+OwmKn3ZAmaHD8PvqsQR/EFdFuL361aoojRIGpk+qj46
+	 RjIjLxTdFfTWrzvsvGZ9xJVj9OcV8LDMyPMwV+3fgd7b0jSVRvLiNzOKfLQcu7eSISw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E86381F00936;
+	Sat, 12 Dec 2026 09:42:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797024093;
-	bh=SjA8qJwGhrd0lbVU6/BRfV/oi3aI89VKtaDdIarfxGM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FOTrw6dPPmMNtYS7MEvi7iFqPWwHFgO5abZ9x8a+9MurYyvb3r1qmm9GAQ/C4JwKs
-	 dKQuY4AGhOJJdSXhKLmPju5Ub4PUjQotsw2GabZHzaqw2PYE2eJdMJcXAgi0jemeXi
-	 kweVnvZ+nTD9GrYf54RT8a7zvVfv5PoyyEhfFXh0U0dzAZUW7kwtjMyLKX3OKYrJk3
-	 nu7XXHK9caho9TZwY0NiW4JOAweWQQoXy3CSV1HMMaSSKFYp6lK8bG/0AYUABKofig
-	 A5hrFhxppR5E6QTs/36eWzBPKfiDj+KZ+jYES+8NDM9ugvJxWrH/JtKng7f1bzXK0h
-	 Gxdvi7TpO3rCg==
-Date: Fri, 11 Dec 2026 22:21:27 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: David Howells <dhowells@redhat.com>
-Cc: Paulo Alcantara <pc@manguebit.org>, 
-	Matthew Wilcox <willy@infradead.org>, Namjae Jeon <linkinjeon@kernel.org>, 
-	Marc Dionne <marc.dionne@auristor.com>, Stefan Metzmacher <metze@samba.org>, 
-	Eric Van Hensbergen <ericvh@kernel.org>, Dominique Martinet <asmadeus@codewreck.org>, 
-	Ilya Dryomov <idryomov@gmail.com>, netfs@lists.linux.dev, linux-afs@lists.infradead.org, 
-	linux-cifs@vger.kernel.org, linux-nfs@vger.kernel.org, ceph-devel@vger.kernel.org, 
-	v9fs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
-	Christoph Hellwig <hch@infradead.org>
-Subject: Re: [PATCH v19 14/17] netfs: Switch folioq to bvecq
-Message-ID: <20261211-wiegt-achtung-westwind-15059122bc63@brauner>
-References: <20261119083851.3306418-15-dhowells@redhat.com>
- <20261119083851.3306418-1-dhowells@redhat.com>
- <3331469.1795088978@dhowells-thinkpadp1gen8.rmtgb.csb>
+	s=k20260515; t=1797068528;
+	bh=evB125NjadiQzM4CAG8OIp+bj9YaVpGQ6gxzPI0rNiI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=QuX0kcQeZ2Z22VjsCpF8kzuUKC3zS5ZZK2j33MxUekumXd+8/eVt0bgDX9X31X44k
+	 CL2joqJyF3kqjeaebN3dxfD2N+wUf3R4epCdtmz6RPEU+0xWHPi5VSpMkIdyR74opE
+	 g0af7OElfLYCEN0CzqPBIUvrUKQkNxs0jvFEIerkm51XoxxZZCWiFcaUbUn4WRDQaO
+	 9dpIpmFxnCV6FZ9aqNnEabF2kdYKiTi3KFM29utOMxvV63BYTzpSZLUReyY9WEki1X
+	 03nwie/dR1hyu1VBO1hIjsujI+aSXmKYtyr5ASiweI+nWgNMx4SyM5af8cNec4wLmd
+	 TFd1C4UBrp72A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 48AF852D6F;
+	Sat, 12 Dec 2026 09:42:07 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Sat, 12 Dec 2026 10:42:01 +0100
+Subject: [PATCH] libceph: fail a sparse read whose receive buffer is too
+ small
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -65,12 +83,181 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <3331469.1795088978@dhowells-thinkpadp1gen8.rmtgb.csb>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-libceph-sparse-read-len-v1-1-cf65de98051a@clyso.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQoCMQxA0asMWRuwQUW9irho09SJDLUkowjD3
+ N2qy7f4fwEXU3E4DwuYvNT1UTvCZgAeY70Jau4G2tIhUCCcNLG0Eb1Fc0GTmHGSily4HHcUTvu
+ UodfNpOj7d75c//ZnugvP3x2s6wfKx8BUewAAAA==
+X-Change-ID: 20261212-libceph-sparse-read-len-cfcf842195bd
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>, 
+ Milind Changire <mchangir@redhat.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797068524; l=6535;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=N8GZdnOuwYlPYFSHLj72ooxYRB2ws3qdN4tUjBDM7BE=;
+ b=MvUX7cwHvj4RBAZc4j6OW9lFli2NZ09VL7rk1fRtgOMNmh/gB2fO1mUviWD+eR3BFovoK5KaV
+ Sj1Z1s9ReXICNANLLp3y7gANLk2hFWlTDqufDxkHGolKnfA2mreqm26
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-On Thu, Nov 19, 2026 at 11:49:38AM +0000, David Howells wrote:
-> If you apply this patch, can you apply the attached change to it to fix a
-> potential NULL deref spotted by Sashiko[1]?
+From: Xiubo Li <xiubo.li@clyso.com>
 
-Done. Folded into the patch on vfs-7.5.netfs.
+The messenger receives the extents of a sparse read into the reply's
+data items, and starts by initializing its cursor for the whole length
+the request asked for.  ceph_msg_data_cursor_init() BUGs when that
+length is larger than the receive buffer.  Seen with fstests
+generic/397 on an el10 (6.12.0-264.16.1.el10_3) kernel:
+
+  kernel BUG at net/ceph/messenger.c:1071!
+  Workqueue: ceph-msgr ceph_con_workfn [libceph]
+  RIP: 0010:ceph_msg_data_cursor_init+0x34/0x40 [libceph]
+  Call Trace:
+   read_partial_message
+   ceph_con_v1_try_read
+   ceph_con_workfn
+   process_one_work
+
+The BUG kills the ceph-msgr worker and leaves the OSD connection and
+every request on it stuck, and with panic_on_oops (as on the test node
+there) it takes the machine down.
+
+The caller there is ceph_netfs_issue_read(): for an encrypted inode it
+widens the read to CEPH_FSCRYPT_BLOCK_SIZE boundaries, but pins the
+pages from the subrequest's iterator, whose count is not widened, so
+a file of 1K or 33K sends a 4K or 36K sparse read with a 1K or 33K
+buffer.  Commit 060909278cc0 ("ceph: avoid kernel BUG for encrypted
+inode with unaligned file size") fixed that caller and is tagged for
+stable; the el10 kernel just does not have it yet, and backporting it
+is the fix for that kernel.
+
+libceph itself does not check this, though: get_reply() skips a
+non-sparse reply whose data does not fit the preallocated buffer, but
+for a sparse read it only uses the length the client asked for, so any
+caller that sets up a buffer smaller than the extent it asks for
+crashes the messenger the moment the reply comes in, far away from the
+code that got it wrong.  Skipping the reply in get_reply() as for a
+non-sparse read would not help much: the request would then hang
+forever (osd_request_timeout is 0 by default).
+
+Check each sparse read op against its data buffer when the request is
+submitted, and fail the request with -EIO if the op asks for more than
+the buffer can take, with a rate-limited warning naming the object and
+extent, and a one-time stack trace that points at the caller.  The
+caller gets an error for its read instead of a dead connection.  As
+the check is per op, it also catches a multi-op request where one op's
+data would spill into the next op's buffer.  No in-tree caller builds
+such requests today: the netfs, sync, direct and fscrypt RMW read paths
+all hand in a buffer of at least the extent length.
+
+Tested on a KASAN/lockdep 7.4-rc2 kernel against a vstart cluster,
+with ceph.ko/libceph.ko built from the ceph-client tree (base) and
+with the fix to ceph_netfs_issue_read() above taken out ("unfixed",
+like the el10 kernel).  Seven files of 1K, 4K, 33K, 33000, 65K, 100K
+and 8191K in a v2-policy encrypted directory are written, then read
+back after a remount:
+
+  variant              ms_mode     result
+  unfixed              legacy      kernel BUG at messenger.c, read hangs
+  unfixed + patch      legacy      5 unaligned files: EIO and a warning,
+                                   aligned 4K/100K files read fine
+  base + patch         legacy      7/7 read back correctly
+  base + patch         crc/secure  7/7 read back correctly
+
+fstests on the same setup:
+
+  variant              ms_mode     result
+  unfixed              legacy      generic/397: kernel BUG, test hangs
+  unfixed + patch      legacy      generic/397: fails with EIO and a
+                                   warning, no crash
+  base                 legacy      -g encrypt: 29 tests, 0 failures
+  base + patch         legacy/crc  -g encrypt: 29 tests, 0 failures,
+                                   nothing in dmesg
+
+(13 of the 29 tests run there, the others are not run on cephfs or in
+this VM, the same set on both sides.)
+
+Fixes: f628d7999727 ("libceph: add sparse read support to OSD client")
+Link: https://tracker.ceph.com/issues/84355
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+The crash in the tracker was hit on an el10 kernel that lacks commit
+060909278cc0 ("ceph: avoid kernel BUG for encrypted inode with
+unaligned file size"); backporting that commit fixes the caller there.
+This patch makes libceph fail such a request instead of BUG()ing in the
+messenger, should any caller get the buffer size wrong again.
+---
+ net/ceph/osd_client.c | 36 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+
+diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
+index ad1f4e2bf0d2..e892dec2aa49 100644
+--- a/net/ceph/osd_client.c
++++ b/net/ceph/osd_client.c
+@@ -2423,6 +2423,39 @@ static void maybe_request_map(struct ceph_osd_client *osdc)
+ static void complete_request(struct ceph_osd_request *req, int err);
+ static void send_map_check(struct ceph_osd_request *req);
+ 
++/*
++ * The messenger reads the extents of a sparse read into the reply data
++ * items and cannot cope with a requested length larger than the buffer
++ * set up to receive it (ceph_msg_data_cursor_init() BUGs).  That is a
++ * bug in the caller: fail the request instead of the box.
++ */
++static bool sparse_read_overflows(struct ceph_osd_request *req)
++{
++	int i;
++
++	if (!(req->r_flags & CEPH_OSD_FLAG_READ))
++		return false;
++
++	for (i = 0; i < req->r_num_ops; i++) {
++		struct ceph_osd_req_op *op = &req->r_ops[i];
++		u64 data_len;
++
++		if (op->op != CEPH_OSD_OP_SPARSE_READ)
++			continue;
++
++		data_len = ceph_osd_data_length(&op->extent.osd_data);
++		if (op->extent.length > data_len) {
++			pr_warn_ratelimited("%s: %s op %d sparse read %llu~%llu > buffer %llu\n",
++					    __func__, req->r_base_oid.name, i,
++					    op->extent.offset, op->extent.length,
++					    data_len);
++			WARN_ON_ONCE(1);
++			return true;
++		}
++	}
++	return false;
++}
++
+ static void __submit_request(struct ceph_osd_request *req, bool wrlocked)
+ {
+ 	struct ceph_osd_client *osdc = req->r_osdc;
+@@ -2449,6 +2482,9 @@ static void __submit_request(struct ceph_osd_request *req, bool wrlocked)
+ 	if (osdc->abort_err) {
+ 		dout("req %p abort_err %d\n", req, osdc->abort_err);
+ 		err = osdc->abort_err;
++	} else if (sparse_read_overflows(req)) {
++		dout("req %p sparse read overflows its buffer\n", req);
++		err = -EIO;
+ 	} else if (osdc->osdmap->epoch < osdc->epoch_barrier) {
+ 		dout("req %p epoch %u barrier %u\n", req, osdc->osdmap->epoch,
+ 		     osdc->epoch_barrier);
+
+---
+base-commit: 27102e1331bc102fb241ecd79091024b605a566d
+change-id: 20261212-libceph-sparse-read-len-cfcf842195bd
+
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
+
+
