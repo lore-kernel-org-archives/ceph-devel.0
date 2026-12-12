@@ -1,79 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797068529;
-	b=uaFtSBSWXIMoJL6SXTmbM0ti5s9XS8v8QDMcsaby37AJ1PQcgfrj2K8a1ofFkeMolecw
-	 3C1/JrSScHXv4KvhgxVur5FqZXjb6vtHTKIdkjwEROWualHoOhqioU6HKV3m+VknPlar3
-	 Ce+5MCShNKbVnXjUuI/3iDR+oEya2nZwxQY/HJQLyl3jNZuIvqA/g1HVapYCzMxuUF/u+
-	 2nEqcnfF0FsgyjRijv6SYqCh29gnwn71kdiseRNxyN2qX1gNEJClcqa3cqoLyl+APQD7Y
-	 ENbTNfj6qxxm0vxtTynIYNpYPcrM8KPkLJw+qni+ccvEQ0yUJunwID02lw6rCQfzjbA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797068529;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=evB125NjadiQzM4CAG8OIp+bj9YaVpGQ6gxzPI0rNiI=;
-	b=2891tQyX6eAly9wz2PkZb+HdnM2DB88i6QK6dedGsqjKff69bNow+YTNZuOrvq3YgwbA
-	 WB/XnE0y5gD12y4rXQCXVuk3y0ioBgeK0enPVNv/E8ae1xbRfsgfLZLTJbZZPPMnN15q4
-	 0Lst5aRY8dpcWkhF8n4G77uP9lsnPZQVs1zaLMwirZD890SZGWU0xtqIdX6zvRi812hcV
-	 PVeZH00J9fwWbqHVaSGUhrxS0PMfkaXtIsBM7o3/q6QHFQwu1XTlIWiDmymqPdRUSf9IQ
-	 6qFzkXwv1wVUjqqi/N/wGUdTz0a5xmYK3FmMB5pjCMk39hqHNFWDj/yPGXUUHSBIOjQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuX0kcQe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B73606A31A;
-	Sat, 12 Dec 2026 09:42:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuX0kcQe
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797068528;
-	b=JuTDl15J7wXHgB2OovPTfCrsknoSVvBoI1u+MwuVmUo5cS1sB78hwKUkCFPaiiPZyZbX
-	 ixiTG/6gF46GhHDuIZZYdEvagycEpOSt5yInVyJ1vndJFcH9UCyDgGYEzbEoJoI7gflb+
-	 4GQISnXNdgZwbY6NB6mEY4fg03wwt2XkOARbE3xpw/w6DxbAXAQcpYz8SjI7YUAoytw0V
-	 EK2wX0S2/jMv/OtZTtMnlHrqB6wDt2CEle41R6fUoJ8aSuo+xvyfFUrbUURxcUp0Ozw3I
-	 +D4iL6qSz2cdeI7C5Vw/eSARHlRIE3r6HM5CEzft2tm6nBnOsTNApPCKzwxNpMrhVEg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797068528;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=evB125NjadiQzM4CAG8OIp+bj9YaVpGQ6gxzPI0rNiI=;
-	b=VRYH0TuRGeiJ/g4mv1+XMgupQsZIDX8lvqePpWKbXBEs1PEYHAxVLEjZGSYH8HFOnZqU
-	 K4V41L97tvbvnv9vQE/nZJfszocPJDiuGpTRsYlyoNrnmMDmogj9JgRLa7oQz0G0Z9KDA
-	 1hDCLd9CGik+l18oPLSyYHXbTkvDeK5/TcTMB3TlFqiip10uUiOxIguWemcL1awaoMmPD
-	 oK1lK6ODCDdYvToPoL2b8npeM+OwmKn3ZAmaHD8PvqsQR/EFdFuL361aoojRIGpk+qj46
-	 RjIjLxTdFfTWrzvsvGZ9xJVj9OcV8LDMyPMwV+3fgd7b0jSVRvLiNzOKfLQcu7eSISw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797085970;
+	b=Bqk8h2Fm+JtvUn9pw4wz/JjIs+gjWXXAxXiN+5WDTCXmJo/eAWbH3/QzHzI1wIxyCNcq
+	 ZAQ39u/NXDsS81BbSlJEUeCPLoTqMckqHX49YTy2ZHU6tilhXWbgtuY/1oCenWvDHneRp
+	 oYonvqvu8szNmFQfj5CVCThCZextamRudDUa+eVVIL+ZFVX0VJ/j5fWaO88d80DSaav8o
+	 KcWuBWJqLncOxPQIGt8kv8WaJI/LZb6Vkz6EtNLq8kQAtE7BMW43HKvjd9yt6nKI7R+GQ
+	 TJmoLQybz/+y7z9uqxRvDuiFqjSXONC/yTxcNP+Bh+UJMBEteZEoXS9NhJBmfG8xggg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797085970;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-ThriftRelayHost:Received:From:To:CC:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version;
+	bh=Su2Hi9AtpNSkQJZs5tSuVpZUVpzMAxkhEOCn7cbV3r4=;
+	b=TOmLjvCwGCAB/K/3P0JWEktmuay3QWlHlbzPnAFDn0n0mjwBhQUMo0Dt7IuNfYVmNZPk
+	 QaVQC8sZWj7nQsVNq4moSNmhww4iXRnRJCgHcMJROignwMDfYbGSgQm48Cv2ZGqhbKDX4
+	 FCVms25C4QZgqtmAo0bA6CtWfc1FAAhXu0k4MWLhGUEJAKezSWLShtbeHhMF5jMv6vCZS
+	 KhdrfuDNmpblAeKeYB8Zf92N31RTt13d2YlYTAGiefIGx/GLbfs0R541pwDNsxJjjnt9d
+	 o2JZ/MNrHtjtLvxQ+0WZALhANst6cpLS+1YJ4x/efq1YDqg2OIeCnkHhVDS22Sj3PKQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Xgv7qb0R;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E86381F00936;
-	Sat, 12 Dec 2026 09:42:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797068528;
-	bh=evB125NjadiQzM4CAG8OIp+bj9YaVpGQ6gxzPI0rNiI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=QuX0kcQeZ2Z22VjsCpF8kzuUKC3zS5ZZK2j33MxUekumXd+8/eVt0bgDX9X31X44k
-	 CL2joqJyF3kqjeaebN3dxfD2N+wUf3R4epCdtmz6RPEU+0xWHPi5VSpMkIdyR74opE
-	 g0af7OElfLYCEN0CzqPBIUvrUKQkNxs0jvFEIerkm51XoxxZZCWiFcaUbUn4WRDQaO
-	 9dpIpmFxnCV6FZ9aqNnEabF2kdYKiTi3KFM29utOMxvV63BYTzpSZLUReyY9WEki1X
-	 03nwie/dR1hyu1VBO1hIjsujI+aSXmKYtyr5ASiweI+nWgNMx4SyM5af8cNec4wLmd
-	 TFd1C4UBrp72A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 48AF852D6F;
-	Sat, 12 Dec 2026 09:42:07 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Sat, 12 Dec 2026 10:42:01 +0100
-Subject: [PATCH] libceph: fail a sparse read whose receive buffer is too
- small
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DCD8606A31A
+	for <ceph-devel@vger.kernel.org>; Sat, 12 Dec 2026 14:32:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DCD8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Xgv7qb0R
+Received: from pps.filterd (m0528009.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCBuCJK1889906
+	for <ceph-devel@vger.kernel.org>; Sat, 12 Dec 2026 06:32:48 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pps82601-s2048-2026-q3; bh=Su2Hi9Atp
+	NSkQJZs5tSuVpZUVpzMAxkhEOCn7cbV3r4=; b=Xgv7qb0R7YTlbOpXrY9u6mxOo
+	fteHRsCwy8ZWydn2ThBHH/Bs2m0w5Im+5WGkT2Fgra0CexdB59bPvANyFAPjhijI
+	0xyBZy6BLXTLVnepNzUEyHPTQJi9QifVnibKPhQExn7ze587wrjYTEJIZ4398phi
+	QDhH0isscziQoBDLt4uBlYb4b+TZnSY/O62uhKGYE7dikuZlHJqgYyh3t3wLxRAQ
+	IJHxKClsidYs0z0DWGdmxojzUYu1DG66BqL/yOqtZhG5qvFQcEVRNtf4g+ZBhIhC
+	2WeAV1wbwjttDJs+2tg/F3WygkXe7Mi+T4wnWYYv/lKJS8yFAqBaEqRoRprJw==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jgygk9gpb-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <ceph-devel@vger.kernel.org>; Sat, 12 Dec 2026 06:32:48 -0800 (PST)
+Received: from twshared53479.51.prn1.facebook.com (2620:10d:c085:208::7cb7) by
+ mail.thefacebook.com (2620:10d:c08b:78::c78f) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Sat, 12 Dec 2026 14:32:35 +0000
+X-ThriftRelayHost: devvm45918.cco0.facebook.com
+Received: by devvm45918.cco0.facebook.com (Postfix, from userid 235578)
+	id C5C3C31F9CE26; Sat, 12 Dec 2026 06:32:31 -0800 (PST)
+From: James Burton <jamesburton@meta.com>
+To: <idryomov@gmail.com>, <amarkuze@redhat.com>, <xiubo.li@clyso.com>
+CC: <ceph-devel@vger.kernel.org>
+Subject: [PATCH 0/1] libceph: validate AES padding and challenge length
+Date: Sat, 12 Dec 2026 06:32:26 -0800
+Message-ID: <20261212142147.08125f55bbd2@meta.com>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -83,181 +75,75 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-libceph-sparse-read-len-v1-1-cf65de98051a@clyso.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQoCMQxA0asMWRuwQUW9irho09SJDLUkowjD3
- N2qy7f4fwEXU3E4DwuYvNT1UTvCZgAeY70Jau4G2tIhUCCcNLG0Eb1Fc0GTmHGSily4HHcUTvu
- UodfNpOj7d75c//ZnugvP3x2s6wfKx8BUewAAAA==
-X-Change-ID: 20261212-libceph-sparse-read-len-cfcf842195bd
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>, 
- Milind Changire <mchangir@redhat.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797068524; l=6535;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=N8GZdnOuwYlPYFSHLj72ooxYRB2ws3qdN4tUjBDM7BE=;
- b=MvUX7cwHvj4RBAZc4j6OW9lFli2NZ09VL7rk1fRtgOMNmh/gB2fO1mUviWD+eR3BFovoK5KaV
- Sj1Z1s9ReXICNANLLp3y7gANLk2hFWlTDqufDxkHGolKnfA2mreqm26
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA1NyBTYWx0ZWRfXyVdxWUH8eVOk
+ /qmZvBuExmzHYSXsTxKr+vjtjnKJng84dnJc/z6ODT1+n1w4O4izuQfbH4P1f1FvSjtxt/HdYFW
+ D/i5X7UsU9p8OS0gc53CkwuetSKH5gA=
+X-Proofpoint-ORIG-GUID: jlZM5s2UzGdJrfZ04EGpME4EzvPCaX-h
+X-Proofpoint-GUID: jlZM5s2UzGdJrfZ04EGpME4EzvPCaX-h
+X-Authority-Analysis: v=2.4 cv=I5bw19gg c=1 sm=1 tr=0 ts=6b1d5b10 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
+ a=U_y8lYiYyhHBU5rMqhb2:22 a=gVKb_MPOsybuavWtwi4A:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA1NyBTYWx0ZWRfX/VoUMPba58L7
+ agusHoJJKU9KTT9f99nHPxATpfm/KG40MfPnDTKhQVRWK7Pwt2IznW1K8mkPLBlLfWqHkksvet0
+ U9oj048+UcEuMcgl0oXIyKDivR5oqBGOYmu2HbcW9M6DvaLHXhxq1JGhynJaO4VVEXLojkh9GA8
+ 4B2AsYvOPDBsleYFgfeIofg7Xj67agNupZ3H9A7rBpo/J6KYK2ivbq+EbwqG96xC+yAnHITHMpi
+ yttHjcsMvFN9UVrdrJy4y4/3HDLLecv8iyzvCIIXsERnNaN2QbnBoxTyYV+ufVTPQjBsU9tW+eB
+ /1qQqDJ3RqVC6yKGNRwS2V1lU+VFqBj/yKkQr1zXmkZ9MUgug9VovXrWz8g2vXKESxYa3VcZVAm
+ yVACq4KzQd/RViBbzcS0oOiZNJfAe2xhva5P0vubL2g+Zp2r3coK8Hc3z72rTaF23XShQ/drgw6
+ SLEY2WA74e/J54XBMpg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
 
-From: Xiubo Li <xiubo.li@clyso.com>
+One small fix in net/ceph, found by code review against the current tree
+and verified in a QEMU guest against a Ceph 19.2.7 test cluster
+(reproducer sent to the maintainers separately, not to the list). The
+patch follows as a reply.
 
-The messenger receives the extents of a sparse read into the reply's
-data items, and starts by initializing its cursor for the whole length
-the request asked for.  ceph_msg_data_cursor_init() BUGs when that
-length is larger than the receive buffer.  Seen with fstests
-generic/397 on an el10 (6.12.0-264.16.1.el10_3) kernel:
+For comparison, Ceph's userspace CryptoAESKeyHandler::decrypt() takes
+the other route: it never fails on padding (it clamps the final byte to
+at most 16 and strips), with a comment naming the padding-oracle risk.
+This patch validates the padding fully and rejects instead, which the
+kernel's own legacy AES encryption always satisfies; either shape
+removes the split, and I am happy to switch to the userspace behaviour
+if that is preferred.
 
-  kernel BUG at net/ceph/messenger.c:1071!
-  Workqueue: ceph-msgr ceph_con_workfn [libceph]
-  RIP: 0010:ceph_msg_data_cursor_init+0x34/0x40 [libceph]
-  Call Trace:
-   read_partial_message
-   ceph_con_v1_try_read
-   ceph_con_workfn
-   process_one_work
+LIBCEPH AUTHORIZER CHALLENGE EXPOSES A CBC PADDING ORACLE
+Affected version: c7e6e95444f8ce006354c276220cbcf1948d086a. The complete =
+path
+is present since 6daca13d2e72; its partial padding check is present since
+a45f795c65b4. It was first observed on distribution kernel
+6.12.0-289.el10, which is supporting evidence only.
 
-The BUG kills the ceph-msgr worker and leaves the OSD connection and
-every request on it stuck, and with panic_on_oops (as on the test node
-there) it takes the machine down.
+Description: An on-path peer that can replace a Ceph service's
+authorizer challenge, or a hostile service, can learn the final
+plaintext byte of any chosen AES block under the service session key.
+Sixteen of 256 challenge values receive an encrypted reply, and failed
+attempts preserve the same ticket and session key. Code review and a
+test in a QEMU guest recovered the known byte from a captured challenge.
 
-The caller there is ceph_netfs_issue_read(): for an encrypted inode it
-widens the read to CEPH_FSCRYPT_BLOCK_SIZE boundaries, but pins the
-pages from the subrequest's iterator, whose count is not widened, so
-a file of 1K or 33K sends a 4K or 36K sparse read with a 1K or 33K
-buffer.  Commit 060909278cc0 ("ceph: avoid kernel BUG for encrypted
-inode with unaligned file size") fixed that caller and is tagged for
-stable; the el10 kernel just does not have it yet, and backporting it
-is the fix for that kernel.
+Conditions: cephx with AES tickets, which is the default; messenger v1
+or CRC-mode messenger v2; and an on-path peer or hostile service able to
+replace the service authorizer challenge. The ticket survives failed
+attempts.
 
-libceph itself does not check this, though: get_reply() skips a
-non-sparse reply whose data does not fit the preallocated buffer, but
-for a sparse read it only uses the length the client asked for, so any
-caller that sets up a buffer smaller than the extent it asks for
-crashes the messenger the moment the reply comes in, far away from the
-code that got it wrong.  Skipping the reply in get_reply() as for a
-non-sparse read would not help much: the request would then hang
-forever (osd_request_timeout is 0 by default).
+Suspected location: net/ceph/crypto.c ceph_aes_crypt() and
+net/ceph/auth_x.c decrypt_authorizer_challenge().
 
-Check each sparse read op against its data buffer when the request is
-submitted, and fail the request with -EIO if the op asks for more than
-the buffer can take, with a rate-limited warning naming the object and
-extent, and a one-time stack trace that points at the caller.  The
-caller gets an error for its read instead of a dead connection.  As
-the check is per op, it also catches a multi-op request where one op's
-data would spill into the next op's buffer.  No in-tree caller builds
-such requests today: the netfs, sync, direct and fscrypt RMW read paths
-all hand in a buffer of at least the extent length.
+Reproducer status: available, sent separately to maintainers.
 
-Tested on a KASAN/lockdep 7.4-rc2 kernel against a vstart cluster,
-with ceph.ko/libceph.ko built from the ceph-client tree (base) and
-with the fix to ceph_netfs_issue_read() above taken out ("unfixed",
-like the el10 kernel).  Seven files of 1K, 4K, 33K, 33000, 65K, 100K
-and 8191K in a v2-policy encrypted directory are written, then read
-back after a remount:
+Proposed fix: tested on the affected mainline commit. Validate every
+legacy AES padding byte and require the challenge decoder to consume
+exactly its version and 64-bit challenge. Direct and proxy pass-through
+controls, a normal challenge, and five reconnect cycles passed; the
+crafted run changed from 16 replies to zero.
 
-  variant              ms_mode     result
-  unfixed              legacy      kernel BUG at messenger.c, read hangs
-  unfixed + patch      legacy      5 unaligned files: EIO and a warning,
-                                   aligned 4K/100K files read fine
-  base + patch         legacy      7/7 read back correctly
-  base + patch         crc/secure  7/7 read back correctly
+Mitigation: secure-mode messenger v2 is not affected. AES256KRB5 tickets
+are not affected.
 
-fstests on the same setup:
-
-  variant              ms_mode     result
-  unfixed              legacy      generic/397: kernel BUG, test hangs
-  unfixed + patch      legacy      generic/397: fails with EIO and a
-                                   warning, no crash
-  base                 legacy      -g encrypt: 29 tests, 0 failures
-  base + patch         legacy/crc  -g encrypt: 29 tests, 0 failures,
-                                   nothing in dmesg
-
-(13 of the 29 tests run there, the others are not run on cephfs or in
-this VM, the same set on both sides.)
-
-Fixes: f628d7999727 ("libceph: add sparse read support to OSD client")
-Link: https://tracker.ceph.com/issues/84355
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
----
-The crash in the tracker was hit on an el10 kernel that lacks commit
-060909278cc0 ("ceph: avoid kernel BUG for encrypted inode with
-unaligned file size"); backporting that commit fixes the caller there.
-This patch makes libceph fail such a request instead of BUG()ing in the
-messenger, should any caller get the buffer size wrong again.
----
- net/ceph/osd_client.c | 36 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
-
-diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index ad1f4e2bf0d2..e892dec2aa49 100644
---- a/net/ceph/osd_client.c
-+++ b/net/ceph/osd_client.c
-@@ -2423,6 +2423,39 @@ static void maybe_request_map(struct ceph_osd_client *osdc)
- static void complete_request(struct ceph_osd_request *req, int err);
- static void send_map_check(struct ceph_osd_request *req);
- 
-+/*
-+ * The messenger reads the extents of a sparse read into the reply data
-+ * items and cannot cope with a requested length larger than the buffer
-+ * set up to receive it (ceph_msg_data_cursor_init() BUGs).  That is a
-+ * bug in the caller: fail the request instead of the box.
-+ */
-+static bool sparse_read_overflows(struct ceph_osd_request *req)
-+{
-+	int i;
-+
-+	if (!(req->r_flags & CEPH_OSD_FLAG_READ))
-+		return false;
-+
-+	for (i = 0; i < req->r_num_ops; i++) {
-+		struct ceph_osd_req_op *op = &req->r_ops[i];
-+		u64 data_len;
-+
-+		if (op->op != CEPH_OSD_OP_SPARSE_READ)
-+			continue;
-+
-+		data_len = ceph_osd_data_length(&op->extent.osd_data);
-+		if (op->extent.length > data_len) {
-+			pr_warn_ratelimited("%s: %s op %d sparse read %llu~%llu > buffer %llu\n",
-+					    __func__, req->r_base_oid.name, i,
-+					    op->extent.offset, op->extent.length,
-+					    data_len);
-+			WARN_ON_ONCE(1);
-+			return true;
-+		}
-+	}
-+	return false;
-+}
-+
- static void __submit_request(struct ceph_osd_request *req, bool wrlocked)
- {
- 	struct ceph_osd_client *osdc = req->r_osdc;
-@@ -2449,6 +2482,9 @@ static void __submit_request(struct ceph_osd_request *req, bool wrlocked)
- 	if (osdc->abort_err) {
- 		dout("req %p abort_err %d\n", req, osdc->abort_err);
- 		err = osdc->abort_err;
-+	} else if (sparse_read_overflows(req)) {
-+		dout("req %p sparse read overflows its buffer\n", req);
-+		err = -EIO;
- 	} else if (osdc->osdmap->epoch < osdc->epoch_barrier) {
- 		dout("req %p epoch %u barrier %u\n", req, osdc->osdmap->epoch,
- 		     osdc->epoch_barrier);
-
----
-base-commit: 27102e1331bc102fb241ecd79091024b605a566d
-change-id: 20261212-libceph-sparse-read-len-cfcf842195bd
-
-Best regards,
---  
-Xiubo Li <xiubo.li@clyso.com>
-
+Stable note: the two Fixes lines in the patch drive applicable stable
+series.
 
