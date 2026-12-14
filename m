@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797211459;
-	b=OoYiuZ1IS2HW0eYPOUdUQOOF/rfUp4TnQE8b8sMHsgK4wo8CmIHd40rZdKXJ2THMfWow
-	 biG8EAyZwogtdiDx+2afxGI0KGQ0WPkSVMY4keDCRL9EeknggnUcx9Q7A6cHfc7UOe+/y
-	 /ROFXD+ms5VM/rjzIHasZ1Dc49KMzuRXafLE7CAAcmLT4RZ5Psr4rZhYcQAjI+UOP28YA
-	 +764rSxBZHTQAh6n36wO6CgmTPKRJZ10/IA9tKAbcwtNxbPtGjG9dhkKDuhQNarTk2VpQ
-	 ynzwIOTQZRvTisOAJLxYW0QMZpkl0TQs4e8otP+M0VEPLaYSEJDtZTvP29y+f5TvkWA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797211459;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=2rKWIJ+xD/a+9/GzsJCxl02Q5rxAD5rFlwZZ23YDmOg=;
-	b=C5V+Wm7rKyDElSMtle1xUK11k6cStZmCfYOvtLQUJPCP4FQE95q/ul55tP4KPI+KYOec
-	 Ln8+2JU04MIMLjZPsqtZCq8tULHY5uBfYyKjoS9NnnP6cP8kiksQJXqmqbJnxF7OShQB8
-	 AryKNXaFZ10opPHJ4O0H4MLpWUlppGIRffd3m9CR5zMMwFjvuHYPBJf+KnwYLpUpybGmH
-	 ndgJpm6xwWjKEdahLA3DTzjJo0djzFQcNUvlE6QXDKK5Dl9eSA0PAs1mDX33Oph0xhuOR
-	 nzvvkZ4gGXeGTbHzMhP6fijdAEEaTwfk2HtP3yLedtJJFxXlrjPLxK89HvAnY+8Qsbg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpN6tSrA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797214173;
+	b=oCuAazyKo9a4qt7e2XjKVnO6b9XkIdhpeMGqgNFtuP5q0PtZgsztjYf39nHAZ9DeIQmC
+	 /TlwS2kTx/Hp0CWs/nMMm3gTARHg82epkc7us07PXTBo/mAlFvoInsBz2JPm1aDdFWvVa
+	 gjSktHlczHRpRzZrho76nb0bw9I9TTM82NgLaMosnDX9OfxamRkhdw8ryPVgUAV+6zeiC
+	 BsKrGqnKE0/jPXiPM+rFbCt86vfuBJUM8jwyJgPqMPzTuBM3w90Ab6fqOTo0n2+ByOVpX
+	 dfFKnweVdC0DdBdvwNvnHxLdy/RC29BHIa2DlIrJvI3/e5m/MAeXjrmEl/Cbe3JBqWQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797214173;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=8otlvrTRwfL3nKN9Kw58y2pvsRxNLm7UzZ+c619CbUo=;
+	b=KLbZ1GKkvrAYEmpJ5d4VQfNe3x/cyJj6rQJDQSFuL0BL+8U8uBJkrB2SVsoTw1EOSFWk
+	 QYy4P604oTZHN07umCuuUSDl41k/jp4Hd/DYZ+MAqdwja0/C4KJYpibj9A1tcQTHIvWC1
+	 43xLXSAthT7qHghIq9afSAnCBASC/XNjyLrVUn8zpOP1xZATqQXQqv3po07zl7eY3zjkT
+	 7I9fn995n1WyvSggxpMCNjjf/jIC/pX3yAu/B3Df1dFtt+3+l86ik6U3rhB8giRVR4SXl
+	 JAzHYW7whiUPZeVRKnDu4wGn7Kd88jcEhtZDSwkGkaiFiFfSH9PdUP8rOB0MSsQplTA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=dtKjyd+1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE84F606A329
-	for <ceph-devel@vger.kernel.org>; Mon, 14 Dec 2026 01:24:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AB3E606A31D
+	for <ceph-devel@vger.kernel.org>; Mon, 14 Dec 2026 02:09:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AB3E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpN6tSrA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 806571F01569
-	for <ceph-devel@vger.kernel.org>; Mon, 14 Dec 2026 01:24:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797211459;
-	bh=2rKWIJ+xD/a+9/GzsJCxl02Q5rxAD5rFlwZZ23YDmOg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mpN6tSrAkK9jrIrtI0rkdzHSK6DpiEuO9Dt8qqbN0EYuveziWy268r3lk1rQ05+m0
-	 GGpJxZpL+PUrBspGgwgxwjVzQvDMnME8AC/qpFso9OERApbAF4+zxX0F12bR4h8yyF
-	 dNPGtB9kgmwe9gmxm49aukxFE5YZMZFCKyBFf7jBUqwf/ytppuMIxxqYI33YdLciF2
-	 2oCaBdWNza9oxhx9wk8nb7AP/NUNDUUMuMyEMwcvdK6LzG6QCj4QlrbXl749o5nGuo
-	 oUmsjk/+K443WRpM7bMHRFkzOYO9XA+EXAIRfsqbckhdIidE9uaoAzLRdHjo+jbqUY
-	 kEwq4NyligN1A==
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c3a3e8548fso2014422e87.2
-        for <ceph-devel@vger.kernel.org>; Sun, 13 Dec 2026 17:24:19 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF3ShefnE4V3HuMLERDez8dpjVGjkFpFt8PpndSfEqgIq2TWkMnP2czHJFfvyFyMI3Ei5QTF9VeUTho@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgE0PE1Y4yE0mct+8Mx1tzxjZhdgFg+0z9JUTtUHlYHSExoPf4
-	YwBkQFCE+ShXJYZzgzmSgpowxl1nqA8harDkY/ZVo5CAXYsAvGKTK9H7vAaYO65m8cyDTRAbym5
-	M5WAeONBCUoQrWcaUd+DaO5r7o7V5tRo=
-X-Received: by 2002:a05:6512:401b:b0:5c3:9601:55fd with SMTP id
- 2adb3069b0e04-5c515f63171mr1123947e87.41.1797211458248; Sun, 13 Dec 2026
- 17:24:18 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=dtKjyd+1
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso3377530a12.1
+        for <ceph-devel@vger.kernel.org>; Sun, 13 Dec 2026 18:09:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797214170; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mbpFROT7qHf7P4rLSDoeQmDjH06IIeI1iJmRrpEniG0ufHoHcFKIUh7NxwuOOT9xNp
+         gvwVsne+p4fOyT9xTZKIb4e1H1IyCvMGaOmSI4LyZWQlvhSLVPPQ97XbMb5XDE8OB5sK
+         nyDoH8gX+uyb9lO2chegMn1O7482q2f5PpETUGmtdBW1pD0JHbXHIbhQ88JOvldfH66I
+         /geGXrobq58y6ogyrmkBzYiISwD5oHOcDzD49kICMKp9qiJZblJVCdZPv2UjMBKwGf+v
+         J36gQ9hGStkekugOwKOuIPXQ+s0eBRS9E7ynntYG8a8UFTKanskuzb6kg7x3Vg2DlWiY
+         tAEg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=8otlvrTRwfL3nKN9Kw58y2pvsRxNLm7UzZ+c619CbUo=;
+        fh=9JsMlnZ9iao9uvgvK44JVPLg6BBzZejRJqxCjc+vqlk=;
+        b=S2xBIoIgCe3xAk05Pt7DzjD0Cp46Eb7rvr4bjyerEkytsLJZvA+7pDY9DEHT2bD0O9
+         cdQ+ELKRbLYlxmw35kzdiBuW4WrW75/DloMJP1hUvGOboyQnp6Opp6A3tNKhvZqlZkCC
+         6reURuCaoT6VaWUHYFgNw3tixeO2/Rg28+MHnXJ+AIJbRViXvAmTG2p3rAwF6RQT04hP
+         7JJp8G6AnV0A68pSn8kWGuFI8ZQ7cAQ0YM2GDBzxNtNrYxTggT4i/nzgQkg9T7VV21OO
+         6mRB6R5JEOQggDFn3dJMacTd3yppWNMfpqitGvjHQDoRnSiwiHIsOiIxDMXEvirFh/QD
+         rNzA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1797214170; x=1797818970; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8otlvrTRwfL3nKN9Kw58y2pvsRxNLm7UzZ+c619CbUo=;
+        b=dtKjyd+1JIbS0tnGAt7/s1NFAo7GY6a5Ssaw0VA26tXTa9HDN3byi+sZa1OnzcTsZo
+         1iEwZ3c2FDFxztNpSRbet+uIg76eetOVj4kX+HWt8ifQ9iOFO5TPU4BcLKtwJurtt/MU
+         mSWCsFuBBYFbXWUaZPUEMvUviVa/tFEbasCYDuqGXQG7/qnQHXNKWblYgW66E6odNsBC
+         OKQHS01qJyu8PDWS/TzmX8GWWjgah3a0WbWheKbGP4EqRePA1ENL/fFIw8Wsr/T50ja0
+         mszxinz9b05ZPmWlGM2XPPEzq/oFBKtoFVtI8rWiXP3OVa6rSUfxXCfqxoKtvrNaMxds
+         H0nA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797214170; x=1797818970;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8otlvrTRwfL3nKN9Kw58y2pvsRxNLm7UzZ+c619CbUo=;
+        b=HonlNz6UyQ/l5c8/ElgVSBw6qVjltQ27x7Bkwy6srylPhVrAYNv029tD12fpHkC5ON
+         oX+ySI+CfcT/T1W+0WBT4+UedK0q1Frb1tQGhjduAgnlJxnnIImECGJ7HlpRXJbVE9YM
+         y0DeAz+dEjLt8L02lkqeF3g+sf5yIbX7GtsE7ymolFw2OpB/LK5H3XnIjdRQ8MCM1fEV
+         fA/04v5afmXHD5PSlopCJdF5lrhu+t666xpddq565Ci4ZljpHwPuruwqbIA6kP69jp7h
+         QEmp2jcC2hFEvMcf/bv0ZiP2z/vdv09NlqN1pMR3kPPUZfOcIB63Yz4o1qdgyi4Ux0Gg
+         LSNQ==
+X-Forwarded-Encrypted: i=1; AL+hErFiZgqILwq36n1aAC5+LuQSveF8AsX7TYby4diS1KG+Dz2N1xZphqvBBrV2Uc1CqdFVrFPTtdowYA60@vger.kernel.org
+X-Gm-Message-State: AB4q+uEb9jnsfFYZf/jaH2T78AQgzd9n/CKI915fW7Bl39fZsQbnwgFB
+	Iwn22RmKvBoL2CdWBAJBjfSXXuZmF+pweyIGWpPkMc57r4ejUEtTYonTBBWJUAVySd72Z6i8TTj
+	M+womJIgNZPIOPACqU48VLKnYIWvHmeewQPYkp1upuw==
+X-Gm-Gg: AZFdTZfy6xEDbUugkqb1r22VMAl4JimxS0KjCSarZ3kgpBSoN6aLcTHlrUzU3toOrbm
+	I88MdtMALSfeljTfJnaPqDI0aZbnxjQIh2s6hFyIFKEGajxkAFpzNKDZdaM3Zpm80tGbfi+nm9B
+	o5yXkVIOamJ0agzwOmeDVVOmM26lasdEh63I3K6KgWUEfmQfAdNK14QjoFQ3GE1p74mV8xMw0zj
+	PIYNaxKOReuIFnxkIO9Y9kN4JMY0hkXlG/emAnnrzpm9+VhzUo7msNh7ZRYBQlutfGesLdgTaZr
+	PE46k37n+eClrNQqy1FkIW5sQy32YjFSMjbCBd1h+6a5Ljn+5dyQvZlg5CnnpoH2Xa2KtRPzMhr
+	C5eFWCLd2Dr+5gyvjTrk44vSgoXTvj6dLFtKxEI5CBTeVO523N99ky2xo3z9Gv2eXrMZoBJI50h
+	juX8cuAIAqKY/cByqdaauE9wob2Ho=
+X-Received: by 2002:a05:6402:1d4b:b0:6c4:3497:40ec with SMTP id
+ 4fb4d7f45d1cf-6c434a685d0mr1846906a12.3.1797214170195; Sun, 13 Dec 2026
+ 18:09:30 -0800 (PST)
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -59,71 +104,65 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAOuZWzyunL4L8zO0vd+ELBshg9fSEWx5ke6AAwWmc9JhzqZz4w@mail.gmail.com>
- <20261213015553.GD114276@quark>
-In-Reply-To: <20261213015553.GD114276@quark>
-From: Xiubo Li <xiubli@kernel.org>
-Date: Mon, 14 Dec 2026 02:24:06 +0100
-X-Gmail-Original-Message-ID: <CAOuZWzzeOJQCy_DGf+M9Rpw2bAKrOmSax5vYVuRWuymdwXYzag@mail.gmail.com>
-X-Gm-Features: Aa3M54q0H0ki5pScQLYR8IC2sm2vtXb7Ak7k0f9dM1vKArqDn7I2-YhVXS6pRDw
-Message-ID: <CAOuZWzzeOJQCy_DGf+M9Rpw2bAKrOmSax5vYVuRWuymdwXYzag@mail.gmail.com>
-Subject: Re: [PATCH 0/5] ML-KEM and X-Wing support
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	ceph-devel@vger.kernel.org, Ard Biesheuvel <ardb@kernel.org>, 
-	"Jason A . Donenfeld" <Jason@zx2c4.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	Ryan Appel <ryan.appel.333@gmail.com>, Chris Leech <cleech@redhat.com>, 
-	Ilya Dryomov <idryomov@gmail.com>
+References: <20261212142147.08125f55bbd2@meta.com> <20261212143231.2876056-1-jamesburton@meta.com>
+In-Reply-To: <20261212143231.2876056-1-jamesburton@meta.com>
+From: Xiubo Li <xiubo.li@clyso.com>
+Date: Mon, 14 Dec 2026 03:09:17 +0100
+X-Gm-Features: Aa3M54rv-3D41G5K9gkZpBsvJn5OuDIUcOZzgLloPLXdJX2aabctLv8lXbYonjo
+Message-ID: <CAOJNxR+sJ_uxABWrq1MD_GBS6E-VsHWCNUTLBJOfxpPRHVUweQ@mail.gmail.com>
+Subject: Re: [PATCH 1/1] libceph: validate AES padding and challenge length
+To: James Burton <jamesburton@meta.com>
+Cc: idryomov@gmail.com, amarkuze@redhat.com, ceph-devel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Hi Eric,
+Hi James,
 
-On Sun, Dec 13, 2026 at 2:55 AM Eric Biggers wrote:
-> So, the only one of the 5 that actually makes sense is
-> SecP384r1MLKEM1024.  I would strongly suggest just supporting that.
+Thanks for the patch.  I tested it against a vstart cluster (ceph main), with
+an in-kernel test hook that takes each real authorizer challenge and replays
+forged variants of it under the real session key through
+decrypt_authorizer_challenge().
 
-Done for the kernel: libceph now implements SecP384r1MLKEM1024 only,
-and it is the default on the Ceph daemons, so a kernel client always
-finds it there.  The group id stays on the wire, so another hybrid can
-be added later without a protocol change.
+Results:
 
-To check the design before the library API exists, I built it on top
-of the first three patches of your series, with P-384 from
-crypto_kpp ("ecdh-nist-p384").  That prototype is for testing only and
-will not be posted.  Against OpenSSL 3.5 daemons, on a KASAN + lockdep
-kernel, it passed the interop tests, a downgrade and malformed share
-MITM test, xfstests quick, socket failure injection soaks and a
-mount/unmount leak check, with no regressions against crc mode.  The
-only KASAN report, under fsstress, was in the netfs read path and is
-unrelated to this change.
+- C0 || R || X (X = last block of the real challenge, R[15] = 0..255):
+  without the patch 16/256 are accepted and reveal the last byte of
+  D(X); with the patch 0/256.  Same for ms_mode=legacy and prefer-crc.
 
-The Ceph daemons still keep two opt-in, userspace-only groups, because
-Ceph reviewers asked for them: ML-KEM-1024 alone for CNSA 2.0 and
-SecP256r1MLKEM768 for FIPS deployments that want the TLS group of that
-name.  Neither is on by default, the kernel does not offer either, and
-I have passed your points about both on to the Ceph review, so they
-may well go before the series is merged.
+- Mounts, I/O and forced reconnects (sockets killed, 6 rounds) pass with
+  ms_mode=legacy, prefer-crc and secure, both on a cluster issuing legacy
+  AES tickets and on one issuing AES256KRB5 tickets (where the challenge
+  path is hit 13-19 times per mount and the new dp != dend check accepts
+  every real challenge).  No KASAN or lockdep reports.
 
-> I hope we can skip the
-> temporary step of a public ML-KEM API + crypto_kpp as a workaround.
+Both halves of the patch are needed, and I think the changelog should
+say which one closes what, because each alone still leaks:
 
-Fine with us.  We will keep the libceph patches out of tree and rebase
-them onto the lib/crypto P-384 hybrid API when it lands.
+- Full padding validation without the length check: C0 || R || X still
+  gets 1/256 accepted (padding 0x01), which gives the byte exactly.
+  That is the classic CBC padding oracle.
 
-One note for that API: Ceph does not use the TLS concatenated secret
-directly, it feeds the two shared secrets into its own KDF.  Either
-form works for us, as long as the public key and ciphertext encoding
-follows draft-ietf-tls-ecdhe-mlkem (the ECDH share first, then the
-ML-KEM part), which is what the daemons get from OpenSSL 3.5.
+- The length check without full padding validation: the R probe above
+  goes to 0/256, but C0' || X, with C0' the first block of other
+  ciphertexts under the same session key (they all start with the cephx
+  header, and the attacker sees many of them across reconnects), is
+  accepted whenever the last byte decrypts to 14.  4096 such blocks gave
+  17 accepts, and all 17 gave the right byte.
 
-> (Also, if the memory allocations turn
-> out to be a problem, we could add support for preallocation.)
+The exact length check is also a protocol commitment: a future
+CephXAuthorizeChallenge with struct_v 2 and an extra field is rejected
+with -EINVAL by the patched client (I encrypted one with the session key
+and fed it in; the unpatched client accepts it).  The obvious relaxation,
+requiring the exact length only for struct_v == 1, does not work: the
+attacker can take C0 from a ciphertext whose first payload byte is not 1
+(e.g. ceph_x_authorize_b, struct_v 2), and then 1/256 is accepted again
+and gives the byte.  So I would keep the strict check, but please note
+this in the changelog (or a comment above the check), so that nobody
+loosens it later for compatibility.
 
-Not needed for us; the allocations are fine under memalloc_noio_save().
+The code itself looks good to me:
 
-When the P-384 and hybrid patches are posted, I am happy to test them
-with the Ceph kernel client against the OpenSSL 3.5 daemons, the same
-way as this series.
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
 
 Thanks,
-Xiubo
+- Xiubo
