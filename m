@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797250699;
-	b=tAzW1VcUGeFVgTDZut3kDA9sPD7J8oYaLww+xh7gdsM3K+Cjhwc9JKgCb6qIWgGu0VyF
-	 0gE6GnqicmRvbe46uS4gmfKGto4TyEQbXfD6OeoON7JEU5ozLow0HfKG2DbiJBrqS1Fxj
-	 jCNYs38X9omLBBrG3CCsuJbbaDmE9sT/5X6cGTgNFkdO3/aJ5nKJ/u8qBVBDBO7pVT3Vf
-	 SzFijl0h/USJVpoDyBG9xI5lKmttP7Jq7kjkVqZtJUwqIjZtO5tvHft1ZqK+T8JLOCIh6
-	 fvmV4+3FicA6wpJfCWe4R/ISzqPuJNVxdjUQ/EdyB0hTlMAOUvbcxbUqqVTrL6rYUGg==
+	t=1797250700;
+	b=F0+iuI8cR5IrSKMVqG3r+Z27T0enjSnsFM1oKs6WK2ZeibCyMZxh50SkAtBzJGJpFB99
+	 /4QC66EpqJ87P7zY+bnRetrbuuPns0mBVP96dda6EJPSOXuB2uHakk6rAg87y+gCoGkSO
+	 YaSAIc0JrJk9fUdrWzbNWI5eGhMj6aWyfB9kj1oIkwVEjAfqx3Vkq63d17o7CbYOyS85r
+	 AcqNpsh7uezJu+IK98xJtpW8p91tpKEfQxfXQgdVDysaLDsboJfkDgBCQm8LNpLXdLYIy
+	 opq+eQsrITW5Q4T8E9cAaiVK8QaYyQvYOZNeX9+EnCfG44EIvKCQWmU+Ur+EQGDB0Nw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797250699;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797250700;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PLMEWpTY52FeopK1plChM/vtYudsmJmubaOOaIZNJqc=;
-	b=BR418xjt5ju7qeSIarsb3ce6kBkR7XYtSEOrD6AsLdSOpD2pMSUIyz6qPackkIOkQ93S
-	 Nghf2ybAo0ZtORhpY8JdZZj7eLa9OsP7ckSCHoslJJZfeG5Swoeb4CaU3rd2NVFubatVH
-	 YSMt7MIbqL0JX1Eu5MZq7HGk9QdZRw1oeOc4ZNtz2j0OozgcvStdxuIJB1uNAw8pSME/Y
-	 6CCP1pkaSpSIkiwKOcvGoDKh9/ArtufXP9tQK79lqm8p147dwcTYxWKH1kLD7Y3Z/5kbf
-	 GczjXKQ9vTjnwmILqr0n2+CyMcMyBJqLZ2LtQQmv8wYVITAoRDcwBg94PqvPY7XSqtw==
+	bh=zAo5roXcZQ+G9Y2bmbU+UWZnKqFZbF62UlD6F0lE1Pk=;
+	b=QQbHESik4PKPrVnJgbrEERvs7zwGV2aAsRPkq2jcLQeY998DWUY8wHLJjTHw50ZxY7Vj
+	 Sm0CCFbeoBZjuvS0fRoN1JjqUfYCXCXgpSeCXcoRWQFgi3tJ0gQrKnMyxjcy2mDhlNMI9
+	 HoaJ+1kGAPDteJ9ZTfcC5yhRXfgrpmJ6LHUWBoxXZB+EC+q2DuW+lOESBkAJS6CGwjOG3
+	 gxYr2qe08y5tKlEsOhDSJnTCMFpRMhmsz0YUBmLCb2WbNQgJn/9+o2uH+PSqjIGXb4xgz
+	 SdtFoxJOwMmZQy022+CrcxWm2kBF0VF26pBkyjp58g+Z9dZNkHWsxzw7LRxYOTsB8KA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nt02lbxu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNhsbvyc;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF324606A330;
-	Mon, 14 Dec 2026 12:18:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF041606A68C;
+	Mon, 14 Dec 2026 12:18:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nt02lbxu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNhsbvyc
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797250699;
-	b=LghgIKyBA76FWKq/ORNMX/8sRhBpJ1AG/XKUgmRCrOUBLY02rhc9hvR0dOyE5CAhPx5D
-	 GJ6dVFBXOnMFItynvGO0JVUOwWD0zsGMt0tcAKZTRH4it1do5uFPdDLo9mnVshCHDXvDD
-	 fXkqYrduR8vJ1nb9XJrD8aijlOqJUhXBVtueQMav0mZUCGFqqlQwLQT4yX3H5rWQ68hRD
-	 PL62IZ3knX/rDiLC0J4AARyblWBS8TicEcGL086vY30AALRNah9XqSnFwoVOyaZtzy8b0
-	 H0vRtAzNzE+VurZ3eRVJmB79kDPOI32JmSXwymEMvr1pymTDsS0Xf6CJU4XG3Jxvu2g==
+	t=1797250700;
+	b=nCiFulxcA3LE41ztKm3O05r6hzwA7ypK/FO+IqhTP5vaWq5b1s5OJ1OgPmJ3k8P8+J5e
+	 oKcqteK/1WoNaNAW3Y3ULlkqo8s9gUDRQckBxmlw8lDuxGkFABxyk7cSlUYfefxOwTc+m
+	 9IDdJGGgfEMDEpZoIpuU4EN0KXp80/P465rrr+Y77wws/6kL7EMm/OauZOh3w0L7l7lCr
+	 WP+NjcoeZ/Z9aJUqYwmvxyLKl7o41qLSgYPjuhMv7aOTWNmNPpuMfxDzxGGsxxrdtg7FO
+	 iaePKioRkC0UAzZ15koqH9liUG1LePA60GXBbCXZBn3cEdeIFQnDwF9vhNGx9874p9Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797250699;
+	c=relaxed/relaxed; t=1797250700;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PLMEWpTY52FeopK1plChM/vtYudsmJmubaOOaIZNJqc=;
-	b=GHMklgZlOqCsik9ninmV+ngosPai3lXvAcDiez/4qWEya8P4FEpNb/C/7RBrAR6ZhTyK
-	 C2WYjoN7OIOW7bC0hxHXFzWjWyw1qKxIFynE2STRLXEsjTI/3El3idOWT7ZRbPFGqXdpI
-	 CyF/DD9NMbSNkWuKYXXW21rk1dh6+gSLMbPo7FRSZst62yHRWrcCHwCbzZBqZkYQ81psX
-	 ifYPQjYoRHJqrzuUF/NX4OVZWmvPMNZjXSbSXPMWG3d0MM7PKwX5SuTbvXXwnWsFF3/Kd
-	 46vhxfiQ+mtw6NvsQ3f7YHtHWhQXMPavpXKtix3JnU+0rZR3tgi9DBZGOepKutKK/gw==
+	bh=zAo5roXcZQ+G9Y2bmbU+UWZnKqFZbF62UlD6F0lE1Pk=;
+	b=kC3j/ppAGDcNKEVi4syywxhq5O0/eU++9IwTM8ri5MNtQemIrt8Kf5xGYvL2Vk1YLK5c
+	 08v+N+zMfSREtKkxShqNyE31VRQIiSuazkdFXrTAhw62KDCE7opmdCIW11r15zp77g97X
+	 ca/fefFWXLt6e/GOwfaQ9Ipzn2RAQYPeWjOfbj2IxsotuJqELZ/4yntV6ljFdulxQcWyW
+	 UBLBKu4sG2IEAIjy1IbeYbJikLiPKnb1DKXGTWNRUMZlwAC8Qf4UzwsZdlw8qyZwjZ+cq
+	 bEFoVj9GF9Tm8BlQBsSeOqN3ujCUwXLsndva1wdL4o7INR9jeW+D53XNFnuX6iXW7rQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C3B271F00936;
-	Mon, 14 Dec 2026 12:18:18 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6D6FF1F01566;
+	Mon, 14 Dec 2026 12:18:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797250699;
-	bh=PLMEWpTY52FeopK1plChM/vtYudsmJmubaOOaIZNJqc=;
+	s=k20260515; t=1797250700;
+	bh=zAo5roXcZQ+G9Y2bmbU+UWZnKqFZbF62UlD6F0lE1Pk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Nt02lbxusd5jdDFTJEprTQXXcU2o46VVjFjdSnZTGl7eYkbD9UEOiuXkunF27WH3a
-	 iI7M0NNaF48Jlx1jxxhi2WRXNmuxb0jK+hGtwxLEvNBVqatzVnly8m3psG1aN8yfan
-	 NC48t7P0M+9Bi5umGtt0FImkCoMNlpnaDBj5RlydxF6KbxnfCKwgv0ZIgW4NLPSTan
-	 TGS6qtofxKoAC7JsSu+vqsglY6T6kCc23+MS2cwgLIZMFeKTQD1QkDlTGBQPSighcq
-	 0BTkx7TGdm/hysZEjJab1cXFzggNU+RfX1eczL3jDKzimKpUqfv//MIlhQvbrSmCU7
-	 LOmdPR8Fud59Q==
+	b=mNhsbvycqzfm6++5uWc0OcqqwKrZG3jDbYmZESYe81hemzGVaAjxOUAhIVE5lj3gp
+	 dJlYdWh0yN9fZGM/lpB27/teHnaGeuWU9c5RGCKk4GLaIkjjeK+/GyJiHmPnIAEuIK
+	 fzbYeKF6yfiNKi+cvqlvgUbZ+SwScA6+NY1vc/1ec6PSasDxDsp2AbIs4jum4iWNy/
+	 Wei45OrpmYiNnrQESNZiW1r8QDYxtGs5itz9nyqJv/v330Jg0tAgqRNonEXaIoDVWt
+	 +Kg+63UWemUvaH+d2jPU90DWyuiSIhTxbR+FVGc1wept7ORCa4jbmVHg/8NcRYMQ/G
+	 jZ/ci4pVESJmg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4D87753B58;
+	by lkml.kernel.org (Postfix) with ESMTP id E8FD053B84;
 	Mon, 14 Dec 2026 12:18:18 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Mon, 14 Dec 2026 13:18:09 +0100
-Subject: [PATCH v4 1/5] libceph: resend replica reads on a new interval
+Date: Mon, 14 Dec 2026 13:18:12 +0100
+Subject: [PATCH v4 4/5] libceph: decode and apply pg_upmap_primary mappings
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-b4-libceph-upmap-primary-v4-1-a8a00522c8cd@clyso.com>
+Message-Id: <20261214-b4-libceph-upmap-primary-v4-4-a8a00522c8cd@clyso.com>
 References: <20261214-b4-libceph-upmap-primary-v4-0-a8a00522c8cd@clyso.com>
 In-Reply-To: <20261214-b4-libceph-upmap-primary-v4-0-a8a00522c8cd@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -91,11 +91,11 @@ To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797250693; l=10656;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797250693; l=6873;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=Vtq5ATEas6uqZSiaT+/Iq7gav5Y4/P2K0qF9X4sVOnA=;
- b=QRW04DVdaIwwtFxvCRaJkBmCv3g2DTco2Hmb7dTVUvRPrCVlZY2NosKhljFLoa5eaW5wVsOWe
- FcY0xfh89vyAU/HNpbiRmsQ3aO0v6KD/ybtZFvzAFFDIoNBokcaEiix
+ bh=K7cijy3qOU2YJF3t0y1Y5gMtYHlXyzPgz/QIhfkDCvQ=;
+ b=P9N5q10ivOLrhQ6MhDcFZfudClcyA75PTDAPrzbZ3CFFgW4fdbdB/Bg5iY2Tai47ZiBxCQZ2c
+ vovfEoWLOpbDoSP3f6QaGmiXKuwQ2onODb6BFh48ixdrsKDCFERr7QI
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -106,257 +106,222 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-A replica drops a balanced or localized read that was sent before its
-current interval started (PG::can_discard_op()), on the assumption
-that the client resends such a read on every interval change.
-calc_target() resends a read that went to a replica only when the
-acting set or the primary changes, though, and an interval also ends
-when only the up set changes, e.g. when pg_upmap_items,
-pg_upmap_primary or a CRUSH change moves the up set while a pg_temp
-keeps the acting set for a backfill, or when the pool's size or
-min_size or the peering constraints of a stretch pool change.  The
-dropped read is never answered and waits until the acting set changes
-for some other reason.
+Since reef, the mgr read balancer and "ceph osd pg-upmap-primary" can
+choose the primary of a PG explicitly.  The mapping is kept in the
+OSDMap as pg_upmap_primaries (client data v10 of a full map) and as
+new_pg_upmap_primary/old_pg_upmap_primary (client data v9 of an
+incremental), and the OSDs apply it after pg_upmap and pg_upmap_items:
+if the chosen OSD is in the raw set and not marked out, it is swapped
+into the first position.
 
-Check for a new interval for requests that went to a replica too, as
-is done for linger requests.
+libceph stops decoding after pg_upmap_items, so for every such PG it
+computes a different primary than the OSDs do.  Decode the mapping,
+skipping the crush_version, removed/purged snaps and last up/in change
+fields in front of it, apply it in apply_upmap() the same way
+OSDMap::_apply_upmap() does, and list it in the osdmap debugfs file.
 
-The peering constraints of a stretch pool (peering_crush_bucket_count,
-_target, _barrier and peering_crush_mandatory_member) were not known
-to libceph at all, and the monitor does not bump the pool's force
-resend epoch when "ceph osd pool stretch set" updates them.  Decode
-them from pg_pool_t, which carries them as v30 for a stretch pool and
-as an optional tuple since v31, and compare them in
-ceph_is_new_interval() as PastIntervals::is_new_interval() does.  As
-in Objecter, lingers of the pool are then resent on such a change
-too.  Of the other conditions checked there, a pg_num_pending change
-comes with a new force resend epoch, and allow_ec_optimizations is for
-erasure coded pools, which get no replica reads.
+The monitors and OSDs send these encodings only to clients that have
+the SERVER_REEF feature, which the next patch advertises.
 
-Tested with read_from_replica=balance on a 5-OSD cluster: with
-nobackfill set and a pg_upmap_items entry, a PG had up [4,2,0] and
-acting [4,2,1] (pg_temp).  Its up set was then moved to [4,2,3], the
-acting set staying the same, and 40 4K O_DIRECT reads, one per object
-of the PG, were issued from a krbd device before the client had the
-new map:
-
-  +----------------------------------+--------+-------+
-  |                                  | before | after |
-  +----------------------------------+--------+-------+
-  | reads not completed after 14 s   |  28/40 |  0/40 |
-  | reads resent on the new interval |      0 |    16 |
-  +----------------------------------+--------+-------+
-
-Before, all of the stuck reads were on the two replicas, and they
-completed only once nobackfill was unset and the acting set changed.
-
-And on a 5-OSD cluster with a KASAN kernel, "ceph osd pool stretch
-set" changing only peering_crush_bucket_target of the pool (1 -> 2;
-no PG changes its up or acting set), with 64 4K O_DIRECT reads, one
-per object, sent before the client had the new map:
-
-  +----------------------------------+-------------+-------------+
-  |                                  | up set      | and peering |
-  |                                  | check only  | constraints |
-  +----------------------------------+-------------+-------------+
-  | reads not completed after 30 s   |       43/64 |        0/64 |
-  +----------------------------------+-------------+-------------+
-
-The stuck reads completed only after a min_size change.  A pool change
-that starts no interval ("ceph osd pool set-quota") resent none of 64
-such reads, and unsetting the stretch values and setting them again
-resent 49 and 41 of them.
-
-Fixes: 117d96a04f00 ("libceph: support for balanced and localized reads")
-Reported-by: Alex Markuze <amarkuze@redhat.com>
-Link: https://lore.kernel.org/all/20261202131101.582425-1-amarkuze@redhat.com/
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- include/linux/ceph/osd_client.h |  1 +
- include/linux/ceph/osdmap.h     | 14 +++++++++++
- net/ceph/osd_client.c           | 16 +++++++++++-
- net/ceph/osdmap.c               | 55 ++++++++++++++++++++++++++++++++++++++++-
- 4 files changed, 84 insertions(+), 2 deletions(-)
+ include/linux/ceph/osdmap.h |  4 ++
+ net/ceph/debugfs.c          |  7 ++++
+ net/ceph/osdmap.c           | 99 ++++++++++++++++++++++++++++++++++++++++++++-
+ 3 files changed, 109 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/ceph/osd_client.h b/include/linux/ceph/osd_client.h
-index ba4618ac38b0..ecaffed2db45 100644
---- a/include/linux/ceph/osd_client.h
-+++ b/include/linux/ceph/osd_client.h
-@@ -222,6 +222,7 @@ struct ceph_osd_request_target {
- 	int min_size;
- 	bool sort_bitwise;
- 	bool recovery_deletes;
-+	struct ceph_peering_crush peering_crush;
- 
- 	unsigned int flags;                /* CEPH_OSD_FLAG_* */
- 	bool used_replica;
 diff --git a/include/linux/ceph/osdmap.h b/include/linux/ceph/osdmap.h
-index 0644a410b4c0..b3bce1b03fb5 100644
+index b3bce1b03fb5..6629a0fee4a4 100644
 --- a/include/linux/ceph/osdmap.h
 +++ b/include/linux/ceph/osdmap.h
-@@ -41,6 +41,17 @@ int ceph_spg_compare(const struct ceph_spg *lhs, const struct ceph_spg *rhs);
- 							will set FULL too */
- #define CEPH_POOL_FLAG_NEARFULL		(1ULL << 11) /* pool is nearfull */
+@@ -176,6 +176,9 @@ struct ceph_pg_mapping {
+ 			int len;
+ 			int from_to[][2];
+ 		} pg_upmap_items;
++		struct {
++			int osd;
++		} pg_upmap_primary;
+ 	};
+ };
  
-+/*
-+ * The peering constraints of a stretch pool (peering_crush_* in
-+ * pg_pool_t).  A change of any of them starts a new interval.
-+ */
-+struct ceph_peering_crush {
-+	u32 bucket_count;
-+	u32 bucket_target;
-+	u32 bucket_barrier;
-+	s32 mandatory_member;
-+};
+@@ -197,6 +200,7 @@ struct ceph_osdmap {
+ 	/* remap (post-CRUSH, pre-up) */
+ 	struct rb_root pg_upmap;	/* PG := raw set */
+ 	struct rb_root pg_upmap_items;	/* from -> to within raw set */
++	struct rb_root pg_upmap_primaries;	/* new primary within raw set */
+ 
+ 	u32 *osd_primary_affinity;
+ 
+diff --git a/net/ceph/debugfs.c b/net/ceph/debugfs.c
+index 79c9714cfda9..4039f8a5d001 100644
+--- a/net/ceph/debugfs.c
++++ b/net/ceph/debugfs.c
+@@ -139,6 +139,13 @@ static int osdmap_show(struct seq_file *s, void *p)
+ 				   pg->pg_upmap_items.from_to[i][1]);
+ 		seq_printf(s, "]\n");
+ 	}
++	for (n = rb_first(&map->pg_upmap_primaries); n; n = rb_next(n)) {
++		struct ceph_pg_mapping *pg =
++			rb_entry(n, struct ceph_pg_mapping, node);
 +
- struct ceph_pg_pool_info {
- 	struct rb_node node;
- 	s64 id;
-@@ -55,6 +66,7 @@ struct ceph_pg_pool_info {
- 	s64 read_tier;
- 	s64 write_tier; /* wins for read+write ops */
- 	u64 flags; /* CEPH_POOL_FLAG_* */
-+	struct ceph_peering_crush peering_crush;
- 	char *name;
++		seq_printf(s, "pg_upmap_primary %llu.%x %d\n", pg->pgid.pool,
++			   pg->pgid.seed, pg->pg_upmap_primary.osd);
++	}
  
- 	bool was_full;  /* for handle_one_map() */
-@@ -290,6 +302,8 @@ bool ceph_is_new_interval(const struct ceph_osds *old_acting,
- 			  bool new_sort_bitwise,
- 			  bool old_recovery_deletes,
- 			  bool new_recovery_deletes,
-+			  const struct ceph_peering_crush *old_peering_crush,
-+			  const struct ceph_peering_crush *new_peering_crush,
- 			  const struct ceph_pg *pgid);
- bool ceph_osds_changed(const struct ceph_osds *old_acting,
- 		       const struct ceph_osds *new_acting,
-diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index ad1f4e2bf0d2..276e2a78c338 100644
---- a/net/ceph/osd_client.c
-+++ b/net/ceph/osd_client.c
-@@ -453,6 +453,7 @@ static void target_copy(struct ceph_osd_request_target *dest,
- 	dest->min_size = src->min_size;
- 	dest->sort_bitwise = src->sort_bitwise;
- 	dest->recovery_deletes = src->recovery_deletes;
-+	dest->peering_crush = src->peering_crush; /* struct */
- 
- 	dest->flags = src->flags;
- 	dest->used_replica = src->used_replica;
-@@ -1678,7 +1679,17 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 	last_pgid.seed = ceph_stable_mod(pgid.seed, t->pg_num, t->pg_num_mask);
- 
- 	ceph_pg_to_up_acting_osds(osdc->osdmap, pi, &pgid, &up, &acting);
--	if (any_change &&
-+	/*
-+	 * A replica drops a balanced or localized read that was sent
-+	 * before the current interval started (PG::can_discard_op()),
-+	 * and the interval also changes with the up set, the pool's size
-+	 * or a stretch pool's peering constraints alone, while the
-+	 * acting set stays the same.  Resend such a read on any new
-+	 * interval, not only when the acting set changes.  The primary
-+	 * does not drop requests that way, so this is only needed for
-+	 * the ones sent to a replica.
-+	 */
-+	if ((any_change || t->used_replica) &&
- 	    ceph_is_new_interval(&t->acting,
- 				 &acting,
- 				 &t->up,
-@@ -1693,6 +1704,8 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 				 sort_bitwise,
- 				 t->recovery_deletes,
- 				 recovery_deletes,
-+				 &t->peering_crush,
-+				 &pi->peering_crush,
- 				 &last_pgid))
- 		force_resend = true;
- 
-@@ -1726,6 +1739,7 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 		t->pg_num_mask = pi->pg_num_mask;
- 		t->sort_bitwise = sort_bitwise;
- 		t->recovery_deletes = recovery_deletes;
-+		t->peering_crush = pi->peering_crush; /* struct */
- 
- 		if ((t->flags & (CEPH_OSD_FLAG_BALANCE_READS |
- 				 CEPH_OSD_FLAG_LOCALIZE_READS)) &&
+ out_unlock:
+ 	up_read(&osdc->lock);
 diff --git a/net/ceph/osdmap.c b/net/ceph/osdmap.c
-index 0d418af9c5f6..9d742d3c77f6 100644
+index 46a674532dc4..c75deb356eb9 100644
 --- a/net/ceph/osdmap.c
 +++ b/net/ceph/osdmap.c
-@@ -957,6 +957,49 @@ static int decode_pool(void **p, void *end, struct ceph_pg_pool_info *pi)
- 	if (ev >= 25)
- 		ceph_decode_32_safe(p, end, pi->last_force_request_resend, bad);
+@@ -1195,6 +1195,7 @@ struct ceph_osdmap *ceph_osdmap_alloc(void)
+ 	map->primary_temp = RB_ROOT;
+ 	map->pg_upmap = RB_ROOT;
+ 	map->pg_upmap_items = RB_ROOT;
++	map->pg_upmap_primaries = RB_ROOT;
  
-+	/* the fields below are bound by the pool's own length */
-+	if (ev >= 26)
-+		/* application_metadata */
-+		ceph_decode_skip_map_of_map(p, pool_end, string, string, string,
-+					    bad);
-+
-+	if (ev >= 27)
-+		/* create_time */
-+		ceph_decode_skip_n(p, pool_end, 4 + 4, bad);
-+
-+	if (ev >= 28)
-+		/*
-+		 * pg_num_target, pgp_num_target, pg_num_pending,
-+		 * pg_num_dec_last_epoch_started,
-+		 * pg_num_dec_last_epoch_clean, last_force_op_resend,
-+		 * pg_autoscale_mode
-+		 */
-+		ceph_decode_skip_n(p, pool_end, 6 * 4 + 1, bad);
-+
-+	if (ev >= 29) {
-+		/* last_pg_merge_meta (with versions) */
-+		ceph_decode_skip_n(p, pool_end, 2, bad);
-+		ceph_decode_skip_string(p, pool_end, bad);
+ 	init_workspace_manager(&map->crush_wsm);
+ 
+@@ -1237,6 +1238,13 @@ void ceph_osdmap_destroy(struct ceph_osdmap *map)
+ 		rb_erase(&pg->node, &map->pg_upmap_items);
+ 		kfree(pg);
+ 	}
++	while (!RB_EMPTY_ROOT(&map->pg_upmap_primaries)) {
++		struct ceph_pg_mapping *pg =
++			rb_entry(rb_first(&map->pg_upmap_primaries),
++				 struct ceph_pg_mapping, node);
++		rb_erase(&pg->node, &map->pg_upmap_primaries);
++		kfree(pg);
 +	}
+ 	while (!RB_EMPTY_ROOT(&map->pg_pools)) {
+ 		struct ceph_pg_pool_info *pi =
+ 			rb_entry(rb_first(&map->pg_pools),
+@@ -1724,6 +1732,44 @@ static int decode_old_pg_upmap_items(void **p, void *end,
+ 	return decode_pg_mapping(p, end, &map->pg_upmap_items, NULL, true);
+ }
+ 
++static struct ceph_pg_mapping *__decode_pg_upmap_primary(void **p, void *end,
++							 bool __unused)
++{
++	struct ceph_pg_mapping *pg;
++	u32 osd;
 +
-+	/*
-+	 * Only a stretch pool has these: v30 is used for a stretch pool
-+	 * alone, and since v31 they are an optional tuple.
-+	 */
-+	memset(&pi->peering_crush, 0, sizeof(pi->peering_crush));
-+	pi->peering_crush.mandatory_member = CRUSH_ITEM_NONE;
-+	if (ev >= 31)
-+		ceph_decode_8_safe(p, pool_end, num, bad);
-+	else
-+		num = ev == 30;
-+	if (num) {
-+		ceph_decode_need(p, pool_end, 4 * 4, bad);
-+		pi->peering_crush.bucket_count = ceph_decode_32(p);
-+		pi->peering_crush.bucket_target = ceph_decode_32(p);
-+		pi->peering_crush.bucket_barrier = ceph_decode_32(p);
-+		pi->peering_crush.mandatory_member = ceph_decode_32(p);
++	ceph_decode_32_safe(p, end, osd, e_inval);
++	pg = alloc_pg_mapping(0);
++	if (!pg)
++		return ERR_PTR(-ENOMEM);
++
++	pg->pg_upmap_primary.osd = osd;
++	return pg;
++
++e_inval:
++	return ERR_PTR(-EINVAL);
++}
++
++static int decode_pg_upmap_primaries(void **p, void *end,
++				     struct ceph_osdmap *map)
++{
++	return decode_pg_mapping(p, end, &map->pg_upmap_primaries,
++				 __decode_pg_upmap_primary, false);
++}
++
++static int decode_new_pg_upmap_primaries(void **p, void *end,
++					 struct ceph_osdmap *map)
++{
++	return decode_pg_mapping(p, end, &map->pg_upmap_primaries,
++				 __decode_pg_upmap_primary, true);
++}
++
++static int decode_old_pg_upmap_primaries(void **p, void *end,
++					 struct ceph_osdmap *map)
++{
++	return decode_pg_mapping(p, end, &map->pg_upmap_primaries, NULL, true);
++}
++
+ /*
+  * decode a full map.
+  */
+@@ -1858,6 +1904,23 @@ static int osdmap_decode(void **p, void *end, bool msgr2,
+ 		WARN_ON(!RB_EMPTY_ROOT(&map->pg_upmap_items));
+ 	}
+ 
++	if (struct_v >= 10) {
++		/* crush_version */
++		ceph_decode_skip_32(p, end, e_inval);
++		/* new_removed_snaps, new_purged_snaps */
++		ceph_decode_skip_map_of_map(p, end, 64, 64, 64, e_inval);
++		ceph_decode_skip_map_of_map(p, end, 64, 64, 64, e_inval);
++		/* last_up_change, last_in_change */
++		ceph_decode_skip_n(p, end, 2 * sizeof(struct ceph_timespec),
++				   e_inval);
++
++		err = decode_pg_upmap_primaries(p, end, map);
++		if (err)
++			goto bad;
++	} else {
++		WARN_ON(!RB_EMPTY_ROOT(&map->pg_upmap_primaries));
 +	}
 +
  	/* ignore the rest */
+ 	*p = end;
  
- 	*p = pool_end;
-@@ -2394,6 +2437,8 @@ bool ceph_is_new_interval(const struct ceph_osds *old_acting,
- 			  bool new_sort_bitwise,
- 			  bool old_recovery_deletes,
- 			  bool new_recovery_deletes,
-+			  const struct ceph_peering_crush *old_peering_crush,
-+			  const struct ceph_peering_crush *new_peering_crush,
- 			  const struct ceph_pg *pgid)
- {
- 	return !osds_equal(old_acting, new_acting) ||
-@@ -2404,7 +2449,15 @@ bool ceph_is_new_interval(const struct ceph_osds *old_acting,
- 	       ceph_pg_is_merge_source(pgid, old_pg_num, new_pg_num) ||
- 	       ceph_pg_is_merge_target(pgid, old_pg_num, new_pg_num) ||
- 	       old_sort_bitwise != new_sort_bitwise ||
--	       old_recovery_deletes != new_recovery_deletes;
-+	       old_recovery_deletes != new_recovery_deletes ||
-+	       old_peering_crush->bucket_count !=
-+			new_peering_crush->bucket_count ||
-+	       old_peering_crush->bucket_target !=
-+			new_peering_crush->bucket_target ||
-+	       old_peering_crush->bucket_barrier !=
-+			new_peering_crush->bucket_barrier ||
-+	       old_peering_crush->mandatory_member !=
-+			new_peering_crush->mandatory_member;
+@@ -2173,6 +2236,23 @@ struct ceph_osdmap *osdmap_apply_incremental(void **p, void *end, bool msgr2,
+ 			goto bad;
+ 	}
+ 
++	if (struct_v >= 9) {
++		/* new_removed_snaps, new_purged_snaps */
++		ceph_decode_skip_map_of_map(p, end, 64, 64, 64, e_inval);
++		ceph_decode_skip_map_of_map(p, end, 64, 64, 64, e_inval);
++		/* new_last_up_change, new_last_in_change */
++		ceph_decode_skip_n(p, end, 2 * sizeof(struct ceph_timespec),
++				   e_inval);
++
++		err = decode_new_pg_upmap_primaries(p, end, map);
++		if (err)
++			goto bad;
++
++		err = decode_old_pg_upmap_primaries(p, end, map);
++		if (err)
++			goto bad;
++	}
++
+ 	/* ignore the rest */
+ 	*p = end;
+ 
+@@ -2711,7 +2791,7 @@ static void pg_to_raw_osds(struct ceph_osdmap *osdmap,
+ 	remove_nonexistent_osds(osdmap, pi, raw);
  }
  
- static int calc_pg_rank(int osd, const struct ceph_osds *acting)
+-/* apply pg_upmap[_items] mappings */
++/* apply pg_upmap[_items] and pg_upmap_primary mappings */
+ static void apply_upmap(struct ceph_osdmap *osdmap,
+ 			const struct ceph_pg *pgid,
+ 			struct ceph_osds *raw)
+@@ -2770,6 +2850,23 @@ static void apply_upmap(struct ceph_osdmap *osdmap,
+ 				raw->osds[pos] = to;
+ 		}
+ 	}
++
++	pg = lookup_pg_mapping(&osdmap->pg_upmap_primaries, pgid);
++	if (pg) {
++		int osd = pg->pg_upmap_primary.osd;
++
++		/* ignore mapping if new primary is invalid or marked out */
++		if (osd != CRUSH_ITEM_NONE && osd >= 0 &&
++		    osd < osdmap->max_osd && osdmap->osd_weight[osd] != 0) {
++			for (i = 1; i < raw->size; i++) {
++				if (raw->osds[i] == osd) {
++					raw->osds[i] = raw->osds[0];
++					raw->osds[0] = osd;
++					break;
++				}
++			}
++		}
++	}
+ }
+ 
+ /*
 
 -- 
 2.53.0
