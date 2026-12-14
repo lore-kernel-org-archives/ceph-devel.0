@@ -1,76 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266527;
-	b=vH8jwykw/76CKSU+QxECAExsruW7tC2YHEw/DJ4C46PAZORuelwqWpCVL/kHvyvrzhnv
-	 d4CorIMjNiddZIteD63W/Xv7DVf8mltnainU4ItUwJjbP8Irwwvrkh/awbzA15Gpq5pNw
-	 CBuXyv8wOWGRExuOby+k65RkYWLZIJG2ef3IEB3brTzsSiNqtwWl58yKlZ+xcBwpCFw4z
-	 7W6NGlk5lQjbqFJCI7LRrPxdPmYKeaF0tSD2UXDA1VazrZSAYptNecv2Pg9zXqwnqlY+t
-	 0V04ftU8DvQfn2Ow5ETWkvMqFLSTfyI0K5oXQV+G3TEJrFSpVJXwBTOiNFn4QyK7kgg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266527;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.153.242
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797276615;
+	b=KAyf+IKzoLcUsiQHojfBMk7QDTwYB4fdkq9nTigwitDyNnfTq91ngtykaXARQgydPNCE
+	 kGxgctobLxA8DqLt9Ci0PhixibiBelUZe2rVVDde86Jw1LCbRnGVJWTx++i29EuewKEqK
+	 RY9v37ADbmRe+Lx5dmjiAgyo4L1HQVmGm/Vy51lRyYFkMR/G5GVbN6i5mEnxI2cTx5hAJ
+	 ekQBX0JNHlxEyjLr8tTO9uOMW2voMcuH21/iDU5zFPnyeK1gpCMM/qJAkZEsZf06Lvzbr
+	 lWfK+46VV1sXEJt/PiNw7C3qOcKCNvnxBaYpqYOOlVGq6UbDEOoCGFtMjIa2Uj+92fA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797276615;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-ThriftRelayHost:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
-	bh=2pcK/NCNBsSIe26FlFXlMjcwm5AcrfMe37H+UfAT4F4=;
-	b=td25pJzMNAspJvzn+YmrOSdZhGU5jFN6AgjEoC7+0d3hvvN3r+H87Cq/AOkYYcXH/3Zp
-	 r2fEXEbb9uekrEQZ2aWrSTMQ/999Kap5jQ4SrcrhGfkafrMbky4PIwqun1BpShHGRw8WZ
-	 Zj1ES4Nlica95uVacCgAK1VzTFaSNlyn/05nMMwS5kG218Wv51u6axb0KlS7tOp656KNH
-	 /Gqwnbat2G+iiD9e7DEL88wOk0p1EyzVJfk/wmNCmXHU/aMP0DJeNyEttvfrTBtc0SIRI
-	 tB7B/zpgfXlKK6BWcKeEhY5+tAAEVlJLLzR6fyhgfCJP5JN+4wEuuW1cwENaHgB67Ww==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=i015cSbl;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Orig-IP:X-Proofpoint-Spam-Details;
+	bh=3wRY3owkNbmiFp+vqDnu6bPDnu7ftfg2EXc3sR5+RM0=;
+	b=DzNcvfwQir4WwMOqeQ2iNflbd42mwrtrGnEgnTl5F1Dq5oJXFpaSJyCkBWu7DSaLLvWx
+	 OR6Q3vYHwRiqd1EwI8W+pNmZImZFF+guevCbPAmXMmxmBU4BmLdgz4C36J4CRGFPwPKSy
+	 oiVN7NhHTInW6+jkaNokgKeif0R+yIYZhejoWdz3VKKh/QHho9jBjbvOtjqTPHnjXGn7o
+	 c7GBHieQMgHdnczQAi8SPGTYwfuAHy+yjg/24xAxT3Rn3dXK18I+QQs1styKI0Iv+0IFU
+	 ca+vKQgwz+JQxn8yZGm7LFlYSIvFIaxyWvTkFU1Y1EPiCZU2YIWSm/6Wp+IBWRtQMaQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nyu.edu;
+	spf=pass smtp.mailfrom=nyu.edu;
+	dkim=pass header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=20180315 header.b=jA14d2Nq;
+	dkim=pass header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=nyu-googleapps1 header.b=bd4eXB4z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.153.242
+Received: from mx0b-00256a01.pphosted.com (mx0b-00256a01.pphosted.com [67.231.153.242])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D5BA606A31D
-	for <ceph-devel@vger.kernel.org>; Mon, 14 Dec 2026 16:42:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D5BA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA631606A329
+	for <ceph-devel@vger.kernel.org>; Mon, 14 Dec 2026 19:30:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA631606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nyu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nyu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=i015cSbl
-Received: from pps.filterd (m0109334.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEG9mc91287456
-	for <ceph-devel@vger.kernel.org>; Mon, 14 Dec 2026 08:42:06 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	dkim=pass (2048-bit key) header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=20180315 header.b=jA14d2Nq;
+	dkim=pass (2048-bit key) header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=nyu-googleapps1 header.b=bd4eXB4z
+Received: from pps.filterd (m0562594.ppops.net [127.0.0.1])
+	by mx0b-00256a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEImWkv2296079
+	for <ceph-devel@vger.kernel.org>; Mon, 14 Dec 2026 19:30:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nyu.edu; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=2pcK/NCNBsSIe26FlFXlMjcwm5AcrfMe37H+U
-	fAT4F4=; b=i015cSbl6ES0eGaP3TAkUprobX84lctp/NL9nzjIjU6hVU8D6mGa8
-	oNV4ROAnkmXVXXO8ojpnspiNJJYKxZenBrISxvVuu5L14ueAkwtSL6xkMnwV9wmI
-	Z3avKxUNnWRT09gR/dwTh0EeWeLlnMB+4uMz2NlG+wRMijjey8aLRtmtYL1iLRPC
-	nVf23y19krXS8Mz1NHuxPrGTHaIXafYvLqLG2T5dCiQgwJu8bg00A1dteKL09yF3
-	BX7p9xFuza2m1S+3cWKrMI8/f/PYrpXouR0IgB/d7AIhb/fZkrsrgjWy5uXyjPWR
-	/nAb82RPMhH/W3E/PfcPU8/upJmlvblpg==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh6ekhnwd-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <ceph-devel@vger.kernel.org>; Mon, 14 Dec 2026 08:42:06 -0800 (PST)
-Received: from twshared108295.02.prn6.facebook.com (2620:10d:c0a8:1b::2d) by
- mail.thefacebook.com (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 14 Dec 2026 16:42:04 +0000
-X-ThriftRelayHost: devvm45918.cco0.facebook.com
-Received: by devvm45918.cco0.facebook.com (Postfix, from userid 235578)
-	id 315643287D774; Mon, 14 Dec 2026 08:42:03 -0800 (PST)
-From: James Burton <jamesburton@meta.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Xiubo Li <xiubo.li@clyso.com>,
-        Alex
- Markuze <amarkuze@redhat.com>
-CC: Viacheslav Dubeyko <slava@dubeyko.com>, <ceph-devel@vger.kernel.org>
-Subject: [PATCH v2 1/1] libceph: validate AES padding and challenge length
-Date: Mon, 14 Dec 2026 08:41:57 -0800
-Message-ID: <20261214164201.3047766-1-jamesburton@meta.com>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261214163724.27862305a7f0.0@meta.com>
-References: <20261214163724.27862305a7f0.0@meta.com>
+	:message-id:mime-version:references:subject:to; s=20180315; bh=3
+	wRY3owkNbmiFp+vqDnu6bPDnu7ftfg2EXc3sR5+RM0=; b=jA14d2Nqt15+13tc4
+	XOpfcE7BNufX3MYZiIg8dnBUaX85sb5npL/IudtypiybIXp/BqBJk/DeBo8KRe9z
+	dhLLVcvL4IL2BSACVm9aZqHYKxP1dYAqgKFH1M3RTKtnkchj6cdgrMo3m/1B8SMM
+	IUZ6EE67uiA+FmFLFjeUURzHXAkM9kPqfYtc/X4XazHNASp1M1rgKmDctrc2FmJv
+	XTNRFhjz0e1IvKst1R219wVsb5P4n1d/iCR+o3PFY4mc8pJAb0gm+mchMejj85m0
+	4eFJ4ZKfjas2Cstc344q3K0GgLFlXZoaG3Ie3IMLuZkfkNkLXstlQl2HLk+rx97u
+	X01xA==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by mx0b-00256a01.pphosted.com (PPS) with ESMTPS id 4jjkec47f3-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <ceph-devel@vger.kernel.org>; Mon, 14 Dec 2026 19:30:07 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386a65fca25so5335943eec.0
+        for <ceph-devel@vger.kernel.org>; Mon, 14 Dec 2026 11:30:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797276607; cv=none;
+        d=google.com; s=arc-20260327;
+        b=qYmq8kq4HSIe3/1jeaqZrJ0wjd0RI5BUF1zBixUi0NaqzthihkQVVTA4iD5Fh+iq7Q
+         6BpH6ZVnP7CmfA12FCjwaR/K5DipP/CDPmOLpblLrfP2i8P+ka7t1eFZN/9vgBHNjB+P
+         9VzVrL9OQTCG5SPcpBK7PvZpfrsMCgFh5ziA2UsbhllMIGCCuMkir0w+I2+DakQ9iUoi
+         u5uZDZz3uUxZWKyDPLuP+/cd8xQgQFsaqINrYZV9dmXCMfvMvLbt+ZTE0wahfUt/Q4aB
+         +cZqeh7SU9BgYXu/a2pwAE0ROHY84NslqvbYboBU7oKm9/pq4kyxId0LSZbqxHZeZvKM
+         XyTw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=3wRY3owkNbmiFp+vqDnu6bPDnu7ftfg2EXc3sR5+RM0=;
+        fh=4Z/JfA9HzFcXv74fNFOig7QTQszLCyK9XJSXPxDAeOE=;
+        b=Z7FM5zng6HFf5WfplnSavuGR+77f2kFva1hZIPRDHAQW6w1Y/MJUqVLKmXn8LbqX0m
+         sD10hKo7eS9joyH42Ct+cL+L9HsLSkP0/vvSFuR3BUmD4qKrtFVpVJ2DWpZf5HdfgZFy
+         HkaSQCdG7KtwqiyIeZet41tIWw1auRUAK718idKTYnzFOxDjPS2pLj7nbyGLsbPUh2ZN
+         69ywuxdHsvmkB6hOkNJ75I6IHcGxP0AxByj/nw2r360ijl30lfIUZ5ubhz6SDsdon9V+
+         CstTRVvWWlZPsPb72Ca+LXa3Um6M7httLJD1xotILAwij5a8jydbStvaQQGeKR/Znzpm
+         RV2A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=nyu.edu; s=nyu-googleapps1; t=1797276607; x=1797881407; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3wRY3owkNbmiFp+vqDnu6bPDnu7ftfg2EXc3sR5+RM0=;
+        b=bd4eXB4zmDNDOIPGj3oCCNuCyiddvgDbuqvSoVEyYT/o2hGVDIiMKRwzd9PFNBwgN/
+         Fqx5OevsFPcMSYF9iByaNfdsirf8EuBNQo1xRx0saY0H9OKTMTIuYlG9UNEVXiiP35Xm
+         oAzkxzbzhjFPMJ9Jsx82TlK/rfPL9z3JHLsCPBC4fg5OWIxw3BRBNrvGBlLnEG0DCR4t
+         ub484zMGi37J3UnRRP/FKB7pS3pSDZ4zK4woE7quJ7MdL01I65x04/rj3+ApkX7rjyAl
+         necDzprsnu3ovwPCa5jS5CYr/qg2vrKuyEqrpZRxRlQC2RXd7LZN2Ly8EFGSvdJBDGjF
+         YHwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797276607; x=1797881407;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3wRY3owkNbmiFp+vqDnu6bPDnu7ftfg2EXc3sR5+RM0=;
+        b=O+LdQCZ7jAa/f5308DoXWqNBJN+032bPaTsiuqu5PTlH0yL7R2iEouIh2j9/F/hlh0
+         jMXHBgDRe4pEJXhzxDQyIAuIPG5EMmH/hZcCPkjgYPeRtFNLJjIHey1V7PbI3UQG2a32
+         swDr2WG55LrjTRpeKYp+8+BizkWi5Tl0oMwPOa/t0zZAgJZefJE/RJaib75KII+DVDMk
+         lAh48XwMP4fSb7zlOiUNjLpZlCXJyzieSyAoxqI8QN7KiKSmcgKFAQ60qz4Zogq+S+Hj
+         jk8K3FDtlNa/Ejmey8h/uX7tXg0njHfiLP2FAAAD66w0UAhuRif/Mns39DG2s8qmq4my
+         lVwA==
+X-Gm-Message-State: APuU4Z8UaeAn6R6EpYQ2NIVjpcgbFKjrTqDF3xGDEozLiTQ/HKuT+E0b
+	qY8m74XGsRF/6e1/lVI6oin8M3IsA/LIYw6IIdUBJq6EBwvbCbY/xygl+MlK2i/OIDqKEG7K+8C
+	UHg0IQ6N1OR9Wk5yNhR8BjD2KYxofAQpJ4ZHhsTPXvTb2nwo3KTaSuWJB5kvNa72VTMu0CHtdCO
+	uuIv/eKbE89XsHKhmiQ65aoOOjQagdmdoCDZE=
+X-Gm-Gg: AZFdTZdlk7ATorNUjpyHFb8D9P/9fwloZY5WgCXjZBoTQCl2IueGeZ0+R5YtnpGPReC
+	s1/2Zq9aG6pNbYdqXokKPayv/DaeYzXKGsxQcBbIYPLQtZahDhKk1NZ9vOw3xULpjOs8IIes0FZ
+	cdKafgyuo2zn+SakNJh2bK43bu+r/WkPJ+J+aaEZVG+BBetwtgFQzQMbZd2g==
+X-Received: by 2002:a05:7300:1485:b0:381:6b5:56e6 with SMTP id 5a478bee46e88-389fc93a7admr7296633eec.16.1797276606462;
+        Mon, 14 Dec 2026 11:30:06 -0800 (PST)
+X-Received: by 2002:a05:7300:1485:b0:381:6b5:56e6 with SMTP id
+ 5a478bee46e88-389fc93a7admr7296589eec.16.1797276605676; Mon, 14 Dec 2026
+ 11:30:05 -0800 (PST)
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -80,142 +125,130 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261118003641.1069010-2-kj2864@nyu.edu>
+In-Reply-To: <20261118003641.1069010-2-kj2864@nyu.edu>
+From: Jerry Jiang <kj2864@nyu.edu>
+Date: Mon, 14 Dec 2026 14:29:54 -0500
+X-Gm-Features: Aa3M54pW38lI35cca0MoPPnCOziJYty6yVqBjdqwl5I8t2UObkH0JhIfkTS3KRk
+Message-ID: <CAPqbLS2h2QT=z4QXCGOTeP5BWtrCShWaLGf1UvU=cRg+fRrMdg@mail.gmail.com>
+Subject: Re: [PATCH v1] libceph: replace undersized receive middle buffers
+To: idryomov@gmail.com, amarkuze@redhat.com, slava@dubeyko.com,
+        Xiubo Li <xiubo.li@clyso.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
+        co+a9f1a2fc804a2921@bugs.sh, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2NiBTYWx0ZWRfX+aDz4UtFCzBd
- DwdNF/Hef0n4B0EYAc+/hKaCsrI+8L/6IW51Vi/sGDutopgmbO+HFr6br/+h6vZD9BOj+GhX1J1
- EuMIEUoGwA8QhnFYG6MJYEFzPfQRga4=
-X-Authority-Analysis: v=2.4 cv=Ut72pOwB c=1 sm=1 tr=0 ts=6b201c5e cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=crHB47gyY4rKiduisYu9:22 a=VwQbUJbxAAAA:8 a=VabnemYjAAAA:8 a=m4ctf-qRAAAA:8
- a=KBpiGsAMig77MG0t5c8A:9 a=gKebqoRLp9LExxC7YDUY:22 a=j2jfHXP1PwAwKcBWPe_Y:22
-X-Proofpoint-GUID: wC5GkVWrZpqo2YHoNgBaffO6BSQkOm-e
-X-Proofpoint-ORIG-GUID: wC5GkVWrZpqo2YHoNgBaffO6BSQkOm-e
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2NiBTYWx0ZWRfXxU9xNwvyNjXX
- +o4CPRPHtZ0qAgtt9zdugLSlp18I4HF8mVRu+g03c5JZacxE3++qXvi/RIEmf2XIeLpmQ3k7FHi
- QHhCW9MWhx0i0yWeFw4Jzx1GDGPWlhY+SGKUklSq9xhqrbYRU1Ahm4Yf3dEY22q8eOiqTMTGF0/
- EONWSksdX3qu/JeYeuStKIlbbqprMfuFvJ62OonemwzvOscCcAa2XarP7yZwiw9qjpjGyUnmW07
- 2GZCqeq4hvSe1YMm31FI3gfDlP4m9L+AvFuR7IFl2u55uJwk//frPFlQsCJH05+Z/fm6wICWQpD
- 2Jgj7D69HalGIgUDb0pJOxbnje8xxhUYP1qbUgFHGS8sofImFhrPGxWpOKdi1RtY5JmxOeo221+
- wAarYv4++RAEkJBt1qoFnjoIRq3hJjbYr1+IsEY9Rp9Rd3kCr2AUZpCKpbDTowAjcHAZcmGjVjC
- +kT4wpKt4rCmO3aFQyw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-GUID: ik226wObAx3nbwW4OeYPodj9UioRrc3H
+X-Proofpoint-ORIG-GUID: ik226wObAx3nbwW4OeYPodj9UioRrc3H
+X-Authority-Analysis: v=2.4 cv=PN6aavqC c=1 sm=1 tr=0 ts=6b2043bf cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=x7bEGLp0ZPQA:10 a=S0S_EcBMpFAA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=Se5WoFf3ZZRiLcel0nel:22 a=Ea0mjXp3HgiUWvWh_zl4:22 a=VwQbUJbxAAAA:8
+ a=4CFy9H_cbnzWbeAVNBQA:9 a=QEXdDO2ut3YA:10 a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA3NyBTYWx0ZWRfXx91ACJVU6GZw
+ KUHFm0ra8/MNA6XpeiyYpB6Li2JrrbvIKzhr7jxVP6U4AKkHzpwG7CIRk/1znhnSuZOlMH+nHgd
+ sl/+vRCTGR+tIoH5FlFBgzRDyK3qjQA=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA3NyBTYWx0ZWRfX7CWQFC02yO2E
+ 4WgZwZRiHlSEYkx3sC1lCBfAFoKiTlhCivqroFSr486hwQN15VsaXd+ketCSxyYopF7g6b/FXVN
+ iOvnbWT7F/9aCRb5eOD8wajFN8B/NN/Z5WsVhqmedmUbR+xtDkEqJ5PQQHCv0RLGv8AzzYaT/+3
+ O/q5XJI+OuHgvspidm+Ro6hCejzKwR9abH7FoRzIOo3X4oF4pm4HAfwx73SwtDtpL3b0xfNr6yx
+ e/dF+bq8hZg7HMLOUXRYuuE7fgVhOhzEPV+Ud7pTNv4H8tS8TTNMz+a1ciBw0btLneVZiMX4w4G
+ bjJ1yyQpZLGdOyDz6TPMHLSyaUpWDl4w3/RXCKTQQ1VFETEWUZ6j+Ze9GEYlwM6d+l+cvpyXVny
+ ceEktN8xs1WOeq4jsrEqR58QEmN98To2fGrtKKqf6ujz4o3Ma0kjnufxGIke5Zf9ds6m3Ek+/Jo
+ Qj34hF5W8GHBCQf6GZQ==
+X-Orig-IP: 74.125.82.197
+X-Proofpoint-Spam-Details: rule=outbound_bp_notspam policy=outbound_bp score=0
+ priorityscore=1501 bulkscore=0 clxscore=1015 phishscore=0 adultscore=0
+ malwarescore=0 spamscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140077
 
-Legacy AES decryption accepts a ciphertext when only its last plaintext
-byte names an in-range padding length. The authorizer-challenge decoder
-also accepts bytes after the expected structure version and 64-bit
-challenge.
+Hi libceph maintainers,
 
-Together these form a padding oracle on the service session key. A peer
-that can replace the challenge learns the final plaintext byte of any
-chosen AES block: a 256-value probe against a test cluster produced
-sixteen accepted replies and recovered the known byte.
+I wanted to ask if anyone has taken a look at the issue? Please let me
+know if any issues arise from my patch and what I need to fix.
+I also want to apologize to Xiubo, I accidentally left you off in the
+email, my apologies.
 
-Each check closes a different route, and both are needed:
-
- - Validating every padding byte closes the classic CBC padding oracle.
-   Without it, a forged challenge C0 || R || X with a tuned last block
-   is still accepted 1 in 256 times (padding 0x01) and gives the byte
-   exactly.
-
- - Rejecting trailing data closes the second route. Without it, a forged
-   challenge C0' || X, with C0' the first block of any other ciphertext
-   under the same session key (they all start with the cephx header and
-   many are visible across reconnects), is accepted whenever the last
-   byte decrypts to 14, and again gives the byte.
-
-The length check is deliberately exact. Current service challenges are
-exactly the version byte and the 64-bit challenge. Relaxing the check
-to struct_v =3D=3D 1 only would reopen the oracle, because the attacker c=
-an
-take C0 from a ciphertext whose first payload byte is not 1 and the
-1-in-256 acceptance returns. A future CephXAuthorizeChallenge with more
-fields needs a decoder change here, not a looser check.
-
-Legacy AES encryption already emits PKCS#7 padding with every byte equal
-to its length. Keep -EPERM for bad crypt padding and -EINVAL for the
-malformed challenge, matching the surrounding error paths.
-
-Automated assistance identified the issue and helped prepare the patch.
-Code review and a test in a QEMU guest verified the result.
-
-Fixes: a45f795c65b4 ("libceph: introduce ceph_crypt() for in-place en/dec=
-ryption")
-Fixes: 6daca13d2e72 ("libceph: add authorizer challenge")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Burton <jamesburton@meta.com>
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
----
-v2: changelog rewritten to say which check closes which attack (Xiubo Li)=
-;
-    comment above the exact-length check explaining why it must stay exac=
-t;
-    Reviewed-by and Tested-by from Xiubo Li added. No code change.
-
- net/ceph/auth_x.c | 10 ++++++++++
- net/ceph/crypto.c |  9 +++++----
- 2 files changed, 15 insertions(+), 4 deletions(-)
-
-diff --git a/net/ceph/auth_x.c b/net/ceph/auth_x.c
-index 50a79e8aa656..14371fa233ba 100644
---- a/net/ceph/auth_x.c
-+++ b/net/ceph/auth_x.c
-@@ -886,6 +886,16 @@ static int decrypt_authorizer_challenge(struct ceph_=
-crypto_key *secret,
-=20
- 	ceph_decode_skip_8(&dp, dend, e_inval);  /* struct_v */
- 	ceph_decode_64_safe(&dp, dend, *server_challenge, e_inval);
-+	/*
-+	 * Current service challenges are exactly struct_v and the 64-bit
-+	 * challenge. Keep this check exact: accepting trailing bytes, or
-+	 * relaxing it to struct_v =3D=3D 1 only, reopens a padding oracle on
-+	 * the session key, because the first block of any other ciphertext
-+	 * can be substituted. A new challenge format needs a decoder change
-+	 * here, not a looser check.
-+	 */
-+	if (dp !=3D dend)
-+		goto e_inval;
- 	dout("%s server_challenge %llu\n", __func__, *server_challenge);
- 	return 0;
-=20
-diff --git a/net/ceph/crypto.c b/net/ceph/crypto.c
-index de7496791c91..4e6fab36dfeb 100644
---- a/net/ceph/crypto.c
-+++ b/net/ceph/crypto.c
-@@ -6,6 +6,7 @@
- #include <linux/scatterlist.h>
- #include <linux/sched.h>
- #include <linux/slab.h>
-+#include <linux/string.h>
- #include <crypto/aes.h>
- #include <crypto/krb5.h>
- #include <crypto/skcipher.h>
-@@ -309,15 +310,15 @@ static int ceph_aes_crypt(const struct ceph_crypto_=
-key *key, bool encrypt,
- 		*pout_len =3D crypt_len;
- 	} else {
- 		pad_byte =3D *(char *)(buf + in_len - 1);
--		if (pad_byte > 0 && pad_byte <=3D AES_BLOCK_SIZE &&
--		    in_len >=3D pad_byte) {
--			*pout_len =3D in_len - pad_byte;
--		} else {
-+		if (pad_byte <=3D 0 || pad_byte > AES_BLOCK_SIZE ||
-+		    in_len < pad_byte ||
-+		    memchr_inv(buf + in_len - pad_byte, pad_byte, pad_byte)) {
- 			pr_err("%s got bad padding %d on in_len %d\n",
- 			       __func__, pad_byte, in_len);
- 			ret =3D -EPERM;
- 			goto out_sgt;
- 		}
-+		*pout_len =3D in_len - pad_byte;
- 	}
-=20
- out_sgt:
---=20
-2.53.1-Meta
+Sincerely
+Ka Ho
 
 
+On Tue, Nov 17, 2026 at 7:37=E2=80=AFPM Kaho Jiang <kj2864@nyu.edu> wrote:
+>
+> ceph_con_in_msg_alloc() can reuse a message whose middle buffer is too
+> small for the incoming middle length. The receive path copies that
+> many bytes into the buffer, causing a slab out-of-bounds write.
+>
+> BUG: KASAN: slab-out-of-bounds in _copy_to_iter (lib/iov_iter.c:77 ./incl=
+ude/linux/iov_iter.h:86 ./include/linux/iov_iter.h:308 ./include/linux/iov_=
+iter.h:332 lib/iov_iter.c:197)
+> Write of size 4096 at addr ffff888023765000 by task kworker/1:3/4983
+> CPU: 1 UID: 0 PID: 4983 Comm: kworker/1:3 Not tainted 7.4.0-rc3-g666539ee=
+cdf4 #1 PREEMPT(full)
+> Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 199=
+6), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+> Workqueue: ceph-msgr ceph_con_workfn
+> Call Trace:
+>  <TASK>
+>  dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
+>  print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
+>  kasan_check_range (mm/kasan/generic.c:186 mm/kasan/generic.c:200)
+>  __asan_memcpy (mm/kasan/shadow.c:106 (discriminator 1))
+>  _copy_to_iter (lib/iov_iter.c:77 ./include/linux/iov_iter.h:86 ./include=
+/linux/iov_iter.h:308 ./include/linux/iov_iter.h:332 lib/iov_iter.c:197)
+>  simple_copy_to_iter (./include/linux/uio.h:228 net/core/datagram.c:521)
+>  __skb_datagram_iter (net/core/datagram.c:435 (discriminator 1))
+>  skb_copy_datagram_iter (net/core/datagram.c:535)
+>  tcp_recvmsg_locked (./include/linux/skbuff.h:4268 net/ipv4/tcp.c:2851)
+>  tcp_recvmsg (net/ipv4/tcp.c:2955)
+>  inet_recvmsg (net/ipv4/af_inet.c:894 (discriminator 1))
+>  sock_recvmsg (net/socket.c:1154 (discriminator 1) net/socket.c:1176 (dis=
+criminator 1))
+>  ceph_tcp_recvmsg (net/ceph/messenger_v1.c:34)
+>  read_partial_message_chunk (net/ceph/messenger_v1.c:975 net/ceph/messeng=
+er_v1.c:964)
+>  ceph_con_v1_try_read (net/ceph/messenger_v1.c:992 net/ceph/messenger_v1.=
+c:1245 net/ceph/messenger_v1.c:1417)
+>  ceph_con_workfn (net/ceph/messenger.c:1576)
+>  process_one_work (kernel/workqueue.c:3495)
+>  worker_thread (kernel/workqueue.c:3578 kernel/workqueue.c:3659)
+>  kthread (kernel/kthread.c:436)
+>  ret_from_fork (arch/x86/kernel/process.c:158)
+>  ret_from_fork_asm (arch/x86/entry/entry_64.S:245)
+>  </TASK>
+> Kernel Offset: disabled
+>
+> Release the existing buffer if its capacity is smaller than the
+> incoming middle length, then allocate a new buffer through the
+> existing allocation path.
+>
+> Fixes: bb257664f748 ("ceph: simplify ceph_msg_new")
+> Cc: stable@vger.kernel.org
+> Reported-by: co+a9f1a2fc804a2921@bugs.sh
+> Assisted-by: LLM
+> Signed-off-by: Kaho Jiang <kj2864@nyu.edu>
+> ---
+>  net/ceph/messenger.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+>
+> diff --git a/net/ceph/messenger.c b/net/ceph/messenger.c
+> index 212e7797f9e4..ccb650708663 100644
+> --- a/net/ceph/messenger.c
+> +++ b/net/ceph/messenger.c
+> @@ -2098,6 +2098,10 @@ int ceph_con_in_msg_alloc(struct ceph_connection *=
+con,
+>         }
+>         memcpy(&con->in_msg->hdr, hdr, sizeof(*hdr));
+>
+> +       if (con->in_msg->middle && middle_len > con->in_msg->middle->allo=
+c_len) {
+> +               ceph_buffer_put(con->in_msg->middle);
+> +               con->in_msg->middle =3D NULL;
+> +       }
+>         if (middle_len && !con->in_msg->middle) {
+>                 ret =3D ceph_alloc_middle(con, con->in_msg);
+>                 if (ret < 0) {
+> --
+> 2.43.0
+>
