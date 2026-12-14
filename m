@@ -1,118 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261701;
-	b=1FAOehbApieZfqdMuZuRVp0uRDFyqeiyEtosd/v5y+xYod7Tyb9eGb9XrGR3Ni0q9Sgd
-	 i0DLaydUTM84aVZrsV+gwwEIKmeNjSMKE+QBmTkKH0K7tqn7wSx2lmjRq/wDTLb/cEl8y
-	 tmVTf2P02tA0esVA4KnXNoId4yk3oM0U7XvNQs0YFBUCTlW3d3gEa50MygM72w1Yk8lpl
-	 7VaDeAj8gJwTSdfEG8w2sxn3Hh8k6XwljAS5O+MKMnWEc/2syZWgWEVvbUv8EaVMHEcrw
-	 t0HAVzcXnTOgIBXcc/t0tqNKnHPVLijATOYPgN1WVv6R7TZ3yTk9MhKsT5agKNedGRg==
+	t=1797265850;
+	b=Nv0EUddN+dvuLrZEQT88b9EotwnApK2sMlxmycbfIQfY8VUa+rAmxpNWN4TgGBG624/x
+	 OgIzHsTr7I+7u86nJkVzcD6DeBnCAKOuCeBdVPjECSZs0KeBzmgtK9aXj5XX1WUtIgHSp
+	 nWxOTMq1YAqHKs377KgtpgCbKIiGg7Lqotu0RwzQbKky7M1jb9XY/Rsqh3FnRf34oxXeU
+	 a7KNjOi8ItszB9s57fgUKRkOZAGSdfeofRuxalpMvDA/aKyOa37YtGDRYnnEKNrvgNRHp
+	 JoGvtj7lZXdZx8QICxMwfjLtrN4EubeMtQEi+ioc9tKRcuZcE65s0sHWPsLYkC3vZww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261701;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gZ8NvihOInrMoJQh9/VvMh/FPSIw5K2HO0b1tQLZtyI=;
-	b=lUp87sFY/LNZedxiKexNwBekfL/2kzI5x26A8v1pPLvCI2ztqEYYZGielJiC2Swk2H+x
-	 t9V0RNFG7r7FG93U/Xp7PmqrSmbj0UHxcNcvqD4mlF6azBQyh2vGhP7IMg8d5g18oKNLf
-	 0BsEZ6rSW/Pm4w68jm/4Jn5iDzbJr6ZWBNGD5ZmLeRwg2MogZ3kcI1qQqK97wlkWHWduy
-	 XxZSAs0+O/fK7vi3H8l/gKzYDWTsBeCDV6ECz14MnLofhC4MBe4OsjaVTCrh3lFCOPprB
-	 x4XDoiBSD4ONpJT31H9EIEmIVjhqazka8lzdEOGc8ghKYNwP/2dj+FhPkuKH4x6I78g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797265850;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-ThriftRelayHost:Received:From:To:CC:Subject:In-Reply-To:References:
+	 Message-ID:Content-Type:Date:MIME-Version:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
+	bh=DDimCqt9yfnf4BqHj1zmmiF8F2op9CXZLx2vKdwhZ6I=;
+	b=v3jnFIxEIl17PEtPh5Oxe2wMWwRyh1SJNu3lcLrFYemRBcry/2NIYAPf+Dn8+JWKKsWi
+	 s/Xf3zxiuP72m+HbV8z6rjRRUZt3ckXTcx4iisIkmfRYlE9uhT0q1cKEmdH63o/KeMiZE
+	 wsfK4yU39p8PQUFsunZevGZW93IiUykrMg3aePaw6wRCgM/Z7sm1vm57djzcRqydZu95Z
+	 zFPXNmix8YxDsh/qu4I0D0+6xSBjEHaCs524CRB20GF9QYumoY4KD9acgcEg180Z1ZESL
+	 K/pzWmfp/Bnzb+/5gkIlrtFMFiTBjwrhpT96E4JdQ7CjxplHBc1XiJRo3laNV7kTH0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YyPcvhwT;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Fc61H0bJ;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=LkY+sLSf;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8BAD606A31D
-	for <ceph-devel@vger.kernel.org>; Mon, 14 Dec 2026 15:21:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8BAD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 385D1606A31D
+	for <ceph-devel@vger.kernel.org>; Mon, 14 Dec 2026 16:30:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 385D1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YyPcvhwT;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Fc61H0bJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797261699;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gZ8NvihOInrMoJQh9/VvMh/FPSIw5K2HO0b1tQLZtyI=;
-	b=YyPcvhwTJOhKCORGy97avvKxixFtCjpUzMyHIVQKVcDJwxHIQndgMJcCnVQsobVUAr3jzE
-	QtmWWi+i26ZOdGqV19vLoEjxrc05pfyKRq/THCjKuZNi3HHm1xVAtNvGGdjdTtW8vxKsQA
-	M2Fjc6nl7dqbHrcVuWnPD0ILP7PldQU=
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
- [209.85.160.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-600-YQB2PtQVNv68737pR8mxag-1; Mon, 14 Dec 2026 15:21:38 +0000
-X-MC-Unique: YQB2PtQVNv68737pR8mxag-1
-X-Mimecast-MFC-AGG-ID: YQB2PtQVNv68737pR8mxag_1797261698
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55d53d0bd3dso2004761cf.1
-        for <ceph-devel@vger.kernel.org>; Mon, 14 Dec 2026 07:21:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797261698; x=1797866498; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gZ8NvihOInrMoJQh9/VvMh/FPSIw5K2HO0b1tQLZtyI=;
-        b=Fc61H0bJAxsZ/0KsF8MegAvZKp2Wfm7zTXIRgYJflxQly6TXw1s1vm6mDYE2KNX/o7
-         h26kH7fjP2K081PpffHbwou6qWAzYCiCM1eRtf9fzQPapusNDXES2FeSfVY6qCnAC79r
-         iEmYlHdNjlnjM3pr738PW71tBY7jIxrqYJ4uebs99TXyPCyjsiXAp1QzWIexDjVo/A1Y
-         d58t7fCYiPVdYcCZpcorOOMrYYfughZUkqwX5sHG6bwEhLF4/2XETHVtAUjjz0+0kSZb
-         JVVrQ1aGWhuaZolD0KPi/1Fd5HTiO1qCON0ftNNUcn/a33jTF5BlR6pjVT88ae0nQMEA
-         K1QQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797261698; x=1797866498;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gZ8NvihOInrMoJQh9/VvMh/FPSIw5K2HO0b1tQLZtyI=;
-        b=E1yWHYZLA+dE97F7bBwEZ6GBtu0IiZoWuD0HY3+1V3A4QT+hi3pKBqUEfwzP5fThp3
-         dWMeVmYmA67BTydIqShqXPVjILIfVNwFd+88sBxAFrCirLhXW5f7K8dgv7jD3O5nya4f
-         xm0xUxmzTz/T3OjXtqFXXWVgbVdH8DgXqW0gDAGHkXOK+FMBoMTUOkenyh5i72skVVr2
-         y2Wb69orCZ3g+uHxJMY/pIPJTBpjOyWLQsQSzoawgB8gL4zfzkdtmo9y5L+V3SSdKKOH
-         gZ309Tc56fRhmsk8/sFm00toNwDoeng4Eo25jcYVO47f/e54q4/3a/6yDej1nYE8rJpd
-         Yiig==
-X-Forwarded-Encrypted: i=1; AL+hErEx1UtUOJl/iPdjuBuOOpvYNPdwFO0puvhOqzJ3m7H5xzYdGK/JelfhhBJ+EG3pn4nCd9Lc3e5N3AKq@vger.kernel.org
-X-Gm-Message-State: APuU4Z89iyVgnbwJPNS4+NUtrwM6E86R7HeUiteJQIdfsgqxcSY/KMyi
-	/PTpRiXSvXKmuZqE3/Xv2OGUMq2IiP/GhIaGEIWnT8y1Mxn4gmnZb/2wMQM50+XEM9BVPOOpuTR
-	2aDdGggq0q+QPg6q8UIcpabsauMNWqWwgNge8EYXAdIYSLdbKzeKx0Zhpma+OuL0=
-X-Gm-Gg: AZFdTZe3sANOq/S8dG5bqMIztHGb19bDa/IgNu+oHt8lLtwh3lmAQSdAuAwFO/ukc97
-	3xpShhLvfW9KW8vp8IpRfgIRZISd7XCFpaO1u0r54DqF4QYSyNyh25kIlobWmpc/F72h7wry/Tt
-	qXk7FFHU/+0HoqvSjaTgQj/R58q7q7neLs+nh0TmMBxevOofrTrCwpXmXa7iUTDxWcx2g2EJ5W/
-	PRsgHJQB1lk1Q2Q/4dv5FeGU7iGfa3PZbDI0KdWxqoSSVxSCIjzoS48vq2gjn/XBnlGKU0FERKS
-	TLnTyPQpik+IO5So+/VV84Ai41zHjzq7BCYwMyiLMEaggnLlxFkqCsDPc4nFpCHi3mCXIJom/ws
-	EVvKoqohkrdMqTb/NJY2Fb5DBjzGtOgeTtneDqlYlWdNkN6akWXpZ7Ap/rFbBr9U7DKpWsDNDLH
-	U+OezzmmJ6E6JeDni2WihRWfTxONyf6LUaFtvDiQM5qmWeUsX5TiWJ5uUfTbCwJ0uc8AYQc2HCS
-	M6po1vdUN3+emS6lN0o9LclMjZpR9DDDZedZmcytDsbypphAP0g
-X-Received: by 2002:a05:622a:e351:10b0:560:2027:3b11 with SMTP id d75a77b69052e-5602c13e1f2mr4425901cf.37.1797261697724;
-        Mon, 14 Dec 2026 07:21:37 -0800 (PST)
-X-Received: by 2002:a05:622a:e351:10b0:560:2027:3b11 with SMTP id d75a77b69052e-5602c13e1f2mr4425511cf.37.1797261697122;
-        Mon, 14 Dec 2026 07:21:37 -0800 (PST)
-Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd73afesm42862151cf.22.2026.12.14.07.21.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:21:36 -0800 (PST)
-From: Alex Markuze <amarkuze@redhat.com>
-To: Shirong Zhao <shxzhaosr@163.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>,
-	Xiubo Li <xiubo.li@clyso.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ceph: validate split array counts in snap messages
-Date: Mon, 14 Dec 2026 15:21:34 +0000
-Message-Id: <20261214152134.3513049-1-amarkuze@redhat.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210040643.20-1-shxzhaosr@163.com>
-References: <20261210040643.20-1-shxzhaosr@163.com>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=LkY+sLSf
+Received: from pps.filterd (m0109331.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEGAlQB4105350
+	for <ceph-devel@vger.kernel.org>; Mon, 14 Dec 2026 08:30:49 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=DDimCqt9yfn
+	f4BqHj1zmmiF8F2op9CXZLx2vKdwhZ6I=; b=LkY+sLSfv8S8n2dINuZDrx0UCTz
+	VImsZIeVozkQ1gPJarw/WUuFjLRtR5gG63pT3zKhQ48ODhIw45jW646ognxK5UFO
+	r7wRZaig7a/OGGTT2ExqBUE9itdigRAZX1LWbSizbI53GIq3YFEeg3V8cVlk6X27
+	NvzsEFNiQ2/5RQj9WuIC7Wgy0Zzn4iemWWN3wp58pSlzrwUZW/vRgOERG7urrxxX
+	gE3RBmX2LpdUpUHKru5dQkz2OHwJd41ZAXFP3JxxtnPd442KAecd2PEd8qVjPdgq
+	CsPjA/zLrUby5FXkuH6ZbgLz0nX4J0s5jT+6grmYPaD36vadUP7t8oy1dWg==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh4yassnd-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <ceph-devel@vger.kernel.org>; Mon, 14 Dec 2026 08:30:49 -0800 (PST)
+Received: from twshared43513.53.prn1.facebook.com (2620:10d:c0a8:1c::11) by
+ mail.thefacebook.com (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Mon, 14 Dec 2026 16:30:33 +0000
+X-ThriftRelayHost: devvm45918.cco0.facebook.com
+Received: by devvm45918.cco0.facebook.com (Postfix, from userid 235578)
+	id 3C30D32873F7F; Mon, 14 Dec 2026 08:30:32 -0800 (PST)
+From: James Burton <jamesburton@meta.com>
+To: Xiubo Li <xiubo.li@clyso.com>
+CC: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
+        <ceph-devel@vger.kernel.org>
+Subject: Re: [PATCH 1/1] libceph: validate AES padding and challenge length
+In-Reply-To: <CAOJNxR+sJ_uxABWrq1MD_GBS6E-VsHWCNUTLBJOfxpPRHVUweQ@mail.gmail.com>
+References: <20261212142147.08125f55bbd2@meta.com> <20261212143231.2876056-1-jamesburton@meta.com> <CAOJNxR+sJ_uxABWrq1MD_GBS6E-VsHWCNUTLBJOfxpPRHVUweQ@mail.gmail.com>
+Message-ID: <20261214162609.a0314269ce41@meta.com>
+Content-Type: text/plain; charset="utf-8"
+Date: Mon, 14 Dec 2026 08:30:32 -0800
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -122,20 +77,38 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2NSBTYWx0ZWRfXzakOurvF0de+
+ MF+5gBIFhOPTljU9Z1SByqor84N2O34Pw7iZeDlQ4ZwtNum50iCKKgbksyrZGwSgHWd803sYlon
+ iTyDYvklidKpG1n/q0g+zSn2v6g9Rbk=
+X-Proofpoint-ORIG-GUID: 3kmhJR4XNKgiWwIZjxXr3hpkeoVNqfqr
+X-Authority-Analysis: v=2.4 cv=AIX9oxsx c=1 sm=1 tr=0 ts=6b2019b9 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=wpfVPzegXHpEFt3DAXn9:22 a=ghS3f4WyzVuewY3w32gA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: 3kmhJR4XNKgiWwIZjxXr3hpkeoVNqfqr
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2NSBTYWx0ZWRfX388elmdnVfy2
+ xIUzCeVDT7o0QPQ3hHk/5ZXJ6p2i1AyVq7L48YSlA/4VcP1fJEfSBhURoebD8qcG9+y+Fg0vpgK
+ aic/qPDM+H33mRW6SVJohO5Kt3SOufvZZsLI3wPQLnVqTGpuhfVPuXm2dknqstLGgxdSt3roPUp
+ z+vEUgZIAeCgTvKfRxzSTsFPNfD6AQKfi73DIN9NRT7ctZLecpo9P+Q9Ktv4AE2pyLvFMwojAxy
+ lbNk1z49xCTk9KZ1L0ZTpyMBtx6PPN5EDuluzZj50CU8q5TpNE+ugi/BtBIlaRseAQtuHIjpyV1
+ TFDmmuvlFGgxKxJWLu2Q4EgEuJxjG69YpeLyUsYoSy9zQki6NXaOOmpBupUfvuGk5UDHxVqnSlj
+ R90mdBkZnw/cy9sNLkeqO67KkCWa5OjOyszLFSNxOqQs752dFRxwCM2jOFTCcq6rMM5LyQfuWKz
+ e6LCCBdDgA8vvsG2rXg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
 
-Hi Shirong,
+Hi Xiubo,
 
-For non-SPLIT messages, if skipping the arrays takes p past the end of
-the message, ceph_update_snap_trace() currently fences I/O and tries to
-blocklist the client. The new check jumps straight to ceph_handle_snap()'s
-bad label with close_sessions still false. That drops the notification
-but lets writes continue with a potentially stale snapshot context.
+Thank you for testing this so thoroughly, and for the two ablations. The
+C0' || X route with the first block of another ciphertext is a sharper
+demonstration of why the length check is needed than the one I had.
 
-Please keep the bounds check before advancing p, but share the trace
-error handling with the non-SPLIT array failure path. Fence I/O, try to
-blocklist the client and set close_sessions so the existing cleanup
-closes the sessions after dropping the stopping blocker.
+I will send v2 with the changelog split the way you describe, a comment
+above the dp != dend check saying it must stay exact and why, and your
+Reviewed-by and Tested-by. No code change.
 
 Thanks,
-Alex
+James
+
