@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797229179;
-	b=EvPkygz1qhYqLZswR1MDit9oTwASJEbh51Xb+JXF4NyMmXT9xbIdcbVCISVj8hgtY4h/
-	 gDkc36HAIcOqYlDBIZpJqjla9VTSiGOJLb13Re3CbJI1RdlN44R6H4iCCZOjXUboHuSTp
-	 yt3VC0YJh+QTP6yVdobZgFdYMRb4nXnJI1JRQC/W5icsSnBl8Ji90FF4/hF3aWPuba3AZ
-	 B2RWknoxmcQUbqI2i2AXoIadioHbhTXGJoZphfrhI9l57Su/h1ddfsXzyphE5eoOgdzRG
-	 I/c2BJ1N6s/Wj4qs1JrpD0XKdmT2nA37vndamxPmIOZfidbqmjFXUE3byYUQQaXN7mg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797229179;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=pL7yg51kaTRO1WRBr3U0DIBHB1Fyrk7YrF2dYg/Ncqw=;
-	b=dQcyJnNPO3QkNY+hc1SitwndqcWK17j5JA1dWRCsXqzn/gXnm3wARna8oQpXh2t1u/Yi
-	 axipDCbtrQ+zZii5mtTTmKt+XeLFxxRERH9+gV2HsKEHfg+LBxm9RnynYQyxQY66igAl4
-	 Qvd8QMs3YMt/Rev3QTnk7tTsSph0ffcOr3kI8nv2LR5akbKx6EEwNz74uw9rYcYlaKI/0
-	 Y/dgS/kDvA6vojhwyavajMbxOqHzy5uI8rbdcDfyTJdIgcHWoTIeIYkMEKdi/du9Gb9Dy
-	 rP2C76MDc3xJV+8ymydqO91TbTRmlYKBmax4WkUJVJNoHrg3QSPlElJTCv0upmPlF9g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=R5NwBCBL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797231310;
+	b=jH18+a7S91r+WWLaVamh9kadXW3zp9/fwXaJAAWS4BO9kry/Zwkx+3FBizktU3hJWLzS
+	 wAP92eX+IRbw9PocNujtyM2bJJZTs3cAlp7FF+FbZL7JY3HWZWEKn4eW9yFu315xNAhrF
+	 SaxUiNwUmNd/Jzdgonexs+lm8lTDkxzHFKf3SAn1QupqUF+cPeabEsFw2qpCQxpcZC8OE
+	 /HVas1IH5C0z7BldJ+xFsTzMtuAT8qIjVIKXCkhnnrwo4A3oHTsM9LnnYsqrUMJJD8bwm
+	 Kq4ef7loYISyn9YAlmdK/lcMCb8ZVzDtDsVxSay2j6DcVFmWmlic3n3lOHXOdVCX3pA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797231310;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=xaD5jLIctZ4olOJuTL/yD3LQBt4vGpHEhaLj1ae+Woc=;
+	b=VoUThEeXV0TDvp7daYAMSotk7S12ZgVzIosqdhT1BwPxCIMs1RWDsIabTLhX40hlswla
+	 oxWTgo1OEDsn3992+qHTM4naOMx1lysAM1U6moBqQkPCckmhWe717lpophWCw3QFTckYg
+	 AXR/WpNaKYFp/SIPxSK+YZ9TDzrc1lsyaKN0DYEdoIBONrNghvN86FeEoFWB/4jU+SQMY
+	 o0z8E62LK1K3ybonCgPuKk+b+2i6FPUscYjOHKbO00jjzuuBiqPcXUfUyOUIQwoUNxwiP
+	 cwrNgXB7z5BSfXoKpK0aT+OL/ZoB9fpTP/jX+vkcbJG73J92CVXzG/H8k0RHK+HzCxQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CODF2Llf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C864606A31D
-	for <ceph-devel@vger.kernel.org>; Mon, 14 Dec 2026 06:19:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C864606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41E40606A685
+	for <ceph-devel@vger.kernel.org>; Mon, 14 Dec 2026 06:55:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=R5NwBCBL
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6c2fa8129ccso2608061a12.3
-        for <ceph-devel@vger.kernel.org>; Sun, 13 Dec 2026 22:19:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797229177; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RYA8ILNIWOysQjsC22Ecd/81+zGe2d9NBL5UyX7or9lUQHrPh3VgG3uZFrbaQGthji
-         fGTXk4h4iBWvfL5WgIxzQ+c7c+0XjwHZyAf5tU/gjiPtnfxpRcvdXU/2s+HdGOXK8gjC
-         Hs8l9mEwScH3QXEi+wuQnt74lPTtq6YvmYCrOr/zUW/6hU6M/D+GQSPKqux4P3b8QXHk
-         25cwQQjfL7etN+/AeEQODnCnAoCpKpyTsiNWg8ovIGc9zXAFK5otHtsx7PexxpZ+5IcJ
-         h4NSsg/nc3ngd9KLbNL1Bi19N3ZoZOGZBtg8P0jY8coC6cop8xPQpS9ifMtmYmfPPNta
-         +bRA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=pL7yg51kaTRO1WRBr3U0DIBHB1Fyrk7YrF2dYg/Ncqw=;
-        fh=VF3gzEDu9wTnVLhnd+1palzU3f8g/6IALeF7Q/Hfnmk=;
-        b=FHbfcRdNt0mztWCUwb81uqom03L4UPKcrd9AnDS2NJbFUiGaoy3Ypu/mnen1swmIA0
-         ETlVrKhVun0zPhCU6alztoIokvk1o4ApMIV81xHmIOuLkI1/UpM+dr4S5QgrfM9q9nFs
-         U5wk7y+w1dIOfAwv3vxjFWroJfZJuf65LKN/FPyp8CnkzG44OhBioHiYmJ9/JfarYecU
-         VTUS80fpTkEalf7HQtxNpZjJyqJLz0LY6DjMGeff1vOqzwm5l5EZ9QQZNba2sShHYVHJ
-         rSYZtrEne6MuOGhBQOiBPuNZm/1W+nGA+9/xktG/R0Z6sDlAvkbBaksAG/1Bofb+2uxj
-         JL/w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797229177; x=1797833977; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pL7yg51kaTRO1WRBr3U0DIBHB1Fyrk7YrF2dYg/Ncqw=;
-        b=R5NwBCBLV2hF3k/B7IWNIFgPtTbTFmlZ7NbN+NVglnI0s+1q80UaZtB/rD4KynmTaY
-         Ogauk0W52MEihdNGZki8gCdwr9cXObLXag9Ijk5iVh29HOY5raj2+mVgA1xfLKBM7FCl
-         KFid+Zg5pymMf+RjNraRlM0jdoNAuCPzzz+UIdPQaDwvH0I/RnfOJ2mexAjw7xu4wIn4
-         tzOWetD3NPb0IuUV1XpCYeuWbwxFSbcZ7MAbqxgQSWYlGEbQ/tdp8kYLVCFSo+nG20QK
-         LKQmx+hf2vEoId/jvSUx1Z9SDAaywuaAZh7/M9E4rC0j6U3HCU62AKpznDtoIjpOe7RQ
-         IhDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797229177; x=1797833977;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=pL7yg51kaTRO1WRBr3U0DIBHB1Fyrk7YrF2dYg/Ncqw=;
-        b=AfHwnHsgRxXiZpGuh3i4j06XVruuFxE7ELex2MzWt/wzlkVY9+N5OilLtehvw6iD3i
-         MMPfMGyGgrybrzhCRdq+XJiiI/d6dd6UwlWdLYKK60T8Mvq38BMmAJxp8xBnRCCPr8sw
-         6PG/TkkKSPpFc2h6zlw/JlqUjsvlMRNTZzCL12mrJ617vxR2W8IlMrO3bpjmETtq6HNW
-         kPnH2O69iuoFFK12D0JQihKQzY8scY9chBpWXioCxGPv9cgN0m6wVBplMUahQlJH6H3C
-         Kz0g4QehUzDDsf6Ulnx8mhefT8Z1hD+I0Axy2744VzZLN5QT2gijx0POGDpf2Q0CdWU9
-         5a2g==
-X-Forwarded-Encrypted: i=1; AL+hErFqJwNzs1JhBin7zd7sAPZ1piiunWrHwJfdSU4cbWBpgrz690PxWt5rkwU0G6clwkqItjcTMUt4lyWX@vger.kernel.org
-X-Gm-Message-State: AB4q+uEPK9BpqvXDs4/1NdrhEBJ9pSDylVPoz6yhUiZDTX2L7a+O3b7w
-	BlNRaJFu0yq0QRKb4sR0gawaSml4mKT3rkamKPWS0P/8jen5CWjw1DDk4glh5s4e0csO8ESr8IB
-	mPXJdhF2/LMMqp6CFTdwCly06Sz88dNPAC9szNTaNqw==
-X-Gm-Gg: AZFdTZeaMiEGte826SODdyL0sXPRtwjUYOcJSIU/pPbFUi4uRz/qA0HmSS8QQ+c59wB
-	WnxDy83I0VIvYZO5Z4n6nSjqf9YrGbKXOQkTPbVAdTEoLLyUwcjmoBhuJx+wtnkrAAJOODn7+kt
-	1Dinhpm3h5YhV8b0Ly9/dIlFkGhBpnPWdSlip+RX+v/N/5HsjM9hwGG8aLyb1PO7w7AH/PHBss7
-	UsuZatekVWTOr/Is/VYf+L9JTME2x8Ov+86gIe1eli3NUChEJvT8VChdqqECReWbng3pNaNIB8C
-	C56YdS/CDE5N6kLVsZwLkxt/e/nhVeCwktApm4wHYXxkkUFwDyGI7bzEucYibMnmivLVQ8UyslU
-	4xXJdrgGHQdHG8y0BLbN3TMxNNKfYHhvnZMWRA6xNbLw5C9BXfDfKlVYIt47ua3d3ne1PLQxsaM
-	nqmQicgxdf6o8O+gFTb8frIdn8vwk=
-X-Received: by 2002:a05:6402:c74f:b0:6bc:2073:15d5 with SMTP id
- 4fb4d7f45d1cf-6c36887744amr2607547a12.3.1797229176874; Sun, 13 Dec 2026
- 22:19:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CODF2Llf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB8FF1F0157D
+	for <ceph-devel@vger.kernel.org>; Mon, 14 Dec 2026 06:55:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797231310;
+	bh=xaD5jLIctZ4olOJuTL/yD3LQBt4vGpHEhaLj1ae+Woc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=CODF2Llf3P8M2cagQjbMbV5TRRE3BVxelpUtF1G2KhsbdVamhyt3+DI4++M9013/9
+	 cmSKVI65K1czV7S8B8cPJNHZbX39kDGPBrvX72uupU1X57hyyePefJXxfUg635OFqq
+	 Z4INzdZlhl+Dj6cDLuAxn32rm8X5PYDU2L09V1PjVdvjppTfe9nxi6H4mPCJ1tvDZU
+	 kau3YoacwYcmcVVAtFPT62gavlHidIH95OLTz/xy2C+kHclAYwQX30T8uxhc5b3OVX
+	 LGRii9v5dGMz9TJ2ns07+aTdi21nQo5tM8yW4pJvHJwf6lNApDMAxpJGNeBDZCiJko
+	 BmY9hnGyGbxfQ==
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5be4fea434bso2517535e87.1
+        for <ceph-devel@vger.kernel.org>; Sun, 13 Dec 2026 22:55:09 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGVFQ+x4NZ4DJf+/XvYGlWENERSPz39MHYmS00onpfA69WrLMQmdybT/6Io3Z2ElKUEQupRY5GaAmwK@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUcnFYRaVtotyNLaMXwZC/y5mDh3W0Rnuw8kKMRQZFxifd352q
+	6d7e+AtHL6lMlc1OWPWOe3P0XkM9b89mnF2ilyCMbg7OBWhwybVepPgPPFSLNBL1yNjeRsukhdL
+	yZ5ppeQ9PSphH068H+czoB9jSspEXUsI=
+X-Received: by 2002:a05:6512:39d1:b0:5c3:a142:baa5 with SMTP id
+ 2adb3069b0e04-5c5128e0bf3mr1044876e87.15.1797231308222; Sun, 13 Dec 2026
+ 22:55:08 -0800 (PST)
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -104,98 +59,1027 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-kbug-l033-v2-1-e3d4fa4c8310@gmail.com>
-In-Reply-To: <20261210-kbug-l033-v2-1-e3d4fa4c8310@gmail.com>
-From: Xiubo Li <xiubo.li@clyso.com>
-Date: Mon, 14 Dec 2026 07:19:22 +0100
-X-Gm-Features: Aa3M54pK7bMx0i8TJ_j2UUGymW0X7n5eknbJn9nsTokNiHaNmPqOmza9e_gpkCY
-Message-ID: <CAOJNxRL9ZmyHx9ABp7quWqVM9sPy5eTiL5vboohiVUzWhd0cNQ@mail.gmail.com>
-Subject: Re: [PATCH v2] ceph: do not copy unset bytes into snapshot file handles
-To: anhnh.4work@gmail.com
-Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, "Yan, Zheng" <zyan@redhat.com>, ceph-devel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261117171958.2982801-1-dhowells@redhat.com> <20261117171958.2982801-5-dhowells@redhat.com>
+In-Reply-To: <20261117171958.2982801-5-dhowells@redhat.com>
+From: Xiubo Li <xiubli@kernel.org>
+Date: Mon, 14 Dec 2026 07:54:56 +0100
+X-Gmail-Original-Message-ID: <CAOuZWzw0nxbx+cTJx7KXAQf+fihcQqWU=jOWNyPguzaYOR62ew@mail.gmail.com>
+X-Gm-Features: Aa3M54oeR-XXqpgV9GN8PiBuk1XkZDpGMbPqzmueh-Mw6rN-4T0tY88RUVldR70
+Message-ID: <CAOuZWzw0nxbx+cTJx7KXAQf+fihcQqWU=jOWNyPguzaYOR62ew@mail.gmail.com>
+Subject: Re: [PATCH v18 04/17] netfs: Add some tools for managing bvecq chains
+To: David Howells <dhowells@redhat.com>
+Cc: Christian Brauner <christian@brauner.io>, Paulo Alcantara <pc@manguebit.org>, 
+	Matthew Wilcox <willy@infradead.org>, Namjae Jeon <linkinjeon@kernel.org>, 
+	Marc Dionne <marc.dionne@auristor.com>, Stefan Metzmacher <metze@samba.org>, 
+	Eric Van Hensbergen <ericvh@kernel.org>, Dominique Martinet <asmadeus@codewreck.org>, 
+	Ilya Dryomov <idryomov@gmail.com>, netfs@lists.linux.dev, linux-afs@lists.infradead.org, 
+	linux-cifs@vger.kernel.org, linux-nfs@vger.kernel.org, 
+	ceph-devel@vger.kernel.org, v9fs@lists.linux.dev, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Christoph Hellwig <hch@infradead.org>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Anh,
+On Fri, Dec 11, 2026 at 10:21:01PM +0100, Christian Brauner wrote:
+> On Thu, Nov 19, 2026 at 11:49:19AM +0000, David Howells wrote:
+> > If you pull this patch, can you apply the attached diff to it to fix so=
+me
+> > issues that Sashiko brought up[1]?
+>
+> Done. Folded into the patch on vfs-7.5.netfs now.
 
-On Thu, Dec 10, 2026, Anh Nguyen Hoang wrote:
-> fanotify allocates its buffer for this 28-byte handle with kmalloc()
-> and does not clear it. A FAN_REPORT_FID event for such a directory
-> then carries 8 bytes of old kernel memory in parent_ino and copies
-> them to user space.
+Hi David, Christian,
 
-I tested this with and without the patch, KASAN kernel booted with
-init_on_alloc=0, CephFS from a vstart cluster, nfsd in the same VM.
+The fixup only covers half of Sashiko's "false OOM in bvecq_alloc_buffer2()
+when pre_slots fills first node" report.  The discard check now uses got_pa=
+ge,
+but the false OOM itself is still there in vfs-7.5.netfs:
 
-Without the patch, 20 FAN_OPEN events each for d/.snap and d/.snap/s1,
-as root and as uid 1000 with an inode mark: in 70 of the 80 events
-parent_ino held a kernel direct-map address, in the other 10 some
-other leftover heap bytes:
+if (tail =3D=3D head) {
+tail->nr_slots =3D pre_slots;
+count -=3D pre_slots;
+}
+...
+unused =3D tail->max_slots - tail->nr_slots;
+...
+want =3D min(count, unused);
+got =3D alloc_pages_bulk(gfp, want, pages);
+if (!got) {
+*flags |=3D BVECQ_HIT_OOM;
+goto pages_oom;
+}
 
-  ino=10000000001 snapid=ffffffffffffffff parent_ino=ffff888109242800
-  ino=10000000001 snapid=2                parent_ino=ffff888109130d00
+If the first node comes from the emergency pool (max_slots =3D=3D
+BVECQ_POOL_SLOTS) and pre_slots =3D=3D BVECQ_POOL_SLOTS, which the
+WARN_ON_ONCE() still allows, then unused =3D=3D 0, alloc_pages_bulk() is
+asked for 0 pages and returns 0.  The function sets BVECQ_HIT_OOM,
+got_page is still false, and it returns NULL, even though no page
+allocation failed.
 
-So what reaches user space is mostly a kernel pointer; it may be
-worth saying so in the changelog.
+There is no caller passing pre_slots today, so nothing hits it yet.  I
+checked it with a small test module that calls bvecq_alloc_buffer2()
+with BVECQ_USE_REQ_POOL while failslab fails every kmalloc of the task,
+so the first node comes from the pool:
 
-With the patch, parent_ino and hash are 0 in all 80 events, and the
-handle equals the one name_to_handle_at() returns.  A handle with a
-parent (d/.snap/s1/sub) is the same with and without the patch.
+  pre=3D28 size=3D8192           -> OK   nodes=3D2 slots=3D30 first.max=3D2=
+9
+  pre=3D29 size=3D8192           -> NULL
+  pre=3D29 size=3D8192 SHORT_OKAY -> NULL
+  pre=3D29 size=3D0              -> OK   nodes=3D1 slots=3D29
 
-> This changes the handle that NFSv4 LOOKUP returns for these two
-> directories. [...] After a server update, a Linux
-> client gets a different handle from its next LOOKUP, drops the
-> dentry and detaches any mount on it, once.
+With failslab off (first node from kmalloc, max_slots 61), every case
+is OK.  Moving on to the next node when the pre-slots have filled the
+first one fixes it:
 
-Confirmed as described.  Without the patch an NFSv4.2 LOOKUP returned
-parent_ino == ino for d/.snap and d/.snap/s1, READDIR on d/.snap
-returned 0 for s1, and "ls -l d/.snap" detached a mount on
-d/.snap/s1; NFSv3 returned 0.  With the patch all of them are 0 and
-the mount stays.
+--- a/fs/netfs/bvecq.c
++++ b/fs/netfs/bvecq.c
+@@ ... @@ struct bvecq *bvecq_alloc_buffer2(size_t size, unsigned int
+pre_slots, gfp_t gfp,
+  unused =3D tail->max_slots - tail->nr_slots;
++ if (!unused)
++ continue; /* The pre-slots filled the first node. */
 
-I also tried the case you did not test: an NFSv4.2 client stays
-mounted while the server goes from the unpatched to the patched
-ceph.ko (nfsd stopped, cephfs remounted, nfsd started, dentries
-dropped on the server).  The client's old handle (parent_ino == ino)
-still worked: stat of d/.snap/s1 succeeded and the mount on it was
-still there.  The next "ls -l d/.snap" switched the handle to 0 and
-detached the mount, once; a new mount on it then stayed.
+  /* We can put pages[] at the tail of bv[] as the elements are
 
-=========================
-
-Not caused by this patch, but found while testing it: decoding a
-handle of a .snap directory on a cold cache fails and leaks a dentry.
-On a fresh mount, open_by_handle_at() with the handle of d/.snap
-(the bytes name_to_handle_at() returns) gets -ESTALE, and the umount
-then hits
-
-  BUG: Dentry ...{i=10000000001,n=.snap}  still in use (1) [unmount of
-ceph ceph]
-  VFS: Busy inodes after unmount of ceph (ceph)
-  kernel BUG at fs/super.c:731!
-
-This happens the same way without and with the patch.  The debug
-log shows where the dentry goes:
-
-  ceph_handle_snapdir: ENOENT on snapdir 000000009facd9c7 '.snap', linking to
-    snapdir 00000000ea6015a7 10000000001.ffffffffffffffff. Spliced
-dentry 0000000084356b83
-  ceph_lookup: result=000000009facd9c7
-
-d_splice_alias() in ceph_handle_snapdir() returns the existing
-(disconnected) alias of the snapdir inode that fh_to_dentry made, but
-ceph_finish_lookup() then returns req->r_dentry instead of that alias,
-so the alias's reference is never dropped and the lookup does not
-return the dentry exportfs expects.  nfsd gets there too: after the
-server update above, the client's GETATTR on the old handles left the
-same .snap dentry in use, and the server's cephfs umount hit the same
-BUG.  I will look at that one separately.
-
-For this patch:
-
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+With that change, the two pre=3D29 size=3D8192 cases return nodes=3D2 slots=
+=3D31
+(the first node is full of pre-slots and the pages go into a second
+node), the other cases are unchanged, and kunit_bvecq still passes
+42/42.
 
 Thanks,
 Xiubo
+
+David Howells <dhowells@redhat.com> =E4=BA=8E2026=E5=B9=B411=E6=9C=8817=E6=
+=97=A5=E5=91=A8=E4=BA=8C 18:23=E5=86=99=E9=81=93=EF=BC=9A
+>
+> Provide a selection of tools for managing bvec queue chains and a memory
+> pool for writeback to draw upon if needed.  The tools include the
+> allocation, prepopulation and refcounting of bvecqs and bvecq chains.  Wh=
+en
+> a chain is being cleaned up, the memory segments will be appropriately
+> disposed off according to the flags on each bvecq in that chain, allowing
+> for mixed memory cleanup types.
+>
+> A pair of memory pools is provided for emergency allocation under low
+> memory conditions.  The two pools are intended for use in different
+> circumstances with different usage characteristics.  The request-level po=
+ol
+> will be used by netfslib requests to build a rolling buffer as it goes
+> along, whereas the subrequest-level pool will be used by subrequests
+> (e.g. cifs can use it to allocate an encryption buffer).  Separate pools
+> are provided to avoid deadlocking between levels.
+>
+> The main use for this is to replace the use of both folio_queues and
+> kvmalloc'd bio_vec arrays in netfslib and creating a structure that allow=
+s
+> network filesystems to easily build an entire message by gluing bits of
+> protocol on either side of the bvecq chains and also glue chains together
+> for sparse writes and compound operations.  This allows TCP-based
+> transports to pass a message in a single sendmsg() call and avoid corking
+> as this makes things more efficient.
+>
+> This will also be used to do things like creating an encryption buffer in
+> cifs or a directory content buffer in afs.
+>
+> Note that these tools are placed in netfslib for the moment, but can be
+> moved to lib/ later if any non-netfslib code starts to use them.  The
+> iov_iter bits don't depend on these tools and must live in the core.
+>
+> Signed-off-by: David Howells <dhowells@redhat.com>
+> Reviewed-by: Paulo Alcantara <pc@manguebit.org>
+> cc: Matthew Wilcox <willy@infradead.org>
+> cc: Christoph Hellwig <hch@infradead.org>
+> cc: netfs@lists.linux.dev
+> cc: linux-fsdevel@vger.kernel.org
+> ---
+>  fs/netfs/Makefile         |   1 +
+>  fs/netfs/bvecq.c          | 414 ++++++++++++++++++++++++++++++++++++++
+>  fs/netfs/internal.h       |   5 +
+>  fs/netfs/main.c           |  46 ++++-
+>  fs/netfs/objects.c        |   1 -
+>  fs/netfs/rolling_buffer.c |   1 -
+>  fs/netfs/stats.c          |   6 +-
+>  include/linux/bvecq.h     | 145 +++++++++++++
+>  include/linux/netfs.h     |   1 +
+>  9 files changed, 616 insertions(+), 4 deletions(-)
+>  create mode 100644 fs/netfs/bvecq.c
+>
+> diff --git a/fs/netfs/Makefile b/fs/netfs/Makefile
+> index 54834cde7e56..b1ea4439c1bb 100644
+> --- a/fs/netfs/Makefile
+> +++ b/fs/netfs/Makefile
+> @@ -3,6 +3,7 @@
+>  netfs-y :=3D \
+>         buffered_read.o \
+>         buffered_write.o \
+> +       bvecq.o \
+>         direct_read.o \
+>         direct_write.o \
+>         iterator.o \
+> diff --git a/fs/netfs/bvecq.c b/fs/netfs/bvecq.c
+> new file mode 100644
+> index 000000000000..8ac2dc235258
+> --- /dev/null
+> +++ b/fs/netfs/bvecq.c
+> @@ -0,0 +1,414 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/* Buffering helpers for bvec queues
+> + *
+> + * Copyright (C) 2026 Red Hat, Inc. All Rights Reserved.
+> + * Written by David Howells (dhowells@redhat.com)
+> + */
+> +
+> +#include <linux/bvecq.h>
+> +#include <linux/semaphore.h>
+> +#include "internal.h"
+> +
+> +void bvecq_dump(const struct bvecq *bq)
+> +{
+> +       int b =3D 0;
+> +
+> +       for (; bq; bq =3D bvecq_next(bq), b++) {
+> +               pr_notice("BQ[%u] %u/%u\n", b, bq->nr_slots, bq->max_slot=
+s);
+> +               for (int s =3D 0; s < bq->nr_slots; s++) {
+> +                       const struct bio_vec *bv =3D &bq->bv[s];
+> +
+> +                       if (!IS_ERR_OR_NULL(bv->bv_page))
+> +                               pr_notice("BQ[%u:%02u] %10lx %04x %04x %u=
+\n",
+> +                                         b, s,
+> +                                         page_to_pfn(bv->bv_page),
+> +                                         bv->bv_offset, bv->bv_len,
+> +                                         page_count(bv->bv_page));
+> +                       else
+> +                               pr_notice("BQ[%u:%02u] -          %04x %0=
+4x\n",
+> +                                         b, s, bv->bv_offset, bv->bv_len=
+);
+> +               }
+> +       }
+> +}
+> +EXPORT_SYMBOL(bvecq_dump);
+> +
+> +/**
+> + * bvecq_alloc_one - Allocate a single bvecq node with unpopulated slots
+> + * @nr_slots: Number of slots to allocate
+> + * @gfp: The allocation constraints.
+> + * @flags: Pointer to the allocation flags
+> + *
+> + * Allocate a single bvecq node and initialise the header.  The allocati=
+on is
+> + * rounded up to the size of the smallest slab granule that will accommo=
+date it
+> + * and all the remaining space is set as an inline slot array with max_s=
+lots
+> + * set to the number of slots.  The slot array is not initialised.
+> + *
+> + * Note that the number of slots allocated is limited to USHRT_MAX.  If =
+more
+> + * than this are desired, a number of bvecqs should be chained.
+> + *
+> + * If *@flags includes %BVECQ_USE_REQ_POOL or %BVECQ_USE_SUBREQ_POOL, th=
+en an
+> + * emergency mempool may be used for allocation.  If it does allocate fr=
+om such
+> + * a pool, the maximum number of slots available will be BVECQ_POOL_SLOT=
+S which
+> + * may be less than requested.  Also, if once of these flags is set, the
+> + * function will not fail - though it may have to wait (though if
+> + * %BVECQ_SHORT_OKAY is set, it may return early but will have at least =
+one
+> + * bveq in the allocation).
+> + *
+> + * Further, in order to access an emergency pool, the function must take=
+ a
+> + * count from the semaphore that governs access to that pool.  When it h=
+as
+> + * access to the pool, %BVECQ_HOLD_POOL_SEM is set in *@flags and the se=
+m is
+> + * held - and access allowed - until explicitly dropped.  The pool has m=
+ore
+> + * objects than the sem has counts, which means that there are always mo=
+re
+> + * objects in the pool than processes trying to allocate from it - guara=
+nteeing
+> + * that at least some progress can be made.
+> + *
+> + * Return: The node pointer or NULL on allocation failure.  BVECQ_HIT_OO=
+M is
+> + * set in *flags if an allocation failure occurs.
+> + */
+> +struct bvecq *bvecq_alloc_one(size_t nr_slots, gfp_t gfp, unsigned int *=
+flags)
+> +{
+> +       enum bvecq_pool from_pool =3D *flags & BVECQ__USE_POOL;
+> +       struct bvecq *bq;
+> +       size_t size;
+> +
+> +       /* Don't overrun ->max_slots or ->nr_slots. */
+> +       if (nr_slots > BVECQ_MAX_INLINE_SLOTS)
+> +               nr_slots =3D BVECQ_MAX_INLINE_SLOTS;
+> +
+> +       size =3D kmalloc_size_roundup(struct_size(bq, __bv, nr_slots));
+> +       gfp &=3D ~(GFP_ZONEMASK | __GFP_THISNODE);
+> +
+> +       if (from_pool !=3D BVECQ_USE_NO_POOL) {
+> +               struct semaphore *sem =3D &netfs_bvecq_pool_sem[from_pool=
+];
+> +               struct mempool *pool =3D &netfs_bvecq_pool[from_pool];
+> +               gfp_t gfp_temp =3D gfp;
+> +
+> +               gfp_temp |=3D __GFP_NOMEMALLOC | __GFP_NORETRY | __GFP_NO=
+WARN;
+> +               gfp_temp &=3D ~(__GFP_DIRECT_RECLAIM | __GFP_IO);
+> +
+> +               if (size !=3D BVECQ_POOL_SIZE) {
+> +                       bq =3D kmalloc(size, gfp_temp);
+> +                       if (bq) {
+> +                               from_pool =3D BVECQ_USE_NO_POOL;
+> +                               goto success;
+> +                       }
+> +               } else {
+> +                       bq =3D mempool_alloc_noreserve(pool, gfp_temp);
+> +                       if (bq) {
+> +                               goto success;
+> +                       }
+> +               }
+> +               *flags |=3D BVECQ_HIT_OOM;
+> +
+> +               if (!(*flags & BVECQ_HOLD_POOL_SEM)) {
+> +                       down(sem);
+> +                       *flags |=3D BVECQ_HOLD_POOL_SEM;
+> +               }
+> +
+> +               bq =3D mempool_alloc(pool, gfp);
+> +               if (!bq)
+> +                       return bq;
+> +               size =3D BVECQ_POOL_SIZE;
+> +       } else {
+> +               bq =3D kmalloc(size, gfp);
+> +               if (!bq) {
+> +                       *flags |=3D BVECQ_HIT_OOM;
+> +                       return bq;
+> +               }
+> +       }
+> +
+> +success:
+> +       *bq =3D (struct bvecq) {
+> +               .ref            =3D REFCOUNT_INIT(1),
+> +               .bv             =3D bq->__bv,
+> +               .inline_bv      =3D true,
+> +               .max_slots      =3D min((size - sizeof(*bq)) / sizeof(bq-=
+>__bv[0]),
+> +                                     BVECQ_MAX_INLINE_SLOTS),
+> +               .from_pool      =3D from_pool,
+> +       };
+> +       netfs_stat(&netfs_n_bvecq);
+> +       return bq;
+> +}
+> +EXPORT_SYMBOL(bvecq_alloc_one);
+> +
+> +/**
+> + * bvecq_alloc_chain - Allocate an unpopulated bvecq chain
+> + * @nr_slots: Number of slots to allocate
+> + * @gfp: The allocation constraints.
+> + * @flags: Pointer to the allocation flags
+> + *
+> + * Allocate a chain of bvecq nodes providing at least the requested cumu=
+lative
+> + * number of slots.  Each node is a maximum of 4KiB in size.  If
+> + * %BVECQ_SHORT_OKAY is set in *%flags, then the chain may be shortened =
+on OOM.
+> + *
+> + * Return: The first node pointer or NULL on allocation failure.  BVECQ_=
+HIT_OOM
+> + * is set in *flags if an allocation failure occurs.
+> + */
+> +struct bvecq *bvecq_alloc_chain(size_t nr_slots, gfp_t gfp, unsigned int=
+ *flags)
+> +{
+> +       struct bvecq *head =3D NULL, *tail =3D NULL;
+> +
+> +       _enter("%zu", nr_slots);
+> +       *flags &=3D ~BVECQ_HIT_OOM;
+> +
+> +       for (;;) {
+> +               struct bvecq *bq;
+> +
+> +               bq =3D bvecq_alloc_one(min(nr_slots, BVECQ_4KB_SLOTS), gf=
+p, flags);
+> +               if (!bq)
+> +                       goto oom;
+> +
+> +               if (tail)
+> +                       bvecq_append(tail, bq);
+> +               else
+> +                       head =3D bq;
+> +               tail =3D bq;
+> +               if (unlikely((*flags & BVECQ_HIT_OOM) && (*flags & BVECQ_=
+SHORT_OKAY)) ||
+> +                   tail->max_slots >=3D nr_slots)
+> +                       break;
+> +               nr_slots -=3D tail->max_slots;
+> +       }
+> +
+> +       return head;
+> +oom:
+> +       bvecq_put(head);
+> +       return NULL;
+> +}
+> +EXPORT_SYMBOL(bvecq_alloc_chain);
+> +
+> +/**
+> + * bvecq_alloc_buffer2 - Allocate a bvecq chain and populate with buffer=
+s
+> + * @size: Target size of the buffer (can be 0 for an empty buffer)
+> + * @pre_slots: Number of preamble slots to set aside
+> + * @gfp: The allocation constraints
+> + * @flags: Pointer to the allocation flags
+> + *
+> + * Allocate a chain of bvecq nodes and populate the slots with sufficien=
+t pages
+> + * to provide at least the requested amount of space, leaving the first
+> + * @pre_slots slots unset.  The pre-slots must all fit into the first bv=
+ecq.
+> + * Note that any memory segments set in the pre_slots will be freed as
+> + * specified by BVECQ_MEM_ALLOCED.
+> + *
+> + * The caller should assume that the pages allocated may be compound pag=
+es
+> + * larger than PAGE_SIZE and thus occupy fewer slots.  The pages have th=
+eir
+> + * refcounts set to 1 and can be passed to MSG_SPLICE_PAGES.
+> + *
+> + * Return: The first node pointer or NULL on allocation failure.  BVECQ_=
+HIT_OOM
+> + * is set in *flags if a bvecq chain allocation failure occurs.
+> + */
+> +struct bvecq *bvecq_alloc_buffer2(size_t size, unsigned int pre_slots, g=
+fp_t gfp,
+> +                                 unsigned int *flags)
+> +{
+> +       struct bvecq *head =3D NULL, *tail =3D NULL;
+> +       size_t count =3D pre_slots + DIV_ROUND_UP(size, PAGE_SIZE);
+> +
+> +       _enter("%zx,%zx,%u", size, count, pre_slots);
+> +
+> +       *flags &=3D ~BVECQ_HIT_OOM;
+> +       if (WARN_ON_ONCE(pre_slots > BVECQ_POOL_SLOTS))
+> +               return NULL;
+> +
+> +       do {
+> +               struct page **pages;
+> +               size_t unused, want, got, slot;
+> +
+> +               if (!tail || bvecq_is_full(tail)) {
+> +                       struct bvecq *bq;
+> +
+> +                       bq =3D bvecq_alloc_one(min(count, BVECQ_4KB_SLOTS=
+), gfp, flags);
+> +                       if (!bq)
+> +                               goto oom;
+> +
+> +                       if (tail)
+> +                               bvecq_append(tail, bq);
+> +                       else
+> +                               head =3D bq;
+> +                       tail =3D bq;
+> +
+> +                       /* Need to clear pre slots and pages[], so just c=
+lear all. */
+> +                       memset(tail->bv, 0, tail->max_slots * sizeof(tail=
+->bv[0]));
+> +                       tail->mem_type =3D BVECQ_MEM_ALLOCED;
+> +                       tail->nr_slots =3D pre_slots;
+> +                       count -=3D pre_slots;
+> +                       pre_slots =3D 0;
+> +               }
+> +
+> +               if (!count)
+> +                       break;
+> +
+> +               unused =3D tail->max_slots - tail->nr_slots;
+> +
+> +               /* We can put pages[] at the tail of bv[] as the elements=
+ are
+> +                * smaller and we won't overrun if the slots are filled i=
+n
+> +                * ascending order.
+> +                */
+> +               pages =3D (struct page **)&tail->bv[tail->max_slots];
+> +               pages -=3D unused;
+> +
+> +               want =3D min(count, unused);
+> +               got =3D alloc_pages_bulk(gfp, want, pages);
+> +               if (!got) {
+> +                       *flags |=3D BVECQ_HIT_OOM;
+> +                       goto oom;
+> +               }
+> +
+> +               slot =3D tail->nr_slots;
+> +               for (int i =3D 0; i < got; i++)
+> +                       bvec_set_page(&tail->bv[slot++], pages[i], PAGE_S=
+IZE, 0);
+> +
+> +               bvecq_filled_to(tail, slot);
+> +               count -=3D got;
+> +
+> +               if (unlikely(*flags & BVECQ_HIT_OOM) && (*flags & BVECQ_S=
+HORT_OKAY))
+> +                       break;
+> +       } while (count > 0);
+> +
+> +out:
+> +       return head;
+> +oom:
+> +       if (*flags & BVECQ_SHORT_OKAY)
+> +               goto out;
+> +       bvecq_put(head);
+> +       return NULL;
+> +}
+> +EXPORT_SYMBOL(bvecq_alloc_buffer2);
+> +
+> +/*
+> + * Free the page pointed to by a slot as necessary.
+> + */
+> +static void bvecq_free_slot(struct bvecq *bq, unsigned int slot)
+> +{
+> +       struct page *page =3D bq->bv[slot].bv_page;
+> +
+> +       if (!page)
+> +               return;
+> +
+> +       switch (bq->mem_type) {
+> +       case BVECQ_MEM_EXTERNAL:
+> +               break;
+> +       case BVECQ_MEM_PAGECACHE:
+> +               put_page(page);
+> +               break;
+> +       case BVECQ_MEM_GUP:
+> +               unpin_user_page(page);
+> +               break;
+> +       case BVECQ_MEM_ALLOCED:
+> +               __free_pages(page, compound_order(page));
+> +               break;
+> +       default:
+> +               WARN_ON_ONCE(1);
+> +               break;
+> +       }
+> +}
+> +
+> +/**
+> + * bvecq_put - Put a ref on a bvec queue
+> + * @bq: The start of the folio queue to free
+> + *
+> + * Put the ref(s) on the nodes in a bvec queue, freeing up the node and =
+the
+> + * page fragments it points to as the refcounts become zero.
+> + */
+> +void bvecq_put(struct bvecq *bq)
+> +{
+> +       struct bvecq *next;
+> +
+> +       for (; bq; bq =3D next) {
+> +               if (!refcount_dec_and_test(&bq->ref))
+> +                       break;
+> +               for (int slot =3D 0; slot < bq->nr_slots; slot++)
+> +                       bvecq_free_slot(bq, slot);
+> +               next =3D bq->next;
+> +               netfs_stat_d(&netfs_n_bvecq);
+> +
+> +               if (bq->from_pool !=3D BVECQ_USE_NO_POOL)
+> +                       mempool_free(bq, &netfs_bvecq_pool[bq->from_pool]=
+);
+> +               else
+> +                       kfree(bq);
+> +       }
+> +}
+> +EXPORT_SYMBOL(bvecq_put);
+> +
+> +/**
+> + * bvecq_pool_unlock - Clean up emergency pool access
+> + * @flags: Pointer to current allocation flag state
+> + *
+> + * Clean up the emergency pool access semaphore state as obtained by the
+> + * bvecq_alloc_* functions.
+> + */
+> +void bvecq_pool_unlock(unsigned int *flags)
+> +{
+> +       if (*flags & BVECQ_HOLD_POOL_SEM) {
+> +               up(&netfs_bvecq_pool_sem[*flags & BVECQ__USE_POOL]);
+> +               *flags &=3D ~BVECQ_HOLD_POOL_SEM;
+> +       }
+> +}
+> +EXPORT_SYMBOL(bvecq_pool_unlock);
+> +
+> +/**
+> + * bvecq_expand_buffer - Allocate buffer space into a bvec queue
+> + * @_buffer: Pointer to the bvecq chain to expand (may point to a NULL; =
+updated).
+> + * @_cur_size: Current size of the buffer (updated).
+> + * @size: Target size of the buffer.
+> + * @gfp: The allocation constraints.
+> + *
+> + * Append extra pages to a buffer to increase its capacity to the @size
+> + * specified.  If the current tail has space, but is not of the
+> + * BVECQ_MEM_ALLOCED memory type, a separate bvecq will be allocated to =
+hold
+> + * the new memory.
+> + *
+> + * Return: 0 on success or -ENOMEM on failure.  Note that in the case of
+> + * failure, the buffer may have been partially expanded. In any event,
+> + * *@_cur_size will be updated to the new buffer size.
+> + */
+> +int bvecq_expand_buffer(struct bvecq **_buffer, size_t *_cur_size, size_=
+t size, gfp_t gfp)
+> +{
+> +       struct bvecq *tail =3D *_buffer;
+> +       unsigned int alloc_flags =3D 0;
+> +
+> +       size =3D round_up(size, PAGE_SIZE);
+> +       if (tail)
+> +               while (tail->next)
+> +                       tail =3D tail->next;
+> +
+> +       while (*_cur_size < size) {
+> +               struct page *page;
+> +               size_t need =3D size - *_cur_size;
+> +               gfp_t gfp_add;
+> +               int order =3D 0;
+> +
+> +               if (!tail || bvecq_is_full(tail) || tail->mem_type !=3D B=
+VECQ_MEM_ALLOCED) {
+> +                       struct bvecq *p;
+> +
+> +                       p =3D bvecq_alloc_one(BVECQ_POOL_SLOTS, gfp, &all=
+oc_flags);
+> +                       if (!p)
+> +                               return -ENOMEM;
+> +                       if (tail)
+> +                               bvecq_append(tail, p);
+> +                       else
+> +                               *_buffer =3D p;
+> +                       tail =3D p;
+> +                       p->mem_type =3D BVECQ_MEM_ALLOCED;
+> +               }
+> +
+> +               if (need > PAGE_SIZE)
+> +                       order =3D umin(ilog2(need) - PAGE_SHIFT, MAX_PAGE=
+CACHE_ORDER);
+> +
+> +               gfp_add =3D 0;
+> +               if (order > 0)
+> +                       gfp_add |=3D __GFP_NORETRY | __GFP_NOWARN;
+> +               page =3D alloc_pages(gfp | __GFP_COMP | gfp_add, order);
+> +               if (!page && order > 0) {
+> +                       page =3D alloc_pages(gfp | __GFP_COMP, 0);
+> +                       order =3D 0;
+> +               }
+> +               if (!page)
+> +                       return -ENOMEM;
+> +
+> +               bvec_set_page(&tail->bv[tail->nr_slots], page, PAGE_SIZE =
+<< order, 0);
+> +               *_cur_size +=3D PAGE_SIZE << order;
+> +               bvecq_filled_to(tail, tail->nr_slots + 1);
+> +       }
+> +
+> +       return 0;
+> +}
+> +EXPORT_SYMBOL(bvecq_expand_buffer);
+> diff --git a/fs/netfs/internal.h b/fs/netfs/internal.h
+> index 6b583152132f..10688314660f 100644
+> --- a/fs/netfs/internal.h
+> +++ b/fs/netfs/internal.h
+> @@ -11,6 +11,8 @@
+>  #include <linux/netfs.h>
+>  #include <linux/fscache.h>
+>  #include <linux/fscache-cache.h>
+> +#include <linux/mempool.h>
+> +#include <linux/semaphore.h>
+>  #include <trace/events/netfs.h>
+>  #include <trace/events/fscache.h>
+>
+> @@ -46,6 +48,8 @@ extern spinlock_t netfs_proc_lock;
+>  extern mempool_t netfs_request_pool;
+>  extern mempool_t netfs_subrequest_pool;
+>  extern mempool_t netfs_folioq_pool;
+> +extern mempool_t netfs_bvecq_pool[4];
+> +extern struct semaphore netfs_bvecq_pool_sem[4];
+>
+>  #ifdef CONFIG_PROC_FS
+>  static inline void netfs_proc_add_rreq(struct netfs_io_request *rreq)
+> @@ -205,6 +209,7 @@ extern atomic_t netfs_n_wh_retry_write_subreq;
+>  extern atomic_t netfs_n_wb_lock_skip;
+>  extern atomic_t netfs_n_wb_lock_wait;
+>  extern atomic_t netfs_n_folioq;
+> +extern atomic_t netfs_n_bvecq;
+>
+>  int netfs_stats_show(struct seq_file *m, void *v);
+>
+> diff --git a/fs/netfs/main.c b/fs/netfs/main.c
+> index 609e22e8f76a..a185419a4039 100644
+> --- a/fs/netfs/main.c
+> +++ b/fs/netfs/main.c
+> @@ -7,7 +7,6 @@
+>
+>  #include <linux/module.h>
+>  #include <linux/export.h>
+> -#include <linux/mempool.h>
+>  #include <linux/proc_fs.h>
+>  #include <linux/seq_file.h>
+>  #include "internal.h"
+> @@ -30,6 +29,9 @@ mempool_t netfs_request_pool;
+>  mempool_t netfs_subrequest_pool;
+>  mempool_t netfs_folioq_pool;
+>
+> +mempool_t netfs_bvecq_pool[4]; /* unused (NO_POOL), REQ_POOL, SUBREQ_POO=
+L, unused */
+> +struct semaphore netfs_bvecq_pool_sem[4];
+> +
+>  #ifdef CONFIG_PROC_FS
+>  LIST_HEAD(netfs_io_requests);
+>  DEFINE_SPINLOCK(netfs_proc_lock);
+> @@ -111,6 +113,42 @@ static int __init netfs_init(void)
+>         if (mempool_init_kmalloc_pool(&netfs_folioq_pool, 100, sizeof(str=
+uct folio_queue)) < 0)
+>                 goto error_folioq_pool;
+>
+> +       /* We set up multiple bvecq emergency pools: one for requests and=
+ one
+> +        * for subrequests, though there may also need to be one for
+> +        * reconnection.  This is needed to avoid deadlock as a process w=
+ill
+> +        * allocate for request and then for subrequest whilst still hold=
+ing
+> +        * the first alloc (and may go through reconnection whilst settin=
+g up a
+> +        * subrequest).
+> +        *
+> +        * For the request pool, we allocate 100 bvecqs in the pool, but =
+only
+> +        * allow half that number of processes to access the pool at any =
+one
+> +        * time - which means at least one process will be able to access=
+ two
+> +        * bvecqs.  Combined with accelerated issuing of subreqs be a pro=
+cess
+> +        * using the pool, the pool should refill at a reasonable pace.
+> +        *
+> +        */
+> +       int nr_per_proc =3D 2;
+> +       int nr_procs =3D 50;
+> +
+> +       if (mempool_init_kmalloc_pool(&netfs_bvecq_pool[1], nr_per_proc *=
+ nr_procs,
+> +                                     BVECQ_POOL_SIZE) < 0)
+> +               goto error_bvecq_pool_1;
+> +       sema_init(&netfs_bvecq_pool_sem[1], nr_procs);
+> +
+> +       /* For the subrequest pool, the allocation is expected to be set =
+up in
+> +        * one go and torn down in one go (e.g. allocating a cifs encrypt=
+ion
+> +        * buffer) and an allocation may be quite large.  Support up to 1=
+6MiB of
+> +        * bufferage in a single chain, and allow two concurrent chain
+> +        * allocations.
+> +        */
+> +       nr_per_proc =3D DIV_ROUND_UP((16 << 20) / PAGE_SIZE, BVECQ_POOL_S=
+LOTS);
+> +       nr_procs =3D 2;
+> +
+> +       if (mempool_init_kmalloc_pool(&netfs_bvecq_pool[2], nr_per_proc *=
+ nr_procs,
+> +                                     BVECQ_POOL_SIZE) < 0)
+> +               goto error_bvecq_pool_2;
+> +       sema_init(&netfs_bvecq_pool_sem[2], nr_procs);
+> +
+>         netfs_request_slab =3D kmem_cache_create("netfs_request",
+>                                                sizeof(struct netfs_io_req=
+uest), 0,
+>                                                SLAB_HWCACHE_ALIGN | SLAB_=
+ACCOUNT,
+> @@ -163,6 +201,10 @@ static int __init netfs_init(void)
+>  error_reqpool:
+>         kmem_cache_destroy(netfs_request_slab);
+>  error_req:
+> +       mempool_exit(&netfs_bvecq_pool[2]);
+> +error_bvecq_pool_2:
+> +       mempool_exit(&netfs_bvecq_pool[1]);
+> +error_bvecq_pool_1:
+>         mempool_exit(&netfs_folioq_pool);
+>  error_folioq_pool:
+>         return ret;
+> @@ -177,6 +219,8 @@ static void __exit netfs_exit(void)
+>         kmem_cache_destroy(netfs_subrequest_slab);
+>         mempool_exit(&netfs_request_pool);
+>         kmem_cache_destroy(netfs_request_slab);
+> +       mempool_exit(&netfs_bvecq_pool[2]);
+> +       mempool_exit(&netfs_bvecq_pool[1]);
+>         mempool_exit(&netfs_folioq_pool);
+>  }
+>  module_exit(netfs_exit);
+> diff --git a/fs/netfs/objects.c b/fs/netfs/objects.c
+> index 4b8d20559b0e..6d7839c0498d 100644
+> --- a/fs/netfs/objects.c
+> +++ b/fs/netfs/objects.c
+> @@ -6,7 +6,6 @@
+>   */
+>
+>  #include <linux/slab.h>
+> -#include <linux/mempool.h>
+>  #include "internal.h"
+>
+>  static void netfs_free_request(struct work_struct *work);
+> diff --git a/fs/netfs/rolling_buffer.c b/fs/netfs/rolling_buffer.c
+> index d30d5ef6d86e..4347c99452d8 100644
+> --- a/fs/netfs/rolling_buffer.c
+> +++ b/fs/netfs/rolling_buffer.c
+> @@ -6,7 +6,6 @@
+>   */
+>
+>  #include <linux/bitops.h>
+> -#include <linux/mempool.h>
+>  #include <linux/pagemap.h>
+>  #include <linux/rolling_buffer.h>
+>  #include <linux/slab.h>
+> diff --git a/fs/netfs/stats.c b/fs/netfs/stats.c
+> index 9a607c4e62dd..07c5f9165768 100644
+> --- a/fs/netfs/stats.c
+> +++ b/fs/netfs/stats.c
+> @@ -47,6 +47,7 @@ atomic_t netfs_n_wh_retry_write_subreq;
+>  atomic_t netfs_n_wb_lock_skip;
+>  atomic_t netfs_n_wb_lock_wait;
+>  atomic_t netfs_n_folioq;
+> +atomic_t netfs_n_bvecq;
+>
+>  int netfs_stats_show(struct seq_file *m, void *v)
+>  {
+> @@ -88,10 +89,13 @@ int netfs_stats_show(struct seq_file *m, void *v)
+>                    atomic_read(&netfs_n_rh_retry_read_subreq),
+>                    atomic_read(&netfs_n_wh_retry_write_req),
+>                    atomic_read(&netfs_n_wh_retry_write_subreq));
+> -       seq_printf(m, "Objs   : rr=3D%u sr=3D%u foq=3D%u wsc=3D%u\n",
+> +       seq_printf(m, "Objs   : rr=3D%u sr=3D%u bq=3D%u foq=3D%u bqs=3D%d=
+,%d wsc=3D%u\n",
+>                    atomic_read(&netfs_n_rh_rreq),
+>                    atomic_read(&netfs_n_rh_sreq),
+> +                  atomic_read(&netfs_n_bvecq),
+>                    atomic_read(&netfs_n_folioq),
+> +                  READ_ONCE(netfs_bvecq_pool_sem[1].count),
+> +                  READ_ONCE(netfs_bvecq_pool_sem[2].count),
+>                    atomic_read(&netfs_n_wh_wstream_conflict));
+>         seq_printf(m, "WbLock : skip=3D%u wait=3D%u\n",
+>                    atomic_read(&netfs_n_wb_lock_skip),
+> diff --git a/include/linux/bvecq.h b/include/linux/bvecq.h
+> index 77fd07852c33..676cccb6ce2c 100644
+> --- a/include/linux/bvecq.h
+> +++ b/include/linux/bvecq.h
+> @@ -21,6 +21,20 @@ enum bvecq_mem {
+>         BVECQ_MEM_ALLOCED,      /* Memory alloc'd by bvecq - can be freed=
+/pooled */
+>  } __mode(byte);
+>
+> +/*
+> + * There are two emergency pools from which bvecqs can be allocated unde=
+r OOM
+> + * conditions.  These are intended for use in writeback where allocation=
+ is not
+> + * typically allowed to fail.  One pool is for request-level allocs and =
+one is
+> + * for subreq-level allocs - having two pools prevents the two levels fr=
+om
+> + * blocking each other; further, the two pools can have different ratios=
+ and
+> + * capacities.
+> + */
+> +enum bvecq_pool {
+> +       BVECQ_USE_NO_POOL       =3D 0,    /* Don't use a pool */
+> +       BVECQ_USE_REQ_POOL      =3D 1,    /* Use the request-level pool *=
+/
+> +       BVECQ_USE_SUBREQ_POOL   =3D 2,    /* Use the subrequest-level poo=
+l */
+> +};
+> +
+>  /*
+>   * Segmented bio_vec queue.
+>   *
+> @@ -43,8 +57,139 @@ struct bvecq {
+>         u16             max_slots;      /* Number of elements allocated i=
+n bv[] */
+>         enum bvecq_mem  mem_type:3;     /* What sort of memory and how to=
+ free it */
+>         bool            inline_bv:1;    /* T if __bv[] is being used */
+> +       enum bvecq_pool from_pool;      /* Which pool the bvecq can be re=
+turned to (if any) */
+>         struct bio_vec  *bv;            /* Pointer to array of page fragm=
+ents */
+>         struct bio_vec  __bv[];         /* Default array (if ->inline_bv)=
+ */
+>  };
+>
+> +/* Number of slots in a 512-byte mempool-backed bvecq. */
+> +#define BVECQ_POOL_SIZE 512
+> +#define BVECQ_POOL_SLOTS ((BVECQ_POOL_SIZE - sizeof(struct bvecq)) / siz=
+eof(struct bio_vec))
+> +
+> +/* Number of slots in a 4K bvecq. */
+> +#define BVECQ_4KB_SLOTS  ((4096 - sizeof(struct bvecq)) / sizeof(struct =
+bio_vec))
+> +
+> +/* Maximum number of slots in an inline allocation */
+> +#define BVECQ_MAX_INLINE_SLOTS USHRT_MAX
+> +
+> +/* Allocation flags */
+> +#define BVECQ__USE_POOL                0x03    /* As enum bvecq_pool */
+> +#define BVECQ_SHORT_OKAY       0x04    /* A short alloc due to OOM is ok=
+ay */
+> +#define BVECQ_HIT_OOM          0x08    /* OOM was hit during allocation =
+(set by alloc func) */
+> +#define BVECQ_HOLD_POOL_SEM    0x10    /* The caller now holds a sem on =
+the emergency pool */
+> +
+> +void bvecq_dump(const struct bvecq *bq);
+> +struct bvecq *bvecq_alloc_one(size_t nr_slots, gfp_t gfp, unsigned int *=
+flags);
+> +struct bvecq *bvecq_alloc_chain(size_t nr_slots, gfp_t gfp, unsigned int=
+ *flags);
+> +struct bvecq *bvecq_alloc_buffer2(size_t size, unsigned int pre_slots, g=
+fp_t gfp,
+> +                                 unsigned int *flags);
+> +void bvecq_put(struct bvecq *bq);
+> +int bvecq_expand_buffer(struct bvecq **_buffer, size_t *_cur_size, size_=
+t size, gfp_t gfp);
+> +void bvecq_pool_unlock(unsigned int *flags);
+> +
+> +/**
+> + * bvecq_alloc_buffer - Allocate a bvecq chain and populate with buffers
+> + * @size: Target size of the buffer (can be 0 for an empty buffer)
+> + * @gfp: The allocation constraints
+> + * @flags: Pointer to the allocation flags
+> + *
+> + * Wrapper around ``bvecq_alloc_buffer2()``.
+> + *
+> + * Return: The first node pointer or NULL on allocation failure.
+> + */
+> +static inline struct bvecq *bvecq_alloc_buffer(size_t size, gfp_t gfp, u=
+nsigned int *flags)
+> +{
+> +       return bvecq_alloc_buffer2(size, 0, gfp, flags);
+> +}
+> +
+> +/**
+> + * bvecq_get - Get a ref on a bvecq
+> + * @bq: The bvecq to get a ref on
+> + *
+> + * Return: @bq.
+> + */
+> +static inline struct bvecq *bvecq_get(struct bvecq *bq)
+> +{
+> +       refcount_inc(&bq->ref);
+> +       return bq;
+> +}
+> +
+> +/**
+> + * bvecq_is_full - Determine if a bvecq is full
+> + * @bvecq: The object to query
+> + *
+> + * Return: true if full; false if not.
+> + */
+> +static inline bool bvecq_is_full(const struct bvecq *bvecq)
+> +{
+> +       return bvecq->nr_slots >=3D bvecq->max_slots;
+> +}
+> +
+> +/**
+> + * bvecq_filled_to - Release filled slots with release barrier
+> + * @bvecq: The object modified
+> + * @to: The latest slot filled + 1
+> + */
+> +static inline void bvecq_filled_to(struct bvecq *bvecq, unsigned int to)
+> +{
+> +       /* Set the slot counter after filling the slot */
+> +       smp_store_release(&bvecq->nr_slots, to);
+> +}
+> +
+> +/**
+> + * bvecq_nr_slots_acquire - Get the number of filled slots with acquire =
+barrier
+> + * @bvecq: The object to query
+> + *
+> + * Return: The number of filled slots
+> + */
+> +static inline unsigned int bvecq_nr_slots_acquire(const struct bvecq *bv=
+ecq)
+> +{
+> +       /* Read the slot counter before looking at the slot */
+> +       return smp_load_acquire(&bvecq->nr_slots);
+> +}
+> +
+> +/**
+> + * bvecq_acquire_slot - Determine if a slot is valid with acquire barrie=
+r
+> + * @bvecq: The object to query
+> + * @slot: The next slot
+> + *
+> + * Return: true if valid; false if might not be valid
+> + */
+> +static inline bool bvecq_acquire_slot(const struct bvecq *bvecq, unsigne=
+d int slot)
+> +{
+> +       /* Read the slot counter before looking at the slot */
+> +       return slot < bvecq_nr_slots_acquire(bvecq);
+> +}
+> +
+> +/**
+> + * bvecq_append - Get the next bvecq with appropriate barrier
+> + * @to: The bvecq to append to
+> + * @add: The bvecq to append
+> + *
+> + * Attach a new bvecq to a chain using an appropriate barrier to protect=
+ the
+> + * write.
+> + *
+> + * [!] Note that this function transfers the caller's ref to the chain.
+> + */
+> +static inline void bvecq_append(struct bvecq *to, struct bvecq *add)
+> +{
+> +       add->prev =3D to;
+> +
+> +       /* Make sure the initialisation is stored before the next pointer=
+. */
+> +       smp_store_release(&to->next, add);
+> +}
+> +
+> +/**
+> + * bvecq_next - Get the next bvecq with appropriate barrier
+> + * @bq: The bvecq to start from
+> + *
+> + * Return: The next bvecq in a chain, using an appropriate barrier to pr=
+otect
+> + * the access.
+> + */
+> +static inline struct bvecq *bvecq_next(const struct bvecq *bq)
+> +{
+> +       /* Read the contents of the next node after the pointer to it. */
+> +       return smp_load_acquire(&bq->next);
+> +}
+> +
+>  #endif /* _LINUX_BVECQ_H */
+> diff --git a/include/linux/netfs.h b/include/linux/netfs.h
+> index e5961450f3f1..2cf1163aafa6 100644
+> --- a/include/linux/netfs.h
+> +++ b/include/linux/netfs.h
+> @@ -17,6 +17,7 @@
+>  #include <linux/workqueue.h>
+>  #include <linux/fs.h>
+>  #include <linux/pagemap.h>
+> +#include <linux/bvecq.h>
+>  #include <linux/uio.h>
+>  #include <linux/rolling_buffer.h>
+>
+>
+>
