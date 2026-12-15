@@ -1,88 +1,89 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303489;
-	b=kPVC+2h3Ra8frytPMSlO7owDxK8QWsJQGnIKxWxFNa5jF7iA3T4EcQwCh1A9cr+lTikK
-	 Nbhc/F3DEMoAyWLAN7dMP5faoz4BkKvqWstHoaZfKi6/BCOqhKx0l1Ye1HQa6feCfAjVv
-	 9sPZZeFcvDT+wu4i6afX3tJQ+5lGCdbEzDYW5a05OXv2LLwOXKlG25GBZrm2sAm5N5obk
-	 o5xg/TMTgcUEwyeocvrKL8k4vro7eGnGGz8RExkuRszfZbZ8sgbrqGjGPWwbVNtUWyIcO
-	 v6KbrtvPpNQZabKGPSZInkWuhGPikkZrGEhkfwM9LhM9gSNWPlc5K3iPlZUbxITlgBg==
+	t=1797304506;
+	b=SRVSq8Ppa003TGr0USeOsA7KFJO7bCYGRJ3idU9Q/ySPOhkbtxAEETaEyJ2D4uqr1qof
+	 gN93f9Y/ljfuxd9mPPqFroZ2j0x90+2X88X5YxGSdPtSAFlVLeeMs7MmZWewIVDyzlYou
+	 nmglrtuK9nZyebn5Ejd3rCLD5029+8XIqKMsMtQAgnYCuyEOt8oc0mDLOM6oCuqI2l+cw
+	 Mdn3H3inLNlx7nIQOenVpW7f5Q2RdyG3xBo3NbZHF6NW7zU/nJdbiw0ky0nrRJ75sNx0j
+	 GKkqHiSQqRxIIfhUVUTy0Nt7mwOgmGznfEJGThZy2okttgzAD98T2kSPXG7CB/ZS2AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304506;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=5j+o02WXyOWeqHlwXAxN719OISp8q9FtOQ8/kTUiSK4=;
-	b=sx6u6Ojfjq4oPHJdFnWeMepIM97h0ru6taZfm0I3f3WZt3vNIAoQonljxEBXAyF4gAy8
-	 1XFA6xd24/O2ddSx3jWWe70U8P2zP5Cyszu6pK/pQITddxC5IiMBixX5Hccv69jiFDQ1N
-	 9uJ9y0HTeOsaPyeEGcdTaj80J4sGUk36MQ3QO+msPdi7Uczdt7d2KoAn37PbHsCcEhGdJ
-	 Fza2P2RgOUa/m3lyA7rnBaMyYMBcYhu4BMbC6GxdTFnvaE+kzfgKsTi5KUMXFXEeEb054
-	 nnOcBqp2UrZZgYpYt9evp+QpQRivpN0Xf8LON2ANRuj5lfZgrFjcv9FGRoOUzVuL/Iw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=rr/WpCGgEFtYjaAd+T4WvUmie4NiDKo4RWRcUM/q2eY=;
+	b=04xDm6YWtmG/twrr4tFYvo/PujnB0KXHZJIe7jpLMIMImbihT4PAH0Yo7dwKao4OXHB5
+	 wBNP2iaX1JggB8DRb+J3H/AZFkZrE2KJBbR51zNLipeYbfb6hhitVNEaZx80KQ1oK9FTE
+	 VJI65osnCmi4RLEEwfisOJpZTFhdayN2N2BnIzjHwT5iXc1qzhlzS/uc3WMzFkB3UUwnf
+	 KML0nb7InaJ8Qvw+pp9Ti1Rg2KwFVZhEN6FVrAonh09TEfBT+5UJbpmJPwB740SBTs5W7
+	 E+d3elxUyJUWF1NvibHhPsMFVmJL9Oky4jjj1yR+wHkCVaXXoA0QK/gk8tny3d8aB5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=clyso.com;
 	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=fL7eZTT+;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=ftdCUlYS;
 	arc=none smtp.remote-ip=209.85.128.53
 Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 339F8606A31D
-	for <ceph-devel@vger.kernel.org>; Tue, 15 Dec 2026 02:58:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 339F8606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E33CC606A322
+	for <ceph-devel@vger.kernel.org>; Tue, 15 Dec 2026 03:15:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E33CC606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=fL7eZTT+
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so1815135e9.2
-        for <ceph-devel@vger.kernel.org>; Mon, 14 Dec 2026 18:58:07 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=ftdCUlYS
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so2783915e9.1
+        for <ceph-devel@vger.kernel.org>; Mon, 14 Dec 2026 19:15:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797303486; x=1797908286; darn=vger.kernel.org;
+        d=clyso.com; s=google; t=1797304504; x=1797909304; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5j+o02WXyOWeqHlwXAxN719OISp8q9FtOQ8/kTUiSK4=;
-        b=fL7eZTT+F1xwfvgAbBV1arYRHRjUzWBlF3vkQI1x4P0ke2ZgzIia2bsRcwq/YBeX9i
-         +5iuJseCvAgOYoqyrv/ao+mSVaqpjRacEpGKMfrxWXGm2gZq8ir9LAdWCcR5D0O4WnLs
-         cbuW7FeQEcdt+mqjFgR1HGsQKiKL9Kzu05UlP0SG4tvUStTtKhIjMGjI0+cKRaUZXxEB
-         A5rsOfcHZrRsScwSMZvENaUfS+NIQTG5g8nqACuwIp9Bhs9w83uQ3Yk1iq1Xr43T/KIa
-         ZKu5YcFiqSZajqg89cIbT59j3wEfWcIvU3qyY6hpuWT7DgRQrmvD4eVu0JqA6pbzirQE
-         UWxg==
+        bh=rr/WpCGgEFtYjaAd+T4WvUmie4NiDKo4RWRcUM/q2eY=;
+        b=ftdCUlYS/Jlgf2L7BpBX472aVycLjJ4qpVEVC9GaQ2NVN+PfUCJtvUUH6c49HRNhE9
+         irsQffzELJpdTKhVX+qaPXqvqaUh8oUC/t4XuqOWb6qurCkso9vhnO6dp1Q09cKNM5o4
+         vbaoUtBHbDyO8P0A6XiNu+SQmNYktEc/NLmjWpR78HU0/iUFFHhU4jDqwkgFxGLSsKvo
+         QOHKirtwU1va81ir7Gpiy/ckTj5ndThIFqmkIE4mUJIiXcRnp+/tlLefqcvtrjUzdZnP
+         wD6yEjD7nAy3GNUS/i/W88iZdGW6X/tQ3ZVLTjpIoBlQiW2s08xqTSG3iBse2imLYfTU
+         wF9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797303486; x=1797908286;
+        d=1e100.net; s=20260707; t=1797304504; x=1797909304;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5j+o02WXyOWeqHlwXAxN719OISp8q9FtOQ8/kTUiSK4=;
-        b=soO5qcXojN62vAj1m33MhkoDVM8uel+g6LYF9SxYE++mY+bgFX6vPVk6+mXQnqPJd7
-         ZDAKiOYseN9QAdCdcp2MuuQpbRhf4r7jw/4s282fJISXROEjEQln6ErqB3a+3nOYk0lP
-         kEbD1VZvOyl4rIR8cOqrAVUhD5YbIZfBWlkhZ0VWhrBmbG16QGfJuWb1eNMQ6pbNH9zl
-         hNNBEz7wY8ePB+unRjuwQxM6CA/lsetzngndVYJWd2LWhiLT4CgT23UtOZslwInVpMMR
-         teE8z+OmF2Ue/NU4dlKPLdFcfJaf2RGcEru+ynULGrnuaGAYfuMYPVilVHDsq3fUx4jc
-         lyeg==
-X-Gm-Message-State: APuU4Z/h3WkXERu8jWbin084pB5GUgk+adDs8hNafY5aB1eVbAAsi8V7
-	br2TcOrpWPnP66nY9QQtuzLhjTVZEfZ1tVFg6NBoCDuRCl0P2eIW34gjAPZEs9OpUl6QMU+i7lj
-	XiPxsf3F6bg==
-X-Gm-Gg: AZFdTZdW9K4ld/WfcUAtamRZpO48VmRohrgS4CF/lvA/6A2lYhwaIhpyZrInlb5yR0k
-	NTp537KnifXTyjcLAVNrCEM+rwfCnxBTDHckMPdl1pMUhYV//7RD1Erf6/RF/uT+l6dwdQDIQlD
-	izbvGmiE8jCvpyHbs5YMkeLZ2il5VkEOnCnK7J4PE9zw9CkEJpInXKFhrEQYTKfnHGi4j5g4jMl
-	cZRwV9FwgcmE17EjBChx5rIlxuWOsF9SVCTnAuz/VxNuMGJfLFKddzl3duaEgro9btx6op789IW
-	1KRs/dEM6CauH92CVrzOizEsg+FZO+N29I1TAsSP8CiRoD4MTONQkomjsLfycUsrWVuBb/q+9j1
-	LFyjWJFygHfT9MCm7Rw2Dzkz+TcI2StjV9RhxG9eC5A6kCBeX+eqpTbqhwO8KOS+ZOdSZ4N7oBd
-	Ix6f4pHQvAJGsreI3e//7QZgZTz5wOjrHOFy3pGrVdNh1YNjtzUGRvTlfA5GX25aUXEPJUPVsfp
-	hu6wH5ELj0Z2VGeB23Xi14GNHG/E6+ZJtBdbylMKJoXcbIrWexmbXC7t9CXiyHJ/YzkbbAMXw1b
-	ZzcJLeOJpiXtnNhc/vvqE4s2sbixPX9mtdjTr6Wwn9h0j5ajdHZi7h8mwncSp2IiNq+gsGSpQbD
-	2MP7bNw3P8LYIn57cVDpXcaCdwM3NKAKGBp5f+9HQ6Ug86Tqziio3bfmtKsbizQ==
-X-Received: by 2002:a05:600c:4f41:b0:4bb:6687:5386 with SMTP id 5b1f17b1804b1-4bc368888cemr155066965e9.19.1797303486349;
-        Mon, 14 Dec 2026 18:58:06 -0800 (PST)
+        bh=rr/WpCGgEFtYjaAd+T4WvUmie4NiDKo4RWRcUM/q2eY=;
+        b=E4RV+8Shk3IHuZgZGk/npQ9Goiqb5GGQB5mYWMOXofn9pk2P8JuTV9pDaA6eJYg7CJ
+         wycIrh+zS/TkAgGJmvRxoH+pKvgdoxcWUxo1+JZFAxoVjveAGy3gtFowetaFuKmq82Qd
+         uPvkTcXP/xrpy2aSrxv9CMEfbm/Q8pXsHKlrZ0ws/GwpTmC4Y3F0QXb0jLVq7GiYmu8g
+         Z41bJmueIvtJ2b9G6Dk+ntEzxMa8PPNuefgIW3Jd4Xi7K9BB/8Vwzm9MaG+mLpnJ0jT8
+         a6xHxegz8nDVOrn6/Yp1o3FqvN6ZfkgTt2WM0hb4TPc9ZDywrO4ZpZLIMsqtKkbxEFfT
+         ZpWA==
+X-Forwarded-Encrypted: i=1; AL+hErE7BAYYVDULtGe0la2Wm+RlgypeO6ZmRisVtU+h8VhhcVzXf7UjLL7/AhfBO1s99gnOxpZfEqaphelp@vger.kernel.org
+X-Gm-Message-State: APuU4Z+70XBOktXvcwoZgBK3DQPYl9f8v1GTchWhCZUXCovU7pBAUuYu
+	973hjtHOEby5IooFwo4cuY1m/avV2z4G+fy8HnAmUyUJbM/hoUkTOYu077mfS1djPH4=
+X-Gm-Gg: AZFdTZcvQEPBRqVdYMTnG0QaF4KT9ER5K3htXHFJ1fWcy0t8D9c6IIUYIdIZtO3DbKu
+	IYjYhWy38Gy4y5ffQHMZJSUtxl7z8H60wLxI1VZ+zjOgnInzsy6o8I8JJwy1qSyg68yZDCg1cQX
+	+ooInieJJu4HDF9tG3DPTBHIs0vuuGRIPatgxnPNT+Sf0ygReKT4AXhEMGiH66Vb7LozRHqVU76
+	vJoupUWN4+mdmjJwkFr3PF4B8DimEGvGS6Rf665whi41CH2lY8CrNl0Mv3nC/DjOxfjgrh9LfRt
+	HoDcEN/tEdIlFISYFO2c8NVzhnf3LRYpiTgTFnKuUWBMo+UP619QnXu+Mpiqm34wFYxknx9jn8u
+	gFoQ1afQ8nvjdsDhA43EyPKdTMy2PUk4Pq4p1y6GVEqdMONG/NoeRuESFea9T5hNcvC+oRIz1lp
+	k8KSZxiUcdWYnES1DP2iEfd/OhjHi56T9NmUeNlvgfIgPB+zQMsUz8W3ZrO7wGMoGYOUj7aHm+E
+	rcIrMemTk2AWHR+dDM7r7hUpM6V72NOgXBT142IHzDJLPVbeoKWNCsBoNBMsC7jRH8HoT5A+9qi
+	UmGGAnTKaSzfB9YhVMn1TDOFroHNTfvNbwE/zhQZLmS8pzH9pQIKc6CKDGsPK5GfCbwv3VRCFvu
+	sRf0hKOxVp2ks95hI+fgbU0pVA/3FqppcWEO7EfsAt4cnO0lEwaAiqvkobkkQqg==
+X-Received: by 2002:a05:600c:6387:b0:4bd:84ee:f6c7 with SMTP id 5b1f17b1804b1-4bd84eef79fmr65685185e9.29.1797304503919;
+        Mon, 14 Dec 2026 19:15:03 -0800 (PST)
 Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90e89a9sm12176852a91.0.2026.12.14.18.58.00
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e34e1asm711847a91.2.2026.12.14.19.14.57
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 18:58:05 -0800 (PST)
-Message-ID: <259f855b-a05c-4683-981d-4c4aa63b16ca@clyso.com>
-Date: Tue, 15 Dec 2026 03:57:55 +0100
+        Mon, 14 Dec 2026 19:15:03 -0800 (PST)
+Message-ID: <1659c2d1-d80c-46ff-a13c-361ed547d01d@clyso.com>
+Date: Tue, 15 Dec 2026 04:14:56 +0100
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -93,143 +94,113 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1] libceph: replace undersized receive middle buffers
-To: Jerry Jiang <kj2864@nyu.edu>, idryomov@gmail.com, amarkuze@redhat.com,
- slava@dubeyko.com
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
- co+a9f1a2fc804a2921@bugs.sh, stable@vger.kernel.org
-References: <20261118003641.1069010-2-kj2864@nyu.edu>
- <CAPqbLS2h2QT=z4QXCGOTeP5BWtrCShWaLGf1UvU=cRg+fRrMdg@mail.gmail.com>
+Subject: Re: [PATCH 0/2] libceph, mm: remove the last users of
+ __page_cache_alloc()
+To: Aditya Merchant <adityamerchant08@gmail.com>,
+ Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>
+Cc: Viacheslav Dubeyko <slava@dubeyko.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Suren Baghdasaryan <surenb@google.com>, Tal Zussman <tz2294@columbia.edu>,
+ David Howells <dhowells@redhat.com>, ceph-devel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+References: <20261214041917.2370-1-adityamerchant08@gmail.com>
 Content-Language: en-US
 From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <CAPqbLS2h2QT=z4QXCGOTeP5BWtrCShWaLGf1UvU=cRg+fRrMdg@mail.gmail.com>
+In-Reply-To: <20261214041917.2370-1-adityamerchant08@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-Hi Ka Ho,
+Hi Aditya,
 
-On Tue, Nov 17, 2026 at 7:37 PM Kaho Jiang <kj2864@nyu.edu> wrote:
- > ceph_con_in_msg_alloc() can reuse a message whose middle buffer is too
- > small for the incoming middle length. The receive path copies that
- > many bytes into the buffer, causing a slab out-of-bounds write.
+On Mon, Dec 14, 2026 at 09:49:15AM +0530, Aditya Merchant wrote:
+ > Not tested: a Ceph cluster, other architectures, a whole allmodconfig
+ > build.
 
-Thanks for the report and the patch, and no worries about the Cc.
+Thanks for your patches, I tested it against a cluster.
 
-The bug is real. I reproduced it with a fake msgr1 monitor that sends
-two AUTH_REPLY messages, the first with a 64-byte middle segment and the
-second with a 4096-byte one. The mon client reuses monc->m_auth_reply
-for every AUTH_REPLY, so the second middle is received into the 64-byte
-buffer allocated for the first one:
+The series applies cleanly to the ceph-client testing branch
+(27102e1331bc). I built that base and the base plus this series as
+x86_64 kernels with KASAN, MEM_ALLOC_PROFILING (with _DEBUG) and
+KMEMLEAK. I booted each in a VM against a vstart cluster (Ceph 20.2.3,
+1 MDS, 2 OSDs) with two kernel CephFS clients. To catch the pagelist
+pages while they are live, I stopped the MDS with SIGSTOP so the
+request stayed pending, then read /proc/allocinfo:
 
-   BUG: KASAN: slab-out-of-bounds in _copy_to_iter+0x96a/0x1950
-   Write of size 4096 at addr ffff88810254d600 by task kworker/1:2/2520
-   ...
-   The buggy address is located 0 bytes inside of
-    allocated 64-byte region [ffff88810254d600, ffff88810254d640)
+- synchronous setxattr of a 45000-byte value (a setxattr from the
+   other client first took Xx away), which goes through
+   ceph_pagelist_addpage():
 
-However, the same issue is already fixed in the ceph-client testing
-branch by
+   base:     49152  12 include/linux/pagemap.h:664 [libceph] 
+func:__page_cache_alloc
+   patched:  49152  12 net/ceph/pagelist.c:59 [libceph] 
+func:ceph_pagelist_addpage
 
-   5d2e1e3b4ae8 ("libceph: refresh middle buffers for incoming messages")
+- create in a directory with a default POSIX ACL, which goes through
+   ceph_pre_init_acls() -> ceph_pagelist_reserve():
 
-which carries the same Fixes: tag and Cc: stable, and makes the same
-change: when the reused message's middle buffer is smaller than
-middle_len, it is put and a new one is allocated. Your patch does not
-apply on top of the testing branch because of that commit.
+   base:      4096   1 include/linux/pagemap.h:664 [libceph] 
+func:__page_cache_alloc
+   patched:   4096   1 net/ceph/pagelist.c:110 [libceph] 
+func:ceph_pagelist_reserve
 
-For the record, I ran your patch on a mainline-equivalent base (the
-testing branch with 5d2e1e3b4ae8 reverted) with a KASAN kernel against
-the fake monitor, with middle sizes 64 -> 4096, 4096 -> 64 -> 4096,
-64 -> 0 -> 4096 and 1 -> 65536. It removes the out-of-bounds write in
-all four cases and every middle segment passes its CRC check, the same
-as with 5d2e1e3b4ae8. Without either fix, the first case gives the
-KASAN report above.
+The counters were back to 0 at the next check point (a request can
+be put a little after its reply) and were 0 after umount. The patched
+kernel has no __page_cache_alloc line in /proc/allocinfo at all. I also 
+restarted the MDS while the client held
+200+ caps, a flock lock and a POSIX lock: the client reconnected, both
+locks were still held afterwards, and the data was intact. 300 xattr
+set/get round trips of up to 30000 bytes all returned the right
+lengths. KASAN, kmemleak and MEM_ALLOC_PROFILING_DEBUG reported nothing
+on either kernel.
 
-So I think this one can be dropped in favour of 5d2e1e3b4ae8.
+For rbd I used a vstart cluster of the Fedora 20.2.5 packages (1 MON,
+2 OSDs) and mapped a 256M image with exclusive-lock, object-map,
+fast-diff and deep-flatten through add_single_major:
+
+- map while both OSDs were stopped with SIGSTOP, so the cls calls of
+   the image probe (osd_req_op_cls_init() pagelists) stayed pending:
+
+   base:      4096   1 include/linux/pagemap.h:664 [libceph] 
+func:__page_cache_alloc
+   patched:   4096   1 net/ceph/pagelist.c:59 [libceph] 
+func:ceph_pagelist_addpage
+
+- a write while a userspace librbd client held the exclusive lock and
+   was stopped with SIGSTOP: the kernel kept sending RequestLock
+   notifies (ceph_osdc_notify() request pagelist), and sampling
+   /proc/allocinfo for 15 seconds showed the same one page, at the same
+   line as above on each kernel. Once the owner's watch expired, the
+   kernel broke the header and object map locks, the write completed and
+   the data read back was intact.
+
+On both kernels the map completed after SIGCONT, a 32M direct write
+read back intact, and the mapped device picked up an "rbd resize" (to
+512M) and an "rbd snap create" done from userspace. rmmod of rbd and
+libceph after the unmap printed no "allocated at module unload" line,
+and KASAN and kmemleak were clean.
+
+An x86_64 allmodconfig build of the series also completes with no
+errors. The series also applies to next-20261214, which has no other
+__page_cache_alloc() user, and an x86_64 defconfig build of it (with
+CEPH_LIB, CEPH_FS and BLK_DEV_RBD as modules) completes; net/ceph/,
+fs/ceph/, rbd.o, mm/filemap.o and mm/readahead.o build without
+warnings with W=1.
+
+One optional nit for patch 1: net/ceph/pagelist.c includes
+<linux/pagemap.h> only for __page_cache_alloc(); the include came
+with the function in 3d14c5d2b6e1 ("ceph: factor out libceph from
+Ceph file system"). With this patch nothing in the file needs it
+any more, and pagelist.o builds without it with W=1 (x86_64, and
+i386 with HIGHMEM). You could drop it in the same patch, but I am fine
+either way.
+
+For the series:
+
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
 
 Thanks,
-- Xiubo
-
-
-
-On 12/14/26 8:29 PM, Jerry Jiang wrote:
-> Hi libceph maintainers,
-> 
-> I wanted to ask if anyone has taken a look at the issue? Please let me
-> know if any issues arise from my patch and what I need to fix.
-> I also want to apologize to Xiubo, I accidentally left you off in the
-> email, my apologies.
-> 
-> Sincerely
-> Ka Ho
-> 
-> 
-> On Tue, Nov 17, 2026 at 7:37 PM Kaho Jiang <kj2864@nyu.edu> wrote:
->>
->> ceph_con_in_msg_alloc() can reuse a message whose middle buffer is too
->> small for the incoming middle length. The receive path copies that
->> many bytes into the buffer, causing a slab out-of-bounds write.
->>
->> BUG: KASAN: slab-out-of-bounds in _copy_to_iter (lib/iov_iter.c:77 ./include/linux/iov_iter.h:86 ./include/linux/iov_iter.h:308 ./include/linux/iov_iter.h:332 lib/iov_iter.c:197)
->> Write of size 4096 at addr ffff888023765000 by task kworker/1:3/4983
->> CPU: 1 UID: 0 PID: 4983 Comm: kworker/1:3 Not tainted 7.4.0-rc3-g666539eecdf4 #1 PREEMPT(full)
->> Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
->> Workqueue: ceph-msgr ceph_con_workfn
->> Call Trace:
->>   <TASK>
->>   dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
->>   print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
->>   kasan_check_range (mm/kasan/generic.c:186 mm/kasan/generic.c:200)
->>   __asan_memcpy (mm/kasan/shadow.c:106 (discriminator 1))
->>   _copy_to_iter (lib/iov_iter.c:77 ./include/linux/iov_iter.h:86 ./include/linux/iov_iter.h:308 ./include/linux/iov_iter.h:332 lib/iov_iter.c:197)
->>   simple_copy_to_iter (./include/linux/uio.h:228 net/core/datagram.c:521)
->>   __skb_datagram_iter (net/core/datagram.c:435 (discriminator 1))
->>   skb_copy_datagram_iter (net/core/datagram.c:535)
->>   tcp_recvmsg_locked (./include/linux/skbuff.h:4268 net/ipv4/tcp.c:2851)
->>   tcp_recvmsg (net/ipv4/tcp.c:2955)
->>   inet_recvmsg (net/ipv4/af_inet.c:894 (discriminator 1))
->>   sock_recvmsg (net/socket.c:1154 (discriminator 1) net/socket.c:1176 (discriminator 1))
->>   ceph_tcp_recvmsg (net/ceph/messenger_v1.c:34)
->>   read_partial_message_chunk (net/ceph/messenger_v1.c:975 net/ceph/messenger_v1.c:964)
->>   ceph_con_v1_try_read (net/ceph/messenger_v1.c:992 net/ceph/messenger_v1.c:1245 net/ceph/messenger_v1.c:1417)
->>   ceph_con_workfn (net/ceph/messenger.c:1576)
->>   process_one_work (kernel/workqueue.c:3495)
->>   worker_thread (kernel/workqueue.c:3578 kernel/workqueue.c:3659)
->>   kthread (kernel/kthread.c:436)
->>   ret_from_fork (arch/x86/kernel/process.c:158)
->>   ret_from_fork_asm (arch/x86/entry/entry_64.S:245)
->>   </TASK>
->> Kernel Offset: disabled
->>
->> Release the existing buffer if its capacity is smaller than the
->> incoming middle length, then allocate a new buffer through the
->> existing allocation path.
->>
->> Fixes: bb257664f748 ("ceph: simplify ceph_msg_new")
->> Cc: stable@vger.kernel.org
->> Reported-by: co+a9f1a2fc804a2921@bugs.sh
->> Assisted-by: LLM
->> Signed-off-by: Kaho Jiang <kj2864@nyu.edu>
->> ---
->>   net/ceph/messenger.c | 4 ++++
->>   1 file changed, 4 insertions(+)
->>
->> diff --git a/net/ceph/messenger.c b/net/ceph/messenger.c
->> index 212e7797f9e4..ccb650708663 100644
->> --- a/net/ceph/messenger.c
->> +++ b/net/ceph/messenger.c
->> @@ -2098,6 +2098,10 @@ int ceph_con_in_msg_alloc(struct ceph_connection *con,
->>          }
->>          memcpy(&con->in_msg->hdr, hdr, sizeof(*hdr));
->>
->> +       if (con->in_msg->middle && middle_len > con->in_msg->middle->alloc_len) {
->> +               ceph_buffer_put(con->in_msg->middle);
->> +               con->in_msg->middle = NULL;
->> +       }
->>          if (middle_len && !con->in_msg->middle) {
->>                  ret = ceph_alloc_middle(con, con->in_msg);
->>                  if (ret < 0) {
->> --
->> 2.43.0
->>
+Xiubo
 
