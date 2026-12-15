@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797297651;
-	b=mT8L4wyu/TM3gAEvwuVlCfPz0u2UgOnmDhT+E5hNwF2j8eS6+NlgCAZBWSruNrEXaVIw
-	 MmQiRDaYOJkj2FtyO9J023Z/Gur1KJgdyizxZ6vM9r6DVVnG/FRyPVF1I6lDX8JBrhC3U
-	 TGo6jKHjsNVXPq1yUQBXBmmg5seS4pGG4Pc9g/oTQypl5+EcrkCIK3N3MK9t2iWpbuMXn
-	 T4l6sscOj/a/qbySlQvntmqe3M0lJ8opDzbzwZ0rnZhG/ruBl6KM44vXPEAskciQ/Nv0O
-	 PDXpa3SIWn/OD12ftSr/8EBi2P4sjR3XHB0VoNq+MoXXE6/9ZQZVKzGK2EUm+QyVtsw==
+	t=1797297850;
+	b=fgoumm9auF6ptG1LkAIAim0gCg224HHRRmOMAgnyhzuL0amt0aLSDdKRjs3qx5o8aDI5
+	 VaAP8nO1YgsZjm7pxWtMnTs1I8+s4Y1/2wSwp3xVnhVi+dXYymzSB2QGcr0yt6ySuwJTs
+	 9wxpnxO8w3Mg7ESXGQ/+fy1cbsUvcn+bf9olQr5t+jcvsyOoAgi+E2Nh/PlJL+HJwwMJe
+	 f/Lgc/7u+jQgYF6FbPF/4SxQZ8/lsiAELXFCBjHSL9MfCLtKrLIPDqwaBbxgEUPgFGGKe
+	 nXKiCxyvAA1W4feXWb5EFJhImDct3gFsfEuMNQssVjiMjB5/8B2Xkyuaa1g8jeyr2tQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797297651;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=e1W9Sz4WRqQzLYB2FQqwxp8GIOTmTNnwhwIxUhZXZ8Y=;
-	b=Mi0oENc7sP5eF4y7xlsQVu+AMtqy0JwmkORQkjRrxcK421MpjEvqV+QfYvJVXtsd6luc
-	 wn0xt0zQ5HZJ2L4AOphgZ5bjFQXgvq9yKvapPSkNkJNF0RxCMG6JgcB0bgKyMRZCXJT3L
-	 Aq3LSs+uK+ZvzH4q8/4xFavmTV5LtHQqEaR+RcQNEmrs+5eMAW3eNSuU584BLYdAm1wdM
-	 0KQCDA0JlxtsRMaQxC+qDTPqxUiLuBhqsn3sdD3Min4SxHo6zzo3QU5MiO1aVwQWnIgUZ
-	 xVMKrVapq1GUHEqWkn7KejoNHHCVB57YXdv8bYXEsQDCuI2B63nge6u1JMBUJuoldDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297850;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Aq678EfGLle3byVzYrOpwS/T6mSqCRO8Po5emQxOKks=;
+	b=KlV5aVGrhbtKnRJwjsR+PUezjlpNQPSEjg5tFAOhnsj8Q4UfTUjZ3bGpQSFHxdUd8ZHk
+	 0WiM98D4YlrXfbI0upRoKNFjnOfCCVGexjQwjBek8cvtEuLsTDkMA3zmLfjYzwnWj3a+f
+	 9sUi6QJziSlMLNPYiEDzeqWwazccjYB70nn+uOf+LXpw/Z0e9IbwqTriG9HfA8G6zqvf4
+	 T8WIfgxikpQR7nmbObT4TUIFMwFyaJnvoOs9lTykszMDOh5WBOUvgsURTvqUGUf2C1LBN
+	 +pPRHX9kGbzVECiVBEpnyisCxak2Df543AkvSOo9bgGs17EeRo/9TfF2WNRj3Af5ffA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W0y6f/ke";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F82606A33C;
-	Tue, 15 Dec 2026 01:20:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W0y6f/ke
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797297651;
-	b=RSvAEbnhX5D5wY8PsK78QK9SmuZlX2ee/PdonO5Mh49gWo6gWMOtRpceSaIGRpuT253E
-	 52G8sihdO1f7bEbLtV77/AwCP/l3j8xxbEkOSiW0Vb9poeOLX7UChed+nKE0zLQpp4ePT
-	 t9Jxj8i0hhoOGALgGFiGxrNP+IOjDgdTCBCBN9kgGLsIotguftPkxt4vGt91/n/Ij6blJ
-	 A0pHvEUgr7ZvlVe4i2TECS9xtdm3BzGQWwtNKvh4dBJqs3Sn96Q9/QKBPYHytVbuA0ql7
-	 D7UElbYB2PGKB++4joNbuAGTXBa/83TOvE/uI+2VMUieH2VZ31T5ng2wJXTG8Ra1+Ig==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797297651;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=e1W9Sz4WRqQzLYB2FQqwxp8GIOTmTNnwhwIxUhZXZ8Y=;
-	b=Zf+hv38/hr8A4def0FHQHIpAuCY5rmG9KzfAMsXQVfpg7SZhGDDvOvjTXspyKCcRdNWl
-	 QJnflBXWzlQJvSY1HctQ+LCvWeyFqN1/gED9K1tariZKbfMlbDjxs/06KK2nM9G8mRjAv
-	 Oh9ivfh9mL2H6Ux6lm7b5LqSgnQ/F12M1A+3R7/YM08YA3NMTyrD2BMCIJE7Z3SjUjzCc
-	 ysi8tMajkoapfzRl/SqdNnJtGgffNaVpXnapZ+8nZsY2/GabsyVF8LmHvUI9j69//5Dtr
-	 lJfGLN5+xIxL5AuVf1uTbAEZFqlkx2L4HlWuQgzTxbidHJ7pEhUEPkrUxUEvjvTfOqA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=WsbgkkVv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 663601F01565;
-	Tue, 15 Dec 2026 01:20:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797297650;
-	bh=e1W9Sz4WRqQzLYB2FQqwxp8GIOTmTNnwhwIxUhZXZ8Y=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=W0y6f/keVmswKKERytOOAvo/UXMBwHrDAJDX9A/Zulqb9T8ExdCw8NX6bSTetfXqC
-	 IanoPwSO5LJXwcUzls87GkoNU723FcnxgzC/gCBV/PIfz9s7BqBluz9RIweV289ZH/
-	 tuGCvy3+xkEN+cJ/sAb2LEvWQZzrB8MDVo8TTFVi/rZO/X4YNwIq1UWNN8dPbLzEkL
-	 ZrofnNYA0GUDlLEbhWnBc3ZKMOD/XchsCaMNo6IuxIWZ4NgFk306MHepDKjFCqf+RF
-	 Taz0wSr+jhVi7RJXqfIxn9jFlbMsQ/oRQDrNTeDO09gvPXsUZ69dKutXKCj6k+rHK9
-	 j/nm8Uxltb4XA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E647D53EEA;
-	Tue, 15 Dec 2026 01:20:48 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Tue, 15 Dec 2026 02:20:36 +0100
-Subject: [PATCH v2 1/2] ceph: remove a closed session's caps before
- unregistering it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B142606A321
+	for <ceph-devel@vger.kernel.org>; Tue, 15 Dec 2026 01:24:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B142606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=WsbgkkVv
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c55abbe80d3so46690866b.3
+        for <ceph-devel@vger.kernel.org>; Mon, 14 Dec 2026 17:24:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797297848; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VZ73L9G+ZIluNGrxoKrwoqSPf0vRfCs8Vb+CSVPDSkFsq5Fy9MpSsl0oNd2+qrknr4
+         MG9UQDGFiZ47NFE7fKhKkwYtSPSWKg/9ySFfb+NcgQg5x6BooSaqqMBaYAksnlOxeCT4
+         oRKjdZJOOwZ6m67KNXBFkgbpiBJ2IFr5I0T4EspWjgkQ1qBnedjiRjGvRkEiXC7uYSRP
+         z5VMY4Ex2ncboQwN2ezeJSI3CWFf2WDtmFbIzxpzexELVN51jWgwLHGOLFdLcmiu2xTE
+         e0iMQA3FVDTkMdFAl4gjjui0pZNg4O4ME+rpOV9szITS61pNJHwIFTc5S//9rDDjwYcL
+         IgHw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Aq678EfGLle3byVzYrOpwS/T6mSqCRO8Po5emQxOKks=;
+        fh=EOslalVFssPTgkh6JzUsflG33u/X2x0UhM5vXTN/UvQ=;
+        b=DpIQCWAaoyQPRVR4zGBDjdE0mtQ28DbKkulBRGfA8AARvFqH2UpPA8xDLEn5jj+Naf
+         zBa91np3qnoQL5eRBfKpA4gNc9RO0n0G+TDhj91HRfLX6U98ZfeT4UocwDb0CiQkwp7F
+         YLXe53ueGpi9eS1oOlx9/dzAY7uP7G26EN0LiH9vyciuhoGktrdG3RxhtNq1ChRms+p6
+         l/G3NRzfY3amCyxjMdU6TuMjijT1ZldGAE6tSjZDL51XwC2Y849WM1cA1EtfJ2FNC1iH
+         nRm+edXLJpPmXIsf9NQlgpLOQt2YHV4tulAwVCjBmB50XDgXOElGDgSaiXOsd+JHQBBc
+         1+Yg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1797297848; x=1797902648; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Aq678EfGLle3byVzYrOpwS/T6mSqCRO8Po5emQxOKks=;
+        b=WsbgkkVvUAZb68p96J08SM+5CqIHQbfBSGmdLDEXdi1q1bhjByW9OYPJGo6R2ZMR3O
+         pUOQ5WydtjDrS62Bf2ODEX5Mobjy5vD/S0NhELqhUyN5W/LdzQI3kAvbHWgk9dbjtABE
+         6sSuRF6/6AQrcYI9Ehr0vJf602srt2WOWeHfO7Njt5PAgXQIy4ioAzsVkBVfMrw3JwXZ
+         yc/mzZJA3tv48+aeeIPUeaL2euAaFl+RLxtREjO7Yxn2HhcM6CaIQBYBa5d/C8eYGYRN
+         SwH4jqWGS7z8SFLjg6VIJ4FXV0GptgT2UYv+BrIdPPy3U7F9ysCuheiZAuFjkBIMYdwo
+         0xMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797297848; x=1797902648;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Aq678EfGLle3byVzYrOpwS/T6mSqCRO8Po5emQxOKks=;
+        b=ziit/7qNetLJ1HEjYOAINUYF5RBhWBgP/hGm0UQbpvIS/WHOrI8FEcHpnFRM9jDn6j
+         5YinylRtlBrFD7pYWR9krhaloIDtyRmfiJmNu89bVVmgeAGy+dr4IMztsnnc9SbR9I/F
+         xl89YWK9AD7EIy94TLuyP2rVM1/Zj++8ZHG7ZZbvQxiYYP6ze5WLe6qz4sbe71hCxQ8L
+         Zt66QAKlbpK/8dQgegEk6pwZjjKS6hT7WB0Wbe+bTdW79I7x8BeRnYNAHJTQPBf9adEe
+         rJbC7uuQnTkrvRtEPjNwIyf2vgzY3+tp8bOwfoeR1jEoM8xpfenmwAXR9AnThB31D/91
+         Vp6A==
+X-Forwarded-Encrypted: i=1; AL+hErFNhEuv5pzpZ3q84k0SRBa2f7nx8NzzFl7r2qjXyqp//6GrSIL6qDdaXnMLEa/rrkf2O7t8d4Qee969@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBDQWkM9BY5KzvwnrSur9yKeWsJcbju1t22MuxK1/l83ra4lZc
+	rorMqkaLbbpabSeCAmBBPMMfSarLaNyzqGprAYck2nJ0cALTUSwP7Z2KOmuDyjNt+6z2f+4kcGa
+	FDFjdQS2G10sT/MDIkOh6Blq5lOCGhNpEr3rPpXCfzQ==
+X-Gm-Gg: AZFdTZevt2UH1aXTzZlM4jOf+F2UWXdSDSCf94yy2w7VTnXwgTKvlvgyEAPG5zTkTrd
+	XxlHYuIPdE76RpAHV5h364/FWiYuvNfBTYd34cEXd+eL9gQSGGVRPq9ywakcDcBg8vExxWN7U4v
+	Q+fzL2m16k+3dRDG78IukxfT7YIHtgz8t1Tz1bT5ZYuNfCCvT1f5LbYaw+x7RUYFOuVnrtsxUyN
+	yDfJdU7LhkVkmQLX4YPlMTaiVYJFOTol69BPymukMQeMOezUc9KMnThFjBChjym2qJMn+VTHPjr
+	Ox8x7BrJdMwMAYlRAZ0LOYRB5ODlfxWkjRSHU/avhAgaljRhxtt/MzTaeENI+UIrBFO2TdW2wUt
+	ZALGywhMwHpOiuZz0FExpYM98y2Er6yoGNHUh/EoIC1FEN/LIqJNDZMoPw/A46EPgyExmfTe3BA
+	PjLmO14PKY5PkG3LYoNOJmGDHZLG0=
+X-Received: by 2002:a17:907:3da2:b0:c55:45b4:e7b4 with SMTP id
+ a640c23a62f3a-c564b35bcacmr54198166b.48.1797297848538; Mon, 14 Dec 2026
+ 17:24:08 -0800 (PST)
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -83,354 +104,62 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-b4-ceph-capfix-session-close-v2-1-b87824aad2be@clyso.com>
-References: <20261215-b4-ceph-capfix-session-close-v2-0-b87824aad2be@clyso.com>
-In-Reply-To: <20261215-b4-ceph-capfix-session-close-v2-0-b87824aad2be@clyso.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797297646; l=12529;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=UV0yiHm7ft7uj89R5OxRwLF+DMDF/06NMAldn4b998A=;
- b=tVUVjFb/Ef4XqrJL5orPKeMaDiUOnEQ0zeOYoN0CmcAJbxpEeT/QL+MnqxjhtPctKywS9SYof
- 4JX35vXiZkMBuFI1xG3WOQ5pXeEeIl5OSeidqSrMqwbJSTo9CSKhxok
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
-Content-Transfer-Encoding: 7bit
-
+References: <20261210-b4-ceph-capfix-session-close-v1-1-d7b52853cf3e@clyso.com>
+ <20261210192834.3124437-1-amarkuze@redhat.com>
+In-Reply-To: <20261210192834.3124437-1-amarkuze@redhat.com>
 From: Xiubo Li <xiubo.li@clyso.com>
+Date: Tue, 15 Dec 2026 02:23:57 +0100
+X-Gm-Features: Aa3M54phWEl-4Xmmeo1i0BeJUyZvc4YCCayn2SHx8dVUdLIQn4aWT08z8EjJPRY
+Message-ID: <CAOJNxRJL3aqBRyjMcqQa=43=P2D5Fkn7RjhQ+sBX4pb=UHj7XQ@mail.gmail.com>
+Subject: Re: [PATCH] ceph: remove a closed session's caps before unregistering it
+To: Alex Markuze <amarkuze@redhat.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>, Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-handle_session() unregisters a session on CEPH_SESSION_CLOSE before it
-calls remove_session_caps(), and the manual reset teardown does the
-same.  Once the session is unregistered, a request to the same MDS
-opens a new session.  Caps are looked up by MDS rank, so a reply on the
-new session that finds a cap of the old one makes ceph_add_cap() move
-that cap onto the new session's list without fixing either s_nr_caps:
-the WARN_ON(cap != ci->i_auth_cap) in ceph_add_cap() fires, and
-remove_session_caps() of the old session then hits
-BUG_ON(session->s_nr_caps > 0) with s_cap_lock held.
+Hi Alex,
 
-Seen on a two-active-MDS stress run with manual session resets, MDS
-failovers and fsstress, with and without the mdsc->mutex series.
+Thanks for the review.  All three points reproduced here (KASAN
+kernel, two active MDSs, a delay injected into the handler); v2
+fixes them.
 
-Remove the session's requests and caps first, under s_mutex, and
-unregister it afterwards.  The session is marked CLOSED under s_mutex
-and mdsc->mutex, and its connection is closed, before its caps are
-removed; until it is unregistered, requests to that MDS wait on
-s_waiting, and they are woken once it is unregistered.
+> The new CLOSED fallback in handle_cap_export() drops the source cap as
+> if the export had no peer. If that's the auth cap, the inode can
+> still have dirty metadata but no cap to flush it. fsync() can then
+> return success without flushing those changes. Please preserve dirty
+> and flushing metadata across the handoff, or report a writeback error
+> if any of it must be discarded.
 
-A message for the session that was already dispatched, and is waiting
-for s_mutex while the session is torn down, must not add a cap to it
-behind remove_session_caps():
+Right: with a dirty chmod and the target session evicted, v1 lost the
+chmod, fsync() returned 0 and the umount spun forever.  Retrying with
+a new session doesn't work (the MDS-side cap went away with the old
+session; fsync() hung), so v2 purges the cap like remove_session_caps()
+does: the dirty state is dropped with a writeback error, fdatasync()
+returns -EIO and cap flush waiters are woken.
 
-- handle_reply() leaves a reply alone when the session is CLOSED
-  before the request is touched; the request is sent again after the
-  session is unregistered.  If the session is torn down while the
-  reply waits for s_mutex, the trace is not filled in and the request
-  fails with -EIO, as the unsafe requests the teardown drops do.
-- ceph_handle_caps() drops a cap message for a CLOSED session.
-- handle_session() leaves a CLOSED session alone, so a late
-  SESSION_OPEN does not move it back to OPEN.
-- handle_cap_export() does not add the placeholder cap to a target
-  session that was torn down while it waited for its s_mutex.  The
-  importing MDS's cap was removed with that session, so the exported
-  cap is purged the way remove_session_caps() purges it: dirty and
-  flushing metadata that no MDS will take any more is dropped and
-  reported as a writeback error, instead of the auth cap being removed
-  with its dirty state left behind, and the cap flush waiters are woken
-  up.
+fsync() still returned 0 there, because ceph_fsync() overwrites the
+already consumed wb_err result with ceph_wait_on_async_create()'s.
+That is an existing bug, independent of this series.
 
-Tested on a KASAN + lockdep + DEBUG_LIST kernel, 2 active MDSs, with a
-delay injected into the message handler and a manual session reset or
-an MDS eviction in that window:
+> Closing the connection doesn't drain an import already in progress.
+> Please prevent it from attaching a cap after the final removal pass.
 
-  test                         v1 of this patch      this patch
-  EXPORT, target evicted,      WARNING in            dirty Ax dropped,
-  dirty chmod (IMPORT lost)    ceph_remove_cap(),    -EIO on fdatasync,
-                               fsync 0, chmod lost,  no WARNING
-                               umount spins forever
-  IMPORT vs reset              KASAN UAF in          no cap on the dead
-                               __cap_is_valid,       session, no report
-                               umount segfaults
-  LOOKUP reply vs reset        KASAN UAF in          reply dropped, no
-  (2 windows)                  __ceph_remove_cap     report
+Right, an IMPORT or a LOOKUP reply waiting for s_mutex attached a cap
+to the dead session in v1 (KASAN use-after-free).  v2 marks the
+session CLOSED before the removal pass, and ceph_handle_caps(),
+handle_reply(), handle_session() and handle_cap_export() check for it
+once they hold s_mutex.  The same tests are clean now.
 
-A SESSION_OPEN delayed across a reset moved the torn-down session back
-to OPEN without the check in handle_session(); with it, the session
-stays CLOSED.
+> The map handler also needs to hold its session reference through its
+> last use and recheck that the session is still registered and not
+> CLOSED before moving it to RESTARTING.
 
-With the chmod of the EXPORT test already being flushed (syncfs()
-running, its FLUSH_ACK lost), syncfs() kept waiting 44 s after the
-purge, until its 60 s timeout, when the purge did not wake up
-cap_flushing_wq; with the wakeup it returns -EIO right away.
+Right, a reset in that window got a closed, unregistered session moved
+to RESTARTING.  Fixed in a separate patch, since the early put predates
+the reset code.  I couldn't make the use-after-free itself show.
 
-The original stress run (2 active MDSs, 15 minutes, 18 manual resets,
-10 MDS failovers, 55 pin flips, fsstress on two mounts) shows neither
-the BUG_ON nor the WARN_ON in ceph_add_cap(), no KASAN report and no
-request left behind.  It printed "ceph_add_cap: couldn't find snap
-realm 0x1" twice, which this patch does not address.
+The original stress test (15 minutes of resets, failovers and fsstress)
+is clean as well.
 
-Fixes: b52861897be8 ("ceph: add client reset state machine and session teardown")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
----
- fs/ceph/caps.c       | 44 +++++++++++++++++++++++++-
- fs/ceph/mds_client.c | 87 ++++++++++++++++++++++++++++++++++++++++++++++++----
- 2 files changed, 124 insertions(+), 7 deletions(-)
-
-diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
-index cc8748f7e0bd..ca54e17f31a0 100644
---- a/fs/ceph/caps.c
-+++ b/fs/ceph/caps.c
-@@ -4475,6 +4475,8 @@ static void handle_cap_export(struct inode *inode, struct ceph_mds_caps *ex,
- 	u32 t_issue_seq, t_mseq;
- 	int target, issued;
- 	int mds = session->s_mds;
-+	bool tclosed = false, purged = false, invalidate = false;
-+	int iputs = 0;
- 
- 	if (ph) {
- 		t_cap_id = le64_to_cpu(ph->cap_id);
-@@ -4552,6 +4554,17 @@ static void handle_cap_export(struct inode *inode, struct ceph_mds_caps *ex,
- 
- 		ceph_remove_cap(mdsc, cap, ci, false);
- 		goto out_unlock;
-+	} else if (tclosed) {
-+		/*
-+		 * The target session was torn down and its caps were
-+		 * removed.  The placeholder would have been removed with
-+		 * them, so purge the cap as the teardown does: dirty and
-+		 * flushing state that can no longer be flushed is dropped
-+		 * and reported as a writeback error.
-+		 */
-+		iputs = ceph_purge_inode_cap(inode, cap, &invalidate);
-+		purged = true;
-+		goto out_unlock;
- 	}
- 
- 	spin_unlock(&ci->i_ceph_lock);
-@@ -4570,7 +4583,18 @@ static void handle_cap_export(struct inode *inode, struct ceph_mds_caps *ex,
- 			mutex_lock_nested(&session->s_mutex,
- 					  SINGLE_DEPTH_NESTING);
- 		}
--		new_cap = ceph_get_cap(mdsc, NULL);
-+		if (tsession->s_state == CEPH_MDS_SESSION_CLOSED) {
-+			/*
-+			 * Torn down while we waited for its s_mutex, so
-+			 * don't add the placeholder to it.
-+			 */
-+			mutex_unlock(&tsession->s_mutex);
-+			ceph_put_mds_session(tsession);
-+			tsession = NULL;
-+			tclosed = true;
-+		} else {
-+			new_cap = ceph_get_cap(mdsc, NULL);
-+		}
- 	} else {
- 		WARN_ON(1);
- 		tsession = NULL;
-@@ -4589,6 +4613,14 @@ static void handle_cap_export(struct inode *inode, struct ceph_mds_caps *ex,
- 	}
- 	if (new_cap)
- 		ceph_put_cap(mdsc, new_cap);
-+	if (purged) {
-+		wake_up_all(&ci->i_cap_wq);
-+		wake_up_all(&mdsc->cap_flushing_wq);
-+	}
-+	if (invalidate)
-+		ceph_queue_invalidate(inode);
-+	while (iputs--)
-+		iput(inode);
- }
- 
- /*
-@@ -4872,6 +4904,16 @@ void ceph_handle_caps(struct ceph_mds_session *session,
- 
- 	mutex_lock(&session->s_mutex);
- 
-+	/*
-+	 * Torn down while this message waited for s_mutex: the session's
-+	 * caps were removed and must stay removed, see handle_session().
-+	 */
-+	if (session->s_state == CEPH_MDS_SESSION_CLOSED) {
-+		doutc(cl, " mds%d session closed, dropping %s\n",
-+		      session->s_mds, ceph_cap_op_name(op));
-+		goto done;
-+	}
-+
- 	if (!inode) {
- 		doutc(cl, " i don't have ino %llx\n", vino.ino);
- 
-diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 1f63ef0736de..c0ce56cc6fa9 100644
---- a/fs/ceph/mds_client.c
-+++ b/fs/ceph/mds_client.c
-@@ -4203,6 +4203,18 @@ static void handle_reply(struct ceph_mds_session *session, struct ceph_msg *msg)
- 		goto out;
- 	}
- 
-+	/*
-+	 * The session was torn down after this reply was received.  Leave
-+	 * the request alone: it is sent again once the session is
-+	 * unregistered.
-+	 */
-+	if (session->s_state == CEPH_MDS_SESSION_CLOSED) {
-+		doutc(cl, "dropping reply %llu from closed session mds%d\n",
-+		      tid, mds);
-+		mutex_unlock(&mdsc->mutex);
-+		goto out;
-+	}
-+
- 	/* dup? */
- 	if ((test_bit(CEPH_MDS_R_GOT_UNSAFE, &req->r_req_flags) && !head->safe) ||
- 	    (test_bit(CEPH_MDS_R_GOT_SAFE, &req->r_req_flags) && head->safe)) {
-@@ -4299,6 +4311,28 @@ static void handle_reply(struct ceph_mds_session *session, struct ceph_msg *msg)
- 		goto out_err;
- 	}
- 
-+	/*
-+	 * The session was torn down while we waited for s_mutex.  Its caps
-+	 * were removed and must stay removed, so don't fill in the trace,
-+	 * which would add caps to it again.
-+	 */
-+	if (session->s_state == CEPH_MDS_SESSION_CLOSED) {
-+		pr_warn_ratelimited_client(cl,
-+			"mds%d session closed, dropping reply %llu\n",
-+			mds, tid);
-+		if (req->r_target_inode) {
-+			struct inode *in = req->r_target_inode;
-+
-+			req->r_target_inode = NULL;
-+			if (inode_state_read_once(in) & I_NEW)
-+				discard_new_inode(in);
-+			else
-+				iput(in);
-+		}
-+		err = -EIO;
-+		goto out_err;
-+	}
-+
- 	/* snap trace */
- 	realm = NULL;
- 	if (rinfo->snapblob_len) {
-@@ -4671,10 +4705,8 @@ static void handle_session(struct ceph_mds_session *session,
- 			     &session->s_features))
- 			ceph_metric_bind_session(mdsc, session);
- 	}
--	if (op == CEPH_SESSION_CLOSE) {
-+	if (op == CEPH_SESSION_CLOSE)
- 		ceph_get_mds_session(session);
--		__unregister_session(mdsc, session);
--	}
- 	/* FIXME: this ttl calculation is generous */
- 	session->s_ttl = jiffies + HZ*mdsc->mdsmap->m_session_autoclose;
- 	mutex_unlock(&mdsc->mutex);
-@@ -4685,6 +4717,13 @@ static void handle_session(struct ceph_mds_session *session,
- 	      ceph_session_op_name(op), session,
- 	      ceph_session_state_name(session->s_state), seq);
- 
-+	/*
-+	 * Torn down by a session reset while this message waited for
-+	 * s_mutex: the session must stay closed.
-+	 */
-+	if (session->s_state == CEPH_MDS_SESSION_CLOSED)
-+		goto out_unlock;
-+
- 	if (session->s_state == CEPH_MDS_SESSION_HUNG) {
- 		session->s_state = CEPH_MDS_SESSION_OPEN;
- 		pr_info_client(cl, "mds%d came back\n", session->s_mds);
-@@ -4734,9 +4773,30 @@ static void handle_session(struct ceph_mds_session *session,
- 		if (session->s_state == CEPH_MDS_SESSION_RECONNECTING)
- 			pr_info_client(cl, "mds%d reconnect denied\n",
- 				       session->s_mds);
-+		/*
-+		 * The session stays registered until its caps are gone,
-+		 * so __do_request() can still find it: mdsc->mutex keeps
-+		 * it from reopening the session under us.
-+		 */
-+		mutex_lock(&mdsc->mutex);
- 		session->s_state = CEPH_MDS_SESSION_CLOSED;
-+		mutex_unlock(&mdsc->mutex);
-+		/* nothing more is sent to or taken from the MDS on it */
-+		ceph_con_close(&session->s_con);
- 		cleanup_session_requests(mdsc, session);
- 		remove_session_caps(session);
-+		/*
-+		 * Unregister the session only now that its caps are gone.
-+		 * Caps are looked up by MDS rank, so a new session to the
-+		 * same MDS must not be opened while this one still has
-+		 * caps: a reply on it would take over a cap of this
-+		 * session and leave s_nr_caps out of sync.  Until then,
-+		 * requests to this MDS wait on s_waiting.
-+		 */
-+		mutex_lock(&mdsc->mutex);
-+		if (mdsc->sessions[mds] == session)
-+			__unregister_session(mdsc, session);
-+		mutex_unlock(&mdsc->mutex);
- 		wake = 2; /* for good measure */
- 		wake_up_all(&mdsc->session_close_wq);
- 		break;
-@@ -4793,6 +4853,7 @@ static void handle_session(struct ceph_mds_session *session,
- 		WARN_ON(1);
- 	}
- 
-+out_unlock:
- 	mutex_unlock(&session->s_mutex);
- 	if (wake) {
- 		mutex_lock(&mdsc->mutex);
-@@ -5853,6 +5914,7 @@ static void ceph_mdsc_reset_workfn(struct work_struct *work)
- 
- 		pr_info_client(cl, "mds%d resetting session\n", mds);
- 
-+		mutex_lock(&sessions[i]->s_mutex);
- 		mutex_lock(&mdsc->mutex);
- 		if (mds >= mdsc->max_sessions ||
- 		    mdsc->sessions[mds] != sessions[i]) {
-@@ -5860,19 +5922,32 @@ static void ceph_mdsc_reset_workfn(struct work_struct *work)
- 				       "mds%d session already torn down, skipping\n",
- 				       mds);
- 			mutex_unlock(&mdsc->mutex);
-+			mutex_unlock(&sessions[i]->s_mutex);
- 			ceph_put_mds_session(sessions[i]);
- 			sessions[i] = NULL;
- 			continue;
- 		}
- 		sessions[i]->s_state = CEPH_MDS_SESSION_CLOSED;
--		__unregister_session(mdsc, sessions[i]);
--		__wake_requests(mdsc, &sessions[i]->s_waiting);
- 		mutex_unlock(&mdsc->mutex);
- 
--		mutex_lock(&sessions[i]->s_mutex);
-+		/*
-+		 * Close the connection first, so that no more replies or
-+		 * cap messages add caps to this session, and remove the
-+		 * caps before unregistering it, so that no new session to
-+		 * this MDS is opened while this one still has caps (see
-+		 * handle_session()).
-+		 */
-+		ceph_con_close(&sessions[i]->s_con);
- 		cleanup_session_requests(mdsc, sessions[i]);
- 		remove_session_caps(sessions[i]);
-+		mutex_lock(&mdsc->mutex);
-+		if (mdsc->sessions[mds] == sessions[i])
-+			__unregister_session(mdsc, sessions[i]);
-+		mutex_unlock(&mdsc->mutex);
- 		mutex_unlock(&sessions[i]->s_mutex);
-+		mutex_lock(&mdsc->mutex);
-+		__wake_requests(mdsc, &sessions[i]->s_waiting);
-+		mutex_unlock(&mdsc->mutex);
- 
- 		wake_up_all(&mdsc->session_close_wq);
- 
-
--- 
-2.53.0
-
-
+Thanks,
+Xiubo
