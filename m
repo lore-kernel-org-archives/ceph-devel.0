@@ -1,90 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410790;
-	b=XYKHYr/8bo3/K6XHQV/fNSjdVdHVsb2eL5cwj38aQ9JIMKkcxG/ESQV/hMbTgHMa5sbK
-	 fxQaPJxrWabV6OXuWaXJOG/fRcCZAZIJ3qhvdRtdHwbJMZ8JQwo/zfatj06G8zx3IPf3x
-	 XJGKDcOGqzGDNd74nkW38gjxoo56YZihicJrykn7L3w9JUNfMr/kAs8L5Wn5iGs4oEkcO
-	 0iPvOteDOTd4xjzMnqZT1DFXzvWakS0Fw0JJI1cPPHetSMJIhtuD6KTHW/ZNLEnerjYWY
-	 5+Fame5UF/2YlscsWHNmGvNXqLkXA5v9Cr1O1d3OAS0GMDVC0HtjlaEgRv/4GZAoWkg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410790;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797436286;
+	b=4tTYni3XNew26TYqOxzz5lmtfl0Ql38ee1DW0/C1+k/jeIABxT4FOSYxVRSxUZsca/Cy
+	 Pa8YiTqoGTfmTqvRBgPICkZ3GBlg4AlWeFj9osjcyMZzfUxm5qnWhJrYrTr+5o2BiKIUt
+	 bZ9gx4nI9aMeDBVdQIefQp92ETNgVuoIfo3VI+gxlhwPuXzp+yrHSOdBCDYMOCnNQBCnV
+	 qG5uWYXKx2CN8UQmChbP7ffzlw6+UbbCDdSlV6x6q0zpRZhYU4LmIrcxewWM0KYGxIk6Z
+	 EmQ7xvVazwHDfN6v3JslKujF7n0VtzyewtmSNI/bOJhZDemcLXUT/IR3GzhSnjet3rg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436286;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4yrUPmpYR1ruNYi/UVe826I07THMIPz0bBpwLNSPL4s=;
-	b=w+PNYLh0dxnLKDn86+TRsZqbHJxJvGi7FmnNPMEpbC5SiySUa/+hIhW5KbV5x4Z7mf6U
-	 DOzxsW/qltMb0ZFDF4fmKpzR0BPuxVXugneOgrwcPFgBDqRQdf3atrOAdz6oARCRx1mcW
-	 4oF7pC4cb7Ghv9iNceTdNauOI4rchNd5Gp6W6D8gOsIM6IX2qLqkugo/rwsVL87Xr7TFF
-	 JQ7jdnaFGMrrxUY0osm6W+C49vhIfgCuV1M03A1UTlE2KpoA3w0nzRT6BEohVidqKzHyp
-	 kzH7PYpfFpn8NWiRbdo1t8YwDr9IjoeRIZRThrRzgjA+Fxpy/vnuiw0+mBh1lTJkDiQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=jnLMm6tk;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=IdzXlnJbHj6dC5cg+39mmBU4mfqd0net8QOf0X7MgJ8=;
+	b=10H0+p7lpqyBKWuMp6Z+YiZ1PMpfocP1l9bdwQv7iPGdAtvbKN5YVyVRXw+pl5KzaRH8
+	 EUUkvcnBpmcv+o/5Z9WEY3vIviHgn+QjbACzse83pmfvd0iCrCklXaxL5k5MWQhk8SGnb
+	 o87wRDSfU4G0tnx3tQIlS3U6tit79gDRx4DDn1Q3Q6aKqzZjegEIBEN08HI5tl04hG7+z
+	 L0LM2g3U7YEsjDnxvKOghzb/1YwWLkQd+3gz60AKQBq7NYNzZccDo4Myepi5zDd9yy5J9
+	 4ZA6HNla9zRfLhtooE41hIrM2nrRW5K12vryIKTXPjsvjD6RQH9EqUYECURSVuAwTHQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ionos.com;
+	spf=pass smtp.mailfrom=ionos.com;
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=XbymaJzq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3328606A32C
-	for <ceph-devel@vger.kernel.org>; Wed, 16 Dec 2026 08:46:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3328606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2659E606A326
+	for <ceph-devel@vger.kernel.org>; Wed, 16 Dec 2026 15:51:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2659E606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=jnLMm6tk
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so16604025e9.1
-        for <ceph-devel@vger.kernel.org>; Wed, 16 Dec 2026 00:46:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=XbymaJzq
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c521de65d01so191420966b.1
+        for <ceph-devel@vger.kernel.org>; Wed, 16 Dec 2026 07:51:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797436284; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Xm8BYsw9Mdw5BKOqh97upsMWEFpPBJe/XMRayNeqN5m3S6tArfuwhirBZpZnCdY68N
+         PUp2jJdj39A7q5ooMcbtUQA+xJKa/7605EVyh/wjckW+v/H62OC9txpBjFczudZi1E0k
+         ATFMmKvNmTk8aOQ73wiEupkMkue4bzu+Yr6Uys6fiZY+YVPOhFf/yv5p1uQe7hPx4Kx3
+         AiKJCoxf+w2miOcJWkLYuanE1pUx6etmS/poOKdrSRsqDlbjenaiRX67fZmF70vzNpt4
+         pkc/Tic90UkUjV4U69cKKZElJ9KAv1DO+mx0GN6uhYmGo05kLDnixWbn+9C5FdZZyqVV
+         Jnsg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=IdzXlnJbHj6dC5cg+39mmBU4mfqd0net8QOf0X7MgJ8=;
+        fh=Rc09IfXjqbRMqsjO47LKOQtunq84GbvvJ/7c/0uIOVQ=;
+        b=d6KJ7YQnAO7Eaemq4UtQ3/lo4pWZ8hDGV/rcsUV2sghzg/KiBwb8tthVZLwxGoAjs9
+         sRINvyWUTvUZyw4x//kfaz7mPaFEQwOlrp8vJR523JgyWGXPaAeTKYBM3V3RSBVhGBFD
+         mpaYg3bbgkeyTe03iVG0nKcUENUvLaEqmGjsXOeDmgB/TG48tyXmGqusdQzTn7T+Ob7c
+         G5S7MTPwdG8sny+oKSSsOiMpG4xD9+C8eRxVeYBQxqRFPZyddW9YqaTVAOxCR49Tq4jc
+         5N5E73d2TuoJ/SDOCqmHARafl8179gpUT+JBh86Sr7E3oAt2mfVhlSf7LopqfFSdczIV
+         OnUA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797410788; x=1798015588; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4yrUPmpYR1ruNYi/UVe826I07THMIPz0bBpwLNSPL4s=;
-        b=jnLMm6tkxP3KAFYr+fFv90sHr1Jyg9ihSX4BxemNix8r417VooK/iXaWF+cU7tK33o
-         H51dJ/YpHHrTOqlIQ6tYj80B3ytaaJwt8SoZExnNXL0J515de9DtVvUQUmaxKR9Ww7IV
-         ZCRHZp7bTQ1lAZG5j2FKOMnucoGlRbB02HTF/mpT/W8+6VXkkdnEQnDxMQV+y+RuNzoY
-         QjtgqNK9EC5K+B0EfHU3u1W6xmwuGmj16hnKuf6uKgNWAGBfCEJwWqLJ84ms4bBgqNOX
-         eVZBTN1hQtIlN5dRj9JYIBI3kp6R/calRLkahWHLP8qNAff56fSJRlqPW31nfDF80qaP
-         mxaw==
+        d=ionos.com; s=google; t=1797436284; x=1798041084; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IdzXlnJbHj6dC5cg+39mmBU4mfqd0net8QOf0X7MgJ8=;
+        b=XbymaJzqNFt8g+xgpwL+EX6MLqVxoYA/WvycP/2Lb2S1iFxv7X7s6A8LLICvs2vDeM
+         qShsr8lAb61HBTzraroCiejNCYChQ8Kaz1z0qjRCyUQD7ayU7fA0lnEoDTbGWIRnQ71O
+         01vPZ+J69bxmcc0sJyf3HOLZNxoLx1bagvPIPcz1WJ7Zt4U23bSXA/Ewt+SecAHZdRHN
+         pFPnsUxdMX5ghBJoA1YS7BmYNnisefNcIXAeEzUNZcDFIapAzfQuYdUObgAmObzjJm2e
+         O5lkFI39mg3jG2+FGl8W2f/xv4JrtVNItAJBKbxP+4xK9yRinNvYgkndg+NeuyLsPBw/
+         2mEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797410788; x=1798015588;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4yrUPmpYR1ruNYi/UVe826I07THMIPz0bBpwLNSPL4s=;
-        b=o+cy2An8uSctqhT/QGJVOHJelc2zMsk0dzrW36nkH10RFp8XNDiy/9VRBnkDzoG/2y
-         W+kOktywrebkpLtjyFlyTALBa2LxTDFJAY3j0GOmhDEWnSRhNYZjVoca+VavBzCtSz5T
-         AuSuvFG9tOWoJUlW2Ths1drwhekKQ8aK3+fPZoRI0a7tIEUMJoxQ1qkBa/5NkD1wXBmW
-         E04Q5tDICYOJJXCJPtCk9A5j8FdB/EFy44N9Mphw6/WScv7w6JBiDDAKsZKWVY3hsFCL
-         RLkuhnBThWlAYrP/mWl4odyZdJ1lWydNdJkC+jceHSs8ajsHWyCTsOQd+1D9jpoJfgXk
-         zlDQ==
-X-Forwarded-Encrypted: i=1; AL+hErHkkSnc/YSFVslekgI84pPFYLQfr3dnnqNOE9ytPONwn3Z9TWAB/cl/jIYB95zE8iss0A4NuhxQ8pXg@vger.kernel.org
-X-Gm-Message-State: AB4q+uEF0ZF2Nr8haP2tRqb4BAe/M6IfSIC8vkmz7s9xbZUAoi9UznYK
-	6EezpzS2CIPN4GAqIELGTATlDa3Isr0YfK/j5nRbqDf3/ldUKlg9KnPE7VQ/1HdxE+o=
-X-Gm-Gg: AZFdTZeborzbAqKSiTfeUjukWekvQWItpxNasC3a956P3zKh8gFOf1iVVixcapfwllK
-	4i7riI+iWfUQaw3zW4hygXtk6gRCx7yvBZKM9v59talT6xO76Kdubk2yXTMVBJRWv3SAO+1ZaWS
-	piC7AU2RnqXuMFLNt0Mb1rsehpLvTRfAqD8NUzEplbMGYoAwuafSRt1azFjom8qfiiLY0HhgKuf
-	b276THbyl20GdO0iZJY99QtHSKh4CvloMO+kyb6MfhioDo+7OFy4+BYxB51wp3C4gcCWZYy8LfA
-	veMpiELfBTkKcnBRPZLOP014PPn5m6WcDb+nZ0fxUA7uBw18m3J6PpmR91ycsddd4/KYFPLyKJ1
-	0j+UsbvbC+i6dwANc+SQ0UjhvjZvG733CBp5Ohht5oxeI53BqAn9M2WTfpLj6JuWGjdOZZp3DlR
-	uzajJzkneBhg7AkfO2sGjUBpVxJ+41Ty6ldUp3UoMkFD5Hqt0BkoZgjgH09jLnaapEAFaPVpeB+
-	GF9iuJ82Z9EDq/44GmW1Eg8q7E8IrLqwJAfqOhxuBHDzFAWEf9J6s1xrcQBRKqXXxV6tjRyqHxA
-	4NqyXcNqg9F6jpcSc4WNjB+r7DT2kBhwE1lcKKSgU7UKPUyVbZWr1hEhJAt7MKrdVvEB+7PaXmM
-	8GLCUBuFVLvStbcp+EK6fYRkmwADWiwQDBeiWbNvUkiRAM/zjMWT8kqcjbseL01VzI7pjdmxfmD
-	K9LUD2cqs=
-X-Received: by 2002:a05:600c:468f:b0:4a1:6992:f861 with SMTP id 5b1f17b1804b1-4bd934885e2mr30633265e9.1.1797410787944;
-        Wed, 16 Dec 2026 00:46:27 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8c3e9sm1905337a12.24.2026.12.16.00.46.23
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 00:46:27 -0800 (PST)
-Message-ID: <1358c6f7-f1af-415a-9570-92fcc9f276ee@clyso.com>
-Date: Wed, 16 Dec 2026 09:46:21 +0100
+        d=1e100.net; s=20260707; t=1797436284; x=1798041084;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IdzXlnJbHj6dC5cg+39mmBU4mfqd0net8QOf0X7MgJ8=;
+        b=qyDzgOOpkVtYSH/t2T2kYonN+W+4XszOzHqs7+2sr5JUSL8Z067zBDaij034mFSpb/
+         260NjiT5U2PUnFFtdquRY72m1QhOJh20v8R36bohHOJLtAot+Lp1JYua8xgXUhWrP9tM
+         rWLM4Odua2dR+MwY1rfLAkpteQF7MoathA9oYtIEz2dHN6IGhiIYkuRxCMhAx61n/UO9
+         +Sr9NJ+fBDRU9yR1GzZcs5I2SX+uYIwnitheuj1gE+NnHZeVzLg6PfGEzkGH3qs2y49U
+         Rrd6MCSf39m0pRxmA2l+eDmKUnlag5q1yJjzsYSc5mEtGgArjWbeajCKjVzYNLGrVLia
+         1lPw==
+X-Forwarded-Encrypted: i=1; AL+hErFyFUGle9UwK+dJeHM9g+yV+u4sQlJYIE81PitDNe7iCNN4swxUuHF1ruB9e5guST5eKEMGMjYTyEkl@vger.kernel.org
+X-Gm-Message-State: AB4q+uFf5s7TBk9xiG6SNGFuIuDxYHVJEozDprL7Ub4KxQ7BIhncWPHe
+	nMfJkEFxRYrtgFfjf7xWbN42nWn+D0G7fUdgrGgSFDyYbQGOLH9/EWbTgT566mscEsyqwMImIPL
+	A7vU9QWNDCOLsWtQ7Aey5Fs6gGECzPl7EcFSMr1iWrg==
+X-Gm-Gg: AZFdTZeTwwXR1qddn7Q5FZh2CiHk7wQdcX0NxhnvwR4fC6BoUc6KIOGGlomQbGrfFuC
+	8x0Pcq5l0QA+V2xolaNEBUtruW1byzaRal6qGmzQU72PDaRnrm/hwRn9H6HZnB7fBJObyXkCWfj
+	UQkK5kICEONNizUz0aYIYPvRfzcq5up2E8U24T+jTvO72d+uGDZOLntJ7wGkypA5ildB6c9rPQs
+	PPofHb3JDYCJsVsiiAZLpxUW8nv5QPpc2XeUiztVlGS9TJMIE5kW4PRnOjhAowarZTp5exRZSf6
+	XNpWXZEBwdx0lcHcw/09yZzxRDPpdolms051Z6MIbsa0vTX4CH4NIRYZ0Q7LcfpA+vMQoB5BTSP
+	2eu1G8baJoTchhfFYrJVLnoNknMLVmZZoyGVDXMFWHBQbFk/X1fOia3tG5vySi53nze0enSwiSJ
+	2KrGWNygYh93k=
+X-Received: by 2002:a17:907:3da7:b0:c3f:84aa:af0d with SMTP id
+ a640c23a62f3a-c566e51e00bmr322389066b.18.1797436284610; Wed, 16 Dec 2026
+ 07:51:24 -0800 (PST)
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -94,63 +105,36 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/4] ceph: don't block the monitor dispatch on s_mutex
- in check_new_map()
-To: Alex Markuze <amarkuze@redhat.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Viacheslav Dubeyko
- <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261211-ceph-mdsmap-dispatch-stall-v2-0-34a0793914af@clyso.com>
- <20261215134443.3658249-1-amarkuze@redhat.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261215134443.3658249-1-amarkuze@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261214110600.3744103-1-max.kellermann@ionos.com>
+ <20261214110600.3744103-2-max.kellermann@ionos.com> <CAOuZWzyYQ3rcOb5o1thg4XEhHUrFXmeJ+SoP6xQbiwnMCN=UOw@mail.gmail.com>
+In-Reply-To: <CAOuZWzyYQ3rcOb5o1thg4XEhHUrFXmeJ+SoP6xQbiwnMCN=UOw@mail.gmail.com>
+From: Max Kellermann <max.kellermann@ionos.com>
+Date: Wed, 16 Dec 2026 16:51:13 +0100
+X-Gm-Features: Aa3M54pNwjTBD6kGOQZUuSOGurDNmLANt8XhW0OSqB56enxhNMHbq5-5cKgyg9U
+Message-ID: <CAKPOu+-oi04y7SYUX8zxUsEy1fJ=KUt9P-AO_T4e5g7jWJsy=g@mail.gmail.com>
+Subject: Re: [PATCH v2 2/3] ceph: validate the split lists in ceph_handle_snap()
+To: Xiubo Li <xiubli@kernel.org>
+Cc: idryomov@gmail.com, amarkuze@redhat.com, xiubo.li@clyso.com, 
+	ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 15 Dec 2026 13:44:43 +0000, Alex Markuze wrote:
- > Please address the reply ordering and export target retry in the next
- > spin of the series.
+On Mon, Dec 14, 2026 at 2:22=E2=80=AFPM Xiubo Li <xiubli@kernel.org> wrote:
+> Two things, though:
 
-Hi Alex,
+Both things here are older pre-existing bugs, and while fixing these,
+I found many more old Ceph bugs, turning my simple bug fix into a
+rather large project. My stgit stack is at 15 patches now. Sigh.
 
-Thanks, I reproduced both.  They are also there on the tree before
-this series (the reply race gives the same cap_id WARN in
-ceph_add_cap(), a failed target reconnect gets the client evicted),
-but the fixes build on it, so I've posted them as a separate series
-[1] on top of v3 [2].
+Will post v3 soon.
 
- > Please mark a reply in flight under mdsc->mutex before changing the
- > request state and clear it after trace processing and result handling,
- > including error exits. Have reconnect defer to an accepted reply,
- > dropping both locks before waiting and rechecking the session and map
- > on retry. If reconnect wins, close the old connection before dropping
- > mdsc->mutex after the in-flight check so an old reply can't pass the
- > generation check.
+--=20
+Max Kellermann
+Principal Architect
+Hosting Technology
 
-Done that way in patch 2/2, except that the count is taken in
-mds_dispatch() for every session message: snap, lease and quota have
-the same gap, and it covers every exit of every handler.  With an
-OPEN reply held across a failover, the reply is now applied before
-the reconnect and the WARN is gone.
-
- > Please track the outstanding target reconnect separately from the
- > queued work bit. Set it when scheduling the target, retain it across
- > build failures and have delayed_work() retry while the rank is in
- > up:reconnect regardless of s_nr_caps. Clear it on success or when
- > the target reconnect no longer applies, preserving the open fallback
- > once the rank moves past up:reconnect.
-
-Done in patch 1/2 (NEED_TARGET_RECONNECT); a deferred export's target
-that couldn't be opened stays on pending_targets, which delayed_work()
-retries too.  With the build failing after EImportStart, the client is
-no longer evicted and reconnects within the timeout.
-
-[1] 
-https://lore.kernel.org/ceph-devel/20261216-wip-mdsmap-reconnect-fixes-v1-0-5b3f8291a6af@clyso.com/
-[2] 
-https://lore.kernel.org/ceph-devel/20261216-ceph-mdsmap-dispatch-stall-v3-0-d0769f2d0cb1@clyso.com/
-
-Thanks,
-Xiubo
+cm4all | Im Mediapark 6a | 50670 K=C3=B6ln | Germany
+General information about the company can be found here:
+https://www.cm4all.com/impressum
+A member of the IONOS Group
