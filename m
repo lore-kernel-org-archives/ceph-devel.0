@@ -1,79 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797485336;
-	b=R75Ueld4xcrEpPYEfHCkYh8XH21ZtZi73nyv67O8R0s1NnxarLA5oBcsaqksS5HHJMRp
-	 FUxdgi+xAHGnwWeLVZlJ6019V36Ss/Iwd8HE7UHH1Ze7m0xU3vy504e2ja8egrD/dDVQI
-	 m9xhooc4kJYvVhFeicfQM9xj+e142QRUXchDhponrC0XNHsiywj84A1nEvgyKp3D0Bn9i
-	 VSRqDUZIwb2G72+8qmzG2Xk2uWRCI5zlMENi+Zz31XNwYLbcXfO44yotZw14Rfcb4bi2g
-	 +RBrYS4QwOp6q4xdy4CL0jsVsGMmOR+Cd2Z42XDKtehAFWDljBF6YdM6aC9xWObjsYA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797485336;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ckZg9baK4ZQvWfeI2JlxtE0wIANLf3P4i6jV81hoeNs=;
-	b=Va1FtcIZlcK4XNYIQolZ0EcRpfa82ISRPtdcus3XcAwLzIU82dAf5re1PJocF1qZUuMu
-	 3j4o7tG1zMmwuNFO3Zj5sq0RCDcl6KZg/cHYAm3mZTwvlaM4+njkgOEe5bFmHGhKassVD
-	 IwkuND1vDJJUBwSxj/MIA8axAoMRzVGQ4oP+Pl0fSTM9mc3oja2QLNL/lXwXm6n3xrer1
-	 4DlzDUeD379k4pBkYirpOw1pSEgwuMMbJuRPEz2+SZ8n9iW1FUcNluzdYNJ3p0IUb3ZUX
-	 sIeBBWVCudoH/tRz6bMmdRiBjWk+FzA5/YCkM1Lb3vlVsv92celVYba2b1uin2mHAkw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8yvjM01;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82AA6606A337;
-	Thu, 17 Dec 2026 05:28:56 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8yvjM01
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797485336;
-	b=dXEyTUI2wewrZfjX9Q9kUCIAkeQSh35pUYHkIuMxbH4QOZIX7rPN9LloLMFyI2MN/+3F
-	 A2j4/L+NRWYC9n8tFqqYDw1k+lyUtk1wf3V6/DseshMyeHM4SG737xIHX1wpD+xfdgLDK
-	 QHmZjM5qc8DIKQiynT6Fkyc8TjIdlA2YyaEEWxgjpMtatKcZd6ccdiq/ua1HlSMhc08oF
-	 Jqk7OPBkfw32cpQHleCkPe1V1JRidwVo3Tyh7g7IXwWCDNpdBx8jC6kIxDBHdg95FH1zW
-	 tMTyGvxpoDo4vgsUarhWTICRM0t+csxx49pkW1xmhyc0GECKH4uIycHnm+joeCKFBaA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797485336;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ckZg9baK4ZQvWfeI2JlxtE0wIANLf3P4i6jV81hoeNs=;
-	b=sG7dWsycrKvghvPHvGJSKZ4Rwy3a53x6Cw1JkFrUeZMGp0tggFY6uCJbjAF27GyNxd3/
-	 xzyiUT7yy4ALnI6bdn+o7OlQqJPSSlE07+s7tnoiuvUSTeavLyHPeTEtNOSMhbpQkMX+T
-	 on1AWy1T/iJSSnUx17+hbPB3bL51et6Ij1dbxxyc8DNF3gSLAKySoAd5YlMmWz/Zw7jPy
-	 Q85Y8AEmS0ELqXy9C8nVI4zQvwe6qegzSlNB9LtVOOnId7aW+YGpoFnUX1cx+zxH7un3e
-	 9f2HYvjJoeYedul8h8c7ERxNNNLWPbYuH/Ar2EuwhOZWT6WEemid13hl5McJfbp4iwQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797526806;
+	b=Mxj4IySOjLyWUFA/Su21gCIC7YN5savu8PhuqOpqt1WDHEhvHFUvoPUjeYZPc4pM4yYs
+	 cGQBLwgT5T9aUScvB+G1VUmRBf9D0nY1aq5e+ZdywwETyLf+DV/tmleVUwwaGFyZJpxpc
+	 iOTX5jO6VSX4j2Y1c2ecTFE7fB9vhCYO0WVMl8Qg8j0Eqq9SKXhndqxt8bpyqA88WVi/h
+	 LJiPGpzem/+tIqiU5w8sEgnz/twPDkdwnRfEUhbXlD+rqMrTuL3U6QiiLJ89PHr6FPWKa
+	 qePgfY0KNp0op8csHl+qe1Q1ZIdq1nMYreBmcvacxjCT0Y27/mZrF9bW4BUoxEACPlQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526806;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=YCSUoQqxYx5ZA07h1eymJNo9pQW9s4X4wDKTP7k34zI=;
+	b=K0WKvSRot2x5b9vsR50qfZw/uD+96z/7X/aHnjf75DprN0pO09YGYQRoma6VVNi5WEGf
+	 +2nm8TiBdaWjdY0iGe79ZsbJwFa3pOCmXGtE8zZpnMlkPF9mUvOFeUv7bApBscbG3nn++
+	 NQ2iFTd3FRlPOKRZmr2hsuAbW+Cg6Aqxc8Lcl6xLhpAVOuC4u+ahhb7fAo7WGHhlskAnu
+	 o+QrzOfm7OOEhH40CRXEyvF2i19JWiGFPH2Hzka/lPA5PvybK/ZjPMpq1vusXW6fDU9/X
+	 n4Mxy8IY8DkWtmijd5Gb5ZjUhD/YPG7D2QMTA4S3uOetjxtJhuLQy+mKvVinLG+XFqA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ionos.com;
+	spf=pass smtp.mailfrom=ionos.com;
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=Qlg5vn7K;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5F7131F01565;
-	Thu, 17 Dec 2026 05:28:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797485336;
-	bh=ckZg9baK4ZQvWfeI2JlxtE0wIANLf3P4i6jV81hoeNs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=M8yvjM01dugZwCcZGh0ioqsrMZlMwtixGFFzHKZTOGj5qrtGoSdLFN6fEd/62rZOR
-	 rdBBTiATHg21qm0lKwXWtyLcNEYg//8zKTMukhO50kddSZZv2bpK7Z4bNsW671pLEK
-	 V/UtaNK7O/xAabj1TDjLcd/BlInESAeVT6x++obHRQGzDDZmzdcbCJqFVR7vj7qaI9
-	 rZEXYhRt++Cy4WV/reRL5O6h+LaXTvD2D2NYBBhb849JIRiBHnEZk+PhvSvv506y98
-	 tTZG3tZ+F+D6Clu8qOLSsk4IFt1Zz3f+DSaK4A5UfYZ9BYySG+lW+YY7arYc5K+B/a
-	 fMAJ9wyXMQcKw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E189854A99;
-	Thu, 17 Dec 2026 05:28:54 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Thu, 17 Dec 2026 06:28:38 +0100
-Subject: [PATCH 2/3] libceph: don't pass on an OSD reply result that can't
- be right
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA8B5606A331
+	for <ceph-devel@vger.kernel.org>; Thu, 17 Dec 2026 17:00:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA8B5606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=Qlg5vn7K
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-49d05d51553so7270005e9.2
+        for <ceph-devel@vger.kernel.org>; Thu, 17 Dec 2026 09:00:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ionos.com; s=google; t=1797526804; x=1798131604; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YCSUoQqxYx5ZA07h1eymJNo9pQW9s4X4wDKTP7k34zI=;
+        b=Qlg5vn7KMan6MEVZ8GaUY/N5ZuS7D3cuY2UYjjvDqtkXsQkPAE7/TFtqtev/cyInJE
+         zn+8ky50aKTzvAA+PSdnfrSjpJq3wm9sRSk3IVvYa6R9SICcax0Z7LaZseqDwHfnrQb2
+         Y7dWp6V9i/9alAqBgtHCIkICkjv+1cyJToTEbK9H322KKVrD+M9PiWLnNc9oz3a1Hkv3
+         b9ZdrBcyBu4vV1pnX5PbhJu534W9gfM7U3jnDuzctXbO7D0MXMUeHNIDwWZlwoub7Mus
+         bCSU/27wXJ9ysINNH5YNLnDdQDRtbEmRtsSzVRGmoDqRuZRrnnupCSqvVqHDinY/puCS
+         qCMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797526804; x=1798131604;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YCSUoQqxYx5ZA07h1eymJNo9pQW9s4X4wDKTP7k34zI=;
+        b=b2sfpAi91As/ym2ql4WkNoqyNUqcnl5ZV2fXZ9DVVrkDqR9Sva6nGjJzBdBCbSTLkU
+         M6ctVs2tAhbdR//tto6jCCs099fWt6bHnEdJRO1GMYgkRvdQeTTMAKxEl21XShXzCOm6
+         nl16yXMRCvrD18x2pZVvB6CNEFqKO+L0uaUL9slAGWanf7U3OtVj0UqLShr8rKpN1rW4
+         Cx8VCGhmeRhNtzj9wPETVa6AOJdNlO4/xmp3mJmmzzQ2b2s4gYrpZ7dec/vW7ogXZFI2
+         vowM78dg7yzfyPXfVZqSeaMulBqgxzIWkQUnohEbKCjoU5OvhbqORSaVsT8cM1MsPz9B
+         9W7A==
+X-Forwarded-Encrypted: i=1; AL+hErFWdY0PbLc4PTvoC/mirQvd81o1gUKWDUkY0VZxnIt5Lpv0yE42ono4/yYAU0AqLwavMmgopUh9otDx@vger.kernel.org
+X-Gm-Message-State: AB4q+uFC/rsintgnCRiMM9CSjze8m2dRWFHqPXQSFhYD0mDrz1zgBDoB
+	DlwEbp/FhLejqsY5hn+bhX9nt5FDnQ+DvOhTOb+zDSEeHqLLr0hFsS+BTJTw9kxKxSI=
+X-Gm-Gg: AZFdTZdvv4n9syUwQ+mPbzVgYYKpfBs17DAweqk5o00S0yTiHwW9qYHLvHhTbC1jhC5
+	VSqP9iLSaRvq5fwppXzap8auDxgac5fIKc+8anov8xgNd+XNcFMDtZI5BB2QzDlCm6kElz6krLI
+	eIlWg8ksahvtzeozGQvBhJFY0Gna4YRQImAshPhKr2CQaT3xhh1pT4zCjpNeSoVtTuMNnLTdkHr
+	++faL0RYthqEEoFruFFMm8GL/A6UfrETI93z3WOudIbuhJXzyv4SJvm6dkwa75XScH6c568uA7i
+	athtxxwIultssvLg3/tpj8nkUzCb0fYVYqDbPnJ1Ts6qB3hjEb9pfRyCKBA91hlaWQsKWdiz2VG
+	MDbrOHqdbnjyEdNAgd3d2UZlFoWgbMqUkUbzs4MIP1vqswrLwRerln2Z/GB7TQBs3L2o5wcgsIm
+	1h4k0TNdNjm7DkmBgTkqqWwDNj569S10VR/Vnrlu1/8oD1N66VGxBBtn0z9VRJzhovW3f47ykce
+	VUX2HqGG5GpXOod9Jtm/58U6jC9ERg9DaWabSV7qGNw3Pm0K5P9hG+s3k71mgh4jdgAHZvEdC1n
+	QQap/qeh7j85mPYKYOdlbe+2FX3epNRX8dC8FYsX34xpvWtb4XOEZk74DxG+Cpmxayk6/C4ERnw
+	VMgglrHwUWohu3IEUDZRLYG2MaLI7/Lo0wCqw9/gty3RyMJ+PIUo=
+X-Received: by 2002:a05:600c:e544:b0:4bc:13e7:f9f with SMTP id 5b1f17b1804b1-4bd9e0cc965mr37905265e9.23.1797526803766;
+        Thu, 17 Dec 2026 09:00:03 -0800 (PST)
+Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327725sm14026552f8f.33.2026.12.17.09.00.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 09:00:03 -0800 (PST)
+From: Max Kellermann <max.kellermann@ionos.com>
+To: idryomov@gmail.com,
+	amarkuze@redhat.com,
+	xiubo.li@clyso.com,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Max Kellermann <max.kellermann@ionos.com>
+Subject: [PATCH v4 01/43] ceph: assert mdsc->mutex in __verify_registered_session()
+Date: Thu, 17 Dec 2026 17:59:13 +0100
+Message-ID: <20261217165956.2732454-2-max.kellermann@ionos.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217165956.2732454-1-max.kellermann@ionos.com>
+References: <20261217165956.2732454-1-max.kellermann@ionos.com>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -83,117 +101,29 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-ceph-osd-read-result-v1-2-7267069bd580@clyso.com>
-References: <20261217-ceph-osd-read-result-v1-0-7267069bd580@clyso.com>
-In-Reply-To: <20261217-ceph-osd-read-result-v1-0-7267069bd580@clyso.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797485332; l=3704;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=KBi24CrfrV1F/HFvU3qMyKO8zW4Z6udMd1w5Il8hkFk=;
- b=ZiCKsjUab1yQt3B9G+ZlCENn2vsSQFEDvgXX7BEswc8/Novbu3dpJi5I0vzRa65byipAzP1uK
- lDf9gGY/oczDEcyYVvxUEGPpNmOCJjy8e3GPcqob8mC8oT9+6xBglQ7
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Xiubo Li <xiubo.li@clyso.com>
+Its callers must hold mdsc->mutex, and this series adds several.  Let
+lockdep check that.
 
-handle_reply() passes a negative OSD result on as it is, and some
-values no OSD sends trip assertions or reach the VFS:
-
- - -EIOCBQUEUED BUGs in new_sync_read(), and other kernel-internal
-   codes reach userspace;
- - -EOLDSNAPC for an AIO read trips BUG_ON(!aio_req->write);
- - a value below -MAX_ERRNO makes read(2) return neither a count nor
-   an error;
- - -EAGAIN for a request not sent to a replica trips a WARN_ON.
-
-Fail the request with -EIO for -ERESTARTSYS and below, and for
--EOLDSNAPC without CEPH_OSD_FLAG_ORDERSNAP, which the client never
-sets.  Keep resending on -EAGAIN, but warn instead of the WARN_ON.
-
-Tested on a KASAN 7.4-rc2 kernel with a test-only hook that overrides
-the result of an OSD reply:
-
-  read, forced result      without this patch          with it
-  O_DIRECT read(),         kernel BUG at               -EIO
-   -EIOCBQUEUED            fs/read_write.c:494
-  O_DIRECT readv, -5000    Python: "[Errno 0] Error"   -EIO
-  AIO read, -EOLDSNAPC     kernel BUG at               -EIO
-                           fs/ceph/file.c:1387
-  O_DIRECT readv, -EAGAIN  WARNING, then 4096          4096, no WARNING
-
-Fixes: 5be0389dac66 ("ceph: re-send AIO write request when getting -EOLDSNAP error")
-Fixes: 117d96a04f00 ("libceph: support for balanced and localized reads")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 ---
- net/ceph/osd_client.c | 27 ++++++++++++++++++++++++++-
- 1 file changed, 26 insertions(+), 1 deletion(-)
+ fs/ceph/mds_client.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index 4f058e6c63b3..6ee58c30bcdc 100644
---- a/net/ceph/osd_client.c
-+++ b/net/ceph/osd_client.c
-@@ -3858,6 +3858,28 @@ static int decode_MOSDOpReply(const struct ceph_msg *msg, struct MOSDOpReply *m)
- 
- static u64 sparse_data_requested(struct ceph_osd_request *req);
- 
-+/*
-+ * The result of an OSD reply ends up in r_result, which the callers act
-+ * on and pass up, to the VFS too.  Fail a request with -EIO instead of
-+ * passing on a result no OSD sends for it: a kernel-internal error code
-+ * (-ERESTARTSYS and below, which also covers anything below -MAX_ERRNO:
-+ * the client sends no op that reports an offset that way), or
-+ * -EOLDSNAPC for a request that didn't set CEPH_OSD_FLAG_ORDERSNAP.
-+ */
-+static int check_reply_result(struct ceph_osd *osd,
-+			      struct ceph_osd_request *req, int result)
-+{
-+	if (result >= 0)
-+		return result;
-+	if (result > -ERESTARTSYS &&
-+	    (result != -EOLDSNAPC || (req->r_flags & CEPH_OSD_FLAG_ORDERSNAP)))
-+		return result;
+diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
+index 3a208accd422..1e704151c675 100644
+--- a/fs/ceph/mds_client.c
++++ b/fs/ceph/mds_client.c
+@@ -1091,6 +1091,8 @@ static bool __have_session(struct ceph_mds_client *mdsc, int mds)
+ static int __verify_registered_session(struct ceph_mds_client *mdsc,
+ 				       struct ceph_mds_session *s)
+ {
++	lockdep_assert_held(&mdsc->mutex);
 +
-+	pr_warn_ratelimited("osd%d tid %llu unexpected result %d\n",
-+			    osd->o_osd, req->r_tid, result);
-+	return -EIO;
-+}
-+
- /*
-  * Handle MOSDOpReply.  Set ->r_result and call the callback if it is
-  * specified.
-@@ -3897,6 +3919,7 @@ static void handle_reply(struct ceph_osd *osd, struct ceph_msg *msg)
- 		ceph_msg_dump(msg);
- 		goto fail_request;
- 	}
-+	m.result = check_reply_result(osd, req, m.result);
- 	dout("%s req %p tid %llu flags 0x%llx pgid %llu.%x epoch %u attempt %d v %u'%llu uv %llu\n",
- 	     __func__, req, req->r_tid, m.flags, m.pgid.pool, m.pgid.seed,
- 	     m.epoch, m.retry_attempt, le32_to_cpu(m.replay_version.epoch),
-@@ -3944,7 +3967,9 @@ static void handle_reply(struct ceph_osd *osd, struct ceph_msg *msg)
- 		 */
- 		req->r_t.pgid.pool = 0;
- 		req->r_t.pgid.seed = 0;
--		WARN_ON(!req->r_t.used_replica);
-+		if (!req->r_t.used_replica)
-+			pr_warn_ratelimited("osd%d tid %llu EAGAIN for a request that wasn't sent to a replica\n",
-+					    osd->o_osd, req->r_tid);
- 		req->r_flags &= ~(CEPH_OSD_FLAG_BALANCE_READS |
- 				  CEPH_OSD_FLAG_LOCALIZE_READS);
- 		req->r_tid = 0;
-
+ 	if (s->s_mds >= mdsc->max_sessions ||
+ 	    mdsc->sessions[s->s_mds] != s)
+ 		return -ENOENT;
 -- 
 2.53.0
-
 
