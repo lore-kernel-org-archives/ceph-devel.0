@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797485336;
-	b=aHsgcqkfnTd8EaviYYAXinImueoVlhAYyWuZKuWMRCUuWmfoff+6MK/k0vMaKIK3Yq3F
-	 n4o/ef//jWMTLJwnNf5+/JAxOSqbyJESr1oh7WmZXYCjLqJBR1ixDyv4IlZkCSfDZ0Z8s
-	 be7/uNfQIO+IPPu36eWVCGQ7n3ALe+LE4vQU4ABn8J9yMo+NrJzYFs5wpr50y5oMfkhSc
-	 NP0YAq1eTU+tGC6BqsMfxckqg0pXjmbx+0ZB2nzZ/c1/RY514EV9I8wHSfSLAtOAURjHA
-	 64BZIHGCnGWvmcdSEr8jM+oZQzKX3QXLUrcFfeOt3Fa0oPsA+GhqZDHFhhHG17YkfLg==
+	b=r/wgssYyELMhJ7oPluePBywOZ7mw0r2vCHg41hLVYV9P1RCC24NbzQLh4hMp4riwH06F
+	 1Rz2RwUJyQk2kF/aeCd5w5EKyUo7wqUdBkuFqLHto/OVv/NDn9lUCOGLaH/Hpbn8KQcnp
+	 dxeO8yVLiCPUiLc2abj2/NyIWEGB1DeTqezstvGSxrBvlB18IgS8QMTDHiJ5z3pqF0in1
+	 gvLwzDgNKG4ILMGHT51LMTMhJFPfdjLKcj9Iu3Na6xTkwXz0vnaAmNWVDO+uKvIsLi8+X
+	 HSGEuV+EuKn3acTeZYiUHMysOZQtcL89Ba+iAd/jySQP1vafhIcudBZUYo/IS6GO+9A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797485336;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xXB94cs36rKF4z0IwMs72AIHMrF43SFxAoEArnikHLg=;
-	b=suX2Xb5G1TruZzzTpDnrd8IxsZNQAnya0Y4S+7dBc2aIU+NsZBoB4ghh5XRwPkgryrrM
-	 Z3P8vLndlJQgF1CCOheEC9KaVTTvAi+YVqDXF4Xjzh3Hf8Vx9O7KT2JQBjOnRomRk/pQi
-	 yQNIUKFnSaqbcFbXI7DAYIZqH9308uyVYQl7p/vTbhPyyrQ9/3Xc6w8b9ApAMfkj8PXO1
-	 3TVivLGgl7KBEErC30SLrHS1bTH5iLCK4BHUsUe7/wije723d7G3NDH/PaoOBSFfGz2XO
-	 w3booivoYU5Sw7WuQG6AVJXF1oTqPB5ho7Um3UipTLB1vEH4paChwChlyjTCggEEsDg==
+	bh=bwW4RaMz5YWdGoVSgWBTampD84WT96fdR3qdtXU1yfc=;
+	b=tcbdFDwbwh9aD4ycwNrv62yrCDLBFmxWzLearjEEzy3nRSawwbqzITG9KLHhBwCKJwcT
+	 mGZEURDD4gmvHs+eXKJmlb/42DohgNWNBy6dNVAktiDGxlwErpBRpNPr1VoBcaNoOslOb
+	 tuQPGH7cb+tcSwDpMEmFtK6MxVjRPHaxXRBt9JRKdLDocmE+emdRJYbkRhDXCCsjhEoQW
+	 Qv8fCJyhep4n5zq8BiFCebIcuj5GLstLvbSKmQgHIu+b5Kzc/14Ir91r31aToFJ1ucR1s
+	 aAKxafjfPGjeXfKglxid2bYr3+n+/60Kbiv2OfmU5xEC8AlgtWf9hpAQvheQaYpUNrw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANfW3JPS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmubS08L;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 024A7606A32D;
-	Thu, 17 Dec 2026 05:28:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82B06606A338;
+	Thu, 17 Dec 2026 05:28:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANfW3JPS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FmubS08L
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797485335;
-	b=O38Ab1dMz4b5qkyxjumu0AntugCVqjC09W/1Exflc4BeO3xdCAaFzCFF3q9k72GlveD/
-	 m2jPMWVxq6vRJn9Epp/U5f6E/Pa0JNy7XDCUcnySz2urgVmVPLOZTQLswyQGLng+AlXtS
-	 XEMxYQSwsWXQF30C7zQeODbCpYtgeRh2gdOkSSwbq3CjG/JLVZIxqCD1e863GZF3TNu56
-	 2UYJp33dlLOa0DENveu0LfZ+4G9NVGzWLN6mEtZ8h99mmkJCh6F74mxuJZciIQNvUyYM4
-	 PiF7lIggxM+GAcaJO80u2JW+WPF5+XFDOlBuevqUcU4MbPgaeEArRmLU9YhzT935VGA==
+	t=1797485336;
+	b=N/nrsOfXogp+9uZhCT2KjBupjoxoEaT1r0unVV/Cr+X48oPSgSC+loUUaGoj2ZW2KE0r
+	 QOeBT0tKXZZElZdNKIYfuEwHUZKaHaTUzHR0jfw4zYm5LTlAWDWmBtzo4atDDNhNg7iI4
+	 OJz7yQ5b0SYygzhD4kaLhymvJm3YhPnZ94GNr28EnaYwOE5uvllmznwUXMzImQqh0w2cc
+	 R88O1lMQuTchrvV5DScZee60YlLfn+pBx88oUXmUM7xdxSpPjnOestdvSYbJN7oyzQeL+
+	 LaZ5CI7vVqEtO/7G/88kB+JnJmdWWjXaO6ZbBxmPX6rJSF5qlr9meZVerPKYlBZOi0w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797485335;
+	c=relaxed/relaxed; t=1797485336;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xXB94cs36rKF4z0IwMs72AIHMrF43SFxAoEArnikHLg=;
-	b=Sf2VoE89IWJwY+MexjLZdBM4SCnbr5KDOU4W1qI5VKVZFJCWfb5RfSiTGCXdACdjAWPu
-	 uEVrSnjPk16VLR0/zP7Gf9YZ3FTaoFvC7/SCpqXv1aEJQwSC/N3dyuaDIBT0D21eP8TeQ
-	 kdhkbr1R5fPOMnfnt2xj6ynhwoBRiTLzacCPpTas21MmbhJayzDawIP85bwWt549fcIFX
-	 pDHMfHI1tg4w42Q4PpGnOG88syePVYvhI2THqFbL6QA3DGYR7n1jSDEcXsngJec8m9vTG
-	 t2rQGJiZsNPelZvIleSHs+1okuVbzseCVoIlpbJF98P7SlYhLjEwqibI80h7z5nupaw==
+	bh=bwW4RaMz5YWdGoVSgWBTampD84WT96fdR3qdtXU1yfc=;
+	b=UkCBKuLoUsa/5n/+Or6HhePRlxKQtcBjOGvKfHhPRTYQHLX2lZNDxsrkjh8G/Pki3dfG
+	 Fzn/aoJSD5AYez+pXNRZbq9/SBUChIM02a/iDIcztkGmbxsEG9qTtetBcepUYVam9a3i5
+	 G94z6V9rNEZ+QPE/2kWHi0JHm01aVbEPF8eW1FA1+teF7nIhVGTfqRvOA26v2uIhTBd3w
+	 V0Fa07w8gCnvpB2TvUcqf8MdkWhxiO4IRPfoDTAoQNRPXX1Wn9T4+mYWGKbRdfxaNG3IF
+	 8Fayloj9f1CAPi7jyIgGbUob6jtBCIHoI7t4cEMzGrZjryWbPoBuoK3bG5IR6q4q8/A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2E8981F01564;
+	by smtp.kernel.org (Postfix) with ESMTPS id 900E11F01566;
 	Thu, 17 Dec 2026 05:28:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797485335;
-	bh=xXB94cs36rKF4z0IwMs72AIHMrF43SFxAoEArnikHLg=;
+	s=k20260515; t=1797485336;
+	bh=bwW4RaMz5YWdGoVSgWBTampD84WT96fdR3qdtXU1yfc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ANfW3JPSBjPx3mVU66Ne4JdKL93AAA62WoMltr4mBdE6eWOgg3ePbtkxfPUk3ZSeK
-	 xgcYhayaYvtl7vGp1Vwu9BkdtNs6+BBcBKjsmE5lTigQcU/uw3l8FbQIhoSII1g3us
-	 P5bN0qyqHgds5lE2+aO53YNZFalTnR1Zstp7fldAB4TIt3Vw0UOKQ0vlnc1MHbPJ//
-	 pw+fOKY16Eg9t/qtkcvXj7kgNfCeQQ6He7pHZ18dCF1XWOqXiLsgl2lCROOLgT+jiA
-	 QVsSLyZkufFJI5IWZ7LADuoOhQlQY0sJTPSvnarES0aGVKY/Kp/U12X4Q7TZPZ7wvB
-	 /ReAftlPJ/7CQ==
+	b=FmubS08LgHwe0NOaR8xgv+58R+cvyCBn5JBO7zMAz7ZV9NPwGORcP/KdxOVXgDTpq
+	 omtk8K2tQXJJcBOcJIGYBXGrEqLJE6Ct3KAvqryvjAPdpr0XxEsayMfIRxKmXIeDZ+
+	 LUnMqURdQjWscy1uXAp7UCZyt8go2aiZN3k7cA7OVi9I3qGp3Y+GarPkBWktiSVmhQ
+	 LohqMrp9ksoBwaYlIvOEXgnCCqCUYbIbxhQlYHkectK/gwNv4bymgtvvg9faWdwJw3
+	 qZswHpiXJl3LCtRX6LmnP554/0Q/lTkwsS03d8PvNnQJXN1NmnEzwgw+LXNZPobufH
+	 G3H0VnByk/30w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B142354A95;
-	Thu, 17 Dec 2026 05:28:54 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1CD5A54A9D;
+	Thu, 17 Dec 2026 05:28:55 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Thu, 17 Dec 2026 06:28:37 +0100
-Subject: [PATCH 1/3] libceph: fail a SPARSE_READ reply that carries no
- extent map
+Date: Thu, 17 Dec 2026 06:28:39 +0100
+Subject: [PATCH 3/3] ceph: don't trust the result of an OSD read beyond the
+ data it carried
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -84,19 +84,20 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-ceph-osd-read-result-v1-1-7267069bd580@clyso.com>
+Message-Id: <20261217-ceph-osd-read-result-v1-3-7267069bd580@clyso.com>
 References: <20261217-ceph-osd-read-result-v1-0-7267069bd580@clyso.com>
 In-Reply-To: <20261217-ceph-osd-read-result-v1-0-7267069bd580@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
  Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
+ Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org, 
+ OpenSec Intelligence <security@opensec.in>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797485332; l=2609;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797485332; l=4113;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=S+YzE2GpxQFbBI0h+S8xNDGCUqcIqBAoNMDq+DcVf0E=;
- b=gVhQPUYXLJJFBIDeZ9ba5R5wAyhReYu9NdNe3ATiP73C2sra6T4BU0DncJDUQY70hTi2vv1Ph
- 0Pyj2Hh4mrEDBm+zC2iIGudnJJ159+R0DhBAgA3YqlbnfrNdixHvRwy
+ bh=KvOFV63OkBLxnTnebSPc4u743seNUezSWrWaqETmZ1Y=;
+ b=gQDgo9khXlqp8GSOJK7WSyVQHkMYcahmynOKuy26tEfAGhnwRyMJTsv0lDnR4Ftbt/A442azI
+ 0sakQBG2VEUCYTrQ4xLQaz4ePM+M7tocUbiN2htcYcGtDxdGK3g4yjh
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -107,68 +108,103 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-The messenger parses the extent map of a sparse read only when the
-reply carries data.  A reply without data leaves op->extent.sparse_ext
-uninitialized and sparse_ext_cnt at the size of the buffer, and the
-callers work out the bytes read from it (ceph_sparse_ext_map_end()) or
-decrypt it.  An OSD always sends the extent map, even when there is no
-data, so fail such a reply with -EIO.
+The read paths take r_result as the number of bytes read without
+checking it against the data the reply carried.  An OSD that answers a
+READ with a larger result makes:
 
-Tested on a KASAN 7.4-rc2 kernel with -o sparseread and a test-only
-hook that sends the sparse read as a plain READ of a hole, so that the
-OSD answers with result 0 and no data (4 KiB of data, i_size 16 MiB,
-reads at 1 MiB):
+ - finish_netfs_read() report more than was read: a NULL dereference
+   in netfs, or a use-after-free when later replies are received into
+   folios netfs already freed;
+ - __ceph_sync_read() copy past the end of pages[];
+ - ceph_direct_read_write() return 2147483647 for a 4 KiB read;
+ - sync and buffered reads return stale kernel memory when the result
+   stays within the requested length but exceeds the data received.
 
-  read                    without this patch        with it
-  sync 1M (no Fc)         0 bytes, as if at EOF     -EIO
-  O_DIRECT preadv 64K     returns 359003648         -EIO
-  AIO 64K                 res -1048576              -EIO
-  buffered 64K            zeros (1)                 zeros (1)
+Fail a non-sparse read whose result exceeds op->outdata_len with -EIO,
+before the read is counted in the metrics.
+
+Tested on a KASAN 7.4-rc2 kernel (init_on_alloc=0) with a test-only
+hook that overrides the result of a READ reply; reads as an
+unprivileged user:
+
+  case                         without this patch      with it
+  buffered, 0x7fffffff         KASAN null-ptr-deref    data right (1)
+  sync (no Fc), 0x7fffffff     KASAN OOB, then GPF     -EIO
+  readahead, length + 2M (2)   KASAN use-after-free    -EIO or right (1)
+  O_DIRECT 4K, 0x7fffffff      returns 2147483647      -EIO
+  AIO 4K, 0x7fffffff           returns 4096            -EIO
+  sync 4M, length (3)          0.97-1.39 MB stale      -EIO
+  buffered, length (3)(4)      7762 B stale in cache   data right (1)
 
   (1) the readahead fails, netfs reads the folios again
+  (2) the reply to the lowest object; the next reply held for 3 s
+  (3) the object holds 4 KiB, the rest of i_size is a hole; "stale" is
+      the non-zero bytes past 4 KiB (3 runs for sync)
+  (4) a 64 KiB read without the patch, three 4 MiB reads with it
 
-With leftover data in the extent map buffer, a buffered read hit KASAN
-slab-out-of-bounds in netfs_read_unlock_folios().
+Without the hook, buffered, sync, O_DIRECT and AIO reads of 9 files of
+0 B to 13 MiB (holes included) match what another client reads, over
+msgr1 and msgr2, with and without -o sparseread.
 
-Fixes: f628d7999727 ("libceph: add sparse read support to OSD client")
+Fixes: f0702876e152 ("ceph: convert ceph_readpage to netfs_readpage")
 Cc: stable@vger.kernel.org
+Reported-by: OpenSec Intelligence <security@opensec.in>
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- net/ceph/osd_client.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ fs/ceph/addr.c |  4 ++++
+ fs/ceph/file.c | 10 ++++++++++
+ 2 files changed, 14 insertions(+)
 
-diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index 683695e38ffb..4f058e6c63b3 100644
---- a/net/ceph/osd_client.c
-+++ b/net/ceph/osd_client.c
-@@ -3856,6 +3856,8 @@ static int decode_MOSDOpReply(const struct ceph_msg *msg, struct MOSDOpReply *m)
- 	return -EINVAL;
- }
+diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
+index 66aeb41d0a73..7c8d0508a8a3 100644
+--- a/fs/ceph/addr.c
++++ b/fs/ceph/addr.c
+@@ -468,6 +468,10 @@ static void finish_netfs_read(struct ceph_osd_request *req)
+ 	int err = req->r_result;
+ 	bool sparse = (op->op == CEPH_OSD_OP_SPARSE_READ);
  
-+static u64 sparse_data_requested(struct ceph_osd_request *req);
++	/* A READ can't have returned more than the reply carried. */
++	if (!sparse && err > 0 && err > op->outdata_len)
++		err = -EIO;
 +
- /*
-  * Handle MOSDOpReply.  Set ->r_result and call the callback if it is
-  * specified.
-@@ -3967,6 +3969,18 @@ static void handle_reply(struct ceph_osd *osd, struct ceph_msg *msg)
- 		       le32_to_cpu(msg->hdr.data_len), req->r_tid);
- 		goto fail_request;
- 	}
-+	/*
-+	 * A sparse read reply carries the extent map and the data length
-+	 * even when there is no data.  Without any data the messenger
-+	 * never ran the sparse read state machine, and the extent map of
-+	 * each sparse read op is still the uninitialized buffer it was
-+	 * handed.
-+	 */
-+	if (m.result >= 0 && !data_len && sparse_data_requested(req)) {
-+		pr_warn_ratelimited("osd%d tid %llu sparse read reply without an extent map\n",
-+				    osd->o_osd, req->r_tid);
-+		goto fail_request;
-+	}
- 	dout("%s req %p tid %llu result %d data_len %u\n", __func__,
- 	     req, req->r_tid, m.result, data_len);
+ 	ceph_update_read_metrics(&fsc->mdsc->metric, req->r_start_latency,
+ 				 req->r_end_latency, op->extent.length, err);
  
+diff --git a/fs/ceph/file.c b/fs/ceph/file.c
+index b3e6da844762..61608a238aac 100644
+--- a/fs/ceph/file.c
++++ b/fs/ceph/file.c
+@@ -1168,6 +1168,10 @@ ssize_t __ceph_sync_read(struct inode *inode, loff_t *ki_pos,
+ 		ceph_osdc_start_request(osdc, req);
+ 		ret = ceph_osdc_wait_request(osdc, req);
+ 
++		/* A READ can't have returned more than the reply carried. */
++		if (!sparse && ret > 0 && ret > op->outdata_len)
++			ret = -EIO;
++
+ 		ceph_update_read_metrics(&fsc->mdsc->metric,
+ 					 req->r_start_latency,
+ 					 req->r_end_latency,
+@@ -1396,6 +1400,8 @@ static void ceph_aio_complete_req(struct ceph_osd_request *req)
+ 		}
+ 		rc = -ENOMEM;
+ 	} else if (!aio_req->write) {
++		if (!sparse && rc > 0 && rc > op->outdata_len)
++			rc = -EIO;
+ 		if (sparse && rc >= 0)
+ 			rc = ceph_sparse_ext_map_end(op);
+ 		if (rc == -ENOENT)
+@@ -1677,6 +1683,10 @@ ceph_direct_read_write(struct kiocb *iocb, struct iov_iter *iter,
+ 		ceph_osdc_start_request(req->r_osdc, req);
+ 		ret = ceph_osdc_wait_request(&fsc->client->osdc, req);
+ 
++		/* A READ can't have returned more than the reply carried. */
++		if (!write && !sparse && ret > 0 && ret > op->outdata_len)
++			ret = -EIO;
++
+ 		if (write) {
+ 			ceph_update_write_metrics(metric, req->r_start_latency,
+ 						  req->r_end_latency, len, ret);
 
 -- 
 2.53.0
