@@ -1,101 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797606209;
-	b=UyLZUcPnkqG5CQ/BJmSqlIpAig3ij3nocd4SWT+RPvI1r/jzF0tQc5vLbghQY15bfT9j
-	 PRWQXKH2BIWazFQkXw9uUwRxw/Xk+xxYDN4hotigO5y7eavYQgNVZ2UCnPLLULM2rYYgh
-	 5EAu6yExJVo9M6ZpY+BHXjVxhagsxlAyX6eEN9K0yZtfckPpTMXCdXk/c1Asfw4OiJ6hL
-	 J+5XTiYPl8T4OL+ZgsolGRSGeUd5ilidb7EtVkhbRb4sOafFiWMF7/8ihL1TEd3X/LQpx
-	 FPOxBH1xc/zPXniITwbaZmhUldRpEv08M2qqLTA26bWa+xFtCr9gSuOLmjDvK1nmZsw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606209;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797606327;
+	b=fzbBFynAFbdLamxk8lhneN+j6JzJJBXbzpMskx5T+kZ86PkOAwlV2bVOZBb6UHdhomfV
+	 DXonkRLEG/xZheceMwBj0FQ1tVyttxx2e+7t2vxolrnCYvwzC0wZRuUGgE2HNFp2WGX+V
+	 Mmxn037d081/OBdkWkPnvRfKGLZ7bEHItXlm9zZDM+aDni6Zce7Uwo9cjS+mVtWDCtnwi
+	 70bRrJCE1YdfOqsaIlSvS26odZd5yTEUp7JtU4uAtaif3VLsK7dTv1VReQF4SZK4ey0uk
+	 bClIn4Nr2pQCvrG7SNOOlTpXZvo4oKUCUQXPMGuTdJDxnYb/5SshN8cUCejls26eMvg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606327;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+ze5WWw586yeH0K3bKVcycnyzoy6lXjM++ubutujdZM=;
-	b=G8tUpxS3ygMrgvcv7d0HKUTKIC+OvhCGkk6rjFqtRvTi7JXpKjjsWpvsDgrNlw2KvzyV
-	 FwvzyGCPoG5AlQn4/4YTtN2OgZaThCi2ZbIVit2p7o2ih7qftKkPD3Aznke4FGYnH7DEP
-	 rW3UqNYubtK7vhrTefuZq7ImBW8VdsmTz4o1AB0qRI4Emyp9ls66K7s9qXosBNDxGj0Pa
-	 Mp9G1VwJVGWzP8Ri3qidWSic+0ATyDfKNvDXotDhiwW3EMv+q1fiBGv281xFaFgSIxf5y
-	 I74zLiuR8SVMVey6LrPvJ7IFDSqXiNM9clFQKQ1GmBSBgn0F4dKqWFmJO7dCB5mzGng==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jBrgGeM99Wec70MrJnAUNeM3gGw8AUbd4ewI66L6GTA=;
+	b=VSxu7o5cUkfims/bYGnw0Ch3pHDrMwDxQsUiyZxuX7324EAp5Xk4KtaVAKfMU8MHs1kN
+	 UsYuiO4iMQYUALDPrcTHiP+s/2Nz7WcAXFN7m/peUiDVtBUzWbyZ29Wl4wji3haFL7HfF
+	 1P+Rc6pX4jw5uBbFwvYf0bp8Pq0QQLaS9bDghhY8FPY/GKQ5HnbEB331eM4oQ7cCJNTko
+	 Nq3c5/eaaLnaVk53zq80q1VMIKXkpHmwQsszAkTUdEuI35sOFNu5bzYQcfxAy2sJ4Il3R
+	 Uplc9ReAuv7UsOhVJAV+Z5IEx9WFmfKi0VceuwJBzfUHnwxD9QxvQQzXLJOcVhISMZg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=clyso.com;
 	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=JLOxrCNb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=SqYoSN8a;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E739606A32D
-	for <ceph-devel@vger.kernel.org>; Fri, 18 Dec 2026 15:03:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E739606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F6CA606A681
+	for <ceph-devel@vger.kernel.org>; Fri, 18 Dec 2026 15:05:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F6CA606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=JLOxrCNb
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b7ddb99db4so2572369a12.0
-        for <ceph-devel@vger.kernel.org>; Fri, 18 Dec 2026 07:03:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797606207; cv=none;
-        d=google.com; s=arc-20260327;
-        b=h8XWTZU9D7dS5byQ9/Oawr/ClNrcmx3b/doqIh8z2hWEujjhvYlVP0Ik1ktR+M2Ka3
-         Octhi6uYT5iBFe2p1GgYn4JFV8ERR3rZuRTbWoK5FuykBexJwLuWZx31oTvv2442KsWb
-         NopdcnWp9QMHipCcDJJeHjN53Tdk8oELJ58ics7mSOmqOrOGTDOrgvdysJVfRh3u5wV+
-         dOQ1poJfVmxwCCMCuQOFRvn+vLRpH6zAN+gxB+YkHiZzTepxFjYQBaVEmW9DH6RR1Em5
-         4uHaoZgKD6nKOtH4s08ixQAxmzMO48VK9sfhc8SjfEK9qD3SQ9gHaQz2zCftL9/h63ix
-         dhjQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=+ze5WWw586yeH0K3bKVcycnyzoy6lXjM++ubutujdZM=;
-        fh=JSIqI6ewW7Xw3OuyBYL8UBN4s3F248+o8Eu04Ymmswo=;
-        b=VCDmi1aoOxwOwT6LOYjFRpdzssJT3kvCcih1slUizU4qsB2dXaZbniHf2Gd7d6gB7F
-         i8pqkgp5+JfjszWcnBH25jKHYcjG1GT5tUXnMotg3kIAwziUNFjOhU1BesAZ80PgHSIH
-         ireijYPsfJOL5u1Y1kESbW9R5SfR4X/W9kpviTe3gWst6NVTp5iKbBw35CPXuvqwZ+Jy
-         rVCwvdcI9sFgiZm9rh8GpcU7D4mAKt1g7xPzUr8QrPTmao10uMDGIDr/Od50ZPBByyKQ
-         X0EEtK8tfn1gneS+ScxNHPUkIyC2RXJcHL7TETWC5tY1rnx3GgsxqMv3aDhskZEl5FJy
-         TmIA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=SqYoSN8a
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ee39ea767aso150586f8f.1
+        for <ceph-devel@vger.kernel.org>; Fri, 18 Dec 2026 07:05:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797606207; x=1798211007; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+ze5WWw586yeH0K3bKVcycnyzoy6lXjM++ubutujdZM=;
-        b=JLOxrCNbuPQWZX5wNNNdWdlizdGeeJ6D/TO6jYYZ1jxePxZnLZfTVdcwbxCuhVpVmd
-         +8YEGJ9dXbMedO4wH/ogmN123gqsJWZH6feUehbZu7rvjU85kJD4PRSl7Pk+hTrGZNxl
-         +ksvei9pgc0Gqz3fq+gDcZvwiRmTTo8NpqIwlka+tVBoLXm+OYjIPVthoGFulhDPhov9
-         VarW1T2k5uJYi8aSJ2GX12RjIYlys2CN3mYVWBIZZf7oRSfHH+GhYUgOt/aRd5YvnAoZ
-         57uXaoc9nSjGSxVUyagdTKQHy3AXaEup7H3z1gPHlKaE/EidOQYYvedHSG2cmvX99ZC4
-         WMgw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797606207; x=1798211007;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=clyso.com; s=google; t=1797606325; x=1798211125; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+ze5WWw586yeH0K3bKVcycnyzoy6lXjM++ubutujdZM=;
-        b=EBc5tbYiIAJncCwzszOVHr7uoOuF9t3ZS/BmQ+K/AIeaIwtBZFR2B2mx1o7YmjuKUW
-         3CM03CirHV+8SGtsvANZKle4xiLw9LRZCIzSQyTZMSEzrEs48PgW09rSYADUTaMX0/Os
-         7SHpHt6mBXuHQdvhHBLKqZJJn43va00u4+PudMDXkVRNoucwAkRJl2jZalhsATRhuRek
-         LarDohgIs2HREdgMGG4oUOO8PSlZ7aRNZyfhzYBLthOeQFNc4iLYehXi3sm6jDJWIig0
-         HfeXhOFVWIdCZBjpPvUa1UhdfX5lZgREtE/9LKyPN70HuTJLlUbCjr8Gkpa4/6MhDJqc
-         d2Vw==
-X-Forwarded-Encrypted: i=1; AL+hErHSQ30FKNG70jp71SELtDa+txvP1z6o/U5XAePghE4PMnYCOsOuHOhFEyHfIsnL3gvWNeQPSs2H5Las@vger.kernel.org
-X-Gm-Message-State: AB4q+uE8+zNhL22iBcyrpYSWBx/lZX8RcV9psAf3QhF4Rgvp4ptn1HZZ
-	MAcvAKNkU/7k3J+YqSKfF/Pnu/ulPIPcbjlvR4QEmb9z7K1XgE6VdYVgw7NW1smAuzO/RekLAmo
-	GWLnLFIX3KETIXWOxFDnaQA+IFeaOFqnxXzskXAm4vQ==
-X-Gm-Gg: AZFdTZcZAGhTIS4uD00ADhJMs2XMZ4GaQLmuCqXgaw+Q00momLAWSnHiPZ9eNpya5Ks
-	SSHq+gmevwCXRMcsUDxTiXJvleCelYfysqMlvC5jk5w8B8Fs+TKhsn13YxRO7QfTlcbt2+W9qpC
-	mFy7uTdWT9L+nTCC3C8Br2/pZXO81Y43Rs4pRFNuO/HjAXJxF28GUAzxqunsB6pNLWLU5SHDbT4
-	D03+KPYBZwa9H7t8Odo+nsJDLjzZBIIlVXFZ0BnwetpU+PRsjJAaYdTqdHsZ53ZyAIlvqo5cH3Y
-	+xLtLWel2FPAJsOsjdAGB7d5xTqXN3qCBeOHveyg1A6LPnAE0yXtWW7xw+aACG7mfiHGBU2VzRK
-	sp8wZR3mwUqXMyIFeAcl5yxWAC63dU4BX313xYaXBcwX07613EgsngI+wZ98/+vjHTbqOYdve5J
-	4jYULNahBEMtHd1VWwNKwBf+VmclTXlCtFibKIp3aHH4rHw7XocCePD4dctwVTZdMPCCY1
-X-Received: by 2002:a05:6402:c50b:20b0:6cb:3a38:6f35 with SMTP id
- 4fb4d7f45d1cf-6ccaf496c4dmr1197364a12.9.1797606206560; Fri, 18 Dec 2026
- 07:03:26 -0800 (PST)
+        bh=jBrgGeM99Wec70MrJnAUNeM3gGw8AUbd4ewI66L6GTA=;
+        b=SqYoSN8aVrGEft43/K02k8g9U73CsxAMp7TZuVLsKrTIK+tlllzxdVfjnH006h0aKc
+         ezTAU5fyywMyKFuDIXJc03l8PXX3NCr0FsLU2AIjcMYlFAOXCJYERI3FV5kU4WCLYPV3
+         jJRayWN1Q2hQs8QJK3EMFwEsSJgCJI9RSDiA9ABo5Wo7T99MW/qS+yQauFdkrxgXheYh
+         8DTPFATZu0+4XAx2Ht21jyKnKIR/6syAT7NW6a9lYCB83dtEAE1MfWg7VbKiTSIJ1FR2
+         f7a2QxhEVLwYtSpjAhtT975HyTagX1oGCGniRSzXIQ4gfFpVcnafTTIdhkdxYIoCnjZz
+         DCeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797606325; x=1798211125;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jBrgGeM99Wec70MrJnAUNeM3gGw8AUbd4ewI66L6GTA=;
+        b=kFgqxuEM4gmIDmP0KY4HsPcdLh9v0gIGNhtNQbRwwZx01K5oTEzZbABKd5ZbxbBfLe
+         krDy3//1kxr2o7pR39lenW3oZ51jJyHA6PWbr7/GRxd2eNfOMnHEwYA/E8iStB7l1LQO
+         6SRqLQj/dzucbJeUIxlDTtik3O8wcl40QfSwgmZ1GRlMlVTR5h090NnRpDVfLQGwCfLQ
+         YQ+EfQa0UY3VizeofiFiiesxwRnRNl00uJyDT4FdGcSFj4XLwbGIx9tiYaJ2WVUVdT/B
+         TX0P1lcXm1l0/ekPrO7CIyimTmOKXyzzkkRnNOybAI3KRP3aybbXnpwUazHphIjX6epv
+         b+eg==
+X-Forwarded-Encrypted: i=1; AL+hErGnWwu+lViURt50WTX8IG1TPRRztZdOFzF3WJD/5KzIbMRuy4kHZc11ArHVF03epc8CjdWdXDgNiWuw@vger.kernel.org
+X-Gm-Message-State: AB4q+uEyIl7H8O/lwRZBAuaWchTJbsoCDGpZk2yYQxOMjafyCXI5JBna
+	7ArYhBv6a5KPwtv/32wdJWbyvkkmT8y5+L6RvTA+WUD0QhVBgxshXoA9Q1aJXA7Kk7k=
+X-Gm-Gg: AZFdTZentCbKtc3meXDW7OUCmjLZRkpETeQJNep28t497u1YO1tFoRvYPhnyj48wrqK
+	r6klFI4RAOIhEo1MPW+AwW8ZEZ9T9rwRf2NaEwfHVO0odFHUlU9Y7adunS01cm4Kr5Zig/dF33r
+	hEOQUPjta24vQxF/2PiIuZSOJKUwmqIMHqII6m9Ec1W7vobMIKS5V98mLtJoGQQtyI6iQaXPIqS
+	v9kYIbqGkftGkzWLcFmbOMp5z0BGp30pUU8SFJHyHnCTXWQW5iaMBslQ/d+n4+rSsPBwT1eaUeT
+	663aOpsvfFUC1xWtONKKJkB14C1ev0wBbw+tweu35MrU7Gv+xAVGRn4VkgfBYTgmRtzYIdnyTET
+	fZVoCc+Z1mf8aj7+ef8CpAsKy+M6+2V0upPIznvZcALwsXzzB00m4EPOARKtf75L91fcQYJ48Dm
+	B2KJsBPDm5A/WC6YgNfClSepOYvtWn4UCCbTrSMlkILRi6CJ/dJURXpoIW47ZWtzokxip3d7QLU
+	Y3i5tERsb2yi+QYdfyBdPW08Mdn7tiqOOS51gTDiMq6juiBc1ehXG3BYezJOspTPoZZXcoMfikr
+	154NV8SYuztjWkFRiGASZl+rZhKsL5KlsXBvbcuqZhIKgB0RCYyhhItwU2odyerAOYEXUxBuGKf
+	ebnlUkiZNjIzO5RZBGdbqZD0hktDhNzaNL0GFG2CAjZvjEUP3fs+pCQqK5QUcA7PkEdfeRVfosG
+	ZSZJNUWYelmEw1YYICXQaaUlfHGh8aQKCdImtoGvFttEkVNh6XLcHsIK3GMFPz
+X-Received: by 2002:a05:6000:144c:b0:4ec:d913:46cc with SMTP id ffacd0b85a97d-4ecd9134909mr6834770f8f.28.1797606324892;
+        Fri, 18 Dec 2026 07:05:24 -0800 (PST)
+Received: from localhost.localdomain (90.52.65.37.rev.sfr.net. [37.65.52.90])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec0ebf1e36sm9549510f8f.59.2026.12.18.07.05.23
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 18 Dec 2026 07:05:24 -0800 (PST)
+From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Nass?= <frederic.nass@clyso.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org,
+	Ming Lei <tom.leiming@gmail.com>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Tal Zussman <tz2294@columbia.edu>,
+	Ng Tian Xun <luckilystar08@gmail.com>,
+	=?UTF-8?q?Th=C3=A9ophile=20Bastian?= <contact@tobast.fr>,
+	Ilya Dryomov <idryomov@gmail.com>,
+	ceph-devel@vger.kernel.org,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH v2] block: don't take i_rwsem in blkdev_llseek()
+Date: Fri, 18 Dec 2026 16:05:19 +0100
+Message-ID: <20261218150519.74965-1-frederic.nass@clyso.com>
+X-Mailer: git-send-email 2.49.0
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -105,86 +107,152 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218080359.19123-1-frederic.nass@clyso.com> <6e9428cf-632c-4546-ad13-d2c4f2ce3ae5@kernel.dk>
-In-Reply-To: <6e9428cf-632c-4546-ad13-d2c4f2ce3ae5@kernel.dk>
-From: =?UTF-8?B?RnLDqWTDqXJpYyBOYXNz?= <frederic.nass@clyso.com>
-Date: Fri, 18 Dec 2026 16:02:58 +0100
-X-Gm-Features: Aa3M54q9Am7ASui89YnH42NPP7QU_nHRd9nO2h4-VrrOT71-6i6odn9biKh7VpE
-Message-ID: <CAFgQXt8x9cFFNYbzDEPFhu6v0Z44+bA=nzsJ-6VJjW-VRB=JVw@mail.gmail.com>
-Subject: Re: [PATCH] block: don't take i_rwsem in blkdev_llseek()
-To: Jens Axboe <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org, Ming Lei <tom.leiming@gmail.com>, 
-	"Darrick J. Wong" <djwong@kernel.org>, Christoph Hellwig <hch@lst.de>, Luis Chamberlain <mcgrof@kernel.org>, 
-	Tal Zussman <tz2294@columbia.edu>, Tian Xun Ng <luckilystar08@gmail.com>, 
-	=?UTF-8?Q?Th=C3=A9ophile_Bastian?= <contact@tobast.fr>, 
-	Ilya Dryomov <idryomov@gmail.com>, ceph-devel@vger.kernel.org, 
-	regressions@lists.linux.dev, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Jens,
+Since commit c0e473a0d226 ("block: fix race between set_blocksize and
+read paths"), buffered reads and writes on a block device hold the bdev
+inode's i_rwsem in shared mode across the whole I/O, while
+blkdev_llseek() takes it in exclusive mode.  lseek() on a block device
+therefore has to wait for the buffered reads in flight on that device
+to complete, and readers arriving behind a waiting lseek() have to wait
+in turn.  Processes doing lseek() + read() on the same block device end
+up running one at a time.
 
-What follows is an LLM response to your message.
+This is visible on any device with noticeable read latency.  With a
+dm-delay target adding 100ms to each read, and N processes each doing
+20 times "dd bs=100k skip=<random> count=1" on it, each process takes:
 
-On Fri, Dec 18, 2026 at 07:00:18AM -0700, Jens Axboe wrote:
-> What follows below is an LLM review of the patch.
-[...]
-> The last sentence doesn't hold for block devices on current kernels.
-> Since da06e3c51794 ("fs: don't needlessly acquire f_lock", v6.15),
-> generic_file_llseek_size() only takes f_lock when
-> file_seek_cur_needs_f_lock() says so:
+  N    before this patch    after this patch
+  1          2.1s                 2.1s
+  4          8.3s                 2.1s
+  8         17.3s                 2.2s
 
-This was true from v6.15 to v7.4-rc2, but it no longer is. The
-condition quoted in the review was the wrong way round in
-da06e3c51794, and that was fixed by
+While this runs, all but one of the dd processes are blocked in:
 
-  1448959fe3d0 ("fs: fix the SEEK_CUR f_lock condition")
+  blkdev_llseek
+  ksys_lseek
+  do_syscall_64
 
-in v7.4-rc3, with backports in 6.18.y and 7.3.y. Since that commit
-file_seek_cur_needs_f_lock() returns true for a file that has neither
-FMODE_ATOMIC_POS nor ->iterate_shared, so SEEK_CUR on a block device
-updates f_pos under f_lock.
+pread() and O_DIRECT reads are not affected.  The problem was first
+reported on an RBD device backed by a slow HDD cluster, after the
+commit was backported to 6.1.y.
 
-The patch is based on v7.4-rc7, which has that commit. block-7.4 and
-for-7.5/block are based on -rc1 and -rc2 and don't have it, so I
-suppose the review was run against one of them.
+blkdev_llseek() does not need the lock.  It only passes the device size
+to fixed_size_llseek().  i_size_read() is safe without i_rwsem, and the
+size of a block device is updated under bd_size_lock rather than
+i_rwsem, so the lock never made the size stable in the first place.
+The lock is a leftover from the time block_llseek() open coded the
+f_pos update under i_mutex: commit 5d48f3a2de56 ("block_dev: switch to
+fixed_size_llseek()") removed the open coded update but kept the mutex.
 
-> So with this applied, relative seeks from threads sharing one fd can
-> lose updates.  8 threads each doing 1,000,000 lseek(fd, 1, SEEK_CUR)
-> on one fd of a null_blk device, starting from offset 0, three runs
-> each:
+The file position is handled by generic_file_llseek_size(), and
+relative seeks from threads sharing a file description stay serialized.
+A block device file has neither FMODE_ATOMIC_POS nor ->iterate_shared,
+so file_seek_cur_needs_f_lock() is true for it and SEEK_CUR updates
+f_pos under f_lock.  This relies on commit 1448959fe3d0 ("fs: fix the
+SEEK_CUR f_lock condition"), which is in v7.4-rc3 and was backported to
+6.18.y and 7.3.y.  From v6.15 to that commit the condition was inverted
+and i_rwsem was the only thing serializing SEEK_CUR on a block device,
+so a tree in that range needs 1448959fe3d0 along with this patch.
+Kernels before v6.15 take f_lock for SEEK_CUR unconditionally.
 
-The same test on a loop device gives these final offsets over three
-runs (8000000 means no lost update):
+Remove the lock.
 
-                            without the patch   with the patch
-  v7.4-rc7                  8000000 x3          8000000 x3
-  v7.4-rc7, old cond. (*)   8000000 x3          4006557, 3887625,
-                                                3795021
-  v6.1.187                  8000000 x3          8000000 x3
+The regression was root-caused, and this patch and its tests were
+prepared, with the help of an AI coding assistant (Claude Code).
 
-  (*) file_seek_cur_needs_f_lock() put back to what it was before
-      1448959fe3d0
+Fixes: c0e473a0d226 ("block: fix race between set_blocksize and read paths")
+Cc: stable@vger.kernel.org
+Reported-by: Théophile Bastian <contact@tobast.fr>
+Closes: https://lists.ceph.io/hyperkitty/list/ceph-users@ceph.io/thread/P3YST27UQPQ7KREREY6OZUHWADOLIGFX/
+Link: https://lore.kernel.org/linux-block/CAFgQXt9Z6DJ6mrkhDwbeu3Qaj7F2e2oDOre8cecNbDGjeBCmmQ@mail.gmail.com/
+Signed-off-by: Frédéric Nass <frederic.nass@clyso.com>
+Reviewed-by: Ming Lei <tom.leiming@gmail.com>
+---
+Changes in v2:
+- Commit message only.  It now says how SEEK_CUR stays serialized and
+  names the commit this relies on, after the review Jens forwarded on
+  v1.  The code is unchanged, so I kept Ming's Reviewed-by.
 
-So the review's result is reproducible, but only on a tree that has
-da06e3c51794 without 1448959fe3d0. For stable: 6.1.y, 6.6.y and 6.12.y
-don't have da06e3c51794 and take f_lock unconditionally, and 6.18.y and
-7.3.y have both commits.
+v1: https://lore.kernel.org/linux-block/20261218080359.19123-1-frederic.nass@clyso.com/
 
-> Can the commit message say what actually happens, and that the
-> SEEK_CUR serialization goes away?
+SEEK_CUR test: 8 threads each doing 1,000,000 lseek(fd, 1, SEEK_CUR) on
+one shared fd of a loop device, three runs, final offset (8000000 means
+no lost update):
 
-It doesn't go away on a tree with 1448959fe3d0, but the commit message
-should say that and name the commit, instead of the vague "where
-needed". I'll send a v2 with only the commit message changed.
+	                                 before      after
+	v7.4-rc7                         8000000 x3  8000000 x3
+	v7.4-rc7, pre-1448959fe3d0 (*)   8000000 x3  4006557, 3887625, 3795021
+	v6.1.187                         8000000 x3  8000000 x3
 
-One thing to be aware of: if the patch goes into a branch that is still
-based on -rc1 or -rc2, SEEK_CUR on a block device is only serialized
-again once that branch is merged with -rc3 or later.
+	(*) with file_seek_cur_needs_f_lock() as it was before that commit
 
-For transparency: as for the patch itself, this was checked and the
-tests were run (KVM guest in our lab) with the help of an AI coding
-assistant (Claude Code).
+Ming's Reviewed-by was given in the regression report thread linked
+above, where Ng Tian Xun also reported testing the change on x86-64 and
+arm64.
 
-Thanks,
-Fr=C3=A9d=C3=A9ric
+My own tests were done in a KVM guest on v7.4-rc7 (741be8d29b7e) and on
+v6.1.187, the stable release the problem was reported against.
+
+Reproducer (dm-delay adding 100ms to each read, over a sparse loop file):
+
+	truncate -s 2400M /tmp/loop.img
+	L=$(losetup -f --show /tmp/loop.img)
+	dmsetup create slow --table "0 $(blockdev --getsz $L) delay $L 0 100"
+	D=/dev/mapper/slow
+	loop() {
+		RANDOM=$1
+		for _ in $(seq 20); do
+			dd if=$D bs=100k skip=$((RANDOM % 22500)) count=1 \
+				of=/dev/null 2>/dev/null
+		done
+	}
+	time loop 1
+	time (for i in 1 2 3 4; do loop $i & done; wait)
+
+Time per process, before -> after:
+
+	            1 process      4 processes     8 processes
+	v7.4-rc7    2.1s -> 2.1s   8.3s -> 2.1s    17.3s -> 2.2s
+	v6.1.187    2.1s -> 2.1s   8.3s -> 2.1s    19.7s -> 2.2s
+
+Also checked:
+- lseek() results on a loop device for SEEK_SET/SEEK_CUR/SEEK_END with
+  in-range and out-of-range offsets, SEEK_DATA/SEEK_HOLE, and SEEK_END
+  after growing and shrinking the device: identical before and after.
+- 90s of lseek()/read() from 8 threads plus buffered writes, racing with
+  BLKBSZSET, loop device resizes and BLKDISCARD, on a PROVE_LOCKING +
+  KASAN build of the patched v7.4-rc7: no warning, no lockdep or KASAN
+  report.
+- The patch applies as is to linux-6.1.y, linux-6.6.y, linux-6.12.y and
+  linux-6.18.y.
+
+Not tested: blktests, xfstests, 32-bit, architectures other than x86_64.
+
+ block/fops.c | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/block/fops.c b/block/fops.c
+index 084379778..acc60a0b5 100644
+--- a/block/fops.c
++++ b/block/fops.c
+@@ -587,12 +587,8 @@ const struct address_space_operations def_blk_aops = {
+ static loff_t blkdev_llseek(struct file *file, loff_t offset, int whence)
+ {
+ 	struct inode *bd_inode = bdev_file_inode(file);
+-	loff_t retval;
+ 
+-	inode_lock(bd_inode);
+-	retval = fixed_size_llseek(file, offset, whence, i_size_read(bd_inode));
+-	inode_unlock(bd_inode);
+-	return retval;
++	return fixed_size_llseek(file, offset, whence, i_size_read(bd_inode));
+ }
+ 
+ static int blkdev_fsync(struct file *filp, loff_t start, loff_t end,
+
+base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
+-- 
+2.39.5
+
