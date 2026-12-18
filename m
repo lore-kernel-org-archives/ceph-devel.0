@@ -1,49 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797529531;
-	b=BTpRQS6IeFGQlI5Qftt7XtPUryy/zpJj2a0E05OtdmCUPyOH4buMtevyF148s41VAFHb
-	 AokdqTBudV8BMQJL5nh+xd9m608ksQBFLdKAu9tTLfI8LAFLH0OJ+5YtBJah6XO7MNryI
-	 BWEF4jevow18TNKESXb8cY+EbCJ3fgR9UeW7cRFtVw8o1YGjakKkmZqJMUrvxaBPUYY4Q
-	 WE14N97ezQFFmBzXn8xUbBaXumhDnrB498siHebAWFLuzBp/qPUXIkxC/jkEvtBq/H2Yl
-	 cZu3a2V+pxV+U6wjRtorYWrjCkq0eY3nVrWlAVoWEkCA9+g/88IGHMSJdNW70xsuvKw==
+	t=1797559190;
+	b=L3+GPoMy7l5fkEY2pG1sCRcgPVhcqfuCekcFletaWp+aOhdZfOpMF/MGftCRkhC+kkR3
+	 eIQswDz1W8jYj5OYazfkbPj9em4U3GHDkmDdA8c+pED/7xzKW89Wk3jZWoyyMJPOazMBV
+	 eF+6Z19VWaewq6CS1jN+47RYEOgZgxWuOlBYVhGWG3iKrjTwrfV1B2ckO3WR/m7zNtDS0
+	 tAU5fK6EL+nFbB+5JMIV8kokbIsdnDA40Ohcl2HKKejJbqfMYPZDuq26pPVCekwTVLlIp
+	 hGo7dgQtYpZsyDQvp46avpQB9nEvv1Xm2zmXXbzNHzi4COp/KO8y7c4VNJnTX5j+YkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529531;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=cPNKGN3ILqU4Z2lQPVomAht0krFq7zrJLtKi0RMmFUM=;
-	b=wHanRAL+Rf8nvhi7ep9f2yCpgKAesf+f8XcTGgZ0o6EkT05z3FEA8aNThFeX5qbGb/aw
-	 nLjwa3HRW6l8GtUagEYEVT+kWzGzE0mJLonL5A8nMALsRbgXFvV3RJQ8C9n/yTGz1TQZb
-	 ktdbKR7njzKl4Q9GanoALxh1VGqAc0Umrl6mpj4cAkv5qHfLBFwHrUHZPejsgJphUdSFp
-	 Em4x5eiHtXd8CiFKT4dOoM+KJ8liqA1y4zSyCzQOAk2d+Zml1F6RzQ549E3AEln7jfF+U
-	 9Y+SBvZf70IRguy7uWc1hUH1G9T/wQ42BKHfIXvb2OXhz2AXJkNkBojZ4dQeP2o/NMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797559190;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Sjhnov1ow/3FTtMD2fJ+paf5mbxiKwSMTySQfxwlrNA=;
+	b=s4Hw0M6XwCfVSZ07LPOd7Hkckwmf6Bv+nog8yMJ+lFPn04LM8hBYUWrQ5b3b7AQ5/Bcv
+	 2nZFBY1GIX1Rf/skP85DULVnSn74XXWknPlBs2UZOMmk1bihcWxg52alK8ralvqoBc3ip
+	 b+iWdBJkZtM0udltW+mc44ftEzXbRDn7fFcqtezxeyQtRXA4azI1ucizLDp7qD7P/dvgf
+	 VYGEKmncRoFrRXG3vySKB3fayA8i7sAZrKThErrLiWYxHo0FT1+crptpvYPOqSl6Chl49
+	 XfRS3/ZyV4DFxw2Dg/DTPoXiRSwbM9mDsNUz6m4FCEtfKBUh8DmR32M++37CykTf3bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLUkfZNU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=OFbCumci;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10FB6606A329;
-	Thu, 17 Dec 2026 17:45:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67355606A686
+	for <ceph-devel@vger.kernel.org>; Fri, 18 Dec 2026 01:59:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67355606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLUkfZNU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 338F11F000D9;
-	Thu, 17 Dec 2026 17:45:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797529530;
-	bh=cPNKGN3ILqU4Z2lQPVomAht0krFq7zrJLtKi0RMmFUM=;
-	h=From:Date:Subject:To:Cc;
-	b=QLUkfZNUU43VMv2OPiR5jsn0KqUQo54bz76KtzO8X8uBIVhdMOSGN+XM8qNrAlkQ8
-	 rjdNIfp2TnZ73YgEIZ8B5DaUFBF9k2cbTpJTDVLwNxi4smTwwkloK+FbevOwVYN219
-	 2ANC7x8GUGNGBLQ6It9Qdws5iCUFb5eCxfEV0tZKIxmcmja/Obau19CGWZiX7ghlQV
-	 vBp77hUf9/Af3SaDWzMZCc94f5MdaqLdxNR+6WRCovns9I1vmcY0i5FnH7XLkOsZjB
-	 aZBzbmDFiqZwWuuQssicOKj5ZvIBSRobzZth/Fbbfe0heZK5aZCXCBi1kPsevnivNJ
-	 eH9MssCkXEDrA==
-From: Nathan Chancellor <nathan@kernel.org>
-Date: Thu, 17 Dec 2026 10:45:13 -0700
-Subject: [PATCH v2] libceph: Avoid unsequenced accesses to jiffies in
- dump_linger_request()
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=OFbCumci
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so13510505e9.1
+        for <ceph-devel@vger.kernel.org>; Thu, 17 Dec 2026 17:59:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1797559186; x=1798163986; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Sjhnov1ow/3FTtMD2fJ+paf5mbxiKwSMTySQfxwlrNA=;
+        b=OFbCumciafo7lGZfLm7L6UCgXxFX5HGDfaMJyqnKQsRNkRRNMqXe5y+UmZH885j41p
+         wh2wFGYYmJvQuRNa1iQi/ucAmcLk2XKuUTc+hBnSGn+kkJIcFUJXNIXH9Bl/VPdkPMZj
+         eMs1p1M8wtGPh9KFeB+d4rdLIFykUMFMhX2rY3itYGX/p/AS/k8ogKv8USs7cZNQ6MHS
+         /DGhbevk/jVOYf6eFEGFWfstXNr2PHLUuexSx9gUXibWL/lYwsK3MiGTBos4tDZ5JOJq
+         pl3QFCOjndDK8VpwL64imdqoBcruIVS+5RNV2adMtg4+AuAzsvWSh23Dz2uUTsHn6VvK
+         kITg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797559186; x=1798163986;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Sjhnov1ow/3FTtMD2fJ+paf5mbxiKwSMTySQfxwlrNA=;
+        b=j+htzhC8Y+k0uFMI8RRSOvHOvGS6Nm/kZgMwoCKr5o16hXUKP1EMxtTpMm28ABKfug
+         +weRyI4mcbF7XJGnk2eyWOLM2xHc8NUGV7rykB2/tOKikvX769ACJMutQ6FCvE0B/lTI
+         LW17yNRk9MiRlbBefrTFSaqPXuldLZXL2gkMaumsTtDLf1jbkTfyNgycLJasGTu+Fnnt
+         wx0pBhKjj814P9eGEZMJZFxgFDARJwLomNiMNLNrm8FHe+whZdmM7epjl82DwHzvZBl/
+         Ka3uzPlr7akw4MxexCt4j6VJawlOiTE40lwG/Yuu2+Z2a/r4sVG02tqjADIllxfzmMgE
+         1jew==
+X-Forwarded-Encrypted: i=1; AL+hErFT97rNt7at8fvr8hgw05INJ/ynLjuH4W7Y9MDg2pODKt2JWDg6UgQOy7f/mtvwmxLu9LmyBCNzc499@vger.kernel.org
+X-Gm-Message-State: AB4q+uFnC4mFAZTgtbX66nPN4MGFvT2HHmp4zOjEjq0vjPxd+UiM8e5t
+	kaQp+SzjYzXsQqZnJbeLPcVoM3fCQHH1miUMV3psGea09Lc/IC+W+e+q6SuI1Tnv5zM=
+X-Gm-Gg: AZFdTZdTf/JbW95NKM61R21/NXzxGOPm9w3zylEazcJ4ODP9OM7f+BHSE5FObRnfyn/
+	UwbFPEpYgLBoQN1Ywrga4OirJQZS1l7DM0c5/zZS2WQRFGLXquPzd1sHJcNSTj3510gI04nAxnO
+	Zf26Vm/UdC0eLJwUjoScFFzdkv8LGoe9EpHyotUV40ETnzrn5+jixyb6LFpMyV/s65Tt2TXGsGr
+	O+UjROpMLXM80wHYhtCbKV2ln8zO6TLR+CM0aW0b03uzjPWEbKYGJckeFfI2OpzEHP2sAGeCbur
+	52o0GfduSn/cFQ/wKp9lpPe8lalVBnZ0dO44wvpJxxuv8qmiqXY6ZR8fSmlIj71clQ3Jg+iBo4l
+	wjGnlDr7bSAyz09Hzzmif6HfG0/CSzVSRdb+HqJVA+PA/sgXRscQwHF8E/gnt2NwfbynqQH7CNF
+	TjQqlkXNiJuOYewZAzi+c/rbfLloPzpOF2l8/5jgP8TLYlElBkX+Q38JE8eegkOkYb5a4Za9h3+
+	V622VOvj21C+5WsbKBj1iwK7GIM1Sg7DHezRM3jmRkJRT1taoNdhSh3g0EpUIFMTdZTrr6Nsujm
+	YoWorDVCUo58B2g5DfKBdBLg/MNqfeTZjCh0gXJxnHIlTn+eOPXcwEklqkg+16jGczOtJqpnwQV
+	nlqfrgdbDV9qwxrK+eHAZnr+jqktGKsCpwiR+9bs+Wu38Ocrsji2fvzv46l5mzPLxA2MZJeK5Vj
+	KI+/FqPEg=
+X-Received: by 2002:a05:600c:4e12:b0:4bc:549a:d53 with SMTP id 5b1f17b1804b1-4bd9e0aedd3mr64930635e9.5.1797559186343;
+        Thu, 17 Dec 2026 17:59:46 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc45csm18900617a91.13.2026.12.17.17.59.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 17:59:45 -0800 (PST)
+Message-ID: <f85c30c4-db73-4f30-83fa-ee8548035f57@clyso.com>
+Date: Fri, 18 Dec 2026 02:59:40 +0100
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -53,96 +94,80 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 21/25] libceph: split EC direct reads across shards
+To: aainscow@uk.ibm.com, Ilya Dryomov <idryomov@gmail.com>,
+ Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org
+References: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
+ <20261209-libceph-ec-direct-reads-pool-migration-v1-21-855629aab191@uk.ibm.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261209-libceph-ec-direct-reads-pool-migration-v1-21-855629aab191@uk.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-ceph-wunsequenced-v2-1-ab00c1284ed9@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/32NQQ6CMBBFr0JmbU2nQhNceQ/DopQpVE3BKaCG9
- O4C7l2+5P33F4jEniKcswWYZh99H1ZQhwxsZ0JLwjcrg5JKI2IhLA2deE0h0nOiYKkReW6UxLJ
- xJ+dg3Q1Mzr/35rX6cZzqG9lxC21G5+PY82c/nXHz/vVnFCh0idIWWtamrC934kCPY88tVCmlL
- 23je6DFAAAA
-X-Change-ID: 20261115-ceph-wunsequenced-44a2019df3ff
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Xiubo Li <xiubo.li@clyso.com>
-Cc: Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org, 
- linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
- Nathan Chancellor <nathan@kernel.org>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3134; i=nathan@kernel.org;
- h=from:subject:message-id; bh=PTLv97Kc6CPea/ehr9a/JvG6GPAKJMkZEW/0up0fDsg=;
- b=owGbwMvMwCUmm602sfCA1DTG02pJDNkq8lv2qT8w8+lr/Tnd2Gjt7OCwqtXfXEIFXFscV1fY7
- aqdcDy8o5SFQYyLQVZMkaX6sepxQ8M5ZxlvnJoEM4eVCWQIAxenAEzkfDMjw0b/hKfnj7UtZ3ui
- s+TQbBH+f4JpP9h37f5ntdHR+7FYoSAjQ08TS1r95gf3tgk/Uy5WnHBa5KLkVK2zxxkVg0o3NVe
- XsQAA
-X-Developer-Key: i=nathan@kernel.org; a=openpgp;
- fpr=2437CB76E544CB6AB3D9DFD399739260CB6CB716
 
-After a recent improvement in clang to warn on unsequenced accesses to
-volatile variables [1], an instance appear in dump_linger_request(),
-which can break the build with CONFIG_WERROR=y / W=e:
+On Wed, Dec 09, 2026 at 01:41:04PM +0000, Alex Ainscow wrote:
+ > +		/*
+ > +		 * The shard says where it has data, in the object's
+ > +		 * offsets, and sends just that data.  The buffer holds
+ > +		 * the shard's part of the range and no more, so the data
+ > +		 * is taken back to back as it comes.  Room for an extent
+ > +		 * per chunk, so that the reply seldom has to make more.
+ > +		 */
+ > +		cnt = max_t(u64, div_u64(sub->len, sub->split->chunk) + 2,
+ > +			    CEPH_SPARSE_EXT_ARRAY_INITIAL);
+ > +		sop->extent.sparse_ext =
+ > +			kzalloc_objs(*sop->extent.sparse_ext, cnt, EC_SPLIT_GFP);
+ > +		if (!sop->extent.sparse_ext)
+ > +			return -ENOMEM;
+ > +		sop->extent.sparse_ext_cnt = cnt;
+ > +		sop->extent.sparse_packed = true;
 
-  net/ceph/debugfs.c:269:42: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced-volatile]
-    267 |                    req ? jiffies_to_msecs(jiffies - req->r_start_stamp) : 0,
-        |                                           ~~~~~~~
-    268 |                    lreq->is_watch && lreq->committed && !lreq->last_error ?
-    269 |                         jiffies_to_msecs(jiffies - lreq->watch_valid_thru) : 0,
-        |                                          ^
+Hi Alex,
 
-Per C11 5.1.2.3.p2, accessing a volatile object is a side effect. Per
-C11 6.5.p2, unsequenced side effects on the same scalar object are
-undefined behavior. Per C11 6.5.2.2.p10/p12, the evaluation of arguments
-in a function call are only indeterminately sequenced with regards to
-the function call, not each other.
+On the current ceph-client testing branch every split sparse read
+fails here.  testing now has d9a0be48209e ("libceph: fail a sparse
+read whose receive buffer is too small"), which is newer than this
+series.  Its sparse_read_overflows() compares extent.length of each
+SPARSE_READ op with the size of the op's data buffer.  A packed
+sub-read keeps the whole range in extent.length but, as the comment
+above says, gets a buffer for the shard's part only, so every one of
+them is rejected before it is sent:
 
-Add a local variable to hold the value of jiffies before the function
-call so that there are no unsequenced side effects, clearing up the
-warning.
+   sparse_read_overflows: 10000000001.00000000 op 0 sparse read 
+0~4194304 > buffer 2097152
+   WARNING: net/ceph/osd_client.c:2872 at __submit_request
+    __submit_request <- submit_ec_split_read <- ceph_osdc_start_request
+    <- ceph_netfs_issue_read
 
-Fixes: a407f9961902 ("libceph: include current latency in debugfs osdc dump")
-Closes: https://github.com/ClangBuiltLinux/linux/issues/2200
-Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
-Reviewed-by: Alex Markuze <amarkuze@redhat.com>
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
----
-Changes in v2:
-- Update C standard references to be more accurate
-- Slightly reword commit message based on my improved understanding of
-  the standard
-- Pick up Alex's reviewed by, as there are no code changes
-- Link to v1: https://patch.msgid.link/20261115-ceph-wunsequenced-v1-1-6910c560ba9b@kernel.org
----
- net/ceph/debugfs.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+The sub-read fails with -EIO and the read falls back to the primary,
+so the data is still correct, but no split read ever completes.  CephFS
+reads (buffered, O_DIRECT, 4K) on EC 2+1 and 4+2 pools with
+ec_optimizations and split_reads, against ceph main 0689d850668: 416
+split reads, 416 fallbacks to the primary and the WARN.
 
-diff --git a/net/ceph/debugfs.c b/net/ceph/debugfs.c
-index b068e25f2acc..82270f0e4d7e 100644
---- a/net/ceph/debugfs.c
-+++ b/net/ceph/debugfs.c
-@@ -259,14 +259,15 @@ static void dump_linger_request(struct seq_file *s,
- 	struct ceph_osd_request *req =
- 	    list_first_entry_or_null(&lreq->osd_reqs, struct ceph_osd_request,
- 				     r_private_item);
-+	unsigned long j = jiffies;
- 
- 	seq_printf(s, "%llu\t", lreq->linger_id);
- 	dump_target(s, &lreq->t);
- 
- 	seq_printf(s, "\t%u\t%u\t%u\t%s%s/%d\n", lreq->register_gen,
--		   req ? jiffies_to_msecs(jiffies - req->r_start_stamp) : 0,
-+		   req ? jiffies_to_msecs(j - req->r_start_stamp) : 0,
- 		   lreq->is_watch && lreq->committed && !lreq->last_error ?
--                        jiffies_to_msecs(jiffies - lreq->watch_valid_thru) : 0,
-+                        jiffies_to_msecs(j - lreq->watch_valid_thru) : 0,
- 		   lreq->is_watch ? "W" : "N", lreq->committed ? "C" : "",
- 		   lreq->last_error);
- }
+Skipping packed ops in that check:
 
----
-base-commit: a407f99619029b76548774af1006319f810bb345
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-change-id: 20261115-ceph-wunsequenced-44a2019df3ff
+	for (i = 0; i < req->r_num_ops; i++) {
+		struct ceph_osd_req_op *op = &req->r_ops[i];
+		u64 data_len;
 
-Best regards,
---  
-Cheers,
-Nathan
+-		if (op->op != CEPH_OSD_OP_SPARSE_READ)
++		/*
++		 * A packed sub-read of an EC split read takes the
++		 * extents' data back to back: its buffer holds the
++		 * shard's part of the range only.
++		 */
++		if (op->op != CEPH_OSD_OP_SPARSE_READ ||
++		    op->extent.sparse_packed)
+			continue;
 
+gives 416 split reads, 0 fallbacks, no WARN, and the same data checks
+pass.  Please fold it (or an equivalent) into this patch when you
+rebase onto testing.
+
+Thanks,
+Xiubo
