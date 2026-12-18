@@ -1,170 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=148.163.158.5
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797592982;
-	b=ekvCOFoso+A5J1KMsUT3wQUl9iS1jAw4n0RXXL7f/QHvyVnNdvncVD+QVnmQupuxxfcY
-	 KlhD27BE5ROvDp6aJeZKoGhFKWBtz/d3w5a7XBo2uQGZrqG0YNb7Z4+zzaOtfB6zj1Dyw
-	 /tOuWeMt67KoGECveNxpPUawUSNidzpGaovXF7n9Goyszn/59aEb82e1F9PGxlMCZMPgV
-	 2FzBq45ht5Y5i5nsE2AUGjTy0YtDarCc5Pwn4Bb0iHSQnMCOF7Jps6Ufd6Wrt4pLVU2bS
-	 96i/HY1xVhAxjadqKAM2C+utgBg2/qCc13AchrfAVp+W8kIkVCMyMw1zFj/G+H3j1nw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797592982;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
-	 To:CC:Thread-Topic:Thread-Index:Date:Message-ID:References:
-	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
-	 X-MS-TNEF-Correlator:msip_labels:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ld-processed:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Transfer-Encoding:
-	 MIME-Version:X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 Subject:X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
-	 Content-Type;
-	bh=veD8xJJK22arCOFlqEoV594oD0AthzSR6FxWDUAl6sw=;
-	b=ayE3o16eZP5jv5MyjbLYDoT1kHxtFgSTMhq0HLBraYNW6MjwcY3L2YP57w9+68AFr3Pc
-	 f++qzPq7OuAXA+kvJmUYOOeK64g8BRNNy0wfQGDhTNX5UTcibB3SaQGBVMxRJJZGI5HIH
-	 e/kHnU3KiqV5BBj4j2TBImVXhmUvd3rVkGQW0iANLHAF8IhWtO+VY3RGfJU5LfkFdZ/lI
-	 OBCH/PKDudzsR2B59YaL8XoDvdZYu1jMgj6XROeZ9s90y0CtI5Q1yvmyxPXCAMyI70FGh
-	 ec/vu0ywiS747e6qsTKVFACvHaZ4sseA0CHCURdW1P07xpz7pcSWQYUgwx6JAIeYjRg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uk.ibm.com;
-	spf=pass smtp.mailfrom=uk.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Iv5Dejq0;
-	arc=fail smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797594227;
+	b=kJLeaNkCdLy+fdqmA1tNhko8GymTji43pShphcJ1mQW/bK4aCLyoOT9bMXhrx39x/wAv
+	 Nwhex88baZRgkrb6fXGlBX7rjSQrg2MfuyPqRh3epK7J2ItT+XX1q78ZM6Ye3D6R7TFCY
+	 wruYBPMOwIvk1fZ4SmIPian2g+Xr4pPpa8E3SvziVtyW6N5+LP3qIPWdCZ/az4JYkK64+
+	 Q1wNg+HZDUZfe1tCEOOpA2HWitvIrKcFwZG1izLtoQEpN5sgxmdndZ2RDLX3rPTUhOIaj
+	 vo4b4T9gjQpAzxQuGhXxEQDwrpPhmaCfWZfJAoh0+aCbNSJTlyTT0T/QtHoLQ3hK/+w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797594227;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YCH7mbgtLBbvKEwor/S8KA9RfGZDUsdfKLjlTsAdJ7Y=;
+	b=TEgWpEppbYP3hhq6+TechLfy4XDVjzMrivfEaSaVUS8Zo8z3LGZNg4wx8Cyc3/uBbQdn
+	 fuAvHZttH0+rNOCwqhgtxdnhdFwVaHYUxAjEpv1uq0TtesPeB8FWVcqfuvv9mhGO8Brsz
+	 qjgIU77ENKjPsKe1GryQDFZCbRC6tJknGRdrwAmVB7D119EOsfxLIeH1r3zLuwTQxl7K8
+	 /ZbImad9nyOVG6/Fp5RJeFGD2aLF/3+tB2whhGA1RtK83SexSti4QVoZlecwEzA5H9Urd
+	 JI36sv1v6eR+cGUhyARx1vA3u77c9z0LyhQvGFc0sdX0YsnIlKharn1z6khY2CQBx6g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=acTB+gGH;
+	arc=none smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE66606A32E;
-	Fri, 18 Dec 2026 11:23:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AE66606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uk.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uk.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9963606A32E
+	for <ceph-devel@vger.kernel.org>; Fri, 18 Dec 2026 11:43:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9963606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Iv5Dejq0
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7UTs33617045;
-	Fri, 18 Dec 2026 11:22:44 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=veD8xJ
-	JK22arCOFlqEoV594oD0AthzSR6FxWDUAl6sw=; b=Iv5Dejq0pQptijRvWA/Tly
-	LufSfEL/0I3h1v5j3V1LVSwT3Y8PLZenxN5s6teStIC+1msYa8O1OuZ/QXF4VI6I
-	Z4A/1t2AlBS1TJnVzTOG7C+IdYd7AInOwyhcndkI102K7PdvoaXI2HyvhesQK0HZ
-	Coeh2WZFvV4AbrxbFMuRwJMO3YnOu+KqKLCMwTjv2U80o2bhOXHhYru5pbKPMS7p
-	/GI4wu9wvdg4JOMdce2JcAkyTXG5d8VVr+2kwZEp46OKs7nI2vMEadi2Nx89naq2
-	VF+IY0bm4zGK5/JlAECwJC4+G7ln41+OTvcNRT+FI2MFpDF/SoJNY50F2EIi3mlQ
-	==
-Received: from ch5pr02cu005.outbound.protection.outlook.com (mail-northcentralusazon11012045.outbound.protection.outlook.com [40.107.200.45])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygg7enr-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 11:22:43 +0000 (GMT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FjVqwSm5h2N5xckjTEuYQHkjVrN1e2WaUGTxjBJY80HroCMsuXaYI3d3RwyeoWijd/AHE5KNrfWjm5KhNDNXyfDLnQcWUTDpHq8eZvj8VJgB/Vj6WaJLEqjlfmDykZgyzJ4rrNEOnPszd4N7WoJMcS+ttODOaDjLbLiSu8TL10cxMe4h9k79eQ9+msp8QkWXLg7DCmpSDqZv1LnuGPF9KKj+/NcTWo+SsuYGKXirbxRhI0bW+jSVZywFWfU645BjFADffOGdKQyYlvnO/h+8RsHsEglhyKKhoNPozBs6l2DcXN332QlKUj5hmrokRP8CEL7dMfHHQWi1kGsBrGkRsA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=F4jCOnESyKUpHoZVLEhyzgIIG2h5yvNNMvfONot6blc=;
- b=rCFAQbwO/t3eNFSb+Z61y27Immwp/zj6Dpnc9gogPGInp4Cm0vU/D7FlYjZmYvNtbiB94evDtORmS7l0YEQ1xRHDN4f0OmwXx2ZOz+PRuA/2ZuHAXBNnYz/7ozim6VqttBEqvY8Ld9sBEwP1SAgTQszJ0vir5vMhuTEm5/flOIWA4qt6COJNYRKthNhbqrQXuFMluVmJjqH8LQ/SCr1PYB9NlzJBQQxQdWjdAiKiVMBLiZlmQxhsFrofF8EIHlL8ThUoTEb9U52QCvR5uBtHXqR3YNawHpT9cSBi5dLNBczwWzrfi1qj2SDIRCDojYnHA9XYECfwYAfdsrna+tKU7w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=uk.ibm.com; dmarc=pass action=none header.from=uk.ibm.com;
- dkim=pass header.d=uk.ibm.com; arc=none
-Received: from MN0PR15MB5348.namprd15.prod.outlook.com (2603:10b6:208:373::21)
- by DM3PPFE806CBE86.namprd15.prod.outlook.com (2603:10b6:f:fc00::44f) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 11:22:41 +0000
-Received: from MN0PR15MB5348.namprd15.prod.outlook.com
- ([fe80::17a8:9348:a0d4:f28b]) by MN0PR15MB5348.namprd15.prod.outlook.com
- ([fe80::17a8:9348:a0d4:f28b%3]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
- 11:22:40 +0000
-From: Alexander Ainscow <AAINSCOW@uk.ibm.com>
-To: Xiubo Li <xiubo.li@clyso.com>, Ilya Dryomov <idryomov@gmail.com>,
-        Alex
- Markuze <amarkuze@redhat.com>,
-        Viacheslav Dubeyko <slava@dubeyko.com>
-CC: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
-        "Gustavo A.
- R. Silva" <gustavoars@kernel.org>,
-        "ceph-devel@vger.kernel.org"
-	<ceph-devel@vger.kernel.org>,
-        "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>,
-        "linux-hardening@vger.kernel.org"
-	<linux-hardening@vger.kernel.org>
-Thread-Topic: [EXTERNAL] Re: [PATCH 21/25] libceph: split EC direct reads
- across shards
-Thread-Index: AQHdjpN56mBvn/2vfEKYQ2/YtveK0bdipt6+
-Date: Fri, 18 Dec 2026 11:22:40 +0000
-Message-ID:
- <MN0PR15MB5348695EF9C9BE7015DE4B5CEC5C2@MN0PR15MB5348.namprd15.prod.outlook.com>
-References:
- <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
- <20261209-libceph-ec-direct-reads-pool-migration-v1-21-855629aab191@uk.ibm.com>
- <f85c30c4-db73-4f30-83fa-ee8548035f57@clyso.com>
-In-Reply-To: <f85c30c4-db73-4f30-83fa-ee8548035f57@clyso.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-GB
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=uk.ibm.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MN0PR15MB5348:EE_|DM3PPFE806CBE86:EE_
-x-ms-office365-filtering-correlation-id: 32a5dfa9-c9cd-4b3f-9d91-08df5cf93a81
-x-ld-processed: fcf67057-50c9-4ad4-98f3-ffca64add9e9,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|23010399003|376014|7416014|1800799024|56012099006|11063799006|4143699003|261009223027099003|38070700021|18002099003|22082099003|260925021311599003|260925022911599003|261026140227099003|261022105027099003|260925021911599003|261026121527099003|261028144727099003|261022075727099003|10067099003;
-x-microsoft-antispam-message-info:
- Z4JeoOFdhIk4zabu3f6JNzlKWhF4yoLhrGU71K5+pyMtBnvlgRt9EFERA2lN//KQKamjUtDKX0EDDzm2fg0gyW4zv/CrpVSYOPAwwsfh/HepjEC/DzhvHBpREbHx+aYWQOW24MqN5hGca5BrSGRZoLsKLv/S7vCGJOwSiTpHUqgiU773JClMJZpH153WAKpJ0DMsTEVbzjATn5QULhZlu/sdQOptA7Pp/uIV0N/yfb4/ZERNgpzNhDBTkPD1YZwr7sq1kz4ShO/83RnxtVSEHvjb7CNZatGPedE6n6oomyiwEOl3hv4qWjmP5rXYg25cgpiSIJ0aPZq9zUhbpG/jUykXaHi7l0ZedKm1D9xrgFiVP7OcXTT61tnOBRdRHbyyEMS/1XcDWHYq1/5rq8hsOSBEOZzpP27yAsUU7DaSVo30dLz0m4dLogVwIEo2iSE+FWAjJpS4xMmXZHRS6EaVuFRM3pQ8Qx5ATBfMsA0dJJ62m8Oh6rILQYFzTKgJDv7/m+11hDCaJ5L7cEDk+jnlS+QMv6fs2q4zXDZNHjwvWHrlbcpFf2SQxQIP+wnDVg0I7g/DL8i7gUx7Gyq79iOFbIIUIZdI86N6cwvTMLwd8PZQuxlOgWwvtlJ83UzNKBJY7YwEwYdKbJr3Rj1q5bZKSDCYHPDL39egdNWrHGxfspzQ2KS9R37SPqcs7ovwa+pkqt2N//tPRtn+TwqTMTwJ2CvKxy7KOspJccc+WqNePtA=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MN0PR15MB5348.namprd15.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(7416014)(1800799024)(56012099006)(11063799006)(4143699003)(261009223027099003)(38070700021)(18002099003)(22082099003)(260925021311599003)(260925022911599003)(261026140227099003)(261022105027099003)(260925021911599003)(261026121527099003)(261028144727099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?tUNbrdj34eko+k9w10DIQZZeAVDpjEh82ltEnqpEFwcYcBw1736IH9bbak?=
- =?iso-8859-1?Q?PYUW3ytYmc1raTBy5DL3n7+Mmy5qIDzCzS4sZ3XHfkDOrBP9NEJkJadN7o?=
- =?iso-8859-1?Q?LriBbASfpl/fpGpZoVzNiINt+23fAkKp9tPk1jqtSPKDTv6ZJ6HU7UHMfE?=
- =?iso-8859-1?Q?0w3cWzrCDnUyrGE52OHecZlhsqMQYcMD0HAMlQawCuOeguui6mLA0xvJXQ?=
- =?iso-8859-1?Q?6LCcfP94fqQ0uQNHWUQWWtFEG4nKk+JgyWyyfurthLYe94BMCDzLvSzO0Y?=
- =?iso-8859-1?Q?57jn65mrRIObGjottNLrs7cuLF50RTEGHatwVNHeW1CHjdsgkjPshTVM03?=
- =?iso-8859-1?Q?Van69tIq8QSxuX3aRO16NKg+ykPb4XkW5vkTnedLRlpluzEcMDhIQZsazI?=
- =?iso-8859-1?Q?HqVKNT+y+ne/lFtXuZXVMdipgtAsBRCwm/63VJmuIr4RTU4Fvt7RTtrou0?=
- =?iso-8859-1?Q?NEjMSA0FgY4heLE4tGbwxPpqKfFM3FVUyH0mgqe0hxyXU+jqQrgTrlz6rH?=
- =?iso-8859-1?Q?oJHLSkLz+eOR4nszj0iW8F1NOiFny4a3zuHjzz2XhQL05eB/r9PQcEhzcI?=
- =?iso-8859-1?Q?AWye9mMgTfdxlppaBj36cb4rHXl2dQ+t2075c/7xJsCuXJIRdPox1G2UxW?=
- =?iso-8859-1?Q?hIPYX7+JRrEl3GKuZnSmm6hmXkWZlE6szzy+KeloOSeFxdLg7J7oYInS6K?=
- =?iso-8859-1?Q?2tViWUhQp35WC9tMfA1B26+JHczEJdiutlkzvfOblPL+cyL4niWGm1y4fC?=
- =?iso-8859-1?Q?S0I9M/g4Ny69Lgi34R/sySnHuASFU02t+blI2eOMyStSZhh9E0uoUj7s3r?=
- =?iso-8859-1?Q?tIKMaG+gwvEKaGho4mTzy+WTMfYbtzEE1h4UCkygLdShkuWPVprGXqiWnO?=
- =?iso-8859-1?Q?JtZiIaozAtLZetB21Bj/9VCsQga7rGuvv9+qvLXEH4hJv+eml9Su1rZ1aB?=
- =?iso-8859-1?Q?FEjCVGO0HAjTpOgv0ovFZTtFpjOc92zUHf1xZ5AVtpL3UmoCucvieFngzk?=
- =?iso-8859-1?Q?71rG/WQBpC7PPANd5Xs3b9WRrjvZhuKQZLTF2rfZOCIZ68cswLgBs/gXuR?=
- =?iso-8859-1?Q?7GDtCr0LERfZ2QG4+IhDM3Yde2nGXq902U0JqV3jlkmNv9VNHite9BN/Io?=
- =?iso-8859-1?Q?Jzg79x61hMGaz5k+XSRMKHVR0QAlsUz4gVctam4GUDRH6Xkp6mxkRkjSBV?=
- =?iso-8859-1?Q?AU8kA27p8dFcjWCxUbl2wM9Kq9HmNq2D8UEyDrOVzps+0VXUo5jrPT8gVh?=
- =?iso-8859-1?Q?nGDwWyow1dMbCl8YQK1eOlqDOjPflq0cbEQ5ztHaQvMkt+cUMUpgtZdU5l?=
- =?iso-8859-1?Q?YcpiRETLPggS31SccUWPO2U19UrSm8WgBnd5DHn9pX4qggDjuSSUJfLJdX?=
- =?iso-8859-1?Q?/B1yxdCx7XsyCBWfQIYU1kCcjhMsfH1t/vsOUCMCV2iCOD+OXgdtOFt5Td?=
- =?iso-8859-1?Q?7Y864W1EfffIFmE+GlqW53Nxaq9OhhBMi+eGsctiVfTfKx/UUNXypaGcho?=
- =?iso-8859-1?Q?4xDjI9336GDdKsYHM5PVXA5nBsVkbywUONj87LdMd344yKWPQKwJdtKh8d?=
- =?iso-8859-1?Q?bmhFcfTxP4kqi/d9rT0sqvHkqDEuHp5Niz/pGggyoJYXXDx5rO71I1T8iM?=
- =?iso-8859-1?Q?zxq7BBK6799nD/bUx7O6ncnoAfkZnPcPCYyVA3EsHsp8urNuGd22jveNpS?=
- =?iso-8859-1?Q?+4TZe7C+/jIhdL//YxJm4KNLRT4OzYH6wJSei9vPGQBY04FfHiDVxfFbs2?=
- =?iso-8859-1?Q?Jdic1cBte9q7ZyRQRsLX3lM8RMtt8Sf+i+PfX5XRQZl7OR?=
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=acTB+gGH
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so2001492a12.0
+        for <ceph-devel@vger.kernel.org>; Fri, 18 Dec 2026 03:43:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1797594225; x=1798199025; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YCH7mbgtLBbvKEwor/S8KA9RfGZDUsdfKLjlTsAdJ7Y=;
+        b=acTB+gGHFOqFQsAlnI0Wq5qSCVcI4KIvMymOKNdSPDT97vno6TeXReqF39PavOnr/K
+         Q0JfOZnEDTkhr73xCDFD5K9TLKHd6XpKFYuH/brs6xJTjLb6l/A1AnbLA+lFCICSWxvh
+         DZAAT7lDKdGnF13g0GaAKZcDcz52NDQJyvalJ3gI/43TgXbNnwFxjihFAiBBfH41anMD
+         pyTopEhpnXtRtdastHPJ2aAYASqKUYnLAh9tLtX5dUCFiocj2/MXml/6bpvNxQ8T7IKH
+         TRt74l6MFiBFH72Q7C741/biUD8lYpMNFNe3+piIsHie6DInDRrrn+h32SBrCyLreIkg
+         2B2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797594225; x=1798199025;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YCH7mbgtLBbvKEwor/S8KA9RfGZDUsdfKLjlTsAdJ7Y=;
+        b=mCYNPNvhGY8TtE1sNaHcXRIH3F3K6ygDK1InNcpix+10+kjIvBEKSwbC4WKsFFIhbU
+         pul1mNVt6bE3iEHYryAq9yQTapI0gupL7o/XG9ar5I/9LQzr5yq9OB4rk7yDURsUY+h6
+         EY3wGkzabRJF299YqvbQpYPrWvhWeehIDj+LV6VSy3gS9UkSR9dq1ECruMta9mcikW3W
+         8Au4NzNh4ha+Wg/mcmWkncUTiom727L3oKWLYLXXscj2qWieiugg/eDwCLgZyXrWNug0
+         bccXMnqUv8AWPZMNTaRstpF8ccOh1A0fk+MLHgOtp099Z1MHame+keqQMky+L1+fbpCP
+         NPOA==
+X-Forwarded-Encrypted: i=1; AL+hErEjay5KDXSBxp2mjuK+A+csJbnNRPgPCdqFxXE+YnqcSSn18wKfyEpRg3TbwUlOtAn8jDkL+tPMLxpw@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBU9ZYnGNsG4BbilkQapNkg7CJ3n6w4Swug8+niq8LybqUx9tI
+	1wO+IWfsRLNhGvHEBCLxPQPrDeqac3KXNipR34l3hkVBsUvpWIAzIjQCHzACywyqSsw=
+X-Gm-Gg: AZFdTZdJ+OF5Z/ijvIQfo04GfTltqeXtbNHDZjua2XDC8mGvmYQSy6zn+fLZY77r65E
+	07MjwUkc6uUHhBWXRAlHiySCZCp++e4juJV2IXjtSTkmV/duA2Ege7OtST3C1Wf2X25zR+sJr4p
+	wXbU60xIwQWv7tr/aEvBmLE0t1y9yYcvfgvtr5ycViBvSV7/gwrSE0o6zY40U7zRNt3qwFvoueV
+	iWb2T8ORpAUIzndLfOEYzSpuhfjZdzUBX1C4avkUj7VJ4EK68m59UMGcAywI8/oe5XB3v078BcD
+	IL6QQlBW+Mqr6ha/SRhB27pB4G2C8AX/tWGvtvOOSaE6VZPy79DxL5xw2NubgYLm6moLY4+fjSL
+	oQW2rOq7s5OXPDcIu2CJCcTfXTWPuUjz9LcZKGnD2vJ3KxRqrzlEWQyMLCveZbN83xQfx4VltVr
+	FCGWxWocgdZKKQN62iUrk/J+QV9KsQF2dMhQczPrtL6a4tSP7aHEGxuThWS799GL1wstStYlkGe
+	4rY9e/MJyspr1x2VKh0G2YMt2RhnLCaGzQ+3/0pOAqx7QVZqSFJ+BHkeau895y5Wlg6rZgBkMqk
+	FCnC8AOcGDsJ/9E0MMnQt79iRIJChsR7H8rlfT4KvG9fqn56lrBEwZCsl2NcYyAQUVsRsllk1Pq
+	s5Wx2m4iXb8tzpjaTxrnST/qRXK/8Z68BCTlo7A2MccyZVysfmq3Cd7Mf0rvbCnTgSnw6VOn0fi
+	K//6PADQhMVZBN6rapmjlW49CCx0lR
+X-Received: by 2002:a05:6402:3643:b0:6c7:5de1:b7a5 with SMTP id 4fb4d7f45d1cf-6cb358665a2mr2932099a12.15.1797594224702;
+        Fri, 18 Dec 2026 03:43:44 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703c94sm10768264b3a.15.2026.12.18.03.43.41
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 03:43:43 -0800 (PST)
+Message-ID: <669692c5-bf80-4731-851a-d6d04ed7cbc4@clyso.com>
+Date: Fri, 18 Dec 2026 12:43:38 +0100
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -174,162 +94,273 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked:
-	Z86IcVlhw8lW68fUg1cPYTT3X79exqm4lRA11+VgdRFwBT0MOi/JLP8BrG7vwjWGJwBdevqnJQffGvkV6kxrIa1/4M0195Y1UBg4py7jhvCV72lJ1bG54e2aCG51v0wSkAud2XHayaBX6dYo4lRN0MZftSnCnW7GFWp32739cT7qI4pSBy6XscBzNx65rbwpsmFa87+VBIHc9rgyyvWpFjNCXDrNOGAJ+krZ+Kv+49Ql+40mnoaovLqrg+fXh5DoQ5bOhCzUowFfvMQnPFU5xFrmkpUK7HA5Gv83lacS54wH8vHO5LFvu/9SgNsBWsL/zkcfm/MvPl+T/9xV6Ph/sA==
-X-OriginatorOrg: uk.ibm.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MN0PR15MB5348.namprd15.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 32a5dfa9-c9cd-4b3f-9d91-08df5cf93a81
-X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 11:22:40.7841
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: fcf67057-50c9-4ad4-98f3-ffca64add9e9
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 52A46msokup7S/PKekG+1KJxmr85HdvoSn8BieAHAXfLMwOX2mM8bOh0X5jHTk9/b8fuVDbbJBZFpgcSYTN4IA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PPFE806CBE86
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: TybN8P9JCySTPY_GSNhmW2CEv19KI6Qy
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0MyBTYWx0ZWRfX20GgzKTR7+L/
- E7LnsIpo/7xtOJYo7LHZOK5BJknKS02g5lvxKwtq8C5dyGZEAfLWV92bAf7dhkO3My8EBQQ0KuS
- wFUgTJHo6/VTJdgv0m9AMhnM9gf4HAA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0MyBTYWx0ZWRfXxCM7NtTsE9M7
- rhhusYg5yKbukbC3jmH4gBXs1c2j2I6Ic/j0stdCGcCU3M5taztGVLYtJWByv5NB4an5rUDaVEC
- 8lEvJWbda7PnsZKGDi9bErP+2JTQE9cmYZ4tKMfSOavY5RmNLJf5iUp6XKGv7wc/TuEoVFQ018I
- PdxgwVvSnnV4EMh40dj+56EtWMY0vuhOQRnkWdo5K/ePClxNfn59xP9AI2ocd2qPJQk5Jhs6LqF
- M37ZUJgoa0vbX/b28O7dZuGTUwee2B1o+9WJ2e3YZ3g/zaHlrn0lY6E0dfGtX75GtET75943KBb
- p09jTnA2L+PD69JukTMcUv6bZPZINYE4r6Ro/w7kuHHwX2YDVaLb9gMgxwMSw4C3bjMy37WoXOk
- KL4b2qRrVwJeOChACOawex/9og8DOCl08uEUmu1Jj/eA0uPI0Zj5Gsm/O3BEvl9cXeZ7kK+kZOp
- jX95FEv89+qeg4QLTVA==
-X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b251784 cx=c_pps
- a=HkOkC5mvV7OaefGfpXsf6A==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=8nJEP1OIZ-IA:10
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=V8glGbnc2Ofi9Qvn3v5h:22 a=m4ctf-qRAAAA:8 a=VnNF1IyMAAAA:8 a=pGLkceISAAAA:8
- a=20KFwNOVAAAA:8 a=wCmvBT1CAAAA:8 a=VwQbUJbxAAAA:8 a=k8hiIdjHOLLVKJjf4Q8A:9
- a=wPNLvfGTeEIA:10 a=j2jfHXP1PwAwKcBWPe_Y:22 a=6z96SAwNL0f8klobD5od:22
-X-Proofpoint-GUID: QzeBu0d9MeUVttkjIMqW-z9nJ1aP3RDS
-Subject: RE: [PATCH 21/25] libceph: split EC direct reads across shards
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
- lowpriorityscore=0 suspectscore=0 clxscore=1011 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180043
-Content-Type: text/plain; charset="iso-8859-1"
-
-Hi Xiubo,
-
-Thanks, you're right. A packed sub-read keeps the whole range in
-extent.length, but its buffer only holds the shard's part, and the
-sparse reader already stops a shard that sends more than that buffer
-(sr_cap). So the check in sparse_read_overflows() doesn't apply to
-packed ops, and skipping them, as you suggest, is the right fix.
-
-I'll fold it into this patch in v2, rebased onto testing.
-
-Alex
-
-________________________________________
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] ceph: validate split array counts in snap messages
+To: Shirong Zhao <shxzhaosr@163.com>, Ilya Dryomov <idryomov@gmail.com>
+Cc: Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko
+ <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261218045013.18-1-shxzhaosr@163.com>
+Content-Language: en-US
 From: Xiubo Li <xiubo.li@clyso.com>
-Sent: 18 December 2026 01:59
-To: Alexander Ainscow <AAINSCOW@uk.ibm.com>; Ilya Dryomov <idryomov@gmail.c=
-om>; Alex Markuze <amarkuze@redhat.com>; Viacheslav Dubeyko <slava@dubeyko.=
-com>
-Cc: Jeff Layton <jlayton@kernel.org>; Kees Cook <kees@kernel.org>; Gustavo =
-A. R. Silva <gustavoars@kernel.org>; ceph-devel@vger.kernel.org <ceph-devel=
-@vger.kernel.org>; linux-kernel@vger.kernel.org <linux-kernel@vger.kernel.o=
-rg>; linux-hardening@vger.kernel.org <linux-hardening@vger.kernel.org>
-Subject: [EXTERNAL] Re: [PATCH 21/25] libceph: split EC direct reads across=
- shards
-=A0
-On Wed, Dec 09, 2026 at 01:41:04PM +0000, Alex Ainscow wrote:
-=A0> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 /*
-=A0> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 * The shard says where it has=
- data, in the object's
-=A0> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 * offsets, and sends just tha=
-t data.=A0 The buffer holds
-=A0> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 * the shard's part of the ran=
-ge and no more, so the data
-=A0> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 * is taken back to back as it=
- comes.=A0 Room for an extent
-=A0> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 * per chunk, so that the repl=
-y seldom has to make more.
-=A0> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 */
-=A0> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 cnt =3D max_t(u64, div_u64(sub->=
-len, sub->split->chunk) + 2,
-=A0> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
-=A0 CEPH_SPARSE_EXT_ARRAY_INITIAL);
-=A0> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 sop->extent.sparse_ext =3D
-=A0> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 kzalloc_=
-objs(*sop->extent.sparse_ext, cnt, EC_SPLIT_GFP);
-=A0> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 if (!sop->extent.sparse_ext)
-=A0> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 return -=
-ENOMEM;
-=A0> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 sop->extent.sparse_ext_cnt =3D c=
-nt;
-=A0> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 sop->extent.sparse_packed =3D tr=
-ue;
+In-Reply-To: <20261218045013.18-1-shxzhaosr@163.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Alex,
+Hi Shirong,
 
-On the current ceph-client testing branch every split sparse read
-fails here.=A0 testing now has d9a0be48209e ("libceph: fail a sparse
-read whose receive buffer is too small"), which is newer than this
-series.=A0 Its sparse_read_overflows() compares extent.length of each
-SPARSE_READ op with the size of the op's data buffer.=A0 A packed
-sub-read keeps the whole range in extent.length but, as the comment
-above says, gets a buffer for the shard's part only, so every one of
-them is rejected before it is sent:
+Thanks for the patch.
 
-=A0=A0 sparse_read_overflows: 10000000001.00000000 op 0 sparse read
-0~4194304 > buffer 2097152
-=A0=A0 WARNING: net/ceph/osd_client.c:2872 at __submit_request
-=A0=A0=A0 __submit_request <- submit_ec_split_read <- ceph_osdc_start_reque=
-st
-=A0=A0=A0 <- ceph_netfs_issue_read
+This bug is already fixed in the ceph-client testing branch by
 
-The sub-read fails with -EIO and the read falls back to the primary,
-so the data is still correct, but no split read ever completes.=A0 CephFS
-reads (buffered, O_DIRECT, 4K) on EC 2+1 and 4+2 pools with
-ec_optimizations and split_reads, against ceph main 0689d850668: 416
-split reads, 416 fallbacks to the primary and the WARN.
+   d43fcb0d6bac ("ceph: bound the split lists in a snap message before 
+skipping them")
 
-Skipping packed ops in that check:
+and v2 does not apply on top of it, so I don't think we need this one.
 
-=A0=A0=A0=A0=A0=A0=A0 for (i =3D 0; i < req->r_num_ops; i++) {
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 struct ceph_osd_req_op *op =
-=3D &req->r_ops[i];
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 u64 data_len;
+For the record, I tested v2 on its base with a KASAN kernel by forging
+num_split_inos/num_split_realms in real SNAP messages.  On the unpatched
+base, negative or opposite-signed counts give an oops (UPDATE,
+0x80000000) or KASAN out-of-bounds reads (UPDATE and SPLIT).  With v2,
+UPDATE is fenced and the SPLIT message is dropped, exactly as with
+d43fcb0d6bac.
 
--=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 if (op->op !=3D CEPH_OSD_OP_SPA=
-RSE_READ)
-+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 /*
-+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 * A packed sub-read of an EC=
- split read takes the
-+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 * extents' data back to back=
-: its buffer holds the
-+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 * shard's part of the range =
-only.
-+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 */
-+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 if (op->op !=3D CEPH_OSD_OP_SPA=
-RSE_READ ||
-+=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 op->extent.sparse_p=
-acked)
-=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 conti=
-nue;
+Two small notes on the changelog:
 
-gives 416 split reads, 0 fallbacks, no WARN, and the same data checks
-pass.=A0 Please fold it (or an equivalent) into this patch when you
-rebase onto testing.
+- The non-SPLIT rewind came in with 4cafd0400bcb ("ceph: force updating
+   the msg pointer in non-split case"), so it should also be in Fixes:.
+- The opposite-signed case (N and -N), where the split_inos[] loop reads
+   past the message, is not mentioned, though v2 does handle it.
 
 Thanks,
 Xiubo
 
-Unless otherwise stated above:
 
-IBM United Kingdom Limited
-Registered in England and Wales with number 741598
-Registered office: Building C, IBM Hursley Office, Hursley Park Road, Winch=
-ester, Hampshire SO21 2JN
+On 12/18/26 5:50 AM, Shirong Zhao wrote:
+> struct ceph_mds_snap_head carries num_split_inos and num_split_realms
+> followed by two arrays of __le64.  ceph_handle_snap() reads both counts
+> into signed ints:
+> 
+> 	int num_split_inos, num_split_realms;
+> 
+> 	num_split_inos = le32_to_cpu(h->num_split_inos);
+> 	num_split_realms = le32_to_cpu(h->num_split_realms);
+> 
+> and both the SPLIT and the non-SPLIT branch skip the arrays with
+> 
+> 	p += sizeof(u64) * num_split_inos;
+> 	p += sizeof(u64) * num_split_realms;
+> 
+> before validating anything.  sizeof(u64) has type size_t, so on 64-bit
+> a count with the top bit set, e.g. 0x80000000, is converted to
+> 0xffffffff80000000 before the multiplication.  The product is computed
+> modulo 2^64 and the pointer is adjusted by 2^64 - 2^34, i.e. p moves
+> back 16 GiB instead of forward.  On 32-bit builds the size_t
+> multiplication can wrap as well; for example 0x20000000 * sizeof(u64)
+> becomes 0 and p does not advance over the arrays at all.
+> 
+> ceph_has_room() only checks end >= p and n <= end - p, so a pointer
+> below the message passes: end - p is then a large positive value and
+> ceph_update_snap_trace() decodes the first snap realm from
+> front.iov_base + sizeof(*h) - 16 GiB.  Depending on the target address
+> this faults, or silently decodes unrelated kernel memory as realm
+> state and perturbs the client's snapshot bookkeeping.
+> 
+> A malicious or compromised MDS can trigger this with a 24-byte
+> unsolicited CEPH_MSG_CLIENT_SNAP (any op; split and trace_len are
+> irrelevant) against any client that has a session with it.  The
+> client does not need to do anything.
+> 
+> Compute the combined size of both arrays with size_mul()/size_add(),
+> which saturate on overflow, so negative counts and the 32-bit size_t
+> multiplication wrap are rejected, and check it against the message
+> before p is advanced.  This is the same style as the size_add()/
+> size_mul() fix for the snapid array counts in ceph_update_snap_trace().
+> 
+> Keep the existing error semantics of each branch:
+> 
+> - SPLIT: arrays that do not fit already ended up at ceph_handle_snap()'s
+>    bad label through the ceph_decode_need() for the realm info, so the
+>    new check goes there too.  It runs before the split realm is looked
+>    up, so no realm reference has to be dropped.
+> 
+> - non-SPLIT: arrays that run past the end of the message used to make
+>    ceph_update_snap_trace() fail on the first realm, which fences I/O,
+>    tries to blocklist the client and makes ceph_handle_snap() close the
+>    sessions.  Simply dropping the message here would let writes continue
+>    with a possibly stale snapshot context.  Factor the fence/blocklist
+>    code out of ceph_update_snap_trace() into ceph_snap_trace_fence_io()
+>    and use it for this case as well, then set close_sessions so that the
+>    existing cleanup closes the sessions after snap_rwsem and the stopping
+>    blocker have been dropped.
+> 
+> Verified by code inspection and by a standalone program that
+> reproduces the 0x80000000 -> -16 GiB pointer adjustment; no KASAN
+> runtime reproduction was performed.
+> 
+> Fixes: 963b61eb041e ("ceph: snapshot management")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+> ---
+> 
+> Changes in v2:
+> - Non-SPLIT: a split array overrun now fences I/O, tries to blocklist
+>    the client and closes the sessions, as a corrupted snap trace did
+>    before, instead of only dropping the message (Alex Markuze).
+> - Factor the fence/blocklist code out of ceph_update_snap_trace() so
+>    both paths share it.
+> - Do the bounds check in each branch, before p is advanced.
+> - Add the 32-bit wrap example (0x20000000) to the commit message.
+> 
+> v1: https://lore.kernel.org/r/20261210040643.20-1-shxzhaosr@163.com
+> 
+>   fs/ceph/snap.c | 82 ++++++++++++++++++++++++++++++++++----------------
+>   1 file changed, 56 insertions(+), 26 deletions(-)
+> 
+> diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
+> index 895968a..a73ffa2 100644
+> --- a/fs/ceph/snap.c
+> +++ b/fs/ceph/snap.c
+> @@ -769,6 +769,40 @@ static void queue_realm_cap_snaps(struct ceph_mds_client *mdsc,
+>   	doutc(cl, "%p %llx done\n", realm, realm->ino);
+>   }
+>   
+> +/*
+> + * When receiving a corrupted snap trace we don't know what
+> + * exactly has happened in MDS side. And we shouldn't continue
+> + * writing to OSD, which may corrupt the snapshot contents.
+> + *
+> + * Just try to blocklist this kclient and then this kclient
+> + * must be remounted to continue after the corrupted metadata
+> + * fixed in the MDS side.
+> + *
+> + * Called with snap_rwsem held for write.  The caller is responsible
+> + * for closing the MDS sessions once snap_rwsem has been released,
+> + * since ceph_mdsc_close_sessions() takes snap_rwsem itself.
+> + */
+> +static void ceph_snap_trace_fence_io(struct ceph_mds_client *mdsc,
+> +				     const char *caller, int err)
+> +{
+> +	struct ceph_client *client = mdsc->fsc->client;
+> +	int ret;
+> +
+> +	lockdep_assert_held_write(&mdsc->snap_rwsem);
+> +
+> +	WRITE_ONCE(mdsc->fsc->mount_state, CEPH_MOUNT_FENCE_IO);
+> +	ret = ceph_monc_blocklist_add(&client->monc, &client->msgr.inst.addr);
+> +	if (ret)
+> +		pr_err_client(client, "failed to blocklist %s: %d\n",
+> +			      ceph_pr_addr(&client->msgr.inst.addr), ret);
+> +
+> +	WARN(1, "[client.%lld] %s %s%sdo remount to continue%s",
+> +	     client->monc.auth->global_id, caller,
+> +	     ret ? "" : ceph_pr_addr(&client->msgr.inst.addr),
+> +	     ret ? "" : " was blocklisted, ",
+> +	     err == -EIO ? " after corrupted snaptrace is fixed" : "");
+> +}
+> +
+>   /*
+>    * Parse and apply a snapblob "snap trace" from the MDS.  This specifies
+>    * the snap realm parameters from a given realm and all of its ancestors,
+> @@ -787,11 +821,9 @@ int ceph_update_snap_trace(struct ceph_mds_client *mdsc,
+>   	struct ceph_snap_realm *realm;
+>   	struct ceph_snap_realm *first_realm = NULL;
+>   	struct ceph_snap_realm *realm_to_rebuild = NULL;
+> -	struct ceph_client *client = mdsc->fsc->client;
+>   	size_t snaps_len;
+>   	int rebuild_snapcs;
+>   	int err = -ENOMEM;
+> -	int ret;
+>   	LIST_HEAD(dirty_realms);
+>   
+>   	lockdep_assert_held_write(&mdsc->snap_rwsem);
+> @@ -911,27 +943,7 @@ fail:
+>   		ceph_put_snap_realm(mdsc, first_realm);
+>   	pr_err_client(cl, "error %d\n", err);
+>   
+> -	/*
+> -	 * When receiving a corrupted snap trace we don't know what
+> -	 * exactly has happened in MDS side. And we shouldn't continue
+> -	 * writing to OSD, which may corrupt the snapshot contents.
+> -	 *
+> -	 * Just try to blocklist this kclient and then this kclient
+> -	 * must be remounted to continue after the corrupted metadata
+> -	 * fixed in the MDS side.
+> -	 */
+> -	WRITE_ONCE(mdsc->fsc->mount_state, CEPH_MOUNT_FENCE_IO);
+> -	ret = ceph_monc_blocklist_add(&client->monc, &client->msgr.inst.addr);
+> -	if (ret)
+> -		pr_err_client(cl, "failed to blocklist %s: %d\n",
+> -			      ceph_pr_addr(&client->msgr.inst.addr), ret);
+> -
+> -	WARN(1, "[client.%lld] %s %s%sdo remount to continue%s",
+> -	     client->monc.auth->global_id, __func__,
+> -	     ret ? "" : ceph_pr_addr(&client->msgr.inst.addr),
+> -	     ret ? "" : " was blocklisted, ",
+> -	     err == -EIO ? " after corrupted snaptrace is fixed" : "");
+> -
+> +	ceph_snap_trace_fence_io(mdsc, __func__, err);
+>   	return err;
+>   }
+>   
+> @@ -1031,6 +1043,7 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+>   	void *e = p + msg->front.iov_len;
+>   	struct ceph_mds_snap_head *h;
+>   	int num_split_inos, num_split_realms;
+> +	size_t split_len;
+>   	__le64 *split_inos = NULL, *split_realms = NULL;
+>   	int i;
+>   	int locked_rwsem = 0;
+> @@ -1054,6 +1067,17 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+>   	doutc(cl, "from mds%d op %s split %llx tracelen %d\n", mds,
+>   	      ceph_snap_op_name(op), split, trace_len);
+>   
+> +	/*
+> +	 * The split inode and realm arrays follow the header.  The counts
+> +	 * are signed ints, so a value with the top bit set would move p
+> +	 * backwards when the arrays are skipped and defeat the end of
+> +	 * message checks in ceph_update_snap_trace().  size_mul() and
+> +	 * size_add() saturate on overflow, which also catches negative
+> +	 * counts.  Both branches below check this before advancing p.
+> +	 */
+> +	split_len = size_add(size_mul(num_split_inos, sizeof(u64)),
+> +			     size_mul(num_split_realms, sizeof(u64)));
+> +
+>   	down_write(&mdsc->snap_rwsem);
+>   	locked_rwsem = 1;
+>   
+> @@ -1066,6 +1090,7 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+>   		 * (with caps) and child realms that belong to the new
+>   		 * child.
+>   		 */
+> +		ceph_decode_need(&p, e, split_len, bad);
+>   		split_inos = p;
+>   		p += sizeof(u64) * num_split_inos;
+>   		split_realms = p;
+> @@ -1145,10 +1170,11 @@ skip_inode:
+>   		 *
+>   		 * Skip both lists just in case to ensure that 'p' is
+>   		 * positioned at the start of realm info, as expected by
+> -		 * ceph_update_snap_trace().
+> +		 * ceph_update_snap_trace().  If the lists run past the end
+> +		 * of the message, treat it like a corrupted snap trace.
+>   		 */
+> -		p += sizeof(u64) * num_split_inos;
+> -		p += sizeof(u64) * num_split_realms;
+> +		ceph_decode_need(&p, e, split_len, bad_trace);
+> +		p += split_len;
+>   	}
+>   
+>   	/*
+> @@ -1174,6 +1200,10 @@ skip_inode:
+>   	ceph_dec_mds_stopping_blocker(mdsc);
+>   	return;
+>   
+> +bad_trace:
+> +	/* same handling as a corrupted trace in ceph_update_snap_trace() */
+> +	ceph_snap_trace_fence_io(mdsc, __func__, -EIO);
+> +	close_sessions = true;
+>   bad:
+>   	pr_err_client(cl, "corrupt snap message from mds%d\n", mds);
+>   	ceph_msg_dump(msg);
+
