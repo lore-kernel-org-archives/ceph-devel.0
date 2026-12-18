@@ -1,89 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797569079;
-	b=Vi5N1xUfb4EkwcKWZ+QQhKa30M8DpUwCTbrWLFWFXTYFXbSLmq55MWvCzLd248r+uRfJ
-	 WiRXOO/TNgdSMTTKeBSYBBjSaHLIT8zztY8MIgOhiyFmLQiwYbcEfIxwsqzd8vyqwYDzc
-	 YFO3BI7Rpg9RVUS0D0YWiFjV2HRBF1HLVF6Xsz4hhFZeoqp0UgEtjtTlbYKsxbqBwY3cm
-	 q5aMP28RiLk4/RFd92AETPPTFrgY4u+NAXACqieGnZmQbK7LqIjJGxTonI+epfQt/hVJK
-	 lpDG3E5uyU+m6BByXeBBrW4pl9J5LoaJo11icdBdkg6Ximpsx47VoivSGWO2YEZydMg==
+	t=1797569444;
+	b=RQtT0SfuqB5ZAmB3KXzyArh4HSNKLtLwvuT8/Pw1kzQO7XvKkV5wfgk/cyBnh27EqBGX
+	 BQ86wDNbtPmaN+nJAosv9gSwWb28RccR1FaaDNcQhIXLM6YMES2g9m4LWtdcvGCq8Weuo
+	 pe8fE8v3dpuZckS0rU9ok5GlW/yNUFA2iPXW38TRAVOYyFVsggsx5d8livHWoonaoShrT
+	 DPoGetbO8TP+yebiY30CdK554n2Wppz1MIkSSpBkcvUCcpsfl8n+cKhLjp6q2uNj92JwD
+	 VFe3k0xDYmgeBjwgKRzffVMnbyl7+bc6xULIcTBztmy/Mm9R0SfXn94KL8Q53rDCI/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797569079;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=GKMNtH6v/uRzdRbuwlT4iY+4VzyGUItMgM8IoODHRKs=;
-	b=qGG5mAnVX+lLAyh8Oj+X9b4EWeNQU+U4sO7xOYeU1hLswQk9G+CmxlMPuwVMzpd9p9Mo
-	 Ukv92LYSNYBuxTG0faBdskTVll5rTKFrjlTILUJHES8aQiW6ViXHId6s63wKSmozAIusf
-	 9Zewqk+SSnNJh30uMVrJACeBOs4/1WLCg2RNSg81+Q+si460AE+de/O6zarkZ1vcs1CJj
-	 HTnCh8f+5VPTkXN5PlTXhFhJ/a/oXx7YHO84WhPlQuT6fbiJd77DqOE56BsSgQd130HW3
-	 IIZ51fZsdwpIUGxQMHBJoJ8H98Tqj+fNNOc1Unom5602OuZ05xQShNZIF9uRoJF3WYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797569444;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=iTrcWaIT9w4W6AOFR481A0fpwbOJ5609ncA26FvMhBo=;
+	b=IOakqMaCSRjzOVoUrU2/r+7HVugFcV/0Utc6mfjXpa4pPZ6+d3JuGlibNZtbtm7l98oC
+	 wlEpBr84EsQ4rrot5uHLdbV5u/v2oemhoIQRtEuPenuYgzQKpgRfL+1Qjge1F1iKc8tqz
+	 uDgReVrYzzbyI+0sMMcN3pfOYW2i3FVj6QikZntXNkyr36Z8Tq2z1k+vFLI980CpFU6Ur
+	 SNo2T6ZvjadNZ2/xtaHGJT7zlj3wUPgDoaCzRivgqMfmAHcMtnUcd+FjnjvOU0yNr3/XT
+	 rxmKutnbXagmj9hqdKb/VJc2gjj3f1ovRH7K01QYRLj7kyN2lLEE7mNoQL9yOZgC/1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Z5I2SEWQ;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="eoodFCv/";
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA2C606A32F
-	for <ceph-devel@vger.kernel.org>; Fri, 18 Dec 2026 04:44:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EA2C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BA41606A31D;
+	Fri, 18 Dec 2026 04:50:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BA41606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Z5I2SEWQ
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so14992705e9.1
-        for <ceph-devel@vger.kernel.org>; Thu, 17 Dec 2026 20:44:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797569076; x=1798173876; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GKMNtH6v/uRzdRbuwlT4iY+4VzyGUItMgM8IoODHRKs=;
-        b=Z5I2SEWQA7UowCx4W7YMKhqa7N/C2h/W1Dpp/eGEbozqjb29ZmNf5sg6JJJBXFm/pF
-         v9bfw5yXPBUR3JFry8lCjB/W1sLslGg3wTJAHjXHNNMGGba0gqFMlAnPWKQAui8OIvhd
-         u2995N2YvkrZs7NcKPHkBoF+wpEAmdVTyK52yxeK1UqGg/V0lcqrRs33sbM0eiS2wlzR
-         /BevD2/YEqKJr1Owt4o+C7bDTxbTDoev864g5g89jnxiMJARc95n1JiMM2tUHu9FMc0W
-         oWrDtR2USOXVfTXnGZAFmFAH1MAyN1mnv1hHqNL95Yy76BYw9Uu299dJmZPVBONIZOFQ
-         wx1Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797569076; x=1798173876;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GKMNtH6v/uRzdRbuwlT4iY+4VzyGUItMgM8IoODHRKs=;
-        b=JQlyFAMKnPNr2YMEbGnRPzduqvvGam4MXZTqWzZT3JgLRUe6muk2d3TQ7QnmD1OKLC
-         r5RajM7QQ8LAbPCI0BIs1u6pwOqQlfhSJ8W5iNJnmrdUd6+96jdfvr9zsiDFrI/RxnxB
-         l28lYH+2tTWPjlvCDScM40zpgNdAx5BtR3UiLn3jH2ezk8k9t+dKirGVIIvkBbmahEGi
-         scaybaX6Zjf/N/aUhbewOkJ5qcoJuPN2v2AVcV7fea5vtVr9SgT4m1qyPM4elN24N3bQ
-         z9XyHStyEp4F6gge+v/gzAubjbblN7Oxs2Ni33qOXcy1ZuI7bWIjLdlIMFG/TlbQ27el
-         u/ig==
-X-Forwarded-Encrypted: i=1; AL+hErGEQju5T7VquJxlaHHyeqgc06zbIxflRqww1dBs+P1MXQ+OHGSVuDjt3gKowYrPGU8okDBBpAPCJ6F7@vger.kernel.org
-X-Gm-Message-State: AB4q+uFje59rCLeFLNEDVtR5BjYHXwDnRfpCn4pfTCdqXV/1c3ziYlp8
-	oa97R553hOOFiyMM9Vhf0v7kwd9UnXyrGDU7eNUGSt7P/xt65Vd0gycoxejcuyC0RwI=
-X-Gm-Gg: AZFdTZfMQJJRaN4bL3Ap1dORxcnZZFHKD7Q7rL24OLY13hC90RoIPv2SM8b8+BwRhUz
-	y6siPpVeV+2HdZlkKHQE+Tol5VYjnRDLrTxsSyRr+o5k7ujUyYOOgqBD1hQhWJldM2RIPlDlQbG
-	1VBd15M7LRwtAnuwGZw5yj6g/eLTieOu4mqDOn0GVOxNr1Mw1iCy/RH328oUjYhAQ5qZaBJobe5
-	oiAAbsT8RcZym8L5lzuHJA6mgGWh6GMpRg+gJDzmR2ROY86+Oi60boQJEkdSXrXEww+qcdnQLUr
-	YtuhNXiIoQi7duCRUyNHzREoLOhSTwXTzqqpSHVfiD9rFCFpo6criL7tULVMIyrYpFLOcjOc4BL
-	rRQhXaIfVMMiSPn6c7JFAz92Ax+VfE6htrInJNbP6e8d5YpeXp6unkj9Cw7Hf+TUih++SAGvKW2
-	CU/Tfa6Dznf6YM6qcg8P0P/Pb3Wzlskfehccv5HTpVRqxxI47I7x/agE4rcetVABwKrykev8xiG
-	Ci19gURMLvTk0TbMx0CzqZDq9nqj1bL5ntRzkVYKRBIW+mESBjtYV9DsaTt6DCuJZQiKYh74WhT
-	OcrjeZczA7Bhs4EPYRg3Hauu8ey7JaC1eNb6eciq8u9WSBLkjspxX/tsqks74xbcs1jBhp1unoV
-	eAGnR+3W+vKb7D4OuowdurVkKCx/aW0lWvXzyGfNMfcTYV60d6knkY81PgTEbHF9PA2iqGkcsvI
-	e6jCkKOwLe
-X-Received: by 2002:a05:600c:4687:b0:4bd:7f96:5eff with SMTP id 5b1f17b1804b1-4bd9e0a6428mr68544975e9.10.1797569076562;
-        Thu, 17 Dec 2026 20:44:36 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9cad1sm87675415ad.48.2026.12.17.20.44.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 20:44:34 -0800 (PST)
-Message-ID: <aeda22c6-94f6-4cfe-b544-c0c60b43711a@clyso.com>
-Date: Fri, 18 Dec 2026 05:44:27 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eoodFCv/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=iT
+	rcWaIT9w4W6AOFR481A0fpwbOJ5609ncA26FvMhBo=; b=eoodFCv/PIDAdwmUkL
+	cuHBmeafBHWOnViPOymvGNv4SW/v+nXHNZY3mnH90sBQ5YsVAvRaeJSBUrSZGlsb
+	MI0Ul+EITT/kpt7bqr+MahxEj7LbONWjMcw3XXepMsyl5WGAHnGkt6lDZJNTdH0R
+	W19t/SjI6D8G8WvFpc2ga6Xoc=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgBnt5GFuyRrIpMcMg--.13536S2;
+	Fri, 18 Dec 2026 12:50:14 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Ilya Dryomov <idryomov@gmail.com>
+Cc: Alex Markuze <amarkuze@redhat.com>,
+	Xiubo Li <xiubo.li@clyso.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH v2] ceph: validate split array counts in snap messages
+Date: Fri, 18 Dec 2026 12:50:13 +0800
+Message-ID: <20261218045013.18-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -93,45 +64,240 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/43] ceph: fix a split deadlock and the handling of
- corrupt snap messages
-To: Max Kellermann <max.kellermann@ionos.com>, idryomov@gmail.com,
- amarkuze@redhat.com, ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261217165956.2732454-1-max.kellermann@ionos.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261217165956.2732454-1-max.kellermann@ionos.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgBnt5GFuyRrIpMcMg--.13536S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3JF4fWryrKr45uF4rJFy7KFg_yoWfAFWDpr
+	W5Ca4kGr4kJF4Igws2qF40gF9Yk3yrJFy2yry5JryxCan0gr1ftF1xK34UXa42krn2v34j
+	qr4jyFW3KF1jvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zibdb5UUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7gfzMmsku4f7xAAA3k
 
-Hi Max,
+struct ceph_mds_snap_head carries num_split_inos and num_split_realms
+followed by two arrays of __le64.  ceph_handle_snap() reads both counts
+into signed ints:
 
-Thanks for the series.
+	int num_split_inos, num_split_realms;
 
-On Thu, Dec 17, 2026 at 05:59:12PM +0100, Max Kellermann wrote:
- > Every patch builds with W=1 and lockdep, but the races have not been
- > exercised at runtime.
+	num_split_inos = le32_to_cpu(h->num_split_inos);
+	num_split_realms = le32_to_cpu(h->num_split_realms);
 
-I ran the series on ceph-client testing 52117d176e39 with KASAN and
-lockdep, against a vstart cluster with 3 active MDS ranks and 2
-standbys, injecting delays, corrupt snap messages and failures with
-test-only hooks.  It applies cleanly and builds with W=1 without
-warnings.
+and both the SPLIT and the non-SPLIT branch skip the arrays with
 
-All the v3 tests pass on v4 unchanged: regular snapshots, the SPLIT vs
-I_NEW deadlock and its retry paths, late replies, and every corrupt snap
-message case.  The new parts work as well: a cap IMPORT that arrives
-after the teardown is now dropped (the KASAN use-after-free I hit on v3
-is gone); an async create whose session is torn down fails with EIO and
-adds no cap, where the base adds the cap to the dead session;
-recover_session=clean and an MDS failover still work, and lockdep
-reports nothing.
+	p += sizeof(u64) * num_split_inos;
+	p += sizeof(u64) * num_split_realms;
 
-No problems found.
+before validating anything.  sizeof(u64) has type size_t, so on 64-bit
+a count with the top bit set, e.g. 0x80000000, is converted to
+0xffffffff80000000 before the multiplication.  The product is computed
+modulo 2^64 and the pointer is adjusted by 2^64 - 2^34, i.e. p moves
+back 16 GiB instead of forward.  On 32-bit builds the size_t
+multiplication can wrap as well; for example 0x20000000 * sizeof(u64)
+becomes 0 and p does not advance over the arrays at all.
 
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
+ceph_has_room() only checks end >= p and n <= end - p, so a pointer
+below the message passes: end - p is then a large positive value and
+ceph_update_snap_trace() decodes the first snap realm from
+front.iov_base + sizeof(*h) - 16 GiB.  Depending on the target address
+this faults, or silently decodes unrelated kernel memory as realm
+state and perturbs the client's snapshot bookkeeping.
 
-Thanks
-Xiubo
+A malicious or compromised MDS can trigger this with a 24-byte
+unsolicited CEPH_MSG_CLIENT_SNAP (any op; split and trace_len are
+irrelevant) against any client that has a session with it.  The
+client does not need to do anything.
+
+Compute the combined size of both arrays with size_mul()/size_add(),
+which saturate on overflow, so negative counts and the 32-bit size_t
+multiplication wrap are rejected, and check it against the message
+before p is advanced.  This is the same style as the size_add()/
+size_mul() fix for the snapid array counts in ceph_update_snap_trace().
+
+Keep the existing error semantics of each branch:
+
+- SPLIT: arrays that do not fit already ended up at ceph_handle_snap()'s
+  bad label through the ceph_decode_need() for the realm info, so the
+  new check goes there too.  It runs before the split realm is looked
+  up, so no realm reference has to be dropped.
+
+- non-SPLIT: arrays that run past the end of the message used to make
+  ceph_update_snap_trace() fail on the first realm, which fences I/O,
+  tries to blocklist the client and makes ceph_handle_snap() close the
+  sessions.  Simply dropping the message here would let writes continue
+  with a possibly stale snapshot context.  Factor the fence/blocklist
+  code out of ceph_update_snap_trace() into ceph_snap_trace_fence_io()
+  and use it for this case as well, then set close_sessions so that the
+  existing cleanup closes the sessions after snap_rwsem and the stopping
+  blocker have been dropped.
+
+Verified by code inspection and by a standalone program that
+reproduces the 0x80000000 -> -16 GiB pointer adjustment; no KASAN
+runtime reproduction was performed.
+
+Fixes: 963b61eb041e ("ceph: snapshot management")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+
+Changes in v2:
+- Non-SPLIT: a split array overrun now fences I/O, tries to blocklist
+  the client and closes the sessions, as a corrupted snap trace did
+  before, instead of only dropping the message (Alex Markuze).
+- Factor the fence/blocklist code out of ceph_update_snap_trace() so
+  both paths share it.
+- Do the bounds check in each branch, before p is advanced.
+- Add the 32-bit wrap example (0x20000000) to the commit message.
+
+v1: https://lore.kernel.org/r/20261210040643.20-1-shxzhaosr@163.com
+
+ fs/ceph/snap.c | 82 ++++++++++++++++++++++++++++++++++----------------
+ 1 file changed, 56 insertions(+), 26 deletions(-)
+
+diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
+index 895968a..a73ffa2 100644
+--- a/fs/ceph/snap.c
++++ b/fs/ceph/snap.c
+@@ -769,6 +769,40 @@ static void queue_realm_cap_snaps(struct ceph_mds_client *mdsc,
+ 	doutc(cl, "%p %llx done\n", realm, realm->ino);
+ }
+ 
++/*
++ * When receiving a corrupted snap trace we don't know what
++ * exactly has happened in MDS side. And we shouldn't continue
++ * writing to OSD, which may corrupt the snapshot contents.
++ *
++ * Just try to blocklist this kclient and then this kclient
++ * must be remounted to continue after the corrupted metadata
++ * fixed in the MDS side.
++ *
++ * Called with snap_rwsem held for write.  The caller is responsible
++ * for closing the MDS sessions once snap_rwsem has been released,
++ * since ceph_mdsc_close_sessions() takes snap_rwsem itself.
++ */
++static void ceph_snap_trace_fence_io(struct ceph_mds_client *mdsc,
++				     const char *caller, int err)
++{
++	struct ceph_client *client = mdsc->fsc->client;
++	int ret;
++
++	lockdep_assert_held_write(&mdsc->snap_rwsem);
++
++	WRITE_ONCE(mdsc->fsc->mount_state, CEPH_MOUNT_FENCE_IO);
++	ret = ceph_monc_blocklist_add(&client->monc, &client->msgr.inst.addr);
++	if (ret)
++		pr_err_client(client, "failed to blocklist %s: %d\n",
++			      ceph_pr_addr(&client->msgr.inst.addr), ret);
++
++	WARN(1, "[client.%lld] %s %s%sdo remount to continue%s",
++	     client->monc.auth->global_id, caller,
++	     ret ? "" : ceph_pr_addr(&client->msgr.inst.addr),
++	     ret ? "" : " was blocklisted, ",
++	     err == -EIO ? " after corrupted snaptrace is fixed" : "");
++}
++
+ /*
+  * Parse and apply a snapblob "snap trace" from the MDS.  This specifies
+  * the snap realm parameters from a given realm and all of its ancestors,
+@@ -787,11 +821,9 @@ int ceph_update_snap_trace(struct ceph_mds_client *mdsc,
+ 	struct ceph_snap_realm *realm;
+ 	struct ceph_snap_realm *first_realm = NULL;
+ 	struct ceph_snap_realm *realm_to_rebuild = NULL;
+-	struct ceph_client *client = mdsc->fsc->client;
+ 	size_t snaps_len;
+ 	int rebuild_snapcs;
+ 	int err = -ENOMEM;
+-	int ret;
+ 	LIST_HEAD(dirty_realms);
+ 
+ 	lockdep_assert_held_write(&mdsc->snap_rwsem);
+@@ -911,27 +943,7 @@ fail:
+ 		ceph_put_snap_realm(mdsc, first_realm);
+ 	pr_err_client(cl, "error %d\n", err);
+ 
+-	/*
+-	 * When receiving a corrupted snap trace we don't know what
+-	 * exactly has happened in MDS side. And we shouldn't continue
+-	 * writing to OSD, which may corrupt the snapshot contents.
+-	 *
+-	 * Just try to blocklist this kclient and then this kclient
+-	 * must be remounted to continue after the corrupted metadata
+-	 * fixed in the MDS side.
+-	 */
+-	WRITE_ONCE(mdsc->fsc->mount_state, CEPH_MOUNT_FENCE_IO);
+-	ret = ceph_monc_blocklist_add(&client->monc, &client->msgr.inst.addr);
+-	if (ret)
+-		pr_err_client(cl, "failed to blocklist %s: %d\n",
+-			      ceph_pr_addr(&client->msgr.inst.addr), ret);
+-
+-	WARN(1, "[client.%lld] %s %s%sdo remount to continue%s",
+-	     client->monc.auth->global_id, __func__,
+-	     ret ? "" : ceph_pr_addr(&client->msgr.inst.addr),
+-	     ret ? "" : " was blocklisted, ",
+-	     err == -EIO ? " after corrupted snaptrace is fixed" : "");
+-
++	ceph_snap_trace_fence_io(mdsc, __func__, err);
+ 	return err;
+ }
+ 
+@@ -1031,6 +1043,7 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ 	void *e = p + msg->front.iov_len;
+ 	struct ceph_mds_snap_head *h;
+ 	int num_split_inos, num_split_realms;
++	size_t split_len;
+ 	__le64 *split_inos = NULL, *split_realms = NULL;
+ 	int i;
+ 	int locked_rwsem = 0;
+@@ -1054,6 +1067,17 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ 	doutc(cl, "from mds%d op %s split %llx tracelen %d\n", mds,
+ 	      ceph_snap_op_name(op), split, trace_len);
+ 
++	/*
++	 * The split inode and realm arrays follow the header.  The counts
++	 * are signed ints, so a value with the top bit set would move p
++	 * backwards when the arrays are skipped and defeat the end of
++	 * message checks in ceph_update_snap_trace().  size_mul() and
++	 * size_add() saturate on overflow, which also catches negative
++	 * counts.  Both branches below check this before advancing p.
++	 */
++	split_len = size_add(size_mul(num_split_inos, sizeof(u64)),
++			     size_mul(num_split_realms, sizeof(u64)));
++
+ 	down_write(&mdsc->snap_rwsem);
+ 	locked_rwsem = 1;
+ 
+@@ -1066,6 +1090,7 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ 		 * (with caps) and child realms that belong to the new
+ 		 * child.
+ 		 */
++		ceph_decode_need(&p, e, split_len, bad);
+ 		split_inos = p;
+ 		p += sizeof(u64) * num_split_inos;
+ 		split_realms = p;
+@@ -1145,10 +1170,11 @@ skip_inode:
+ 		 *
+ 		 * Skip both lists just in case to ensure that 'p' is
+ 		 * positioned at the start of realm info, as expected by
+-		 * ceph_update_snap_trace().
++		 * ceph_update_snap_trace().  If the lists run past the end
++		 * of the message, treat it like a corrupted snap trace.
+ 		 */
+-		p += sizeof(u64) * num_split_inos;
+-		p += sizeof(u64) * num_split_realms;
++		ceph_decode_need(&p, e, split_len, bad_trace);
++		p += split_len;
+ 	}
+ 
+ 	/*
+@@ -1174,6 +1200,10 @@ skip_inode:
+ 	ceph_dec_mds_stopping_blocker(mdsc);
+ 	return;
+ 
++bad_trace:
++	/* same handling as a corrupted trace in ceph_update_snap_trace() */
++	ceph_snap_trace_fence_io(mdsc, __func__, -EIO);
++	close_sessions = true;
+ bad:
+ 	pr_err_client(cl, "corrupt snap message from mds%d\n", mds);
+ 	ceph_msg_dump(msg);
+-- 
+2.53.0
+
