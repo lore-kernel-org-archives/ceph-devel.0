@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596740;
-	b=smmnYzx5ZuucpFTd80f6qM8DUnzRQrH3vpInKsVzG7Iw77Oaqw/9NhHvyVtj5PBzvuSk
-	 bDUgptlJIOoqvIUEL/+grL2c0rFL1maPISsHK289QGReujWLzV0to6VAUyo181xeZzuKg
-	 5iwWtsYWtF6ZuDyUGQQKHq4XsYWZ+NCI5D2vH0jUagVzW5bNAxMnNpKIswBmlo1zPsRiz
-	 eABBBnnN1JbXPyEGvlydVmL+uggCymq+1MO+xLOOpzuET2HcOz84cK+nliyXLbfcMozpi
-	 4uaXSTQpvRICb+EaKpYgozQ3bm3xWQE5uG10Us5z4wFIvhUbC6QZEkn/z002lO2V5oA==
+	t=1797596741;
+	b=c66X2DLxLPnnakx/ce7vGqoJMJagBSxOl6Zfd37DIyKaXjYQtzShE2/zMLrKBsR0MDTR
+	 xlkUVbe17mEKPZHdFbakrMhGP+V5sXLe/EbJLoBPDbrGjAuJw1MnkWMO1Q5hH5SPtiayC
+	 C/H9idTasi6D6xdPwBQkBBfJK+Bzszn1SZJClh+6ZminwLGGuQCaCRnCrjT/cSdL0z3dX
+	 32LJlhbXLVRCUskESgeekeCFk0vLIaO4fObNtOvXrCrkpLRob3j7SkX2AssyxFSOTZvO4
+	 b+M/3pAsEgBUQUVRk33nXwraegi+dQJfVjDC4ZwUGj4Tz/cCdBbs8HptP0vNR+P3qPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596741;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mmM50vX7V2B1yzvjzicWiyP/ZGmaojis/lESikrJ09Q=;
-	b=daZY1sK29eSCzbCNEg8JapYwoBP/zNzRQQjwsMR4cJXU8ypa7t159iOuDp/zV5bttgK4
-	 R+8IHxo6zFgjS82IRE2KgKKHaU1PGmU+Rq+HHUfX1vuam9S1oR5Qj/nm28cMukmm7CmSb
-	 R0Jk+BvFCulg7jtEBxpDX9i0G3eEhXRGkY/T4SR6ymllraPtr2WX444DaWdmyRIwc9mzy
-	 u+Oj/HSsl6HJSZC0Yi+BVXxzixdXDN5OBknHZ5ne1aYspsz6grctBtqEJhOIIfLs0PlfX
-	 k7rAaQrgmuyMAXMks4p09mhjNRWaBp2QIUkOuA9sd1vkMHLAjFXol3rpXW5OLBQ1GGw==
+	bh=tOUHPPtkJUMNXIEDOOlnCsOlRKOHKEQ97xG7XK6MyyA=;
+	b=41EG3jjdeUU+c2tZiKw7wxIUmAmXh1OrAqwIpmYnz8Zmo2/fOprRm1DuthAuivHwNJzF
+	 KhYQbzDgTihCkNDevVKaUBxpnAIbWJvtlh4oDjeMRrcTFSwXEMw8DtnDGXiYDWcXmqO35
+	 H5pdo5AA8GuXz8dAlgwZwFJOAWZfgmWqfJxY2oVa8w8grunQxef1HFaN8WG0MnoVoQSQS
+	 v6rh4yJM0i/lImTp2T1rEhWks4dMxTAz7BBcHWB0Ya5GWr7Xr6xnSEg5HSnUcMxBDhgXJ
+	 w7eN7dtbyg5Udhv0+smbS5YDCg6OUgw6ORF/cixh02DuEe8e8+FKNGyUi7oCxutwRZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ionos.com;
 	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=FE31jGr4;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=Bb5nRsO9;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B2D606A69F
-	for <ceph-devel@vger.kernel.org>; Fri, 18 Dec 2026 12:25:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00B2D606A69F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B89F460A3803
+	for <ceph-devel@vger.kernel.org>; Fri, 18 Dec 2026 12:25:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B89F460A3803
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=FE31jGr4
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so19005635e9.1
-        for <ceph-devel@vger.kernel.org>; Fri, 18 Dec 2026 04:25:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=Bb5nRsO9
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd86ee2b3cso14201485e9.1
+        for <ceph-devel@vger.kernel.org>; Fri, 18 Dec 2026 04:25:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ionos.com; s=google; t=1797596738; x=1798201538; darn=vger.kernel.org;
+        d=ionos.com; s=google; t=1797596739; x=1798201539; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mmM50vX7V2B1yzvjzicWiyP/ZGmaojis/lESikrJ09Q=;
-        b=FE31jGr4lqv1Gfnhr+igjBirQD0zapEuPPWG6tkEDVB7W2sAh+qwtWQA7nHIDIyahA
-         7gRwyGP5QczqSXoNzvEmolHJx5buy4smM4Zae8q0lSG7hloT92WNZ2ubsEL4mbrW5zsx
-         Adu8x5tuNqxY6ZqXxWmnA2Oktle/4GYAxMQcyQp2tImipWvnXloyh8gojcInMMBf4Cf+
-         mhNHGSEmH/OFPKDvhwp+5l+YCZD4MZjvfu2UmAz8CpeBW5b/ZPfq6VaR9IfF5/OtaV8W
-         MwF37QIXgT/L+Bkn0qY7WIkktQOchllg7gxnszrSMD6clsUk5qdB/cqmYB7r+t1zjoC5
-         XN2Q==
+        bh=tOUHPPtkJUMNXIEDOOlnCsOlRKOHKEQ97xG7XK6MyyA=;
+        b=Bb5nRsO9m/6Xu0LdYFfAKBHDNG7zlUUTPdwadUBRTzOCDLGjhKs7swt3acgkf7gWHY
+         9iAoTyw/1tkrWK9D0VfTWXrJ+2Il6C8FKdT30yi4S10+qStvLCXh/4EHAGdR5YINqcuk
+         gJwwZRRUVT6pwELpXQKz0UvxEF9pKQN9FOteNVvz5ejBgNqy17xbNS3uEbkIP7lR4Ffi
+         LznzXBsCyZDlcS5Z5MDSRzXGnl0dWQTwlfd2zkwTLCVriORvUxIPGRh1NNOONm6rxQAi
+         FrO4x0K8ezwseLt6MjMWL/NEBXd7uVmuaqYFSbZAb+lu3WaIlJb7KT8Ei20XAQtU4cZU
+         ETFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797596738; x=1798201538;
+        d=1e100.net; s=20260707; t=1797596739; x=1798201539;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mmM50vX7V2B1yzvjzicWiyP/ZGmaojis/lESikrJ09Q=;
-        b=ems7p20HTXIoVHUOaHAuvHlIsV1x6tb4JbTbnGVgXu7vfpiP2fQv22xtIE6z1+1Hs6
-         TzHaL18SBVDAJhCP1DkABDIyoS3aRSr0aOYdwFShWQUplzOxS7mk6PzSnzMi/Vyc9o+c
-         2jjpnuCYAlXx38l2giy0pz9x+9JUjMB9dAyoRaOpthpIRsIbnyHTKSlfB57PFoUgmzaB
-         mwIhfEsUC/zaJzs/QI1aoQHTBrfd5umL3BYp4O15dbACCErv4VFtXyfTD4mpxtJhfJSC
-         lGbbTA72kZD7KzD+agAb20zZ/Yhi5RG1SrWk4DvnXA7mbueif21N7nbFWm3bFxL9OSpa
-         pE+w==
-X-Forwarded-Encrypted: i=1; AL+hErGtf1pWxmLSAcYN8s0sMMhEPahaCxtNoUnX5wcpZAWs2hTXHHQEzn3b4u4rRONs5soPEe60bm79Mr9b@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1w1m7TrZBa/0NupyVtVu7MhGYE9HfTJtfTlwt3N2H9sHvVQh7
-	3Mv8ttMXA7GVh0mgg274WkIYAIrw3RKdSnwgeT+GkyV8ixEAzI1+BiG2a4tlxXvOC64=
-X-Gm-Gg: AZFdTZd1OSA+iJfqqcL6/ID9T4/ZVeA8y0OLhryy2dufsbXXGMO/tPoJJ7dDis6TzaT
-	7eSdRgY/R8XZ7rYnI9ycUUAg9dZrYfA4cc5JN4PU4M6sJ9qXqI1hOycenBsO0w3jspNWGx6BFA2
-	6k4oHvG767Lb15NYMH6TAbrwyZFxxf7SFPeqwHKAzLY28QqcHoSKH6TM7zwPJVngRu9UOgHNkFX
-	hpxv4/xWdaqJUftKFzZ38T+qVoXWsnmvilqCQ06jAeQ/K7StlDjn0LQQUSIqN/DEkyFlDFmNaJC
-	rtEj5MS7oVadg1z/HvyYnQEkdAYXHoFeG4fNneQvLwsmDAkTunNUcoF4eUpzLOIAIlmhJuVvQzZ
-	AcKrGbJe9l2DBcpCP7h8Vgv+zn3xlTHT/BOCU7P+kCIGDX08kToPK9Ibr9MEb4543zzoJoID0+B
-	eHwvwsHecsPYmVUf+jtleO3LDOlO2bgfkcM2AeZvt6zVHsxJ8Wu0MOvgOJvo2pJbHZLGMtcpm9s
-	1Jyt3fYUUuSMKWyJ2cFxEhSDHlhkgWgabLUqLJFtJQeQCgu2YMk+/7OFNs9VtQVyEvaD10lcTNf
-	m3RGVEmK9pR5dFkaVkix/IalflE0PP2Y4AW+GEFE9FBTy10mOzLK4IOFj+LpMryuCPkYGVTO65y
-	KtLnthvjoG69rK40EHXjvSnZwf4C2AS2IvFP9BrgO+T9M9CTyjJc=
-X-Received: by 2002:a05:600d:1c:b0:4bd:7f34:689d with SMTP id 5b1f17b1804b1-4bd9e0c085cmr73162665e9.25.1797596738423;
-        Fri, 18 Dec 2026 04:25:38 -0800 (PST)
+        bh=tOUHPPtkJUMNXIEDOOlnCsOlRKOHKEQ97xG7XK6MyyA=;
+        b=Dtnygk9Wsq9M6/WMTMZdEWnBu+lNTE8EUIfpABlym190vu1B8WN1XRUL4yZWo29wSH
+         19nuUbttm3Ie/T8+oOY9pAp0LrORw8L9NbJEsSVPNLTcHYmu0ue8zgW3HJKeibC1a/w2
+         fskfAfCLx6ovJqsgbPJzNipKlqriIIfn26odLdvQADy6U0wvm1rUUlBhSqMxgViVDYaj
+         M4at2v2xssK/9jyL1bK6lNZ/zEl7D/Ao6HWQlf6TMwRbR4m55QPH0B9L66mE0oyJM2Zn
+         4QEHYPEawMxKQK7qxEMAdeHWyvNWe6B13zj2a59S7vZgKzDEyiFDczLt3AtAijsqQs3/
+         F8WA==
+X-Forwarded-Encrypted: i=1; AL+hErGuSVYuQBIbZu2+wlxfVlFkb+81aZCd88+/Mm4FB4blfOUaFUT8lDyHcPzLGi2zkIb5qpz/TAHGJSoi@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJgF332KvFntEjq+EJz2n+qEbG0fGNIl/YPgk7mv+YEZC1CJqN
+	0zO8JKfHcznosSWLL4+mFNi/RIbYtF20igPQTyWS+NDA/Tk0m+tDhsONVF/oUIE1xsg=
+X-Gm-Gg: AZFdTZfIDoYIE+KyxFtH32Noy+9/1CeIFahVJ/b5RpSxhmJFQoBNqpv3UILOtq0rygL
+	rWGNun10GoNSJHH8+5Jf8oTRfuG0yKq0PwdTHAhNHx16Zj8u+swM5DN2ab8VD/AHkhDnDogcTr9
+	Xv+9HJelmb1NmoswxegyQh4iqAiXTxTg3i5LS8PxxHkF0k34oY9utEo292II7PxcHnikb44OTtK
+	ZcP56dyuM5+O+YlKhwVkcGy0+NSB6GDfOPXrTzRvq9rAI6yK76UcfavzxNSqVXXTz6n6EOLLN83
+	1OA9va34h14LcTYe/RS2xInvshJeWtvkUjZfnKoCwX+M64BUBZtwr0Aaqh1omPr0/7YkZs3qeKC
+	ji8a5JP1+e8KWGKs5DTSVQvjHHDNGQ+KYA76Ha2N3FCVMx8cgKVBTfQiBJbj3OgfAn1fhteVIKh
+	6DEFhpuRiDnUjEzQOw6zEqMZngDXxo/mPwG7AEEAsrqp7d+qNonvfNlaD1T98e9czUEDHJ6g/Kv
+	6xod2bPsfvcNAOu3/LT7Qsd+88SrLs22GrMoMzTZxXpBX3Pv9V1zThPhf3bpO57l8017lcX7NGF
+	J8DYUvOp7jr5EtHmObNZThNAgBPh5QjNI9XKRdFy4omOwXiHFYidAy5DNMXzT7djUzpCbwAgZsj
+	LwbGwQhruAuaIYgoYcqLAfUmM0VP5QHfnpKriDxF4xlXpC9SkLIDF+G2jM5VJwdpJvurU7/h80Q
+	==
+X-Received: by 2002:a05:600d:6510:10b0:4bd:8917:2e1f with SMTP id 5b1f17b1804b1-4bd9e116351mr66694125e9.22.1797596739181;
+        Fri, 18 Dec 2026 04:25:39 -0800 (PST)
 Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm390950125e9.15.2026.12.18.04.25.37
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm390950125e9.15.2026.12.18.04.25.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 04:25:38 -0800 (PST)
+        Fri, 18 Dec 2026 04:25:39 -0800 (PST)
 From: Max Kellermann <max.kellermann@ionos.com>
 To: idryomov@gmail.com,
 	amarkuze@redhat.com,
@@ -87,9 +88,9 @@ To: idryomov@gmail.com,
 	linux-kernel@vger.kernel.org
 Cc: Max Kellermann <max.kellermann@ionos.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v5 07/51] ceph: don't take over an existing inode for an async create
-Date: Fri, 18 Dec 2026 13:24:41 +0100
-Message-ID: <20261218122526.3429257-8-max.kellermann@ionos.com>
+Subject: [PATCH v5 08/51] ceph: fail new inodes with iget_failed() if filling them fails
+Date: Fri, 18 Dec 2026 13:24:42 +0100
+Message-ID: <20261218122526.3429257-9-max.kellermann@ionos.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218122526.3429257-1-max.kellermann@ionos.com>
 References: <20261218122526.3429257-1-max.kellermann@ionos.com>
@@ -104,43 +105,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ceph_atomic_open() hashes the new inode of an asynchronous create under
-the delegated inode number before submitting the request.  If that
-number is already in use, e.g. because the MDS delegated it twice,
-ceph_get_inode() returns the existing inode and only a warning is
-printed: ceph_finish_async_create() fills that inode as if it were new,
-and the error paths discard it like a new inode.
+ceph_fill_trace(), ceph_readdir_prepopulate() and
+ceph_finish_async_create() call discard_new_inode() when
+ceph_fill_inode() fails for an inode they just instantiated.  That
+wakes up lookups waiting for the inode but leaves it hashed, so they
+get the unfilled inode instead of retrying.
 
-Fail the create instead, and don't return the number to the pool of
-delegated inode numbers.
+Use iget_failed(), which unhashes the inode first.
 
-Fixes: ec9595c080c6 ("ceph: preallocate inode for ops that may create one")
+Fixes: 893e456b2c0b ("ceph: don't clear I_NEW until inode metadata is fully populated")
+Fixes: 9a8d03ca2e2c ("ceph: attempt to do async create when possible")
 Cc: stable@vger.kernel.org
 Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 ---
- fs/ceph/file.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ fs/ceph/file.c  | 2 +-
+ fs/ceph/inode.c | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/fs/ceph/file.c b/fs/ceph/file.c
-index b3e6da844762..c60e4d8a1908 100644
+index c60e4d8a1908..d01ea72e959e 100644
 --- a/fs/ceph/file.c
 +++ b/fs/ceph/file.c
-@@ -929,7 +929,14 @@ int ceph_atomic_open(struct inode *dir, struct dentry *dentry,
- 				new_inode = NULL;
- 				goto out_req;
- 			}
--			WARN_ON_ONCE(!(inode_state_read_once(new_inode) & I_NEW));
-+			/* the number is in use? */
-+			if (WARN_ON_ONCE(!(inode_state_read_once(new_inode) & I_NEW))) {
-+				iput(new_inode);
-+				new_inode = NULL;
-+				err = -EIO;
-+				ceph_put_string(rcu_dereference_raw(lo.pool_ns));
-+				goto out_req;
-+			}
+@@ -754,7 +754,7 @@ static int ceph_finish_async_create(struct inode *dir, struct inode *inode,
+ 		ceph_dir_clear_complete(dir);
+ 		if (!d_unhashed(dentry))
+ 			d_drop(dentry);
+-		discard_new_inode(inode);
++		iget_failed(inode);
+ 	} else {
+ 		struct dentry *dn;
  
- 			spin_lock(&dentry->d_lock);
- 			di->flags |= CEPH_DENTRY_ASYNC_CREATE;
+diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
+index ab5d556dc3f8..6b3df6645155 100644
+--- a/fs/ceph/inode.c
++++ b/fs/ceph/inode.c
+@@ -1832,7 +1832,7 @@ int ceph_fill_trace(struct super_block *sb, struct ceph_mds_request *req)
+ 				      ceph_vinop(in));
+ 			req->r_target_inode = NULL;
+ 			if (inode_state_read_once(in) & I_NEW)
+-				discard_new_inode(in);
++				iget_failed(in);
+ 			else
+ 				iput(in);
+ 			goto done;
+@@ -2053,7 +2053,7 @@ static int readdir_prepopulate_inodes_only(struct ceph_mds_request *req,
+ 			err = rc;
+ 			if (inode_state_read_once(in) & I_NEW) {
+ 				ihold(in);
+-				discard_new_inode(in);
++				iget_failed(in);
+ 			}
+ 		} else if (inode_state_read_once(in) & I_NEW) {
+ 			unlock_new_inode(in);
+@@ -2265,7 +2265,7 @@ int ceph_readdir_prepopulate(struct ceph_mds_request *req,
+ 			if (d_really_is_negative(dn)) {
+ 				if (inode_state_read_once(in) & I_NEW) {
+ 					ihold(in);
+-					discard_new_inode(in);
++					iget_failed(in);
+ 				}
+ 				iput(in);
+ 			}
 -- 
 2.53.0
 
