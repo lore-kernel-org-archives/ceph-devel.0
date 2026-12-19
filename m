@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797666852;
-	b=PfEe0tiUgML16OMPc8GIQW2c8m6DRxXbbMA8bD+2R/34bSUpuiZPYxzqzULRhlaEtiT3
-	 hJ9AcS7mhawDCM7MvnpwbOzurtwRcyRmmWQCSmi4EwzxO02G57SS0xr/+YZFwWNgh5jb2
-	 AJjo/jir0giCMxGq2KdjeS2u9rgP625VnXqW4U85Gczs2ochzL+6olsHR4nwHNuOu196q
-	 9qaM/n8rAj+d5nIQAYDnrZOjUF4vAIdOpnT18g9k1Q7TkLvvMPaNXUDR99eTMGO3IH4DI
-	 hwZwCOlHX1FrI5eJ2O/GkbEGvmHNWVeK/y92tH+MeCmhqlCJZqALKtgt/i0/FO1hLag==
+	t=1797670539;
+	b=durii+Bw7Enp4srHHyJunQDCA/fe+I+vPw6hISErNDlIopAirsv6lUQaTPpKXqNG5zV+
+	 1eD9rQI+vUmZilt5cq+gMhA8BP7EKd22v1LtCCtGsAPk32gIm6jRBzfhlTUg+Vu1OE+WH
+	 N7rYu4zz/iHgPbWfng8rfhy++1UvYI8fPcWF3z/bY9tTC/MhNSq7WW1Cf6malkjhW2Wy8
+	 CLkFwvKCo3PS1uRIaJizQhFHV8sh+Cz7jGRKBmlkKLVaJ7zV0amHWvGNde7o2a4xjkjXf
+	 ugTH3cHys73OKYBmRe7E6alKj5iPAcSzOHXwwTR5WbnhWw8jQRf8QW4j0XSqHv9Cv/Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797666852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797670539;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NWR4A/rZBX6k+falV8p7hEg8T6gISu+HCMoCHJqrXcY=;
-	b=0XSN+MsLOgvALwuSZPkoQUCNDAgzRKD+DKSGci+a4HsOPdL4E40MWjD6qNr7Egdrkc4P
-	 43ihygFcZ1IIp+B4ue2lNjUwUVJj8qwpw+RbCutT6+q9dBE+L1IBvsyJLvS7ECS05xMgk
-	 ELpD3TWAbl/PhESFTuH4LlRP9CBOyU7jvNdyrxszW9vU+UK6WZkHIKkCJrSJx+i67catb
-	 ZIJVcOIHW0wgKabVhuY++IiBCzowWGxluf/w8CvCHovWmVwwAw9L5zchAvA4/48z1w25e
-	 phomXrjaMB8ZoL4GmCGGN7y1lhC96PlxLqIHfmX6x68W+Krhfp3m2XCAl/l9K4IHgYg==
+	bh=qxeOTEwarKdFq9fW4Qn1GOPmY9aQ52NKqH2rV9petJ0=;
+	b=Q+AeoG8CSBAQRsiEZ/6jBpQ5chD4bXu7JvY86DIbokZBSlexGOlWpx/iTaMx5H8KIRpD
+	 Pga2Pny7Nd/icwfEk3z6+dIT/24xJ+X0tBR6tKlTkvnb4qFaGY8RjbEuuB7yZ8GUVqFR0
+	 fIpZSwxjsztiY10G4Pc+PjxxHCQgYlooFZV6J01tQvDK4xRAmEDQp2cXulVTRnIIgaZT5
+	 1dili3nVZcGy5KEbqLOFFcuC/LTcyzh4WGfrtJq87/Y5qLFe/6PVch58MQBuwhrF5c1v3
+	 J3aEdXW+g5zTCZHCQiXPPJvzuTI3N/CjR31Mw/ZuUbMLFgZjTmYM8BmFzGDNw2snwZw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbpDD4s0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpT56VSJ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CE6E606A69D;
-	Sat, 19 Dec 2026 07:54:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B6D606A331;
+	Sat, 19 Dec 2026 08:55:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbpDD4s0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpT56VSJ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797666851;
-	b=D6lMrcYhtUTHRCNO6UVYl/MZ0RO0EPySPurrwiQ/8o9CUl23gwAzPEorRVo2LZlrZ3re
-	 P9Xr/AnzJ2IDL+7JLSa53BS+MaWVDvPvKjWeY74W7sFuiHjt6on7DgENNa3sR7f1/L/1f
-	 0KjK21751WZr9aWmNrKWmznhMEoLhRXlwJvAF189V1hF3dsvHNtgtOslQo28gQbsT7fHw
-	 dJalChGI+U3OBSF3xfXIJQ7wMI7hy2pzCzVtmSLX1lw0icrtRJbYIDtP/1Yn2OnrktVn1
-	 Dx2p6J5LHL/dutz6qXczfnt9vBPdopVswNrULZU4sHE9AWjGnVNUxqvgnwq4wiFT4Vw==
+	t=1797670539;
+	b=IXO9xFNeWllC1aQ62g6yOsb87p5dFrIhVepu4RRhZJV3jWbzzGqsG32j6mEYBIUv8D4z
+	 u2SMQSznD3J3iV2qKuYj1KQyahirG6kFf55GglRytvfrYdzOXlfl0XQWXRvGP6Mfjb5g5
+	 t/og5waRCa1F+tvlg/YT085/1dvbZN5CoyYLIboNoQJcKPaQGLs0v70FbZebozkyUS7Mr
+	 TU0ddz/KDnBI/8T7PkNq27Dtyfrx0OPIuuHkMFwvHoxwx+RdH1cd9mHjTTZHytjElk8R+
+	 0eKoppd62slpn3JiKbtUDrAZd7hhWntukMmH65zCiLQZGvtGjYfgn2wAhuIvkxSy2yg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797666851;
+	c=relaxed/relaxed; t=1797670539;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NWR4A/rZBX6k+falV8p7hEg8T6gISu+HCMoCHJqrXcY=;
-	b=DLuG9bQuYRxMmQqRFdQR/X1BmnSbdFo4zpXQKhTpsUo6N1EySf5taz+0GRDipSTCygIq
-	 1m50fQgBWwS90zjVYoq+8mK2XBmVsj8TWdLwYtYLHulOsAJQ8TWYgu6bEN6lQgOwc3NC8
-	 v6m5sldAaNsv89cubloG/4D2657EcN5sXOpNfh5XFPcKgd1ljYQfSbg49gm5Q4K6glOs/
-	 sSPbOoVM/BYZ2WJmQ6gyzQEURboi400dqelW+yQrYv6MrJsfadcjZaI/r9nuy0gi4+nPx
-	 3T854A2Fx6zI1XyFzUhErkh/t8AKSDWtOa7u+vEgrZEE8BKz+NEbGJspjdpizO+tgEQ==
+	bh=qxeOTEwarKdFq9fW4Qn1GOPmY9aQ52NKqH2rV9petJ0=;
+	b=Xb3+jEZPjUEhwIkWCiyhwHdDj8irIdBNfpJ7dggLeB1kDvFHwCw2kU9mBTMcOfPbRLs3
+	 UrTCaBZd6C695lGCoRfwgK5GtXVHDP2kAYbtjuzz9rwRtBat33GtABOXuhUULCfDhS57F
+	 HO4+bnln7sCMQT4AdN9YA/oOkiOAawDaJyZ3pMAEH0UfMEgqsREA9cAEeN0rgD0peGoSH
+	 OOFcbrJnGWBVgSWAePj171IJINa1/+IauZF+o+j17dTjkmuHtk/a4iKM7cXW7I41RrKXK
+	 7EyCY2ix4OOhe/GLtHkQmsQB+/Fw19JU5N/69Q4Nj9g0hmMCD7wpLofwF0TfNu5DnrA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D758E1F000E7;
-	Sat, 19 Dec 2026 07:54:10 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 61D811F000DA;
+	Sat, 19 Dec 2026 08:55:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797666851;
-	bh=NWR4A/rZBX6k+falV8p7hEg8T6gISu+HCMoCHJqrXcY=;
+	s=k20260515; t=1797670539;
+	bh=qxeOTEwarKdFq9fW4Qn1GOPmY9aQ52NKqH2rV9petJ0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HbpDD4s0Kf63fSuL57FKQlrU/rhFo8pkwOy8BaV7MHlbKVn9H3ggB6q7dY/9jnTD2
-	 sozKIJKKK3xuYiDoMq952OcFNm1tfwc9KfJ3KFR5Zv/Ihh8SeOMw3sUrhJ0t2S6tRW
-	 6cRjuqd2mCK84J98IwMW1h7ebRKCVCqtUpgg/171m37TUsZxgFxCv7WLC5C3v2V75i
-	 IdNKXHXjsE2BN1cXbTTvm9rrS03Xg+4r6IJBGs5Vo8OH3OHnNS2rAQvHkCB17ZYMyD
-	 OfKaGDuuJSw0Lw4rSgZkDjXHQ3w6sS7ScoPnZgoURO7FPs8crtJzpjoQt+OgcQdsea
-	 SR4/ZIT6tu9JA==
+	b=DpT56VSJ7US5TD3PLARlng4gKEd/bNRLFum8LlD6Zsm2CHhd9GqSu9cSB1PpOuh0U
+	 9uB9kkIeem/VacjoNo0YtZ9UaUXy4WhF79yIzBBG7YDyfhOxddntXLiHFmJaoWraoy
+	 eMZSiUho3AOrGGP+XC7sut3fBNTjuSvQOQ36f7TuKpQnOyU8FCIPLSLG0lr6TVxfUQ
+	 BymUV9DRwNeEFPHN3F2F95rEZQJ1jw19g60awFmrbh0uN3PbyeKcePhZYwF5G1B4l0
+	 7/xh8ds1QneFfn8jxcWW79S1+kf3X+WVVgZPcTIsNAnw5zvHjC3mGweFWe5c59Zog/
+	 TAv7H9qxrFkLw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6377255760;
-	Sat, 19 Dec 2026 07:54:10 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E36B355782;
+	Sat, 19 Dec 2026 08:55:37 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Sat, 19 Dec 2026 08:53:59 +0100
-Subject: [PATCH 4/4] ceph: drop a folio read without Fc before a store
- dirties it
+Date: Sat, 19 Dec 2026 09:55:11 +0100
+Subject: [PATCH v5 1/5] libceph: resend replica reads on a new interval
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -84,19 +83,19 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-ceph-writeback-fixes-v1-4-8acecdbadf26@clyso.com>
-References: <20261219-ceph-writeback-fixes-v1-0-8acecdbadf26@clyso.com>
-In-Reply-To: <20261219-ceph-writeback-fixes-v1-0-8acecdbadf26@clyso.com>
+Message-Id: <20261219-b4-libceph-upmap-primary-v5-1-91a551b848f8@clyso.com>
+References: <20261219-b4-libceph-upmap-primary-v5-0-91a551b848f8@clyso.com>
+In-Reply-To: <20261219-b4-libceph-upmap-primary-v5-0-91a551b848f8@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
  Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797666847; l=10216;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797670534; l=10656;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=NlRdbAMrRnaW25dUcYinuWJcwlk9iFxKQVP9EuN1ZXw=;
- b=pDz4rU1OTs2FB5KJNXuB9zKUFvRwAbheAWH7j6tludStBo8VK8sqEJdLZXDgscGYJj4JRI7wp
- PeO7I78piW+AXJWReKTHfu30dtPmEXOHXpCFICpZNIj1LK32U/F06GW
+ bh=mdOj3Rs34eOeuqDUUsHcqNtpADhRqAAxQW6wEKCF5nM=;
+ b=v8ZWdUxqOW2jGwIPpveKdFOKkDRXm9qMv2E8qEPak81kMP6stpUfTjO/G/DN1PeJI/LWPRejr
+ zQKo4qxrFSLBfiR3T/1GzuHIRYalcj0Zovu06vP23+cN6jpCL1jO8uj
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -107,266 +106,257 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-A shared mapping is faulted in from the page cache also while the
-client holds no Fc, the file being in MIX: ceph_filemap_fault() only
-falls back to the inline data path if the file has inline data, and
-the read for the fault also reads around it.  Nothing drops such folios
-when the client gets Fc and Fb later, so they may still hold what the
-file had before other clients wrote to it.  A store through the
-mapping, or a write() into such a clean folio, then dirties it as a
-whole, and its writeback puts the stale bytes over what the other
-clients wrote.
+A replica drops a balanced or localized read that was sent before its
+current interval started (PG::can_discard_op()), on the assumption
+that the client resends such a read on every interval change.
+calc_target() resends a read that went to a replica only when the
+acting set or the primary changes, though, and an interval also ends
+when only the up set changes, e.g. when pg_upmap_items,
+pg_upmap_primary or a CRUSH change moves the up set while a pg_temp
+keeps the acting set for a backfill, or when the pool's size or
+min_size or the peering constraints of a stretch pool change.  The
+dropped read is never answered and waits until the acting set changes
+for some other reason.
 
-Mark every folio of a read issued without Fc (the rw context of the
-fault has no Fc or LAZYIO) with PG_checked.  page_mkwrite() and
-write_begin() with Fc drop such a folio, writing it back first if it is
-dirty, and read it again; the local cache is invalidated as well, as it
-may hold the same data.  Without Fc a folio read again would be marked
-again, a folio pinned for DMA has to stay, and a folio that cannot be
-dropped (its writeback fails) stays too: those are dirtied as they are,
-as before.  The pin is checked with the folio locked and unmapped, so it
-cannot be pinned between the check and its removal: a new pin needs a
-fault, which waits for the folio lock.  Reads through the mapping or
-with read() are not made coherent by this.  With fsc, a folio read
-without Fc from the local cache is not marked, as netfs does not ask
-ceph to read it, so the stale data this caches can still be written back
-over other clients' writes.
+Check for a new interval for requests that went to a replica too, as
+is done for linger requests.
 
-Tested on a vstart cluster with two kernel clients (testing on a KASAN
-kernel, this patch on KASAN and release kernels): B maps the file and
-reads page 0 while C holds it open for write; C writes 16 bytes at
-1000 into the page B faulted in (a one page file), or into page 5,
-which the fault read around (a 16 page file), and closes; B gets Fb
-and changes byte 0 of that page, through the mapping or with pwrite():
+The peering constraints of a stretch pool (peering_crush_bucket_count,
+_target, _barrier and peering_crush_mandatory_member) were not known
+to libceph at all, and the monitor does not bump the pool's force
+resend epoch when "ceph osd pool stretch set" updates them.  Decode
+them from pg_pool_t, which carries them as v30 for a stretch pool and
+as an optional tuple since v31, and compare them in
+ceph_is_new_interval() as PastIntervals::is_new_interval() does.  As
+in Objecter, lingers of the pool are then resent on such a change
+too.  Of the other conditions checked there, a pg_num_pending change
+comes with a new force resend epoch, and allow_ec_optimizations is for
+erasure coded pools, which get no replica reads.
 
-                   store through the map   pwrite()
-  page faulted in
-  testing          C's bytes lost          C's bytes lost
-  with this patch  C's bytes kept          C's bytes kept
-  page read around
-  testing          C's bytes lost          C's bytes lost
-  with this patch  C's bytes kept          C's bytes kept
+Tested with read_from_replica=balance on a 5-OSD cluster: with
+nobackfill set and a pg_upmap_items entry, a PG had up [4,2,0] and
+acting [4,2,1] (pg_temp).  Its up set was then moved to [4,2,3], the
+acting set staying the same, and 40 4K O_DIRECT reads, one per object
+of the PG, were issued from a krbd device before the client had the
+new map:
 
-With a test-only delay after write_begin() decided to drop a folio
-that was dirtied as it was in MIX, a pin taken in the delay through
-its writable PTE keeps the folio, and the bytes stored through the pin
-reach the OSD.
+  +----------------------------------+--------+-------+
+  |                                  | before | after |
+  +----------------------------------+--------+-------+
+  | reads not completed after 14 s   |  28/40 |  0/40 |
+  | reads resent on the new interval |      0 |    16 |
+  +----------------------------------+--------+-------+
 
-fsx (mapped reads and writes on) passes with this patch on the release
-kernel: 3 x 20000 operations with another client holding the file open
-for write (MIX), and 100000 operations on one client.
+Before, all of the stuck reads were on the two replicas, and they
+completed only once nobackfill was unset and the acting set changed.
 
+And on a 5-OSD cluster with a KASAN kernel, "ceph osd pool stretch
+set" changing only peering_crush_bucket_target of the pool (1 -> 2;
+no PG changes its up or acting set), with 64 4K O_DIRECT reads, one
+per object, sent before the client had the new map:
+
+  +----------------------------------+-------------+-------------+
+  |                                  | up set      | and peering |
+  |                                  | check only  | constraints |
+  +----------------------------------+-------------+-------------+
+  | reads not completed after 30 s   |       43/64 |        0/64 |
+  +----------------------------------+-------------+-------------+
+
+The stuck reads completed only after a min_size change.  A pool change
+that starts no interval ("ceph osd pool set-quota") resent none of 64
+such reads, and unsetting the stretch values and setting them again
+resent 49 and 41 of them.
+
+Fixes: 117d96a04f00 ("libceph: support for balanced and localized reads")
+Reported-by: Alex Markuze <amarkuze@redhat.com>
+Link: https://lore.kernel.org/all/20261202131101.582425-1-amarkuze@redhat.com/
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- fs/ceph/addr.c  | 114 +++++++++++++++++++++++++++++++++++++++++++++++++++++++-
- fs/ceph/super.h |   3 ++
- 2 files changed, 116 insertions(+), 1 deletion(-)
+ include/linux/ceph/osd_client.h |  1 +
+ include/linux/ceph/osdmap.h     | 14 +++++++++++
+ net/ceph/osd_client.c           | 16 +++++++++++-
+ net/ceph/osdmap.c               | 55 ++++++++++++++++++++++++++++++++++++++++-
+ 4 files changed, 84 insertions(+), 2 deletions(-)
 
-diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
-index b1786c9c1a7f..94db45387b22 100644
---- a/fs/ceph/addr.c
-+++ b/fs/ceph/addr.c
-@@ -617,9 +617,27 @@ static int ceph_netfs_prepare_read(struct netfs_io_subrequest *subreq)
- 	return 0;
- }
+diff --git a/include/linux/ceph/osd_client.h b/include/linux/ceph/osd_client.h
+index ba4618ac38b0..ecaffed2db45 100644
+--- a/include/linux/ceph/osd_client.h
++++ b/include/linux/ceph/osd_client.h
+@@ -222,6 +222,7 @@ struct ceph_osd_request_target {
+ 	int min_size;
+ 	bool sort_bitwise;
+ 	bool recovery_deletes;
++	struct ceph_peering_crush peering_crush;
  
-+/* see ceph_folio_may_be_stale() */
-+static void ceph_mark_read_without_fc(struct address_space *mapping,
-+				      loff_t start, size_t len)
-+{
-+	pgoff_t index = start >> PAGE_SHIFT;
-+	pgoff_t end = (start + len - 1) >> PAGE_SHIFT;
-+	struct folio_batch fbatch;
-+	unsigned int i;
+ 	unsigned int flags;                /* CEPH_OSD_FLAG_* */
+ 	bool used_replica;
+diff --git a/include/linux/ceph/osdmap.h b/include/linux/ceph/osdmap.h
+index 0644a410b4c0..b3bce1b03fb5 100644
+--- a/include/linux/ceph/osdmap.h
++++ b/include/linux/ceph/osdmap.h
+@@ -41,6 +41,17 @@ int ceph_spg_compare(const struct ceph_spg *lhs, const struct ceph_spg *rhs);
+ 							will set FULL too */
+ #define CEPH_POOL_FLAG_NEARFULL		(1ULL << 11) /* pool is nearfull */
+ 
++/*
++ * The peering constraints of a stretch pool (peering_crush_* in
++ * pg_pool_t).  A change of any of them starts a new interval.
++ */
++struct ceph_peering_crush {
++	u32 bucket_count;
++	u32 bucket_target;
++	u32 bucket_barrier;
++	s32 mandatory_member;
++};
 +
-+	folio_batch_init(&fbatch);
-+	while (filemap_get_folios(mapping, &index, end, &fbatch)) {
-+		for (i = 0; i < folio_batch_count(&fbatch); i++)
-+			folio_set_checked(fbatch.folios[i]);
-+		folio_batch_release(&fbatch);
+ struct ceph_pg_pool_info {
+ 	struct rb_node node;
+ 	s64 id;
+@@ -55,6 +66,7 @@ struct ceph_pg_pool_info {
+ 	s64 read_tier;
+ 	s64 write_tier; /* wins for read+write ops */
+ 	u64 flags; /* CEPH_POOL_FLAG_* */
++	struct ceph_peering_crush peering_crush;
+ 	char *name;
+ 
+ 	bool was_full;  /* for handle_one_map() */
+@@ -290,6 +302,8 @@ bool ceph_is_new_interval(const struct ceph_osds *old_acting,
+ 			  bool new_sort_bitwise,
+ 			  bool old_recovery_deletes,
+ 			  bool new_recovery_deletes,
++			  const struct ceph_peering_crush *old_peering_crush,
++			  const struct ceph_peering_crush *new_peering_crush,
+ 			  const struct ceph_pg *pgid);
+ bool ceph_osds_changed(const struct ceph_osds *old_acting,
+ 		       const struct ceph_osds *new_acting,
+diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
+index 683695e38ffb..0de2a64f106f 100644
+--- a/net/ceph/osd_client.c
++++ b/net/ceph/osd_client.c
+@@ -453,6 +453,7 @@ static void target_copy(struct ceph_osd_request_target *dest,
+ 	dest->min_size = src->min_size;
+ 	dest->sort_bitwise = src->sort_bitwise;
+ 	dest->recovery_deletes = src->recovery_deletes;
++	dest->peering_crush = src->peering_crush; /* struct */
+ 
+ 	dest->flags = src->flags;
+ 	dest->used_replica = src->used_replica;
+@@ -1678,7 +1679,17 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 	last_pgid.seed = ceph_stable_mod(pgid.seed, t->pg_num, t->pg_num_mask);
+ 
+ 	ceph_pg_to_up_acting_osds(osdc->osdmap, pi, &pgid, &up, &acting);
+-	if (any_change &&
++	/*
++	 * A replica drops a balanced or localized read that was sent
++	 * before the current interval started (PG::can_discard_op()),
++	 * and the interval also changes with the up set, the pool's size
++	 * or a stretch pool's peering constraints alone, while the
++	 * acting set stays the same.  Resend such a read on any new
++	 * interval, not only when the acting set changes.  The primary
++	 * does not drop requests that way, so this is only needed for
++	 * the ones sent to a replica.
++	 */
++	if ((any_change || t->used_replica) &&
+ 	    ceph_is_new_interval(&t->acting,
+ 				 &acting,
+ 				 &t->up,
+@@ -1693,6 +1704,8 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 				 sort_bitwise,
+ 				 t->recovery_deletes,
+ 				 recovery_deletes,
++				 &t->peering_crush,
++				 &pi->peering_crush,
+ 				 &last_pgid))
+ 		force_resend = true;
+ 
+@@ -1726,6 +1739,7 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 		t->pg_num_mask = pi->pg_num_mask;
+ 		t->sort_bitwise = sort_bitwise;
+ 		t->recovery_deletes = recovery_deletes;
++		t->peering_crush = pi->peering_crush; /* struct */
+ 
+ 		if ((t->flags & (CEPH_OSD_FLAG_BALANCE_READS |
+ 				 CEPH_OSD_FLAG_LOCALIZE_READS)) &&
+diff --git a/net/ceph/osdmap.c b/net/ceph/osdmap.c
+index d8e065e83203..c2ff58da615d 100644
+--- a/net/ceph/osdmap.c
++++ b/net/ceph/osdmap.c
+@@ -966,6 +966,49 @@ static int decode_pool(void **p, void *end, struct ceph_pg_pool_info *pi)
+ 	if (ev >= 25)
+ 		ceph_decode_32_safe(p, end, pi->last_force_request_resend, bad);
+ 
++	/* the fields below are bound by the pool's own length */
++	if (ev >= 26)
++		/* application_metadata */
++		ceph_decode_skip_map_of_map(p, pool_end, string, string, string,
++					    bad);
++
++	if (ev >= 27)
++		/* create_time */
++		ceph_decode_skip_n(p, pool_end, 4 + 4, bad);
++
++	if (ev >= 28)
++		/*
++		 * pg_num_target, pgp_num_target, pg_num_pending,
++		 * pg_num_dec_last_epoch_started,
++		 * pg_num_dec_last_epoch_clean, last_force_op_resend,
++		 * pg_autoscale_mode
++		 */
++		ceph_decode_skip_n(p, pool_end, 6 * 4 + 1, bad);
++
++	if (ev >= 29) {
++		/* last_pg_merge_meta (with versions) */
++		ceph_decode_skip_n(p, pool_end, 2, bad);
++		ceph_decode_skip_string(p, pool_end, bad);
 +	}
-+}
 +
- static void ceph_netfs_issue_read(struct netfs_io_subrequest *subreq)
++	/*
++	 * Only a stretch pool has these: v30 is used for a stretch pool
++	 * alone, and since v31 they are an optional tuple.
++	 */
++	memset(&pi->peering_crush, 0, sizeof(pi->peering_crush));
++	pi->peering_crush.mandatory_member = CRUSH_ITEM_NONE;
++	if (ev >= 31)
++		ceph_decode_8_safe(p, pool_end, num, bad);
++	else
++		num = ev == 30;
++	if (num) {
++		ceph_decode_need(p, pool_end, 4 * 4, bad);
++		pi->peering_crush.bucket_count = ceph_decode_32(p);
++		pi->peering_crush.bucket_target = ceph_decode_32(p);
++		pi->peering_crush.bucket_barrier = ceph_decode_32(p);
++		pi->peering_crush.mandatory_member = ceph_decode_32(p);
++	}
++
+ 	/* ignore the rest */
+ 
+ 	*p = pool_end;
+@@ -2403,6 +2446,8 @@ bool ceph_is_new_interval(const struct ceph_osds *old_acting,
+ 			  bool new_sort_bitwise,
+ 			  bool old_recovery_deletes,
+ 			  bool new_recovery_deletes,
++			  const struct ceph_peering_crush *old_peering_crush,
++			  const struct ceph_peering_crush *new_peering_crush,
+ 			  const struct ceph_pg *pgid)
  {
- 	struct netfs_io_request *rreq = subreq->rreq;
-+	struct ceph_netfs_request_data *priv = rreq->netfs_priv;
- 	struct inode *inode = rreq->inode;
- 	struct ceph_inode_info *ci = ceph_inode(inode);
- 	struct ceph_fs_client *fsc = ceph_inode_to_fs_client(inode);
-@@ -637,6 +655,11 @@ static void ceph_netfs_issue_read(struct netfs_io_subrequest *subreq)
- 		goto out;
- 	}
- 
-+	/* marked while still locked, before anything can dirty them */
-+	if (priv && priv->no_fc && subreq->len)
-+		ceph_mark_read_without_fc(inode->i_mapping, subreq->start,
-+					  subreq->len);
-+
- 	if (ceph_has_inline_data(ci) && ceph_netfs_issue_op_inline(subreq))
- 		return;
- 
-@@ -744,6 +767,7 @@ static int ceph_init_request(struct netfs_io_request *rreq, struct file *file)
- 	struct ceph_file_info *fi = file ? file->private_data : NULL;
- 	int got = 0, want = CEPH_CAP_FILE_CACHE;
- 	struct ceph_netfs_request_data *priv;
-+	struct ceph_rw_context *ctx;
- 	int ret = 0;
- 
- 	/* [DEPRECATED] Use PG_private_2 to mark folio being written to the cache. */
-@@ -780,7 +804,10 @@ static int ceph_init_request(struct netfs_io_request *rreq, struct file *file)
- 		 * ceph_read_iter() and ceph_filemap_fault() hold caps and
- 		 * register an rw context before entering the page cache.
- 		 */
--		if (ceph_find_rw_context(fi)) {
-+		ctx = ceph_find_rw_context(fi);
-+		if (ctx) {
-+			priv->no_fc = !(ctx->caps & (CEPH_CAP_FILE_CACHE |
-+						     CEPH_CAP_FILE_LAZYIO));
- 			rreq->netfs_priv = priv;
- 			return 0;
- 		}
-@@ -831,6 +858,7 @@ static int ceph_init_request(struct netfs_io_request *rreq, struct file *file)
- 	}
- 
- 	priv->caps = got;
-+	priv->no_fc = !(got & (CEPH_CAP_FILE_CACHE | CEPH_CAP_FILE_LAZYIO));
- 	rreq->netfs_priv = priv;
- 	rreq->io_streams[0].sreq_max_len = fsc->mount_options->rsize;
- 
-@@ -2472,6 +2500,67 @@ static bool ceph_folio_write_leaves_gap(const struct folio *folio,
- 	return start + len < dr->start || start > dr->end;
+ 	return !osds_equal(old_acting, new_acting) ||
+@@ -2413,7 +2458,15 @@ bool ceph_is_new_interval(const struct ceph_osds *old_acting,
+ 	       ceph_pg_is_merge_source(pgid, old_pg_num, new_pg_num) ||
+ 	       ceph_pg_is_merge_target(pgid, old_pg_num, new_pg_num) ||
+ 	       old_sort_bitwise != new_sort_bitwise ||
+-	       old_recovery_deletes != new_recovery_deletes;
++	       old_recovery_deletes != new_recovery_deletes ||
++	       old_peering_crush->bucket_count !=
++			new_peering_crush->bucket_count ||
++	       old_peering_crush->bucket_target !=
++			new_peering_crush->bucket_target ||
++	       old_peering_crush->bucket_barrier !=
++			new_peering_crush->bucket_barrier ||
++	       old_peering_crush->mandatory_member !=
++			new_peering_crush->mandatory_member;
  }
  
-+/*
-+ * A folio read in while this client held no Fc (the file in MIX: a fault
-+ * and its read-around read through the page cache without it) is marked
-+ * checked: it may miss what other clients wrote since, as nothing drops
-+ * it when Fc comes back.  A write into it, or a store, dirties the whole
-+ * folio, and the stale bytes would go out with it.  With Fc it is
-+ * dropped first and read again.  Without Fc it would only be marked
-+ * again, and a folio pinned for DMA has to stay: those, and one that
-+ * cannot be dropped, are dirtied as they are, as before.
-+ */
-+static bool ceph_folio_may_be_stale(struct inode *inode, struct folio *folio)
-+{
-+	return folio_test_checked(folio) && !folio_maybe_dma_pinned(folio) &&
-+	       (ceph_caps_issued(ceph_inode(inode)) & CEPH_CAP_FILE_CACHE);
-+}
-+
-+/*
-+ * Drop such a folio from the page cache, writing it back first if it is
-+ * dirty.  It is checked for a pin with the folio locked and unmapped: a
-+ * new pin then needs a fault, which waits for the folio lock, so the
-+ * folio cannot be pinned before it is removed.  The caller holds a
-+ * reference and does not hold the folio lock.  Returns 0 if the folio is
-+ * no longer in the page cache.
-+ */
-+static int ceph_drop_stale_folio(struct inode *inode, struct folio *folio)
-+{
-+	struct address_space *mapping = inode->i_mapping;
-+	bool written = false;
-+	int err;
-+
-+	for (;;) {
-+		folio_lock(folio);
-+		if (folio->mapping != mapping) {
-+			err = 0;
-+			break;
-+		}
-+		unmap_mapping_pages(mapping, folio->index,
-+				    folio_nr_pages(folio), false);
-+		if (folio_maybe_dma_pinned(folio)) {
-+			err = -EBUSY;
-+			break;
-+		}
-+		if (!folio_test_dirty(folio) && !folio_test_writeback(folio)) {
-+			/* the local cache may hold the same stale data */
-+			ceph_fscache_invalidate(inode, false);
-+			err = generic_error_remove_folio(mapping, folio);
-+			break;
-+		}
-+		folio_unlock(folio);
-+		if (written)
-+			return -EBUSY;
-+		written = true;
-+		err = filemap_write_and_wait_range(mapping, folio_pos(folio),
-+						   folio_next_pos(folio) - 1);
-+		if (err)
-+			return err;
-+	}
-+	folio_unlock(folio);
-+	return err;
-+}
-+
- /*
-  * We are only allowed to write into/dirty the page if the page is
-  * clean, or already dirty within the same snap context.
-@@ -2486,6 +2575,7 @@ static int ceph_write_begin(const struct kiocb *iocb,
- 	struct ceph_inode_info *ci = ceph_inode(inode);
- 	struct ceph_dirty_range *dr = NULL;
- 	bool lazy = ceph_file_is_lazy(file), noread = false;
-+	bool drop_tried = false;
- 	int r;
- 
- 	*fsdata = NULL;
-@@ -2507,6 +2597,18 @@ static int ceph_write_begin(const struct kiocb *iocb,
- 		}
- 		noread = r > 0;
- 		folio = *foliop;
-+		if (!noread && !drop_tried &&
-+		    ceph_folio_may_be_stale(inode, folio)) {
-+			drop_tried = true;
-+			doutc(ceph_inode_to_client(inode),
-+			      "%llx.%llx %llu dropping folio read without Fc\n",
-+			      ceph_vinop(inode), folio_pos(folio));
-+			folio_unlock(folio);
-+			ceph_drop_stale_folio(inode, folio);
-+			folio_put(folio);
-+			*foliop = NULL;
-+			continue;
-+		}
- 		if (!lazy || !ceph_folio_write_leaves_gap(folio, pos, len))
- 			break;
- 
-@@ -2957,6 +3059,15 @@ static vm_fault_t ceph_page_mkwrite(struct vm_fault *vmf)
- 		goto retry_caps;
- 	}
- 
-+	/* see ceph_folio_may_be_stale(); one not dropped is dirtied as is */
-+	if (ceph_folio_may_be_stale(inode, folio) &&
-+	    !ceph_drop_stale_folio(inode, folio)) {
-+		doutc(cl, "%llx.%llx %llu~%zd dropped folio read without Fc\n",
-+		      ceph_vinop(inode), off, len);
-+		ret = VM_FAULT_NOPAGE;
-+		goto out_put;
-+	}
-+
- 	/* Update time before taking folio lock */
- 	file_update_time(vma->vm_file);
- 	inode_inc_iversion_raw(inode);
-@@ -3004,6 +3115,7 @@ static vm_fault_t ceph_page_mkwrite(struct vm_fault *vmf)
- 			__mark_inode_dirty(inode, dirty);
- 	}
- 
-+out_put:
- 	doutc(cl, "%llx.%llx %llu~%zd dropping cap refs on %s ret %x\n",
- 	      ceph_vinop(inode), off, len, ceph_cap_string(got), ret);
- 	ceph_put_cap_refs_async(ci, got);
-diff --git a/fs/ceph/super.h b/fs/ceph/super.h
-index a033cb7bd15f..9a09db722685 100644
---- a/fs/ceph/super.h
-+++ b/fs/ceph/super.h
-@@ -571,6 +571,9 @@ struct ceph_netfs_request_data {
- 
- 	/* Set it if the request is a random read miss, not readahead */
- 	bool file_ra_random;
-+
-+	/* Set it if read without Fc: see ceph_folio_may_be_stale() */
-+	bool no_fc;
- };
- 
- static inline struct ceph_inode_info *
+ static int calc_pg_rank(int osd, const struct ceph_osds *acting)
 
 -- 
 2.53.0
