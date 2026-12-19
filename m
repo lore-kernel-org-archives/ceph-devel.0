@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797687635;
-	b=CbtX2TqCMPeQ4A7D7AcSFpTJ9HLB+lvTu7/R/9VKTdHkJUkhxJ7mIg72K6UWptBenhZR
-	 rRGA07/SDtiB/qWD3prA7kdxAY7yuFIaiN/QfA86Y68jW9j6A8ubjglbmzbDGlZ6Z7Xqu
-	 FXU+mK1KrE/xlW8c2wvCTGnBhIaPJ87O5I55CCR3NHBp1jY4bgMd0Gx3CPbtaRThMue/J
-	 uICAWg9j1I5PQHVZvGQUjjIu/IUUmz/b2K5YmIpZjvhNC+yjb6zcBFkMYk5ESC3hjinZ6
-	 hWSbU5VEQH/Nk2HTEyojUWov/7C4qiz1QA4OyDW3Aife0do8hh/hdm72cIGLGFPyQ+g==
+	t=1797687637;
+	b=RshrReM8ATBd6EhmFNM9AyONfnmK5XW9ItNHJZ5e3Y+YzySKQFSm8OeJ6w89ymg6yF/q
+	 i4PGJAJBMpfZZ2iTDM0hjmw+1KilgPhKrT+qjS+nSLHNkkwJElAySlt8C2NBrJ7XP84Pb
+	 WjgEKFdyfe2E4snzYKF2pc25aqS1QNsqt3DAPxRFUPncLA7BRUblb6XuXKXoNQHS6Hkn0
+	 HSE9SNkZkTvELLw54BHTOGaonbuzDa7nAdfLeZ1ZQM66MOPlC9CBwjXcBX3Zuv5iai+J6
+	 q3BAnVB/2cdPpvVCFlWrMU56TGfPVZNTxFrsZ6rF1uj0W8+hHDHoOMy8wMwe/TMzC7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687635;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687637;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RfY1Y3+0K/+HEG4IU6BrqvLsPqgw5ElCEZaaUSM05cE=;
-	b=2bztdASfWTPMuFBnNzy1aUr6UQJ0816sHdtrM2tgXRRPkRGvTPPTQW105hO13u7pwAuC
-	 K7Xv8W1IQc4mHtN0d8Toc7CwETBvV81AZMg1i/rwizrCQYbZqFAoKgWXKMAV6GXT12nn5
-	 6sBG+vo4WnWNs3IF/4NcZFvpRYdkuIlk9J9K2KYTciFpcZdiOBuW9SGhNPYMMFNdBx3C2
-	 hqASsjRqF8uMUUxqVkMSGUSL+ZbjbtiNvTHV7oEuRTvGALXkCb36ETt0/bdvI5vV2T5bR
-	 8Czc/b5PC9zM+D7inBtBUTzs4BkU4pb1tSXdTuwJmIgs7yNCyZ+OUDRNRCzzVMpdc2w==
+	bh=ihnbLs66/6QqlEJxFuTd8fSIimsby9tpSAlPk8i8ujE=;
+	b=pqubSgjeaQRo7ZdQAmun9eKk1XuPQa02zOIf5l+3IKaojRkodW53HpRQkWDO1NRGYdbO
+	 M9qhswXs8J81RK/xVa/zWxD1ZLcO3RhdP/XokYS2roxUaiyulWn6pWhVo6d2Lynn7Efl6
+	 k1toH6jKbZvneXB2u0THlKx03qkXIQudjuCAL1xq3Sx9Mv75aehpbo3iL0oT8Nr7jo+yt
+	 iwn36B5sfIsCk3taOmXru7qg1zYtKxf9F+VVeTN8+CxlPTnzMexMf10Ym5H8WYzIoue1H
+	 RBoZ8umC2+tBb1C8wsjbjGODt/eVC4fjsmlPCQB97fy3KNEPebHBtBvsM943lG8i7hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vVNtSdHZ;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PKTl+tVW;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C9AE606A339
-	for <ceph-devel@vger.kernel.org>; Sat, 19 Dec 2026 13:40:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C9AE606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D6E8606A334
+	for <ceph-devel@vger.kernel.org>; Sat, 19 Dec 2026 13:40:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D6E8606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vVNtSdHZ
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f47a869962so12080195ad.3
-        for <ceph-devel@vger.kernel.org>; Sat, 19 Dec 2026 05:40:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PKTl+tVW
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f1a4443407so14799635ad.3
+        for <ceph-devel@vger.kernel.org>; Sat, 19 Dec 2026 05:40:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797687635; x=1798292435; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797687637; x=1798292437; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RfY1Y3+0K/+HEG4IU6BrqvLsPqgw5ElCEZaaUSM05cE=;
-        b=vVNtSdHZR6iUvOdO2nSiNsx9EmP/xRkzFn0ozyi2UxcNKeixXtubpG5Too9/vQyDkk
-         J+KWI7Cgpw+jQxXbIIleEb7/LbssAOi4DmSwseFlZeoRqplaDOLK+fOCHHTCnJV68vMk
-         DEIatmowv9wE0YYX2s6idhB3aUFjuIYkl5IvD7gBU6r+p5sX4Pzg9D7XAX3wEEvx1OWQ
-         LHigUYeph1So+d4Bw+kmcPHAM3mWU4iTtvqZnyIiJ3MCn2ep4iu408jNysL7/9XfvC9U
-         p0DpE1k7NBJB16gXJ+XsHd2GL6i2Ek0vhm3ckJ0GWEsPPQxBDBLW91aoz5M9OHh/3sei
-         yTiQ==
+        bh=ihnbLs66/6QqlEJxFuTd8fSIimsby9tpSAlPk8i8ujE=;
+        b=PKTl+tVW2G2H+RywjSWYgmPJPgPPu+mZ0UHBJofbHG+uWqlL44MxFKm+0cV3eMWlmk
+         m21SP5i+Fp5TZo3yjrupo7LtmAn6ZrIszXk/okRAwxUlKSIi8Co4/8toG4YCjO/hJUeR
+         mvLTbjsI5Us02ggUKQa5xGtCjhpJeOWNu/e86S6Eq9mvbqOBKH7aCWvraTu7Rv7GdBD4
+         X7JDkOeGB2q2uz1DDSZbkhVvfCiH/0XLerVjRB5EQhOJHIsebBkeDJh6qE03RCrISJbb
+         5YjWOEtzFeXUTpWE+kC59dU4SGFGPUHolRgND44WizwwTk6kqxjF3qIrp2SwWeVH9ZwU
+         5s4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797687635; x=1798292435;
+        d=1e100.net; s=20260707; t=1797687637; x=1798292437;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RfY1Y3+0K/+HEG4IU6BrqvLsPqgw5ElCEZaaUSM05cE=;
-        b=ZL8W/td9fjqd9a5p1c2yOIgSvPh2d4houiw3oDBJ+q384irSp8lV13QqHZMroZixZx
-         mkr3nSSk+5Jei3MuahkW0dQEDGc5b0ID3Fea0thvfjzsvT+I9UuYA9JYb/xii4kNCP9G
-         gPRH6T8ZfuL0xVEf4Fj1vNxaiPnWFULWx6COhi/c+pU0BGs4pyyMPCumsvhg8e6XppMw
-         t0NZ0aJAOlHed0uNCBt75qC7BpZUDzlGfZEuy+HlMjtwEroegtKsGx0MAwZmmKO3yqZa
-         2Tki9Zzkzc5h+u38YgAV4i2QSVDU0LBOMayk3yjrnMdJs1XSiJT/DdSIASv81LdTzw6g
-         lbOQ==
-X-Forwarded-Encrypted: i=1; AL+hErF1htPJ865ha1oiMTDrh9YTOar3qIsR6QxeUhh/IWeYU33BBfSbmM7QQbud5DDqq7dq/sy1tmcVqAwl@vger.kernel.org
-X-Gm-Message-State: AB4q+uH/9yS/bRyGk9aoHrxX34H/KvkyzxxmM+EGs0jvGEgI5zVlgJ/S
-	g7mT8o4SW14NTKRCl77DF+EgIaT3o7fZ9BUB1Q2RPzLCNkKkBP7l/eC9cgfboU5E
-X-Gm-Gg: AZFdTZfEs4syQyTWheN45AgXPlJpw+fxpp2xLlwsWr+1hWndK8wzlehUnCfLMQ7yo0X
-	Gx1xY+0iSZcWSCFSSdJ6g3MnBvOBSu4MTiyHa+YWq0U0g5sAtxTRxE75QQI2UGE4aH0MG/x3iQh
-	Rw3QeFxEuGLRF55pSI6WaJOEjQbk3AHXDKgPZMq3pWdxWyjGZy/+nWozY876IdLw0CQfFmlNKFV
-	dFgu9/hG/ZkgqBkILyeVUw2eD2kMevZAi+p7MyhQu1KehfwKAK9ZRqgmU9jl16404d77sRd09n4
-	38WoiG53r1jm+YBNqS1GSh0m9lNTVlpcglDUvnM/k2V6YdChl+5aHDQQ9UHhqyLjqvUq1z7i2Zt
-	KMpe36qcIyHj/kTKyCfWvkuMeMF8quzTyJ7FRang6nBlH41lMGTF7uei99ixIg7v0fXZS6uT+3Y
-	pJSrqEkkkHwDiASgqeBNnc/qFTbm/WtcbeyNUx/x6Q8pUcvj5JTkkJlLwC1WwHyi6o8kZ2SKYq2
-	G3Q1zo6DX4Q1JcEY5cVZ5kPd7W5JdhK60N2ZlSiPZx9G2J1bW/ee3tWKCmgVWqSoTZJvscROkS9
-	6i5tZU5CqgFw7VXFvchvvWYMSZLXJgb+tTXcQLt/EsBTIyJ4NjtTAXAWReATBi9tEXYEkHCCu6p
-	ZrJN92tvNku4Pj2rwUDDV
-X-Received: by 2002:a17:902:e54e:b0:2f5:33b1:95d7 with SMTP id d9443c01a7336-2f58ccbfe2amr17519695ad.41.1797687634504;
-        Sat, 19 Dec 2026 05:40:34 -0800 (PST)
+        bh=ihnbLs66/6QqlEJxFuTd8fSIimsby9tpSAlPk8i8ujE=;
+        b=ZVJzpn7yqNB2Z414+o0lDPEYTMwRHyLeD/if7wBvstai5C2mjPKrZl2E58uqYxm6ls
+         8nw8hLiteDtyC69G4fTROjsuQGPGlMvEGwPNB/4RBTFQRilhawG0MoxflkLWms947RCe
+         f0I7Y7UZQ5b0sv12SI76SGetvkHijAPCEtrvp0TdZNzZ6QhIDCD+X3cOEv5xGdNVUqUz
+         u5XwV54nlB2qTv/TcXswjmQwCSH71PCyqpOlQ9WwgwHlrgdbcfY2RmVGA+475qOmsW4o
+         KOmbzQOggCh3tNWBZUs/yIZWcbDeqtwCfJRbJ19fOcIz/6Yfg4xMX9gN/h+uzIA+TiDF
+         AkOA==
+X-Forwarded-Encrypted: i=1; AL+hErHL2fK0/HkCOonOCdy3tlKWSSDi4zi45pJyCHR6SIF6xZe75i16lGCBb+vNvAhrNLSyjjJvnMUOHxoY@vger.kernel.org
+X-Gm-Message-State: AB4q+uHtlC6v3Q5OYvgGEf7idQ4/90lx1/SfQsHfBslw9oJxE1HdWJsi
+	Usf+2SezvFVLISF7ODqCmchr0fJmMg9a8GvXFeXIciqV6GEVa57ENcxC
+X-Gm-Gg: AZFdTZcz3CPBFVIfiB9jLTR1w1AGHIwtMJPmNTY1ryQL/dCnBT4K2sfeQcVmYj6wPa6
+	ukwZIzhWMY5tM2JOKUlBFG6qwWCB1NkV2rnVytYS4+pGo33Z95p7vbwNIRvmcYV43g++URVZfbj
+	+YPVBOWIRbZOPk2Wb2xk96ewjS+QB3EZDTo7swo9qYNw7SN+xsgqw7zQoGPZ5VrJQ3IaINPPWAu
+	DCCFwWtlgSjxVh5OtylqNolHsdq7Xsbo+PrPdKy0fYeiShaE1q8YOpZ6YCHhtQ13NhpCtKCpPJ2
+	P/a8lsCzXrRvOIV4ytoTZWD1qroUTd97TgyvhMNbSEAMbIw2vu4Ze9FD1eroQ1wO9VWO0GYBszW
+	0/SU42NysfHT7R2b6C4eFILVy7nraCVLnGbyQJSSQMnCXopgCrmCUP+qvOPcW6iUauskU9/iNdh
+	BIwWKQhrB6ulGZwdSv0JGFW5LTqN8i3u70DzHamQqqAZ5Kt9KlCwImkrcEKunMjMkK/BLWJk64J
+	VrLABSJHlgs4m5QfWZ21e7KZjXNgl2OpDAVp0jjZ8QJE7K+bD922/g94RPyq/hLk8KdbT8kC+P9
+	2ileEImZqTVu0T8548GVXMfp0rwwvO1hRGURohJfOtRMDAIMMNpoq/8vDdwVYBtVO5fPrMYCTtY
+	I9n9Y0cRb6lmKOdxruEF5
+X-Received: by 2002:a17:902:e801:b0:2f3:ff05:ad67 with SMTP id d9443c01a7336-2f590d768a4mr14747805ad.30.1797687636531;
+        Sat, 19 Dec 2026 05:40:36 -0800 (PST)
 Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212433sm11760475ad.15.2026.12.19.05.40.32
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212433sm11760475ad.15.2026.12.19.05.40.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 05:40:34 -0800 (PST)
+        Sat, 19 Dec 2026 05:40:36 -0800 (PST)
 From: Zong Cao <zong.carry@gmail.com>
 To: Ilya Dryomov <idryomov@gmail.com>,
 	Alex Markuze <amarkuze@redhat.com>,
@@ -86,9 +86,9 @@ To: Ilya Dryomov <idryomov@gmail.com>,
 Cc: Viacheslav Dubeyko <slava@dubeyko.com>,
 	ceph-devel@vger.kernel.org,
 	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH 1/2] ceph: restart cap flush walk after relocking in __kick_flushing_caps()
-Date: Sat, 19 Dec 2026 21:40:26 +0800
-Message-ID: <20261219134027.3862820-2-zong.carry@gmail.com>
+Subject: [PATCH 2/2] ceph: read cap->mseq under i_ceph_lock before sending FLUSHSNAP
+Date: Sat, 19 Dec 2026 21:40:27 +0800
+Message-ID: <20261219134027.3862820-3-zong.carry@gmail.com>
 X-Mailer: git-send-email 2.49.0
 In-Reply-To: <20261219134027.3862820-1-zong.carry@gmail.com>
 References: <20261219134027.3862820-1-zong.carry@gmail.com>
@@ -103,95 +103,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 7af4c4f01305 ("ceph: fix UAF in __kick_flushing_caps() on cf
-entry freed during unlock") saved next = list_next_entry(cf, i_list)
-before dropping ci->i_ceph_lock so that freeing the current entry @cf
-during the unlock window would not break list advancement.
+Both __ceph_flush_snaps() and __kick_flushing_caps() drop
+ci->i_ceph_lock and then read cap->mseq when calling
+__send_flush_snap().  Without ci->i_ceph_lock, a concurrent cap IMPORT
+on another MDS session can remove and free @cap before cap->mseq is
+evaluated.
 
-However, handle_cap_flush_ack() detaches and frees every non-capsnap
-entry on ci->i_cap_flush_list whose tid <= flush_tid, and
-handle_cap_flushsnap_ack() detaches and puts capsnap entries.  Three
-callers of __kick_flushing_caps() (ceph_check_caps(), try_flush_caps(),
-and ceph_flush_snaps()) do not hold session->s_mutex, so a FLUSH_ACK
-or FLUSHSNAP_ACK arriving on the messenger worker while
-__kick_flushing_caps() has dropped ci->i_ceph_lock can free @next as
-well as @cf.  When __kick_flushing_caps() retakes ci->i_ceph_lock and
-sets cf = next, it dereferences freed memory (or walks onto
-handle_cap_flush_ack()'s on-stack to_remove list, or spins if a
-still-referenced capsnap was self-unlinked by list_del_init()).
+Read cap->mseq into a local variable before dropping ci->i_ceph_lock
+in both loops.
 
-Found with AI-assisted code review and reproduced against an unpatched
-v7.4-rc5+ (d14d00a5fea1, KASAN) with a proxy that delays MDS flush
-replies across a reconnect:
-
-  BUG: KASAN: slab-use-after-free in __kick_flushing_caps.isra.0+0xb99/0xee0
-  ...
-  Call Trace:
-   __kick_flushing_caps.isra.0+0xb99/0xee0
-   try_flush_caps+0x32d/0x6d0
-   ceph_fsync+0x407/0x19b0
-   do_fsync+0xbf/0x220
-  ...
-  Freed by task 10:
-   kmem_cache_free+0x228/0x530
-   ceph_handle_caps+0x5064/0x7360
-   mds_dispatch+0xac6/0x8930
-   ceph_con_process_message+0x21c/0x690
-
-Do not cache @next across the unlock.  After reacquiring
-ci->i_ceph_lock, restart from list_first_entry(&ci->i_cap_flush_list,
-...); the existing first_tid check skips entries that were already
-sent, and the while condition exits if the list is now empty.
-
-Compile-tested on ceph-client testing (52117d176e39) with KASAN and
--Werror.
+Compile-tested only on top of ceph-client testing (52117d176e39); not
+runtime-tested.
 
 An AI assistant was used to help draft this patch and changelog.
 
-Fixes: 7af4c4f01305 ("ceph: fix UAF in __kick_flushing_caps() on cf entry freed during unlock")
+Fixes: 0e2943878942 ("ceph: unify cap flush and snapcap flush")
+Fixes: ed9b430c9ba9 ("ceph: cleanup ceph_flush_snaps()")
 Cc: stable@vger.kernel.org
 Signed-off-by: Zong Cao <zong.carry@gmail.com>
 ---
- fs/ceph/caps.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ fs/ceph/caps.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
-index 83d98c6d27d5..6fbe7ed4d201 100644
+index 6fbe7ed4d201..2fd48b8cb198 100644
 --- a/fs/ceph/caps.c
 +++ b/fs/ceph/caps.c
-@@ -2803,8 +2803,6 @@ static void __kick_flushing_caps(struct ceph_mds_client *mdsc,
+@@ -1851,6 +1851,7 @@ static void __ceph_flush_snaps(struct ceph_inode_info *ci,
+ 		struct ceph_cap *cap = ci->i_auth_cap;
+ 		struct ceph_cap_flush *cf = NULL, *iter;
+ 		int ret;
++		u32 mseq;
  
- 	cf = list_first_entry(&ci->i_cap_flush_list, struct ceph_cap_flush, i_list);
- 	while (&cf->i_list != &ci->i_cap_flush_list) {
--		struct ceph_cap_flush *next;
--
- 		if (cf->tid < first_tid) {
- 			cf = list_next_entry(cf, i_list);
- 			continue;
-@@ -2818,7 +2816,6 @@ static void __kick_flushing_caps(struct ceph_mds_client *mdsc,
- 		}
- 
+ 		if (!(cap && cap->session == session)) {
+ 			doutc(cl, "%p %llx.%llx auth cap %p not mds%d, stop\n",
+@@ -1872,6 +1873,7 @@ static void __ceph_flush_snaps(struct ceph_inode_info *ci,
  		first_tid = cf->tid + 1;
--		next = list_next_entry(cf, i_list);
  
- 		if (!cf->is_capsnap) {
- 			struct cap_msg_args arg;
-@@ -2859,7 +2856,14 @@ static void __kick_flushing_caps(struct ceph_mds_client *mdsc,
- 		}
+ 		capsnap = container_of(cf, struct ceph_cap_snap, cap_flush);
++		mseq = cap->mseq;
+ 		refcount_inc(&capsnap->nref);
+ 		spin_unlock(&ci->i_ceph_lock);
  
- 		spin_lock(&ci->i_ceph_lock);
--		cf = next;
-+		/*
-+		 * A flush ack handled while i_ceph_lock was dropped frees every
-+		 * cap_flush up to the acked tid, which may include the entry
-+		 * after @cf.  Start over from the head; first_tid skips the
-+		 * entries already sent.
-+		 */
-+		cf = list_first_entry(&ci->i_cap_flush_list,
-+				      struct ceph_cap_flush, i_list);
- 	}
- }
+@@ -1879,7 +1881,7 @@ static void __ceph_flush_snaps(struct ceph_inode_info *ci,
+ 		      ceph_vinop(inode), capsnap, cf->tid,
+ 		      ceph_cap_string(capsnap->dirty));
  
+-		ret = __send_flush_snap(inode, session, capsnap, cap->mseq,
++		ret = __send_flush_snap(inode, session, capsnap, mseq,
+ 					oldest_flush_tid);
+ 		if (ret < 0) {
+ 			pr_err_client(cl, "error sending cap flushsnap, "
+@@ -2785,6 +2787,7 @@ static void __kick_flushing_caps(struct ceph_mds_client *mdsc,
+ 	struct ceph_cap *cap;
+ 	struct ceph_cap_flush *cf;
+ 	int ret;
++	u32 mseq;
+ 	u64 first_tid = 0;
+ 	u64 last_snap_flush = 0;
+ 
+@@ -2840,10 +2843,11 @@ static void __kick_flushing_caps(struct ceph_mds_client *mdsc,
+ 			      inode, ceph_vinop(inode), capsnap, cf->tid,
+ 			      ceph_cap_string(capsnap->dirty));
+ 
++			mseq = cap->mseq;
+ 			refcount_inc(&capsnap->nref);
+ 			spin_unlock(&ci->i_ceph_lock);
+ 
+-			ret = __send_flush_snap(inode, session, capsnap, cap->mseq,
++			ret = __send_flush_snap(inode, session, capsnap, mseq,
+ 						oldest_flush_tid);
+ 			if (ret < 0) {
+ 				pr_err_client(cl, "error sending cap flushsnap,"
 -- 
 2.49.0
 
