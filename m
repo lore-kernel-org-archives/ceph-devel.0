@@ -1,78 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797670540;
-	b=bYj/U3lwLWkCd/enYq32w7poSPiUhj00Anft4erE+FeFNR4zbT0Gdh82H6kzESi86xod
-	 1v8a3jHZfiH96xm0Q9nhE/kdvwNe649AnKnTKJC3ZJ4yf+XRuxCY0BOk3ltly/U6Z0juN
-	 IN5Le53rKv+wD7gleghlSUyiodesmATftcG/JomOdg+FZDrz6huvXtZsiLb3YPiaXfrFk
-	 pz8Xrnn4eVydIuolJE2jyTTkyMB/vxT/V2wCTzkdZPdX52wfLfRrduLkhQmYLVfpk2Nz3
-	 iAImmA9Bp8GLcHtK+lj8B/Rsp0wtufv1/gwkoqimpSaJYIMkI6Ka5xu1eQgZQQViDow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797670540;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9ZvHYDmTp2ZPIjSnq5ZKSW7wvHqA0kG/bquYPbU/HqY=;
-	b=rg5ogaN3zRqGSMR4hPdR72j/DFpjd6lqWyEnvNOnKrGSmAjJAMcV4xw0PAHMdGe0b03T
-	 O6oatkHQjINNTXei5AwmsUBTjbVo2opZbMavJbFPQWLMef9+lXI9by5jHocR+eUyOQfC3
-	 RRaaUV/SED9VUuIZxZeU2A/oEZU43zuPItz1bjaNJofmCZQOLoe/DuQKmYmW8+LaboVRF
-	 RFDWmmS6H74WFMFlJWqPvzNcnhAmJlRfZ+pTYvxc2gBixtMMqIHc6InukhxvhFHAwdFPp
-	 thYghZNirwXMGoTVuFL1nRmyg6cjyDbduCG+Rsmiw/aCFr/WZvSFsWSZW9xewKnJQ3A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQ78wODF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 437D6606A683;
-	Sat, 19 Dec 2026 08:55:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQ78wODF
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797670540;
-	b=TNmEG0hckbX2pOMXalZTSCxt7UYyN1p5WVivwG7F74GEKcYjnnE6VCIfrpEepZb5NyNR
-	 a0wrxr1USBZugZgRIIqeE6SLNpx5t7QQ3UnlhNMiA4fmV2LOoNJsuOJnRSfzGHHC6aDPo
-	 Ub5imzL+VBMzMye956uD5ApBGb/8I+mDVZXij9A1GJOxf51okUV/QYgphFicOJ+xv8tXV
-	 Z+XKOMcVxaULi2AVp6Dbi7VdM9/7siBGCKlF8WO3aWhAYm+wN1GGIC4ffqY/up5bo3Gvl
-	 oYpjKuGfonsdrXkOSzMVSFe/lQD9eHdhIzHmGjkYcaA5TPDDkSDTqWkMv7J1vyDPpGQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797670540;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9ZvHYDmTp2ZPIjSnq5ZKSW7wvHqA0kG/bquYPbU/HqY=;
-	b=ukozl5ILHAKlsVSFXJw9JrqYLljvCMdpK7KxkeHZRZRKrkGUI8+/93Lj0xwBIe0J1Qjr
-	 +97aFJ7gXG1lo1sIqphoVVU7TxhCWIepCd8cM+AhFb/21OJI3aNtAMZiH/dvM1+JE9xhJ
-	 hHBs7EVAB1eLs/Bks2J+sdwZlfEouUejgRW+pM/avb1Ha5fpSgT1ZYsUfyA6hOmOrUGSc
-	 8w/CIQZ8o4Zezk5LnpLIEgNfv8HaJJez0K27wmq07dedtMHN6b6E1vsmOGa9frmZy45hE
-	 C4HQJWCxLxJzUzp4y6gk1VrUdD8pHQu7+syzcufQURSUPcG/M2lvZASEs4Aj6TB7PAA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797672054;
+	b=QtSBuKAlrre6RC7XcXBFL2RgeiC2rJy206dvLLIpl0haDijiFSaTcak/HMpOi07Y6K/5
+	 9bpCE8CYUo1K3oFwJvenWI5aq1/3KtGsmLlzWq11WM4JqJo7nHqCQGajSpnuWBqySjVao
+	 Hu9oGugsUT1szehh/dc7bN85xpmTJAKBCrNxgoH6wlLbOXIW3AX5JX62JN5ZTNHZVLq5N
+	 rx7C95Sduby82XcPbokSnuUZ7N3kpAfliSIDlniGcPXmGIxcCTr34yNqXxT0NK/2sLR19
+	 x3Mia9u6Mo30s14do4izkNb4YIpUlS4Qol4jiXQhp1IAHtfC3lUP2yqLkRQHLEZJUVA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797672054;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=hiDbRlF5PSV6nqzs5towFGTqEcbfzcKGGc4Kw8X+MVI=;
+	b=kDUHYort+2E9s8syLd+IkrXuyHVKEV8m+2Epg7hJJsb0QSc09K/nqRaAQiUqmBoljde4
+	 liHtK/Bw+XHuWM0XGnLvAlzwAg1ltBCcVjvH7MKGsM4VTwJxhrlgy2k5o8OOMJldWqdCf
+	 eXTklu94Pqe43c7fo/9PrSlMWbAHnJpTKREFbKiGVwFphSM1CH4XVgp7KAJApASvRHeg2
+	 tdPqg7BRDlU7DW5mlozjfKmrsD4GlWALHLoONwyGm7/VfgUa/eD000/1tNn67+HsB8/mJ
+	 XcK29nCAeCIl1wGMDOiZfjA5SPxY1HACJpqwH2NCNfdvLHouHeUTvSlvjL+oyzHvQ2A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=oKLIsDPC;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A21B31F000DE;
-	Sat, 19 Dec 2026 08:55:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797670540;
-	bh=9ZvHYDmTp2ZPIjSnq5ZKSW7wvHqA0kG/bquYPbU/HqY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fQ78wODFVG3UMxRxN9loth0q3fHve0lIc6sQ3RxLHt1NXu7pGDHXVqSHJAMXKlBSl
-	 5HpPssz4wUTvHd0lRbpmxJS8LpOYRBKancmm7P3vo3rZofETecNlMdZjd4dSWU9Gxd
-	 jOV2ZN23HzGtAD06vwK0xNKDKyKvOYyETAmTee6xhk9tqdPiPAONTs+lkrXemQ3EMg
-	 poi9pcbaBqdPb74NaCvrZ7CSkirsjMMdY+7dSaR4VxxYLx2nAM0MQdhTEEMPRv7BMN
-	 eSgsrWYTyhSPmvtU+a+MKjY7+TOVr1rZ8VF7O5Zxz/T+ieqp7sW5gRevmx78F8dMCo
-	 HO7UngOQfrTEg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C407255792;
-	Sat, 19 Dec 2026 08:55:38 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Sat, 19 Dec 2026 09:55:15 +0100
-Subject: [PATCH v5 5/5] libceph: advertise SERVER_REEF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E08606A32F
+	for <ceph-devel@vger.kernel.org>; Sat, 19 Dec 2026 09:20:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0E08606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=oKLIsDPC
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ef23c94113so86959f8f.1
+        for <ceph-devel@vger.kernel.org>; Sat, 19 Dec 2026 01:20:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1797672052; x=1798276852; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hiDbRlF5PSV6nqzs5towFGTqEcbfzcKGGc4Kw8X+MVI=;
+        b=oKLIsDPCUzaRIOsPet4X12RElJaTdhxX5+3yu2MGfa2wSOAc4yxHSXRV9a/XoiDJ8i
+         T1FSidNnuiZU8LFSH9ghCY3ev58Xcq8NRTiPidlj5MVVQMAn3mfMNbHu1BIZvWlLqcZ8
+         hvup1lLyQ9r74+zfvgDT88JCpZrI+enyDzKubxL6xaw2AI335UpGhRIRBIzUcoYXs8Bf
+         5PoE9/Y6VozHQ4EgZEGz6dODhJY/qAuG9t5pV4j80XWVzHvPMqQAHJjyuFIYoxbXqwlC
+         LJ20A1Vv/n/WhU01lZ760vDtg+i3n3WjZtIPUR6yAP52WnsWvdrLGV9HtqRbMobh6bun
+         KCmQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797672052; x=1798276852;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hiDbRlF5PSV6nqzs5towFGTqEcbfzcKGGc4Kw8X+MVI=;
+        b=OgZDACq07SDAmlxFM9yfeEsoBpCEMl9IYiXODVDPv+7CEKmzrclCs9Vgon2EKCxZdE
+         VLVf12PW7MooN0RfqjAtuuXEagw0Vy6+MrIsWLvW3Bw+LeLb/yU8kO797342sIguhGov
+         jkVVr3tS1qdMTIVuVuAVpO5NHsmJS6PdZgID/zVCLKFQPNi2179mRmeWX08zph9BPcDD
+         QtbmMnRbnw7VYef4j4mm3350ldo97oC6wg3BZ2pO06pCrjs4XvQJOfMeUqwd+gQMHU2g
+         ndeKOJqoaVw1x0N27+V1iOJXV8v1hoEcDSeuxDi2zn/rM/YqYvI5daj+ReAaMANmJp0C
+         YFBw==
+X-Forwarded-Encrypted: i=1; AL+hErEUL4ckGWdA2W1n/fcA0aVmpfd19H7lKfGcJFTYIjHNv+07Cg0tA25xCYF2SykQBCO0Tas2wREmuNP8@vger.kernel.org
+X-Gm-Message-State: AB4q+uHl7XinIqcE437irdzQ1H/cEIzvZBtnQhBKHnD993NY7BdFp6ZI
+	r+TX3wd8ddz+wmtZz4aQf3Afh4jm5jI341imrjc65ZOQxSqq+qiBPLjZ1iPwf/6WVQo=
+X-Gm-Gg: AZFdTZdO9sbWoBXP7hu/HnEtDVuKSB56E7wx5xcq1G6sZJGClLi33gmdfux9XqcBfrL
+	3NzlmUMcLP0re+5Hd3pHkCNuV4uTDoANeTRusOgTK7IA+LjZIxOwZXwGDNLd4BNDoWe4iTJzreB
+	TIGgTDqln1oPMwmNoUcergEExWbC1Vo4I0oaeGwvbtXmG44UnXY+IOq0loJyJq/YqhOLwLNFf0f
+	03wFfwuyD2l1u3kE/OZWYT/N65J2nGW7vzpHd48nBUBJh1ciPWAWtvIyW967IvY+5xZCs5yU1Sa
+	nlxs5Tp3w/kkZwhPPO7lEvakmrHXVmEALcYjeRWmCJv/SJX0ljFpEKf73z8tcteB+iIGjjiwl3Y
+	rDjwuEVz57zMIeuMoNfxkqHX1yRSuIt6x96jPnkDt1qun7LfkVMJTgHbHps60lAMgJ8+TAsIZNQ
+	PeXNWBT1ZPj9UdIsOKMH7PifqveSxqoTr7orgutFhkdWw/sSeA461V10AiEkBEgqEWHBU55kb5y
+	f4hrf+OTpmTYxW35M9mq3TECIVJlklqEzHhm+trpghAjxv5kLIY3d/N4p3aWg+1M41GibqBJKx6
+	xjDB3WfyxjtqlAFsub2WAUfiGXdHZeGK3F2VOSakcKheR+XDjZaHjgzelqD+PSU95G7jjPkCLad
+	Mi96uJtr8cjJaeWU3y/h1HJldE1dZtzxUZ0yCO5IcWzW3chQHoOb9YKMPuJePBS+R8nIozZ3Fgx
+	blvukAt9w=
+X-Received: by 2002:a05:600c:46ca:b0:4bd:5d98:ad68 with SMTP id 5b1f17b1804b1-4bdade629femr56984395e9.14.1797672051766;
+        Sat, 19 Dec 2026 01:20:51 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50f456sm7977775ad.49.2026.12.19.01.20.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 19 Dec 2026 01:20:49 -0800 (PST)
+Message-ID: <574535ad-27db-4c25-8b5e-dc5bdfbe75b7@clyso.com>
+Date: Sat, 19 Dec 2026 10:20:46 +0100
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -82,94 +94,51 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-b4-libceph-upmap-primary-v5-5-91a551b848f8@clyso.com>
-References: <20261219-b4-libceph-upmap-primary-v5-0-91a551b848f8@clyso.com>
-In-Reply-To: <20261219-b4-libceph-upmap-primary-v5-0-91a551b848f8@clyso.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797670534; l=3156;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=UlSPXT5LKbM68fvpA3AoOqo5WRMIpeEmI8oGxpSoJEs=;
- b=eGEILkAbTosAJ/YQcm1572qHGDkGA17gUFGnDQxCkEw5XnR6yb2HDca+5JN+bTfdW6qhbgEoa
- 3m9zXeeQwI1Cb3QeD8ll4FDEFYWk8b4umxtvNb8AVmVEfK+AYWe0PGm
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 07/51] ceph: don't take over an existing inode for an
+ async create
+To: Max Kellermann <max.kellermann@ionos.com>, idryomov@gmail.com,
+ amarkuze@redhat.com, ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+References: <20261218122526.3429257-1-max.kellermann@ionos.com>
+ <20261218122526.3429257-8-max.kellermann@ionos.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261218122526.3429257-8-max.kellermann@ionos.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Xiubo Li <xiubo.li@clyso.com>
-
-Once the OSDMap holds a pg_upmap_primary entry, the monitors require
-the SERVER_REEF feature from every client, and "ceph osd
-set-require-min-compat-client reef", which pg-upmap-primary needs
-first, is refused while clients without it are connected.  So a
-cluster with kernel clients cannot use the read balancer, and a kernel
-client cannot connect to a cluster that already uses it.
-
-SERVER_REEF reuses bit 31, whose first incarnation MON_SINGLE_PAXOS is
-retired.  Towards clients it only selects the OSDMap encodings that
-carry pg_upmap_primary, which libceph decodes now, so advertise it.
-
-Tested on a 3-OSD tentacle cluster with the read balancer
-(osdmaptool --read) applied to its pools.  Without this series the
-monitors drop the session ("missing required protocol features",
-0x80000000), so neither a CephFS mount nor an rbd map succeeds.  With
-it, both work; after the full map at mount time and after a burst of
-22 incrementals the kernel's pg_upmap_primary list matches the
-cluster's, all reads and writes of a PG go to the chosen primary, and
-no OSD logs a misdirected op.
-
-krbd fio on a 128-PG pool whose primaries were split 40/48/40, and
-43/43/42 after the read balancer added 5 entries (O_DIRECT, 30 s,
-median of 3 runs, MiB/s with p99 latency):
-
-  +-----------------------------+------------------+------------------+
-  |                             | primary reads    | read balancer    |
-  +-----------------------------+------------------+------------------+
-  | 4M seq read, 4 x qd16       | 4713 (163 ms)    | 4995 (128 ms)    |
-  | 4K random read, 4 x qd32    |  586 (1.93 ms)   |  594 (1.73 ms)   |
-  +-----------------------------+------------------+------------------+
-
-4K random writes do not change beyond the run-to-run spread.  The gain
-follows how uneven the primaries were: the busiest OSD went from 37.5%
-to 33.6% of the primaries here.
-
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
----
- include/linux/ceph/ceph_features.h | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/include/linux/ceph/ceph_features.h b/include/linux/ceph/ceph_features.h
-index 1e4dce93a8a1..9202749a820d 100644
---- a/include/linux/ceph/ceph_features.h
-+++ b/include/linux/ceph/ceph_features.h
-@@ -118,7 +118,8 @@ DEFINE_CEPH_FEATURE_RETIRED(28, 1, OSD_HBMSGS, HAMMER, JEWEL)
- DEFINE_CEPH_FEATURE(28, 2, SERVER_MIMIC)
- DEFINE_CEPH_FEATURE(29, 1, MDSENC)
- DEFINE_CEPH_FEATURE(30, 1, OSDHASHPSPOOL)
--DEFINE_CEPH_FEATURE(31, 1, MON_SINGLE_PAXOS)  // deprecate me
-+DEFINE_CEPH_FEATURE_RETIRED(31, 1, MON_SINGLE_PAXOS, NAUTILUS, PACIFIC)
-+DEFINE_CEPH_FEATURE(31, 3, SERVER_REEF)
- DEFINE_CEPH_FEATURE_RETIRED(32, 1, OSD_SNAPMAPPER, JEWEL, LUMINOUS)
- 
- DEFINE_CEPH_FEATURE_RETIRED(33, 1, MON_SCRUB, JEWEL, LUMINOUS)
-@@ -210,6 +211,7 @@ DEFINE_CEPH_FEATURE_DEPRECATED(63, 1, RESERVED_BROKEN, LUMINOUS) // client-facin
- 	 CEPH_FEATURE_CRUSH_TUNABLES2 |		\
- 	 CEPH_FEATURE_REPLY_CREATE_INODE |	\
- 	 CEPH_FEATURE_SERVER_MIMIC |		\
-+	 CEPH_FEATURE_SERVER_REEF |		\
- 	 CEPH_FEATURE_MDSENC |			\
- 	 CEPH_FEATURE_OSDHASHPSPOOL |		\
- 	 CEPH_FEATURE_OSD_CACHEPOOL |		\
-
--- 
-2.53.0
+Hi  Max,
 
 
+On Fri, Dec 18, 2026 at 01:24:41PM +0100, Max Kellermann wrote:
+ > @@ -929,7 +929,14 @@ int ceph_atomic_open(struct inode *dir, struct 
+dentry *dentry,
+ >  				new_inode = NULL;
+ >  				goto out_req;
+ >  			}
+ > -			WARN_ON_ONCE(!(inode_state_read_once(new_inode) & I_NEW));
+ > +			/* the number is in use? */
+ > +			if (WARN_ON_ONCE(!(inode_state_read_once(new_inode) & I_NEW))) {
+
+The number comes from the MDS, so an MDS can trigger this WARN on
+purpose, and with panic_on_warn that brings the client down.  I handed
+an async create the number of a cached file with a test hook: the
+create fails with EIO and the old file is left alone, but the WARNING
+fires.  A pr_warn_ratelimited_client() naming the number would fit
+better, as for the other bad delegations in ceph_parse_deleg_inos():
+
+	/* the number is in use? */
+	if (!(inode_state_read_once(new_inode) & I_NEW)) {
+		pr_warn_ratelimited_client(cl,
+			"delegated inode 0x%llx is in use\n",
+			req->r_deleg_ino);
+		iput(new_inode);
+		...
+
+The rest of the patch works as described.  On the base, the same test
+takes the cached inode over: reading the old file returns the data
+written to the new one.
+
+Thanks
+Xiubo
