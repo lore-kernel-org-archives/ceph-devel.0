@@ -1,101 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797655228;
-	b=TwubBlvILHqcQ1XNqPsIU9mDAKh5mOW4+jnEaVsYlr9lBWWxRsdAlXmgcjOIyKeYdIxL
-	 vS6QpLpwIgMZBReEpFO58S78T6Y/6UapeN8G1sLpeCd7fbevlOSR+UkSu1BCebiiR5aEX
-	 XJOD2xWdZzwzIdcIGeEzhuAYwZw30noqT2iZCypObDe5eDHYlD/eGwIZNK48h1Ksj3SKj
-	 XjOxdzhuJOKF7bvDtq/8y1Nq6JmE3x69nLBl9Ksq+Y7ZO+/pEQZkKQQsMTZry6/CGUhpL
-	 hjQD7O4JzHyEKwvryxnUvGXRiTWimmjsWUwfTGcdHrp3vJREmQQHS7z0/UlVuoMbdJQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797655228;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797662357;
+	b=10Akpi3eUvSpIGmWI6xEBSdmfFtQI0GyHX54lH3zDLv4OJtAtU5E4YmNTt0k1ui3l/Ey
+	 HCsXXGqSm/dgnJ4h4PSXkeOgpFaDhi8YfcMPbf2SV4yDBLQJTq/BoL+azRiEmRIgbJA1G
+	 SdhLjR+THaCm7nLaBvMMhWUaoqj3u/mPQ+yLtqTEZCiJYinbP2NztrJlQ9HwAssu73don
+	 LZGUA7zQ0sq8zk0GVqvntLdPsxScn2DfAiZO/5ZXcHR5Ne3azqoIJVYXO23Jtgzv5YEv/
+	 85c2cn+mdTmpk2HxTR6QWU6ieUjcCwaXe2/E9l6kk8qD/Nw4+FWRzjIGs8uIo3m1TjA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797662357;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=oymN+BTVkeD4OBFEipH8H4hcz9QIiTCcZGZn/3+5veU=;
-	b=S38Sfh8aGLLcGmgUDT+mEhAcaeWAiq0FBCgAQLCWz6aYqHUwpurwg+svS4aF4d3tydHj
-	 MFulaiXOKK891d78fCbyODZj+oNTxCxb/xDObFNji2m+e3JnNGW1OI3Zai1K9NPn/svkn
-	 yAajlo7VU3driBn6QAEUdY5KpiFTtIfayxJfyUjg0rGDP6+PxLWRemn+gOSoAv81hGv/p
-	 GH+512Wuhj4H6CfC+lOUscTxKBDgmqxAuLAaLoDWKlya9RPRkUgJ9udioZBMYCbj9MR/V
-	 oFSUApGFfn5yfk59/Z6jr2/iHbuDvgM/21QM21NXbmDnItzZ70DthkxHv4vphD5NWqg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Hm8ctqcjyO0YBU0Xd0/bO1rDge9TK7dzwClJqaQh77w=;
+	b=0eYSnHnipbSFC0wSzZSnfrdreJbnsqEt2OE3Yi2BTq9a1Wk3extcbl1BUPCjL64RcAWA
+	 +vZA7i7imU/EYALs47RvQ8rqP5bwmBRa35ophrQ4O+WdV4VxjXx4sI96lw7CPIgspzhUl
+	 z0lfai4uAfBtzgjEX4ZsGcjbIcPdy5nbN3JdaXHCMkey7u2sAdW2mbTtcpuDVZdf6FkQk
+	 mhgRfJwQ8Qz4fDSF/GQh1jLJb6QFGarJ2gucO3hMDNEcjsNtyyNloMp9fUXlN+guNEQrX
+	 YrWkw9fN7DjwNNRxL+kiyk3fS26a59FtSFNiHDwfiWT/7IukXAWjI0xXsA6+ybrdZkg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=clyso.com;
 	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=fEhWBYLw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b="m3IiV/Fh";
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 738B0606A32F
-	for <ceph-devel@vger.kernel.org>; Sat, 19 Dec 2026 04:40:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 738B0606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9301606A333
+	for <ceph-devel@vger.kernel.org>; Sat, 19 Dec 2026 06:39:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9301606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=fEhWBYLw
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5678b92ac1so383298866b.0
-        for <ceph-devel@vger.kernel.org>; Fri, 18 Dec 2026 20:40:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797655221; cv=none;
-        d=google.com; s=arc-20260327;
-        b=haaApMbGMkrz6Aejs1sltyTX1tobU+z6YVThHlhcd6D1Jxz5OuPivRrDqT8o1ch2hS
-         /zYUp3qVdksAW3bAhgTptrcuHik1mq4VmTNblnk0xpVVOtKWjiEtDQ4IOy6ZUotF10PB
-         32y2Jt4p6FEw1O3DuH9bBfxgtAC+37InG4/SGBeyoI9HyYblA86q6KSykcdAlH3LQCV5
-         TAA+2hvjTArXsbT5U9cUM5Va0i0qZU4BSGPNdlgjOyiVIaXgUbXGNJFv1WGLsUGeweXg
-         Zt/eXYEfMqbaR7We67sdDMGOB4xJ36gFotTQmaKsRkP8s5Wg9XLMQmMKtzI5hiFTSnrc
-         ztbA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=oymN+BTVkeD4OBFEipH8H4hcz9QIiTCcZGZn/3+5veU=;
-        fh=TMBj4lYD6hFBb4yV/cpX8wW6qY3t+Y+14F7jy891xSk=;
-        b=rck4pVGnCmxVHGr6flNxrXm/K5GFI352VAObMX8kpSBOnu1eujTmVxyi2BMT1IBCv2
-         5D9Q9AHNnC05JWMFBPmTUccR0PyO7JpICqGUZN9/1SOXZ1DYmvXi3pA19Vbpy3khIOLG
-         Riv8FzuimtwOVop9BF7ex8g5Ok0ZLMnhBoeEXdo47czIkfry43wSpOqh9CtruQUA7d6M
-         nKS1Iq5//zV8ZURRhCA8WeeZLfz3PVqnVAwFd0KmnptMs0+X60xoOBtAWbyuP9cM3YYs
-         I/cmtVzm8hindZcGvdMHgmbGG08gBq2p4PzUpEk2XjJTIRqziV/GL2wp+hVNZty9CEtZ
-         qGGA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=m3IiV/Fh
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so20461715e9.0
+        for <ceph-devel@vger.kernel.org>; Fri, 18 Dec 2026 22:39:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797655221; x=1798260021; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oymN+BTVkeD4OBFEipH8H4hcz9QIiTCcZGZn/3+5veU=;
-        b=fEhWBYLwqZrGr00QlcPxwxVNGHtllUI35PNcBZryMxudQH/O8T8IhJMYA15uLx+jq7
-         r/hQvqkDrtr2kd1RC/fYxbWApffA3L76PbYxI+ZQkLweKRofoU9cp2qcuS+ivyESCBM/
-         eUK3MYJT2KQ9IfVoqh9b99BacMvsIXehtR6fGjmQ4amfJZCR8jEB71VswOxO0nyn9CKa
-         /r9InutAOEU7VfebYJ++48PcgnVl2dBbtRjujDRGm4Se/ch8O3M5tb6I4j+E9XV2jiAz
-         TPADtjSE2ouQXsaIzeJxJlvk5m9kEImnCDIv4bEKw23K9n/dzoy9tBB42incBH54yykQ
-         jUPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797655221; x=1798260021;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=clyso.com; s=google; t=1797662355; x=1798267155; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=oymN+BTVkeD4OBFEipH8H4hcz9QIiTCcZGZn/3+5veU=;
-        b=XqG0b7gxZBBYFFI2L2bUP8x7C5lcqvVSniADfsw/US9bJJAGAlvV+mi9nz4Xx0ATrI
-         ukD5NaS8bFdQDQzWq38KD1U1uHp9LMaUYHDv1A8q1ClBNftfaRGzxZBe8euFCJnWD8gR
-         Km7+J413yHDkqEfY2A+0S7JypHCbSi0A25PMbp4zeeGm3HR6Ittyc+O+gygaxT93BbxG
-         sQjodRkV2JLvlRqqkbptG+kUWmOohK0+zaH/nK94Y+vHr9I7Tuj6AeLIn/KoCoah2sMB
-         6N3bL6UaLb4ptu7r4V9KlytFTPc1kPX2UlT1m5n3eN1YZafoutDV3/Sp8RWS1nGy+RpI
-         n5vQ==
-X-Forwarded-Encrypted: i=1; AL+hErEEs++RELoeDiRzIHj+dbh0SohDasSsINZXMIEVAYObF6arDU+HoX5RxzD00KjEhwDToMwz3ZusluKB@vger.kernel.org
-X-Gm-Message-State: AB4q+uFpn/DY6tG2rRzl1RiWnFrNsAxpV5UneBNUniX6R4meEPYRzwhM
-	6Z6r5enbs1qwCEAvdpPjpjg0LZVDnR/QhSma9E4HV7ZH9GTeqBpJ5oSJbI0dIFpc8mTG9VQXHkx
-	h1UQQ+Wls0IR5IWw0DEFN3jZw9jk5zd9wpSMIlmG7gA==
-X-Gm-Gg: AZFdTZeMnaICkp6h22d+VDuaoizguwUw5/L61QeJ+p5sYDRxQGujZwjVZxnw1DGQUwC
-	AP+SIY5cX9SjadrVUnVyRgir/MRdGlGl0T+yQCF1g73pwi8wzsNVsg+uqsLYnmDoxBPKK3xuwOA
-	52Xma0YEq8EpuqLtbBaO+zRrHIkhqcHMdeZHu/IBrSMTt1SWeBUcv9d2Hro1AHyWSdVbzsvJf0y
-	Wc4uxf3Lv1Kg1vu1rlpp26fBbCZqwjEpteP2ObPiyNmflln2IdK4HcI8ZgFihdm6PGjPM1VdGB9
-	NX35GLbKdwX50eCE7qFPjBzdyaskF00It4F+5eAun+u77SZIHiEkC+FvGRfycbPMxPe0tLeTsxc
-	zJETnuVl7TF2wAEuDMC8+8fEQ/P10KruaoFeitSeWoAVk+YnY4mjruB9BaCa3tkh4wTCa+Eyedb
-	Av3ZVUC5LchiGAYFKhw8RaMOcXVSg6ZNMA5t16nlgHd9Wa6rEo6CXw7+nH9JatvpAGOjh6Bg==
-X-Received: by 2002:a17:907:2d25:b0:c59:90be:188d with SMTP id
- a640c23a62f3a-c599c20d7a4mr22022066b.3.1797655220144; Fri, 18 Dec 2026
- 20:40:20 -0800 (PST)
+        bh=Hm8ctqcjyO0YBU0Xd0/bO1rDge9TK7dzwClJqaQh77w=;
+        b=m3IiV/Fh8CCb1B45yw6P7m/B7Osn3GKB3ESf2oNBsUNrJydzu9bYmnHchMrokz1EBv
+         PMsupI43LFML9uhtDnspUz3RJS2AMZRAcC1r8Ynr9nINeyO0SXqfReEJSe4c2oxaTG7q
+         VhhKBRKc7R23FG/CQF++OrG2SjvSnv58PJ9TjfrzKhiDb6HxpOX3NWPygjq9jOdfm7zO
+         9HP9btTD/Ndxje85wwvYjRFFP46t9gV2y7UGfU7cu82/15kYuoLwReCVAYiJRgusLP9x
+         q7g3OuOlE9JFFgZPXlYtqHkFcmevNF128oCAl2Bn1c6DEesS9axmmkUNsL8gP7IVFGh1
+         QDWg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797662355; x=1798267155;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Hm8ctqcjyO0YBU0Xd0/bO1rDge9TK7dzwClJqaQh77w=;
+        b=j9ZuVOq83r9UzlViYH8hy+cKJEOUuw5Nfq08tghojNPiElWo2VrPva7Wp5TU7RvM5q
+         aK0OWBA4j6hlL2eBO291FOv2CF1ABb2Ixzjm0UAkFLYqupaKPKJ1YYdsKo1BdUcG6gT5
+         lUiNVRhjMy5Ku7Ene9eYQ9KktK5qPfEruORzw9EXF/tUXSMhfhcEpY2OtJMSh1iXh28y
+         VCr6WWIq4SwF2qHH61lNHAeTIybQQTl4fWu6kYfgmkkx2bzi7l5tCAhgIa4TZ4JkcarO
+         1a1zLjv8rP9jPbpnE54ymXmrEgXoH09HOsHCeVeWNsf2O4fgpgbO2yfHNY2wHm3VCsOh
+         rwRA==
+X-Forwarded-Encrypted: i=1; AL+hErFCgwvkeJE3CUJQoz7L9YD3rIsML+fg2cv+ymPYFl+wAeDH4hOF/6WYQHK/mTrQkJ4ZlDsHgtp83jXk@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3k+mCpcw+CJP4/941gUCQBGgb+WnUT3LoX2eBufg3MnwLt6zg
+	BoS6nv3rGFzfxx886IV5rWtjsUB04nZcGfOVrVGG6uhPcL+tTZT2jJeIGqXz8UFzRU4=
+X-Gm-Gg: AZFdTZetIbdZSTze/tH8iKmOrkuN/UIwTJKpH1H/eZmA5SgXzTOD52otjCabiLeg4U/
+	RUn1WWBYuRsIIvLn3p5wAKUc46Pkcnw5YNbD7+R4QG21pmAnKu6YoA3cDQTclV+qhCiXHVzpVoX
+	HISdZAugDf8OKIM9U7TzeIPuJhTI2dYS9zaPfjhNtwmXvyc+e/dwkN+fyV0YEzH0a3yiIezA+0e
+	v1fQtePMc8YQaBAaxJdrxY250BXnddRs9qc9GixIiAN35xRHHCvdkBVvknRD2wVObPOa/5M03Sc
+	LP2Y9+QkmtIaX58DqpxBJOjwHUn5V9pODqakdE598N7caKldWDyTjpKMk0IMihBwOgnlrxjFwXb
+	Ht8mN78ImwwGt1BgRqSblLpej0uN3S/ONnkUy/8ELEWcZLTpYqTYZR1NaOHWoYNNijL0iCRTGca
+	KV3FBkigHrRd8D41wc4Li0W69UPM5ZZFECkCjuWTCYJrQln0LehuYCwDO8Lue4kEaaUsbeeIZXM
+	fmEQNLdeA8vXojeCwWj7W/dKsAQDPZnYz+UReGe3gHvjdNasuny5gquQiD9Elnxt/GS1JnQ2Mal
+	BiL2iw1QGgQit08NN3nxmgkYJpMjUF+KtrY+ai8IE5DezlpMR6ZMnDBKyMgDcs+6VDHFMvNKtWv
+	MUNjd/+zgxIooy/r9sNwgqCiVaSk9TgVPIMXrvmBldB9w8LiO1jTrn29+u4BY/6fYwKat3nObV8
+	yu9wsbMd/uSDCpKORYWKfOsYzNK8DQiA==
+X-Received: by 2002:a05:600c:621b:b0:4bd:92a2:7456 with SMTP id 5b1f17b1804b1-4bdb28d1e20mr7846245e9.32.1797662355023;
+        Fri, 18 Dec 2026 22:39:15 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51aadasm5217975ad.57.2026.12.18.22.39.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 22:39:14 -0800 (PST)
+Message-ID: <5b0403a9-66a5-4b9c-8d87-3b2b2b69d12e@clyso.com>
+Date: Sat, 19 Dec 2026 07:39:08 +0100
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -105,118 +94,56 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
- <47161558-3330-43fd-ba43-a41c57db507c@clyso.com> <MN0PR15MB53483E576C1D98EB6AC32CB3EC5C2@MN0PR15MB5348.namprd15.prod.outlook.com>
-In-Reply-To: <MN0PR15MB53483E576C1D98EB6AC32CB3EC5C2@MN0PR15MB5348.namprd15.prod.outlook.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] ceph: return -EPERM on inconsistent encryption
+ context in ceph_atomic_open()
+To: Chao Yu <chao@kernel.org>, linux-fscrypt@vger.kernel.org,
+ Eric Biggers <ebiggers@kernel.org>
+Cc: Jaegeuk Kim <jaegeuk@kernel.org>, linux-ext4@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net, linux-mtd@lists.infradead.org,
+ ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261218120533.2866891-3-chao@kernel.org>
+Content-Language: en-US
 From: Xiubo Li <xiubo.li@clyso.com>
-Date: Sat, 19 Dec 2026 05:40:08 +0100
-X-Gm-Features: Aa3M54rW5xMaWWyz1dTN4DxnhyISmCSxw-ATTj9Ljl4mHJvF9ZnWKBimFh4Hh5U
-Message-ID: <CAOJNxRLgAnx0GjDf7aw4zAGqyyxdACiC1j6by26OWK3KmRcaTg@mail.gmail.com>
-Subject: Re: [PATCH 00/25] libceph: EC direct reads, pool migration and EC
- pools over zones
-To: Alexander Ainscow <AAINSCOW@uk.ibm.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, 
-	"ceph-devel@vger.kernel.org" <ceph-devel@vger.kernel.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"linux-hardening@vger.kernel.org" <linux-hardening@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261218120533.2866891-3-chao@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Fri, 18 Dec 2026 at 12:24, Alexander Ainscow <AAINSCOW@uk.ibm.com> wrote=
-:
->
-> Hi Xiubo,
->
-> Thank you for testing it so thoroughly, and for the fix to 21/25.
->
-> I'll send v2 rebased onto testing, with your fix folded in and the two
-> conflicts resolved. It will also drop the note that ceph PR 73794 is
-> under review, as it has since been merged.
->
-> May I add your Tested-by to the series?
->
+Hi Chao
 
-Hi Alex,
+On Fri, Dec 18, 2026 at 12:05:34PM +0000, Chao Yu wrote:
 
-Sure. While I will test it again with the V2.
+ > In ceph_atomic_open(), when fscrypt_has_permitted_context() fails, err is
+ > still 0, so jumping to out_req returns 0 without calling finish_open() or
+ > finish_no_open().  This triggers the VFS warning
+ > "->atomic_open() left file->f_path.dentry unset!" and returns -EIO 
+instead
+ > of -EPERM.
 
-Thanks
+Reproduced on ceph-client testing (52117d176e39, 7.4.0-rc2, KASAN) with
+a vstart cluster.  The child of an encrypted directory got a different
+ceph.fscrypt.auth through libcephfs (another master key identifier, an
+empty one, a 1-byte one, or an unknown cfa_version), then an uncached
+open() from the kernel client.  The same happens with -ENOMEM injected
+(failslab) into fscrypt_get_encryption_info() of the child.
+
+Without the patch, every one of these gives:
+
+   ceph: [...]: Inconsistent encryption context (parent ... child ...)
+   ceph: ->atomic_open() left file->f_path.dentry unset!
+   WARNING: fs/namei.c:4399 at atomic_open+0x32c/0x510
+
+and open() fails with EIO.  The fscrypt.auth cases fail like this for
+both a regular file and a directory.
+
+With the patch, open() fails with EPERM and there is no WARNING. There
+was no KASAN report in any run.
+.
+
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+
+Thanks,
 - Xiubo
 
-> Alex
-> ________________________________
-> From: Xiubo Li <xiubo.li@clyso.com>
-> Sent: 18 December 2026 02:02
-> To: Alexander Ainscow <AAINSCOW@uk.ibm.com>; Ilya Dryomov <idryomov@gmail=
-.com>; Alex Markuze <amarkuze@redhat.com>; Viacheslav Dubeyko <slava@dubeyk=
-o.com>
-> Cc: Jeff Layton <jlayton@kernel.org>; Kees Cook <kees@kernel.org>; Gustav=
-o A. R. Silva <gustavoars@kernel.org>; ceph-devel@vger.kernel.org <ceph-dev=
-el@vger.kernel.org>; linux-kernel@vger.kernel.org <linux-kernel@vger.kernel=
-.org>; linux-hardening@vger.kernel.org <linux-hardening@vger.kernel.org>
-> Subject: [EXTERNAL] Re: [PATCH 00/25] libceph: EC direct reads, pool migr=
-ation and EC pools over zones
->
-> Hi Alex,
->
-> Thanks for the series.  I rebased it onto the current ceph-client
-> testing branch (52117d176e39) and tested it against a vstart cluster
-> built from ceph main (0689d850668, which has the pool migration
-> series): 6 OSDs, EC 2+1 and 4+2 pools with ec_optimizations and
-> split_reads, a replicated pool, CephFS and krbd, on a KASAN kernel.
-> One problem, in 21/25 (split sparse reads all fail on current
-> testing, with a fix), and two rebase conflicts, in 12/25 and 20/25: I
-> replied to those patches.  What I tested, all on the series plus the
-> change suggested in my reply to 21/25:
->
-> - Data checks on CephFS (EC 2+1, EC 4+2, replicated; buffered,
->    O_DIRECT, 4K reads; read_from_replica=3Dbalance): no bad data; direct
->    and split reads both taken (442 direct, 432 split in one run).
-> - krbd image with an EC 2+1 data pool (read_from_replica=3Dbalance):
->    fio crc32c verify and O_DIRECT reads of 4K to 4M; 20482 direct and
->    3641 split reads, the image reads the same with 1M O_DIRECT and 4K
->    buffered reads.
-> - krbd on an EC 2+1 pool: 64K O_DIRECT readers against full-stripe
->    writers for 30s, 3251 reads, no torn read; split reads that saw a
->    version mismatch went to the primary.
-> - Killing readers (SIGKILL) while their split sub-reads wait on a
->    stopped OSD: the cancel path of the split ran 20 times (one
->    sub-read cancelled, one already completed each time), the split was
->    released, no hung task, no KASAN report.
-> - osd_request_timeout with a stopped OSD: reads fail with ETIMEDOUT,
->    later reads are fine.  umount -f while split sub-reads wait on a
->    stopped OSD: the readers get errors, no KASAN report.
-> - OSDs killed and restarted under readers: 21011 split reads, 915
->    sub-reads got EAGAIN and their reads went to the primary, no bad
->    data.
-> - 9/25: with one OSD down (noout) the 2+1 pool gets primary-first
->    pg_temps ([NONE,x,y] with the primary not on shard 0).  Writes and
->    reads of objects in those PGs work with the series; with
->    is_primaryfirst_pg_temp() made to return false, a write to such a PG
->    stays stuck until the OSD comes back (more than 10 minutes here).
-> - Pool migration of a replicated rbd pool to an EC 2+1 pool with
->    ec_optimizations, with a krbd image mapped (read_from_replica=3Dbalanc=
-e)
->    and a writer (write + read back) and a reader running through the
->    migration: 423 writes, 82609 reads, no bad data; 24 migration
->    redirects, each resent; the watch moved to the new pool, a resize
->    after the migration reached the mapping, and the whole image matches
->    the expected content afterwards.  A client without the series is
->    refused by the monitors while require_min_compat_client is vampire.
-> - A client without the series (testing as is) still works against a
->    cluster with the stretch_zones osdmap flag and EC pools with
->    ec_optimizations and split_reads: the same CephFS and krbd data
->    checks pass.
-> - rmmod of rbd/ceph/libceph after the runs: no KASAN report, no
->    "objects remaining" from the libceph slab caches.
->
-> Thanks,
-> Xiubo
-> Unless otherwise stated above:
->
-> IBM United Kingdom Limited
-> Registered in England and Wales with number 741598
-> Registered office: Building C, IBM Hursley Office, Hursley Park Road, Win=
-chester, Hampshire SO21 2JN
