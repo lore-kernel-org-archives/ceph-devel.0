@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797666850;
-	b=RnIXmA2AVw7ZMbVmmukv9JFRbXt0NDbbHL+DT4pU5P0/1SYaVRTTmKQns1KB+XWqB1Ej
-	 sEHgjLm17HcmfA5PrRWPpzcJUspWBZjhXTwZOopL63xiI27TMSbvJzSwh86rngP3nGqqW
-	 NZiLrCKcuQH/nNnvfCHQHrDV63bfIje7dcj09BEYLFasjX121FOErIyRumHGjM0M7wXe9
-	 t770uyoIRiutExSJRuHBjSIYppRC8hecASrG04xYkNvP5buV5gJC0JoGkiWQwVUt7jbQQ
-	 PLJgA/vyyfb22FlMd+aaJ6Bm6l6y1M4mx84ICojBpQvVTckzgOZtZkdquAuQnOTAUwQ==
+	t=1797666851;
+	b=Bx7n66XQiFpBqIBkmknSBZ/JTX8mtpssdyi4LXDwBxiq1krUfj3dugopcdTIn4dEeRL+
+	 4H9MVZ7fpoXP9EqZ1KmvjSJsSVl4j1lbZ75CBahYFz4G5EIXH8EMyu0/QEcQyVsWop+4E
+	 ynbEdEE8IL1+v99wqDq9ARvaWM/OIyqPiEJuN30BsUt/lunnMJnRXDMwv4gqCK/6y13OH
+	 XK3EZy/WtdpEpUnQB5njCh82Fn9D4Sv/z0MVIYyX81HK/tAefpqGxBooWYvpfS3vuOnFv
+	 ZeGLvKkD8TeSaSZ8Tbnv04Np6Zrn7tn/gxoTfNOF3Nd357r9LlO9b/SyfnZJ63rq3Ww==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797666850;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=NYRB685oNjBXWLu9ZLxqC4t0deXP/2n2eBmhzZNTBF0=;
-	b=ZMwRFMXQlPuVg21tFGPHLEJLRoIeHOJUW9lw6DOOyerZN7vkANnDo3xwEEiByEMy+kSw
-	 VZphbTEnlR7zWJ/931EY+lyoI/9kGD+bqs6xu+7f9vaW6jIlBy0lzvFUC3mpSXJI9lA2S
-	 1Nm10lFwM6KCScSFjPvN5CRTz0WUJ1C/Xm3fDPZPyJQDbgIAUPYZmAi9YZBn+Djh9tbRE
-	 V9NMs0eNokGwGPhxSEWqx6SuoY4/QHsrp4XBc4Eb8COkqUis/TkO9csardy+Tu82/ruuW
-	 e2R6w41YfPHBXf0/IX4viZsjna53tNLsXdKe0GKbvVgsFjEyzcXZHb/4kemar0QxlrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797666851;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mo1wBrVLXoHOEGUVT2krhpd6izj+C6mfOdMs7Im6do8=;
+	b=e1EJydyqy5kmpJSpWtFToJiyHkh3Cymf0xpSTnpz/5gG6sA3mMwL2U2lZjGxdDr/twIo
+	 Y9Lihv+Ab/AO2LXI6iEhQO1CHS5Z7u+HqKYEUhXbruopPbSWlxP5jTb3qE1Tp4pHH95eO
+	 nNq2nk+UWXGmtZ3g9u46G+p8CvqY8ymZpAdZarZf9HOIqMiVeK0c9fBujZcjbzRRYCj/z
+	 GvD4jPmD+s7gSeXVfJr5mQC9DEKqy62OuMxZLvhKV/2CkFPvtZq9SyQVDU+ot0k3+2nDP
+	 nbeuQYdyu4AauwoNbuJEXC3TQAMRLBqh0Jf/tV2bASY/p46tpva/6fph7ZRHU/BA/7g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6+RyMxQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XE74GOZ0;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC6B6606A33A;
-	Sat, 19 Dec 2026 07:54:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A072C606A693;
+	Sat, 19 Dec 2026 07:54:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6+RyMxQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XE74GOZ0
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797666850;
-	b=crqV/KleZ0i3i+IgYmN23g6vuel449cqLHeDN8f66UWLQOAjxLcBzFB/glxV1s7cIjcv
-	 ORMs+40PJEkawVZVCENxbmFLOizeeHjh8XlxBXj8cizJY0wFgSuVsZppFoKlwgkH5fOQe
-	 TwlSDx8p6ooJiSUeBN9Q2T2w0YbCWYSax0RDzGx0jzsMSktaAUCbTfYhuxFqPHSTXVJIb
-	 fPeZ/qg1usPRImCKGSceSD8rt9rvxWXwZeI/XQ8/qrFGpqHZa+4Bw+1atxYgCvBkBo+de
-	 eNK4k9rVKJA0iymL1KOOhDqr96f4WcD7rnAncJFjSurMi1udJsq3siB0xiWNpyRnkAw==
+	t=1797666851;
+	b=BAcyLKp0pivaywGGLAIqYFrlehkTHgyk70jI8l0duGLCcFC2AU8BH4TfZYCNoxhheqhm
+	 1fK13todCeK1vOHcVXUGlDfWEYNphDpRVi0EiddsYyAw+2S3qbvVcWZKW+oLD5CTukzWZ
+	 0+LTn29T+9b6fmK/rdNDVSMMM0M6OYWyqnzFSF7HbT4hQEJeMyDW0zEZnTXZ3UVNg0q/a
+	 MOj1jC9I1j8zpAb/d+6BscIm2FwjqUKJV4bPV1jfVYwRmwoE/oSsa9NGyuaNd6D3yvbtG
+	 G5rMC3VHOQkLko+KiwDJfQ4YBsU8WbpZVuutwZDaV2g+qENpFtHu/0GEzcJuUWd5UMw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797666850;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=NYRB685oNjBXWLu9ZLxqC4t0deXP/2n2eBmhzZNTBF0=;
-	b=XENNMNnOa8UICPjR2jI9G+ofHLKfDzFEjngF+J6qOz5NNwDee90XCYFYGiCW17tyBRFQ
-	 ue1i/hfSlxiP8mHlGtfkYGLCC2qtvvGl0ixBYCgWJNBIKLboYXS8eBnWQouobAdQ71q8k
-	 VRYGAQuFm69agSlb4A9n5KRWWoflpSvzBJP4OZG54jsLqRPDoq0FfRkedDT8oc2yXxLTw
-	 vsiSeIaDPQ/Eg0FuVn5xTpqvAVdchzcfakjecRE94kQCLCMae7lnuwSA5ubXdCU2XoHQP
-	 rKzY1YyHFopCPBTnUqPcXkypQK4r/AMC4OVtg5V4iWqnpYX0S3DhkbhscB4qllU/+Yg==
+	c=relaxed/relaxed; t=1797666851;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mo1wBrVLXoHOEGUVT2krhpd6izj+C6mfOdMs7Im6do8=;
+	b=DOxHnTiKJK+wlCQOhFB/OW05g564yvDnFtFAotFosBRWFGkj14unG1DXo1Fq2GHhJwLN
+	 vAgvd/3M+TQQ3VQpSTnaYBccpxr8WDgj7+sL1bSzzIVU56yY30FXIq55gNDokWEhPAyGD
+	 5j7a2X2j0r6Ap45AMMazaHX6P4X5XQDDdd56+jpKm46XstB4ByvtklWxOc6wbdJkFwtg4
+	 wZOe544CxaZ216Lrh4RXhNe5ECGBuO6cE3v83DHY9ThM3W/X+OHr7M6Vb6n/bfDnniAq5
+	 OtayrwLRzy1hzDTGxCYsfTRx7VggF3zoDRugASXZaXIH97Rsy8Ykl2JuD9shpSiPufA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 155C01F000DD;
+	by smtp.kernel.org (Postfix) with ESMTPS id 9F74F1F000DC;
 	Sat, 19 Dec 2026 07:54:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797666850;
-	bh=NYRB685oNjBXWLu9ZLxqC4t0deXP/2n2eBmhzZNTBF0=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=c6+RyMxQ/5+abTf3t/ryq7Ydq9GYYFm5rS9hN2+PvSoOvI689WneRwIriuK8KlyGy
-	 GX+FyzkuAL69e3Ut/otlMU/0fR8XTWcRjf+ixI0Wy5XQQx5txBQcYvgC6N18NO5R7W
-	 Qu31mG/W+VqFYkeX/01+umRhoFz3pq2PWA2IjHI/4+5uQFoFwuKrHd3O5iC8S2O5S0
-	 2ZlB9gqf98lVtc7Cr8oQVL+lClwP1P7gmtsOqPlDgmu2nJsHt9zQt8CwbsjMcQb8Uq
-	 xPIjneqilOgqGk/GZc61l6j1kSe/IshLFw6BT2FtgSjPY0BuGyxzJQGUxiUqJzq8jh
-	 Zp6iorZs+xIUQ==
+	s=k20260515; t=1797666851;
+	bh=mo1wBrVLXoHOEGUVT2krhpd6izj+C6mfOdMs7Im6do8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=XE74GOZ0vPk2arccc/TrZtUd7+oU+CXHBpFpbn4cAKOhiUO1P0xFRzYtA4MRyEsHH
+	 qQx6o49MI8rqGMXb24WD7H1Lre8NwZp/Rgv+YrmuE+fQjD7AahGcXl2GJYlzA2I5OI
+	 WvnmelNxQSxT5FoQRz+iQTcMtSp/OgD6r4+u8TT6jILernrUH0iXe8uxx61PbWQ9zw
+	 8pyB1nKEaDhMZ9cm1VKZevRfC4etAhZ+r+8pSNxC/PNGh3jrkcDKFjEcW31AVkgi8h
+	 dZZtnh0GIwBIA1oh7DBXFHDRI5owo61N/YkfQ0kBSDxwtXXC6YDeeQYETpyeHLL2Cc
+	 w34oXcjZbtXuQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6953255754;
-	Sat, 19 Dec 2026 07:54:09 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2B89C5575C;
+	Sat, 19 Dec 2026 07:54:10 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Subject: [PATCH 0/4] ceph: writeback and page cache fixes
-Date: Sat, 19 Dec 2026 08:53:55 +0100
-Message-Id: <20261219-ceph-writeback-fixes-v1-0-8acecdbadf26@clyso.com>
+Date: Sat, 19 Dec 2026 08:53:58 +0100
+Subject: [PATCH 3/4] ceph: don't dirty the pages of an AIO direct read in
+ the messenger worker
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -84,81 +84,244 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QqCUBCE4VeRvW7Bs0RBryJd6Dqbm2By1koQ3
- 71TXX4M/2wUyI6gS7VRxsvDH1NBOlSkQzvdwN4Xk9RySpLOrJgHfmdf0LU6svmK4BoiZmJJj0Y
- lnTN+Qymb69/x7O7Q5ftF+/4Bbqsw0HgAAAA=
-X-Change-ID: 20261217-ceph-writeback-fixes-0e22ff2f1c4f
+Message-Id: <20261219-ceph-writeback-fixes-v1-3-8acecdbadf26@clyso.com>
+References: <20261219-ceph-writeback-fixes-v1-0-8acecdbadf26@clyso.com>
+In-Reply-To: <20261219-ceph-writeback-fixes-v1-0-8acecdbadf26@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
  Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797666847; l=2352;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797666847; l=7842;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=cxQ8/RsAZlvazj41HyF5O52Khg5FdVynzk2U0Iqo7ss=;
- b=0pNFzjkU5j11YFuAP8Btr8+poo3zqG3NkGJkQhoE1NIafGNQpBgEb/Jnjy4i5AZ0dHkqwFHgJ
- 6bsgKyFwvGJCIAqr9udVyKHx37yhSAA+OUvelc9+Jj7vAZ2JNHe8AJX
+ bh=1i/YXbd7+fYoKJAKDAgYBOhAkldFh5cLnRrD26aKqOs=;
+ b=gW8D5mepGVMibFO1W2OZQ/9f7BQnDhFhnntj9smiQNeekZNuanFpcRopXl7yJOB4+IAqz/Hl4
+ 7/FPDVnQTaSAZYET16tkndo3eENM73Rrt+KOdAZoCOXY0AJ09EpZ5e0
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
  auth_id=840
 X-Original-From: Xiubo Li <xiubo.li@clyso.com>
 Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-These were found while reviewing "ceph: don't let a mapped write
-overwrite other clients' writes", in code that series does not change,
-and are independent of it:
+From: Xiubo Li <xiubo.li@clyso.com>
 
-Patch 1: fsync() (without datasync) returned 0 after a failed
-writeback, and so did an fsync() restarted after a signal.
+The completion of an AIO O_DIRECT read runs in the messenger worker of
+the OSD connection that got the reply, and dirties the pages read into
+with folio_mark_dirty_lock().  When the buffer is a shared mapping of a
+file, that takes the lock of a page cache folio, which writeback of
+that file holds until the reply of its own OSD request: ceph keeps the
+folios of a ->writepages() request locked until writepages_finish().
+If that reply comes over the same connection, the worker waits for the
+folio lock and never reads the reply that would release it: the
+connection, and every request on it, hangs.
 
-Patch 2: writing a folio of an older snap context from write_begin or
-page_mkwrite oopsed on a NULL wbc when the OSD request could not be
-allocated.
+Dirty such folios in a work instead, on a workqueue of its own, as it
+may wait for writeback: on the inode workqueue many of them could hold
+up the inode works of the whole mount, cap revokes included.  The
+requests of one AIO request that complete meanwhile are queued on it;
+the work is queued only by the one that finds the queue empty, so it is
+not pending any more when the last request frees the AIO request.
+Buffers in anonymous memory, the usual case, are still dirtied in the
+worker.
 
-Patch 3: an AIO O_DIRECT read into a shared mapping of a ceph file
-dirtied the folio in the messenger worker, waiting for a folio lock that
-writeback held until a reply on the same connection: the connection
-hung.
+Tested on a vstart cluster with one OSD (testing on a KASAN kernel,
+this patch on KASAN and release kernels): the file mapped is in a data
+pool of its own.  Pause the OSDs, submit an AIO
+O_DIRECT read of another file into the mapping, make the PGs of that
+pool inactive (size and min_size 2), start writeback of the mapped
+file, unpause: the read is answered, the write waits at the OSD.
 
-Patch 4: a folio faulted or read around while the file was in MIX (no
-Fc) stayed cached after the client got Fc and Fb, and a store or
-write() into it wrote the stale rest of the folio over other clients'
-writes.
+  testing          the messenger worker waited in folio_mark_dirty_lock()
+                   for good; an O_DIRECT read of a third file got no
+                   reply in 20s; the AIO read was not done 30s after
+                   the pool came back
+  with this patch  the work waited for the folio lock; the O_DIRECT
+                   read returned 4096 bytes; once the pool came back,
+                   the AIO read completed and its data was written back
 
-Each was reproduced on testing and checked with the fix, on a vstart
-cluster with KASAN + lockdep and release kernels; see the patches.
-
-Not fixed here: when the client loses Fc, writepages_finish() and the
-invalidation for the revoke drop a folio pinned for DMA (an O_DIRECT
-read into a shared mapping), and what is read into it after that is
-lost.  Keeping it in the page cache makes the client never ack the Fc
-revoke while the pin lasts (__ceph_caps_used() counts any cached page
-as Fc in use), so other clients wait for it.  Nor does patch 4 cover
-data read without Fc from the local cache (fsc): netfs reads it without
-asking ceph, so it is not marked.
-
+Fixes: 85784f939598 ("ceph: only dirty ITER_IOVEC pages for direct read")
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
-Xiubo Li (4):
-      ceph: don't lose the writeback error in fsync()
-      ceph: don't pass a NULL wbc to folio_redirty_for_writepage()
-      ceph: don't dirty the pages of an AIO direct read in the messenger worker
-      ceph: drop a folio read without Fc before a store dirties it
+ fs/ceph/file.c  | 84 ++++++++++++++++++++++++++++++++++++++++++++++++++++-----
+ fs/ceph/super.c |  7 +++++
+ fs/ceph/super.h |  2 ++
+ 3 files changed, 87 insertions(+), 6 deletions(-)
 
- fs/ceph/addr.c  | 135 ++++++++++++++++++++++++++++++++++++++++++++++++++------
- fs/ceph/caps.c  |  20 ++++++---
- fs/ceph/file.c  |  84 ++++++++++++++++++++++++++++++++---
- fs/ceph/super.c |   7 +++
- fs/ceph/super.h |   5 +++
- 5 files changed, 226 insertions(+), 25 deletions(-)
----
-base-commit: 52117d176e394dade7c2ef9d39db3d623f0d92cc
-change-id: 20261217-ceph-writeback-fixes-0e22ff2f1c4f
+diff --git a/fs/ceph/file.c b/fs/ceph/file.c
+index b3e6da844762..ad12c203f5b6 100644
+--- a/fs/ceph/file.c
++++ b/fs/ceph/file.c
+@@ -1309,6 +1309,10 @@ struct ceph_aio_request {
+ 	atomic_t pending_reqs;
+ 	struct timespec64 mtime;
+ 	struct ceph_cap_flush *prealloc_cf;
++	/* completed requests whose pages are dirtied in dirty_work */
++	spinlock_t dirty_lock;
++	struct list_head dirty_reqs;
++	struct work_struct dirty_work;
+ };
+ 
+ struct ceph_aio_work {
+@@ -1364,6 +1368,62 @@ static void ceph_aio_complete(struct inode *inode,
+ 	kfree(aio_req);
+ }
+ 
++/*
++ * Dirtying a page cache folio takes its lock, which writeback holds
++ * until it has the reply of its OSD request.  That reply may have to be
++ * read by the messenger worker that runs the completion of this read,
++ * so the folios are dirtied in a work then.
++ */
++static bool ceph_aio_dirty_may_block(struct ceph_aio_request *aio_req,
++				     struct ceph_osd_data *osd_data)
++{
++	int i;
++
++	if (!aio_req->should_dirty)
++		return false;
++	for (i = 0; i < osd_data->num_bvecs; i++) {
++		struct folio *folio = bvec_folio(&osd_data->bvec_pos.bvecs[i]);
++
++		if (!folio_test_anon(folio))
++			return true;
++	}
++	return false;
++}
++
++static void ceph_aio_finish_req(struct ceph_osd_request *req)
++{
++	struct ceph_aio_request *aio_req = req->r_priv;
++	struct ceph_osd_data *osd_data = osd_req_op_extent_osd_data(req, 0);
++	struct inode *inode = req->r_inode;
++
++	put_bvecs(osd_data->bvec_pos.bvecs, osd_data->num_bvecs,
++		  aio_req->should_dirty, aio_req->pinned);
++	ceph_osdc_put_request(req);
++	ceph_aio_complete(inode, aio_req);
++}
++
++static void ceph_aio_dirty_work(struct work_struct *work)
++{
++	struct ceph_aio_request *aio_req =
++		container_of(work, struct ceph_aio_request, dirty_work);
++	struct ceph_osd_request *req, *tmp;
++	LIST_HEAD(reqs);
++
++	spin_lock(&aio_req->dirty_lock);
++	list_splice_init(&aio_req->dirty_reqs, &reqs);
++	spin_unlock(&aio_req->dirty_lock);
++
++	/*
++	 * The last request frees aio_req: it is not touched after the
++	 * loop.  The work is queued only by the request that finds the
++	 * list empty, so it is not pending again by then.
++	 */
++	list_for_each_entry_safe(req, tmp, &reqs, r_private_item) {
++		list_del_init(&req->r_private_item);
++		ceph_aio_finish_req(req);
++	}
++}
++
+ static void ceph_aio_complete_req(struct ceph_osd_request *req)
+ {
+ 	int rc = req->r_result;
+@@ -1446,15 +1506,23 @@ static void ceph_aio_complete_req(struct ceph_osd_request *req)
+ 		}
+ 	}
+ 
+-	put_bvecs(osd_data->bvec_pos.bvecs, osd_data->num_bvecs,
+-		  aio_req->should_dirty, aio_req->pinned);
+-	ceph_osdc_put_request(req);
+-
+ 	if (rc < 0)
+ 		cmpxchg(&aio_req->error, 0, rc);
+ 
+-	ceph_aio_complete(inode, aio_req);
+-	return;
++	if (ceph_aio_dirty_may_block(aio_req, osd_data)) {
++		bool first;
++
++		spin_lock(&aio_req->dirty_lock);
++		first = list_empty(&aio_req->dirty_reqs);
++		list_add_tail(&req->r_private_item, &aio_req->dirty_reqs);
++		spin_unlock(&aio_req->dirty_lock);
++		if (first)
++			queue_work(ceph_inode_to_fs_client(inode)->aio_dirty_wq,
++				   &aio_req->dirty_work);
++		return;
++	}
++
++	ceph_aio_finish_req(req);
+ }
+ 
+ static void ceph_aio_retry_work(struct work_struct *work)
+@@ -1641,6 +1709,10 @@ ceph_direct_read_write(struct kiocb *iocb, struct iov_iter *iter,
+ 				aio_req->should_dirty = should_dirty;
+ 				aio_req->pinned = pinned;
+ 				INIT_LIST_HEAD(&aio_req->osd_reqs);
++				spin_lock_init(&aio_req->dirty_lock);
++				INIT_LIST_HEAD(&aio_req->dirty_reqs);
++				INIT_WORK(&aio_req->dirty_work,
++					  ceph_aio_dirty_work);
+ 				if (write) {
+ 					aio_req->mtime = mtime;
+ 					swap(aio_req->prealloc_cf, *pcf);
+diff --git a/fs/ceph/super.c b/fs/ceph/super.c
+index 1d6400b5fb30..c4b916f294cf 100644
+--- a/fs/ceph/super.c
++++ b/fs/ceph/super.c
+@@ -930,6 +930,9 @@ static struct ceph_fs_client *create_fs_client(struct ceph_mount_options *fsopt,
+ 	fsc->cap_wq = alloc_workqueue("ceph-cap", WQ_PERCPU, 1);
+ 	if (!fsc->cap_wq)
+ 		goto fail_inode_wq;
++	fsc->aio_dirty_wq = alloc_workqueue("ceph-aio-dirty", WQ_UNBOUND, 0);
++	if (!fsc->aio_dirty_wq)
++		goto fail_cap_wq;
+ 
+ 	hash_init(fsc->async_unlink_conflict);
+ 	spin_lock_init(&fsc->async_unlink_conflict_lock);
+@@ -940,6 +943,8 @@ static struct ceph_fs_client *create_fs_client(struct ceph_mount_options *fsopt,
+ 
+ 	return fsc;
+ 
++fail_cap_wq:
++	destroy_workqueue(fsc->cap_wq);
+ fail_inode_wq:
+ 	destroy_workqueue(fsc->inode_wq);
+ fail_client:
+@@ -956,6 +961,7 @@ static void flush_fs_workqueues(struct ceph_fs_client *fsc)
+ {
+ 	flush_workqueue(fsc->inode_wq);
+ 	flush_workqueue(fsc->cap_wq);
++	flush_workqueue(fsc->aio_dirty_wq);
+ }
+ 
+ static void destroy_fs_client(struct ceph_fs_client *fsc)
+@@ -969,6 +975,7 @@ static void destroy_fs_client(struct ceph_fs_client *fsc)
+ 	ceph_mdsc_destroy(fsc);
+ 	destroy_workqueue(fsc->inode_wq);
+ 	destroy_workqueue(fsc->cap_wq);
++	destroy_workqueue(fsc->aio_dirty_wq);
+ 
+ 	destroy_mount_options(fsc->mount_options);
+ 
+diff --git a/fs/ceph/super.h b/fs/ceph/super.h
+index ea6f0af6c86b..a033cb7bd15f 100644
+--- a/fs/ceph/super.h
++++ b/fs/ceph/super.h
+@@ -170,6 +170,8 @@ struct ceph_fs_client {
+ 	bool write_congested;
+ 
+ 	struct workqueue_struct *inode_wq;
++	/* dirties the pages of AIO direct reads: may wait for writeback */
++	struct workqueue_struct *aio_dirty_wq;
+ 	struct workqueue_struct *cap_wq;
+ 
+ 	DECLARE_HASHTABLE(async_unlink_conflict, CEPH_ASYNC_CREATE_CONFLICT_BITS);
 
-Best regards,
---  
-Xiubo Li <xiubo.li@clyso.com>
+-- 
+2.53.0
 
 
