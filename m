@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797761557;
-	b=t5Lpj5kSl+SfurQ7ufSr8fVx+pCGyDjID/zyGSlHx7+eRavKqnu2qw/t7b/xJMbAnHnX
-	 2U/f7GAp7a9TfNPAQzj65kzaKrxtpMUEJ0fnL55ayr/7GW2D6D/Mde9aNf05G9IDlRUQ7
-	 LhZryMGaFu548+UwrO1fsSHD8du0DpN1/jYkqLX9vUVyHySG2cdE4ZQyAb/2IZW6cgbKo
-	 p1aWE6J5aDvNmQxZsDAW+JY76eIWuoNde7us2CDaJo8w3rPyL3ryu9Fh1c07wPkymYzUe
-	 RF5wO7C27vx7LKcE+KLqqGrBSq0D8Maxz/OnBy9KXhA4kv+/ZXjWD07u8Pcz8rP3wYg==
+	t=1797761558;
+	b=qOhb5FXpRrqJx4fixKgixqzlhx7k9xoXCUjsyUzUxgNAyodVZura34xX8RCXLnUIb8oE
+	 cl5KoOlZBp//8Mv4QHQyY/bh4V2dr6xGovh32bABGAVwx5+b4zCMh8sR3BUvOA4K2lOrh
+	 0VBoy7tVfttE1m12E/ULNOS6H71o9HlUe2lXpkosOgf3yvg5djns4mN6Z9KeSvTeehG0H
+	 RfyK016pVbW/b8IBtQkeIAII5aqdSA7R/gsx7tIvL1AhTEOs8T4THy3UiURb80Yjq7Y7/
+	 uDKmDnWOHVR6FrE1P6GywS3DCtkB+caNa3WPNcch+9onuMHWRFzlygcdMBg2f7NM+bg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797761557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797761558;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bE1SesZbfLO1ziyrij9N6E0ECAYfOqdNY01mxzVYoRU=;
-	b=p80oqHrXUK8DaeHLx500RgbapdI4UZfba3X5+5AWOBAjdXYMrIytSp2pZLBWuojmNKio
-	 ta2VqEib/s7dpjq70ENdN0H2vTDtIoC8p0s/jqLct4UlBVMGoy5JuqM4s5U1FUBVBI8Ky
-	 wlTCsNUmo2gJZ9MZ182Wx8OfJQXM1i+f9mfuoCH+wdR8myooAQ36U1QNUybO5gd7PNMgU
-	 ayVutkY8mve3yeLkx4j6WLaXDZndbcy4esde8+swbj31E3P4R0nEpDDVXtiPTYqisxqIV
-	 32Xk8/HMLzg0yABJeB227c6yYutY4z6OlNMCWUeacp/qgEc1E7zXh9fC9rmYrspvoow==
+	bh=arDzyo3l09eNAZM3TTqL/TUCKcHe0Gna51Ss1bXfDEg=;
+	b=qp0ULym2Qf5CY4QgcGspZ1n+x8UgeSq5ynLzl7RDvSDkfEgjCItgSg/rA26aFtUpzCay
+	 krO8Z0ZoUNdNRCAS7OpcvZ2AdDbn/yGgEwPvdlGQdBzgn4cc+dpeifWiMWpdfGbNJQe1w
+	 P6ifZtKpX4yhwHXX9DBLlcnDE4LF0M8Snuqo+tLQR5cjqIV4wd2OEwU0Rbemkibm2CMza
+	 zM2lE0JtizbN+NsLiJo+Z0/n2J5CEjoMvyhLnNU+6tpNwO3CIKCr3HMPL9TDhnsBivE2u
+	 lPbMjAozLZCfr8mlSSwAHYmcr4a0/S357kDUDjPW3TC/tz/EHQmqzwK1J697DFdjRyA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+WxKy2u;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IO0fev5j;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46DF606A336;
-	Sun, 20 Dec 2026 10:12:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53320606A68E;
+	Sun, 20 Dec 2026 10:12:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+WxKy2u
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IO0fev5j
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797761557;
-	b=1ghy6Rl2bSEDv3Q/Oqc+213WpGGXnIqZEBBdYx0fquWOiH4GYpcoUYWB3R2JHZly1c5u
-	 Mdts8NWYm0R/aMF8C4pgkJWxMuPECTyCuUijSVCO5NT7Keatphax0lWtqLDrnzfoA5TDM
-	 NkOV2Jg1BpC6FGBC15ANeuatbClon9dZqS8F4+KTIMF6LbyqUdU4QL1vXVGPNGloCyQON
-	 rpGYb9LzvRf/k2Rh1DSxt2m/h+K2JgkuDdJPAZ53sR1ureYhky50CXLoNym1HmDDogdxh
-	 QeBgVOsgNGpTDgbplqGKIT/1wNs71dOb0fOSXivhzqG566ArNMhSuVJetxXoDYgnndQ==
+	t=1797761558;
+	b=RZaLILwzRmJTjfRraTfRIHvAzvLGWpXj535xjIo2lPpEHOF4sAFkMqlFkTCfpkpmasyw
+	 RPJUl/VVECxVHigREGyeFOIcOTJOXlExbXmFadC4P9SL4fuc/LY5KwWFZsClmBl4H6tDk
+	 rQMG6D0bgF8vJcDdquxc5I+l9r/AiZP2tDmQfsqjKl8srC8s08BwkbqfyIICeaMg4FB+w
+	 AkQxziXjjs14yMrLSbReZyh7jncCaJZqg2PgGaibzxq1QLQ5tgll7Jsn9DIhVHvTIgy92
+	 IU6dc4oj4zETHgt+j0eINDD+6Y4gUOJNTH9xrhG6z9lrBuA34VCA6isrNf4pDsB0sog==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797761557;
+	c=relaxed/relaxed; t=1797761558;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bE1SesZbfLO1ziyrij9N6E0ECAYfOqdNY01mxzVYoRU=;
-	b=ugZqkEs+sCL/yzOiIE9vU//WyN0F20mJMKOK1NilBvNzEvys1uj/RJd+9Eebhg/di8bh
-	 OG0RMLyJ2e1fBmGuAhTNS1sKiL6+12Lju8QUn9bUZpkq4Hg5jw0GGa5hDrNEhWoQ4Oy4L
-	 0qgBuw3NgxYOaEO5IHotdz4hfSG+IqR6esrlySAgvT8YdHz/m/kGBkzWlIhKCKTInzywi
-	 hrgMFAIemuhXaNBu+cRDTeGJm4U/HkyovZz7zJY+3+8eikqmg6x3T5rYua28OYRpwD3qV
-	 BOdGcR3pLtffyuqR3iziCtdHMNiqarIuWtyX7v8FcX2piCZ5YJ0x4Dpx1kaM6+FAdow==
+	bh=arDzyo3l09eNAZM3TTqL/TUCKcHe0Gna51Ss1bXfDEg=;
+	b=KpDbaC32vA4YbrdCImeT7IV55/ZIm01w5oOL9OU13GqktrFmWuwG20fMF3yrZhgA05zp
+	 v5s4EVjlivK+vEWe7E6sgBDRlX3indX56qv+p1ZZujaSibz4JpbXzAVoTAFN7RBL+8Lp7
+	 xjqrG0MEh9JEAqoldeccNoNzf75waLyk3oW9DsGnjg8DWrDt2l5tHvPsrfY1viNnKboAn
+	 d5j9FPM8o+uRtzuhuycQKD3CZtuvnN4zl2hKRW7nUbryINTuht7yNzgforpEcuxZoMMgB
+	 cqEC0wMuzJMIWjNUu/0DYkPtOWVJ07bFbY8ug+vqRDPnWlL3Thh+bio3fncfL2C/KJw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E9DE01F000DC;
-	Sun, 20 Dec 2026 10:12:36 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 70F2C1F000DE;
+	Sun, 20 Dec 2026 10:12:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797761557;
-	bh=bE1SesZbfLO1ziyrij9N6E0ECAYfOqdNY01mxzVYoRU=;
+	s=k20260515; t=1797761558;
+	bh=arDzyo3l09eNAZM3TTqL/TUCKcHe0Gna51Ss1bXfDEg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=d+WxKy2uzb4epSru0Vk6JLja6IAfEbG99Rncbl3fSlI32CM793vhHtTqvEBz1swyj
-	 F0djNEfcIlALiNQ69+occ1BwDSfIfmTqtA2EsuKCPuuTzxr3WMA9knqlzCCDc1uBvY
-	 iHby2TRz9xEdqZw1kdNSFYTcOkpyCfG/YY+7Y2dUECrinAtks4PZ9KLpoBPbvahvAC
-	 7RHiVYOzQnI13MvLw9ovfjP1DMX+WMHXdaMLC04Gd+1e6sc82cbTFarqrxPJUefYSU
-	 KEEbNEKFATcvPkLJ7W2W8l62WHzKjtmRJ2VZkHWS7C5nB66dT0U+CqGYXjLz/6N4FZ
-	 djgTWXoBLhKig==
+	b=IO0fev5j5sqOYHjMMHU4a/RtMMJS2VxM8XEHa0KzsbEkG6WA/9I/Co7dpujOWv+3x
+	 /zksXk/4zz9D5re1F/wHg+rN1RoDBhMVUMlWjcvZtKNXeOiePBCCHitdnvtrxRr/gT
+	 PdSEq/upNbURqm1R4QlZZKfpbwWkWpRzX6TE/r3ygHo7zEANsAbMmRYLDLIar82hoW
+	 4NnHiI6BWictL2A4C2OEEZ7L9J9MXp8owgtTvGioTPRV+c5Bi+DsKXQhd9/1833+1X
+	 w7h/9Z20BN9xtECBp0DZnWvwJJMcxmT3jjXxqlmIABxeVuCT14Kgqu4lhheX65DjlU
+	 NXAK+pQSemBUQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6A5AC55C53;
+	by lkml.kernel.org (Postfix) with ESMTP id D8F2855C5B;
 	Sun, 20 Dec 2026 10:12:36 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Sun, 20 Dec 2026 11:12:29 +0100
-Subject: [PATCH 3/6] ceph: compute the child frag directly in
- __ceph_choose_frag()
+Date: Sun, 20 Dec 2026 11:12:31 +0100
+Subject: [PATCH 5/6] ceph: initialize the stats and layout of a new inode
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-ceph-fragtree-leaf-v1-3-4e07e45bd766@clyso.com>
+Message-Id: <20261220-ceph-fragtree-leaf-v1-5-4e07e45bd766@clyso.com>
 References: <20261220-ceph-fragtree-leaf-v1-0-4e07e45bd766@clyso.com>
 In-Reply-To: <20261220-ceph-fragtree-leaf-v1-0-4e07e45bd766@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -92,11 +91,11 @@ To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797761553; l=2372;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797761553; l=4233;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=oUM+/n7nI1Zt4yOyDBpux5kP/XJokyR42YDJZimw7ko=;
- b=jdtuk1K5OydSXznHoFt/MtYd59CnZhwo6lUcGe81/IHh7ueDwWoRMTc/1h8Ol6rRnEZ/qs1KY
- vFFvYRvYtNPBieBLDiY2NgCYBk8vmTESd9VWYlsVuHgIz7qp2cbUSx8
+ bh=6gNMU2wJ29c0VL8Vklg0x2ruValqr5BFTVBXijzSnfI=;
+ b=/nSpllxNvJAtymJv1WgeFz61U0GfEykGOlNfHphA4ElU/BkebxA9G9pPUDeL3Ey0jiYFRf9YW
+ qLNVfQqw8QODHwczUb8em5uJCqpg088rpO7plHLRQS5LOIccd6evd5O
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -107,69 +106,99 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-__ceph_choose_frag() finds the child of a split that contains a value
-by trying every child in turn, 1 << split_by of them.
-ceph_fill_fragtree() accepts any split with bits + split_by <= 24, so
-an MDS that sends a split by 24 makes every walk through it try up to
-16M children under i_fragtree_mutex.  The walk runs for every request
-in the directory, and keeping the delegated leaves when the fragtree is
-rebuilt will walk the tree once per cached leaf.
+ceph_alloc_inode() leaves i_files, i_subdirs, i_rbytes, i_rfiles,
+i_rsubdirs, i_rsnaps, i_rctime, i_snap_btime, i_dir_pin and the
+scalar fields of i_layout unset.  ceph_inode_cachep has a
+constructor, so init_on_alloc does not clear its objects either (see
+slab_want_init_on_alloc()), and ceph_evict_inode() does not reset
+these fields: a new inode starts with the values of the inode that
+used the slab object before.
 
-Split nodes are only added with bits + split_by <= 24, and the value
-lies inside the split frag, so the child is the value masked to the
-new depth: ceph_frag_make(bits + split_by, v).  Use that.
+An inode filled from an MDS reply does not show this, as
+ceph_fill_inode() sets them on the first fill (the recursive stats and
+the pin only for a directory, the only kind of inode that reads
+them).  The snapdir inode is never filled: ceph_get_snapdir() only
+sets i_rbytes, and __ceph_do_getattr() returns early for it.  Yet
+for a ".snap" directory
 
-Checked in userspace against the old loop: 491100 random (bits,
-split_by, value) cases over every depth and split width give the same
-child; walking the rightmost child of a root split by 24 takes 24 ms
-with the loop and well under 1 us without it.
+ - getattr reports st_nlink as 2 + i_subdirs,
+ - ceph_alloc_readdir_reply_buffer() sizes the LSSNAP reply buffer
+   from i_files + i_subdirs, and
+ - the ceph.dir.*, ceph.dir.layout* and ceph.snap.btime vxattrs
+   read the other fields.
 
+ceph_alloc_inode() has not set these fields since it was added, and
+the ceph.dir.* vxattrs could read them from the start; the st_nlink
+of directories came later with commit 8c6286f1c697 ("ceph: fix
+st_nlink stat for directories").
+
+Initialize them all when the inode is allocated: i_dir_pin to
+-ENODATA, as the reply parser does when the MDS sends no pin, and
+i_layout to "no layout" (pool_id -1), as ceph_file_layout_from_legacy()
+does for an all-zero layout.  The LSSNAP reply buffer of a ".snap"
+directory then always starts at one page, as for an empty directory:
+a directory with more snapshots than fit in a page is listed in
+several LSSNAP requests, each starting after the last name of the one
+before, instead of in one request sized from stale counts.
+
+Checked on a 7.4.0-rc2 VM (testing 52117d176e39), vstart cluster,
+".snap" of a directory with 2 subdirectories and 1 file, on a fresh
+mount.  "poison" sets the fields above to 0x5a... at the top of
+ceph_alloc_inode(), as a reused slab object may hold them:
+
+  +-------------------------+----------+----------------------------+
+  | module                  | nlink    | ceph.dir.* / pin / btime   |
+  +-------------------------+----------+----------------------------+
+  | testing + poison        | 5921372  | 0x5a... values             |
+  | this patch + poison     | 2        | 0 / ENODATA / ENODATA      |
+  +-------------------------+----------+----------------------------+
+
+Without injection, after evicting a directory with 30 subdirectories
+and opening a new ".snap" inode 20 times, st_nlink of ".snap" was 4
+every time on testing and 2 every time with this patch.
+
+Listing ".snap" of a directory with 60 snapshots, more than fit in one
+page, takes 4 LSSNAP requests with this patch, each continuing after
+the last name of the one before, and returns all 60 names once, five
+times in a row.  While snapshots were removed and created during the
+listings, 201 listings with this patch (538 LSSNAP requests) and 203
+on testing (544) showed no name twice and none of the kept snapshots
+missing.
+
+Fixes: 355da1eb7a1f ("ceph: inode operations")
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- fs/ceph/inode.c | 23 +++++++++--------------
- 1 file changed, 9 insertions(+), 14 deletions(-)
+ fs/ceph/inode.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
-index 02679ae841cb..ef9a357fac6c 100644
+index c7cf9e117600..e2cedce01519 100644
 --- a/fs/ceph/inode.c
 +++ b/fs/ceph/inode.c
-@@ -384,8 +384,6 @@ static u32 __ceph_choose_frag(struct ceph_inode_info *ci, u32 v,
- 	struct ceph_client *cl = ceph_inode_to_client(&ci->netfs.inode);
- 	u32 t = ceph_frag_make(0, 0);
- 	struct ceph_inode_frag *frag;
--	unsigned nway, i;
--	u32 n;
+@@ -661,10 +661,23 @@ struct inode *ceph_alloc_inode(struct super_block *sb)
  
- 	if (found)
- 		*found = 0;
-@@ -403,18 +401,15 @@ static u32 __ceph_choose_frag(struct ceph_inode_info *ci, u32 v,
- 			break;
- 		}
+ 	ci->i_max_bytes = 0;
+ 	ci->i_max_files = 0;
++	ci->i_files = 0;
++	ci->i_subdirs = 0;
++	ci->i_rbytes = 0;
++	ci->i_rfiles = 0;
++	ci->i_rsubdirs = 0;
++	ci->i_rsnaps = 0;
++	memset(&ci->i_rctime, 0, sizeof(ci->i_rctime));
++	memset(&ci->i_snap_btime, 0, sizeof(ci->i_snap_btime));
++	ci->i_dir_pin = -ENODATA;
+ 	ci->i_subvolume_id = CEPH_SUBVOLUME_ID_NONE;
  
--		/* choose child */
--		nway = 1 << frag->split_by;
--		doutc(cl, "frag(%x) %x splits by %d (%d ways)\n", v, t,
--		      frag->split_by, nway);
--		for (i = 0; i < nway; i++) {
--			n = ceph_frag_make_child(t, frag->split_by, i);
--			if (ceph_frag_contains_value(n, v)) {
--				t = n;
--				break;
--			}
--		}
--		BUG_ON(i == nway);
-+		/*
-+		 * Choose the child that contains @v.  Split nodes are
-+		 * only added with bits + split_by <= 24, so the child is
-+		 * @v masked to the new depth; do not try every child, a
-+		 * split by 24 has 16M of them.
-+		 */
-+		doutc(cl, "frag(%x) %x splits by %d\n", v, t,
-+		      frag->split_by);
-+		t = ceph_frag_make(ceph_frag_bits(t) + frag->split_by, v);
- 	}
- 	doutc(cl, "frag(%x) = %x\n", v, t);
+ 	memset(&ci->i_dir_layout, 0, sizeof(ci->i_dir_layout));
+ 	memset(&ci->i_cached_layout, 0, sizeof(ci->i_cached_layout));
++	ci->i_layout.stripe_unit = 0;
++	ci->i_layout.stripe_count = 0;
++	ci->i_layout.object_size = 0;
++	ci->i_layout.pool_id = -1;
+ 	RCU_INIT_POINTER(ci->i_layout.pool_ns, NULL);
  
+ 	ci->i_fragtree = RB_ROOT;
 
 -- 
 2.53.0
