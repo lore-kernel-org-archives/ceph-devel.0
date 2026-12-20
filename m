@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797715866;
-	b=S/YZBVV/0vg5NyBjTDnEQz36X4mpa8o9ycoN9gNm/3tdtffCbLuWIO3WLBESeWeD0A+K
-	 A33y7mxNX6BwiYetI+trWqrqwVYmphc7RQut+Q1dfXuM+ctW1ncfkJArOqHatBEnHqrnx
-	 zty77hgpoF7DJK8Pjs2uI+mhsW65H1x6RAz1bqygTAPJVQCZhPypR8yflkqtca1C8uhrg
-	 FuFzxLNhYwPp6DdEbF1edF48vQ/hzay1YZU+tmlfRfRIfE4xXTK5cGg38UlmctEPu+Uid
-	 VkwkT6i7Fl+tZ+htcjmZ0YR261ZPGTOUixliTWkQW74wRmijpcGGphdCyF8O1qDzrTg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797715866;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=INgDkeIPH2qARQSX7QjpB/AxVq2IrWxuH5F9P2N9QmI=;
-	b=KucZjN5hG+f5jLV7qmGhmfFiEoXQw2YZhLOPVW9ES+rfF61zFHIdvtwKNq9fOTEBediq
-	 zzraTImNTBQpYwv67QyKBr6O3sDmM2gmbtgFty2pRBjUiJu2kh8HBTxNFQrEN3NsgfwI+
-	 6DtFESsUhv3WhmaIULFWR9zf7nld3wPA6iHCzwyZJ4gKmFDl9fs2Y8a2KXtGLbhmz8sD5
-	 ywRknWRC/CavqJsKztbHPKLdU/g/Cj/qQFryiWiUFGgfBsBDf8G+Z+TtXd+znf12kXSao
-	 ljjKGIl01+2cfwtLuVH84jswVSF5VGrOYNq6pQ3HbL+hy9hORJLf85JpOTjntLVvcMg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hhPEeP/O";
-	arc=none smtp.remote-ip=209.85.217.49
-Received: from mail-vs1-f49.google.com (mail-vs1-f49.google.com [209.85.217.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797761557;
+	b=t5Lpj5kSl+SfurQ7ufSr8fVx+pCGyDjID/zyGSlHx7+eRavKqnu2qw/t7b/xJMbAnHnX
+	 2U/f7GAp7a9TfNPAQzj65kzaKrxtpMUEJ0fnL55ayr/7GW2D6D/Mde9aNf05G9IDlRUQ7
+	 LhZryMGaFu548+UwrO1fsSHD8du0DpN1/jYkqLX9vUVyHySG2cdE4ZQyAb/2IZW6cgbKo
+	 p1aWE6J5aDvNmQxZsDAW+JY76eIWuoNde7us2CDaJo8w3rPyL3ryu9Fh1c07wPkymYzUe
+	 RF5wO7C27vx7LKcE+KLqqGrBSq0D8Maxz/OnBy9KXhA4kv+/ZXjWD07u8Pcz8rP3wYg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797761557;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bE1SesZbfLO1ziyrij9N6E0ECAYfOqdNY01mxzVYoRU=;
+	b=p80oqHrXUK8DaeHLx500RgbapdI4UZfba3X5+5AWOBAjdXYMrIytSp2pZLBWuojmNKio
+	 ta2VqEib/s7dpjq70ENdN0H2vTDtIoC8p0s/jqLct4UlBVMGoy5JuqM4s5U1FUBVBI8Ky
+	 wlTCsNUmo2gJZ9MZ182Wx8OfJQXM1i+f9mfuoCH+wdR8myooAQ36U1QNUybO5gd7PNMgU
+	 ayVutkY8mve3yeLkx4j6WLaXDZndbcy4esde8+swbj31E3P4R0nEpDDVXtiPTYqisxqIV
+	 32Xk8/HMLzg0yABJeB227c6yYutY4z6OlNMCWUeacp/qgEc1E7zXh9fC9rmYrspvoow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+WxKy2u;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46DF606A336;
+	Sun, 20 Dec 2026 10:12:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+WxKy2u
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797761557;
+	b=1ghy6Rl2bSEDv3Q/Oqc+213WpGGXnIqZEBBdYx0fquWOiH4GYpcoUYWB3R2JHZly1c5u
+	 Mdts8NWYm0R/aMF8C4pgkJWxMuPECTyCuUijSVCO5NT7Keatphax0lWtqLDrnzfoA5TDM
+	 NkOV2Jg1BpC6FGBC15ANeuatbClon9dZqS8F4+KTIMF6LbyqUdU4QL1vXVGPNGloCyQON
+	 rpGYb9LzvRf/k2Rh1DSxt2m/h+K2JgkuDdJPAZ53sR1ureYhky50CXLoNym1HmDDogdxh
+	 QeBgVOsgNGpTDgbplqGKIT/1wNs71dOb0fOSXivhzqG566ArNMhSuVJetxXoDYgnndQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797761557;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bE1SesZbfLO1ziyrij9N6E0ECAYfOqdNY01mxzVYoRU=;
+	b=ugZqkEs+sCL/yzOiIE9vU//WyN0F20mJMKOK1NilBvNzEvys1uj/RJd+9Eebhg/di8bh
+	 OG0RMLyJ2e1fBmGuAhTNS1sKiL6+12Lju8QUn9bUZpkq4Hg5jw0GGa5hDrNEhWoQ4Oy4L
+	 0qgBuw3NgxYOaEO5IHotdz4hfSG+IqR6esrlySAgvT8YdHz/m/kGBkzWlIhKCKTInzywi
+	 hrgMFAIemuhXaNBu+cRDTeGJm4U/HkyovZz7zJY+3+8eikqmg6x3T5rYua28OYRpwD3qV
+	 BOdGcR3pLtffyuqR3iziCtdHMNiqarIuWtyX7v8FcX2piCZ5YJ0x4Dpx1kaM6+FAdow==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91EB1606A332
-	for <ceph-devel@vger.kernel.org>; Sat, 19 Dec 2026 21:31:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91EB1606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hhPEeP/O
-Received: by mail-vs1-f49.google.com with SMTP id ada2fe7eead31-745497ac8fcso893500137.0
-        for <ceph-devel@vger.kernel.org>; Sat, 19 Dec 2026 13:31:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797715865; x=1798320665; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=INgDkeIPH2qARQSX7QjpB/AxVq2IrWxuH5F9P2N9QmI=;
-        b=hhPEeP/OloeZGjbWqe8swPUThYDz5kMjvib4RaJcs9E4jzO/q6VYawqeyA47jA4/Im
-         10xQpI5IeJqMNib0AiwO0biyB8jHeM4ryVzBPgtaaiTFNrRLgBwNZlcRbeeN+rIjYOAM
-         t/HEwGvMHoR437o494NC4dp5Qe0qRpgAd71hPLzgu+emMEv/WJxvhbwOrhallAO+wwi7
-         RSFAX4Tz+Zh+LNjBQND2Q/Z9icrgpJv2kMkMxyQK7RPucoEs7YY6zC4JOMyjsBERwhZV
-         S+ffuV4YUh+NWw5NOsffz3dGUn2PhxU0CgYjoBv5j3BTrcRND3Cv3fHiIZ+LCXy9Z5cz
-         2lUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797715865; x=1798320665;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=INgDkeIPH2qARQSX7QjpB/AxVq2IrWxuH5F9P2N9QmI=;
-        b=Z7pVS6pYqlSz2Ak6rowYYBimTN3bZ9PAF60ENOoTOeIr470qz58wEiIn7nBOh30HZe
-         xpmFmKY1YuTO3536nRVdhVUnwYWoaW6QeQXnN7JUrTvkFNuLHuTTuUaB0Mbb0/jnBpW0
-         ygmsV66NGo1eSINUr+VJpePUC4rRVjzQEJzLJGueu4pPNavBPJRQTskhJrPME9Lk/s+g
-         HHaMefQfSS8NYtS2YFnmkifCIbGdS5YTproe49BtUbY6dAuslWsBpTzWCnnZZg3Pyp3q
-         E/8nJng+31SXYPz2uv4Bb6iVeIJkCBde/DwQEkvReqjDx9VcJBkDRx+mksG0fuoC4rSF
-         RnjQ==
-X-Forwarded-Encrypted: i=1; AL+hErHa2X/FGCJojwVCN8ytitohLpFmAKive1iFZurqjEPaz08hiD4iJg/+szY/fJ6AqfjFmkqNPFbftY6G@vger.kernel.org
-X-Gm-Message-State: AB4q+uGcNvsHP8w8NCvtN1Qbz0wurnsKyPVKNQOQTHwCNx8/4LGdw4HK
-	/eYyufn+x4oBXqxf+Tw2p3Z7ODK2ucC/fgqsXLCtHE0tFfa2wydb8VaF
-X-Gm-Gg: AZFdTZfXOWE7igvN7kb8Hxl6BLmoGZT1XOEz6l3jIEErNT1RgNROa1W246Bc0eqBI6f
-	/t5YUOm8SNFPjJwWpWk+ebSPzhV1KYVfv64SnGMM0yyM0jRKrUeVDEdtBawZwEyexk0lne5J+PA
-	+uVAcjgBTLM3jC6Jwx55JtAH7nWfKf/QM/y/5tYlMIcQ8KNtGWDSI6qwLlzJrQCdpnEGCVvAI7/
-	jy79Ves3X4GdrEtctWc+tyw8LwogHuxer5KhC+JTIzydOEWgdULSqSgUqEC01q53uP2ulKg8FWF
-	VMJif/rjpW3kRSB6jNVbZVSbwF+wBefBlyJXjixXKoC48Zj5x+XyhuNXwJkLIw3LlBygwRuHp2G
-	KPPsyZCKuG3SaBMZMJvMsdDNEE68x1CGljTdvs59ME7N5JnQePtx6hlu9fADFA4h+8a8oq9AQg1
-	GxCT0lkf0P6NlfMUlQ2gIH4MiwnWFk3QKNClgK9IalIgyVQz71Z7uSDOy7+btsoptGRENX/FVrC
-	TfSjRmOSQB2bLkRBpnEIODFkgmyVJahxovQVCRRKY6sEJdlbPACdcLYeMKWxJza+0MzYjkA4rut
-	JPO9Cnqlo3Lix8jgbeki/VTriI8OCa5cvChP3DNbmBtyrGsHwScnD6BkqbLj5lsbPQLwBKz3fFQ
-	aNeZrJcnqNu6yIDrkJZMKSCMEvHWKNtlSDXv0TBSoWF47bOCIB4D8Sa/Jh+jDotYP1Rsw4xtpD5
-	YrfQ==
-X-Received: by 2002:a05:6102:41a5:b0:7db:30d6:defc with SMTP id ada2fe7eead31-7dd930bdb55mr595910137.31.1797715865449;
-        Sat, 19 Dec 2026 13:31:05 -0800 (PST)
-Received: from instance-20261219-201330.us-east1-c.c.kerneles-bugger.internal (12.7.24.34.bc.googleusercontent.com. [34.24.7.12])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd908f8bd3sm800238137.9.2026.12.19.13.31.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 13:31:05 -0800 (PST)
-From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-To: Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>,
-	Xiubo Li <xiubo.li@clyso.com>
-Cc: Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-Subject: [PATCH] libceph: allocate osd_primary_affinity before updating osdmap
-Date: Sat, 19 Dec 2026 21:30:53 +0000
-Message-ID: <20261219213053.21970-1-davemadmaxxx@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id E9DE01F000DC;
+	Sun, 20 Dec 2026 10:12:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797761557;
+	bh=bE1SesZbfLO1ziyrij9N6E0ECAYfOqdNY01mxzVYoRU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=d+WxKy2uzb4epSru0Vk6JLja6IAfEbG99Rncbl3fSlI32CM793vhHtTqvEBz1swyj
+	 F0djNEfcIlALiNQ69+occ1BwDSfIfmTqtA2EsuKCPuuTzxr3WMA9knqlzCCDc1uBvY
+	 iHby2TRz9xEdqZw1kdNSFYTcOkpyCfG/YY+7Y2dUECrinAtks4PZ9KLpoBPbvahvAC
+	 7RHiVYOzQnI13MvLw9ovfjP1DMX+WMHXdaMLC04Gd+1e6sc82cbTFarqrxPJUefYSU
+	 KEEbNEKFATcvPkLJ7W2W8l62WHzKjtmRJ2VZkHWS7C5nB66dT0U+CqGYXjLz/6N4FZ
+	 djgTWXoBLhKig==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6A5AC55C53;
+	Sun, 20 Dec 2026 10:12:36 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Sun, 20 Dec 2026 11:12:29 +0100
+Subject: [PATCH 3/6] ceph: compute the child frag directly in
+ __ceph_choose_frag()
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -100,72 +83,95 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261220-ceph-fragtree-leaf-v1-3-4e07e45bd766@clyso.com>
+References: <20261220-ceph-fragtree-leaf-v1-0-4e07e45bd766@clyso.com>
+In-Reply-To: <20261220-ceph-fragtree-leaf-v1-0-4e07e45bd766@clyso.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797761553; l=2372;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=oUM+/n7nI1Zt4yOyDBpux5kP/XJokyR42YDJZimw7ko=;
+ b=jdtuk1K5OydSXznHoFt/MtYd59CnZhwo6lUcGe81/IHh7ueDwWoRMTc/1h8Ol6rRnEZ/qs1KY
+ vFFvYRvYtNPBieBLDiY2NgCYBk8vmTESd9VWYlsVuHgIz7qp2cbUSx8
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-In osdmap_set_max_osd(), if map->osd_primary_affinity is non-NULL and the
-kvmalloc() for the resized affinity array fails, the function returns
--ENOMEM after having already freed and replaced map->osd_state,
-map->osd_weight, and map->osd_addr with arrays of size max, without
-updating map->max_osd.
+From: Xiubo Li <xiubo.li@clyso.com>
 
-When called from osdmap_apply_incremental(), this leaves the live
-ceph_osdmap in an inconsistent state where those arrays do not match
-map->max_osd (and are smaller than map->max_osd if max < map->max_osd).
+__ceph_choose_frag() finds the child of a split that contains a value
+by trying every child in turn, 1 << split_by of them.
+ceph_fill_fragtree() accepts any split with bits + split_by <= 24, so
+an MDS that sends a split by 24 makes every walk through it try up to
+16M children under i_fragtree_mutex.  The walk runs for every request
+in the directory, and keeping the delegated leaves when the fragtree is
+rebuilt will walk the tree once per cached leaf.
 
-Allocate the new affinity array up front alongside state, weight, and
-addr before mutating or freeing any fields of map.
+Split nodes are only added with bits + split_by <= 24, and the value
+lies inside the split frag, so the child is the value masked to the
+new depth: ceph_frag_make(bits + split_by, v).  Use that.
 
-Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Checked in userspace against the old loop: 491100 random (bits,
+split_by, value) cases over every depth and split width give the same
+child; walking the rightmost child of a root split by 24 takes 24 ms
+with the loop and well under 1 us without it.
+
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
-Found by static analysis; compile-tested only.
+ fs/ceph/inode.c | 23 +++++++++--------------
+ 1 file changed, 9 insertions(+), 14 deletions(-)
 
- net/ceph/osdmap.c | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
+index 02679ae841cb..ef9a357fac6c 100644
+--- a/fs/ceph/inode.c
++++ b/fs/ceph/inode.c
+@@ -384,8 +384,6 @@ static u32 __ceph_choose_frag(struct ceph_inode_info *ci, u32 v,
+ 	struct ceph_client *cl = ceph_inode_to_client(&ci->netfs.inode);
+ 	u32 t = ceph_frag_make(0, 0);
+ 	struct ceph_inode_frag *frag;
+-	unsigned nway, i;
+-	u32 n;
+ 
+ 	if (found)
+ 		*found = 0;
+@@ -403,18 +401,15 @@ static u32 __ceph_choose_frag(struct ceph_inode_info *ci, u32 v,
+ 			break;
+ 		}
+ 
+-		/* choose child */
+-		nway = 1 << frag->split_by;
+-		doutc(cl, "frag(%x) %x splits by %d (%d ways)\n", v, t,
+-		      frag->split_by, nway);
+-		for (i = 0; i < nway; i++) {
+-			n = ceph_frag_make_child(t, frag->split_by, i);
+-			if (ceph_frag_contains_value(n, v)) {
+-				t = n;
+-				break;
+-			}
+-		}
+-		BUG_ON(i == nway);
++		/*
++		 * Choose the child that contains @v.  Split nodes are
++		 * only added with bits + split_by <= 24, so the child is
++		 * @v masked to the new depth; do not try every child, a
++		 * split by 24 has 16M of them.
++		 */
++		doutc(cl, "frag(%x) %x splits by %d\n", v, t,
++		      frag->split_by);
++		t = ceph_frag_make(ceph_frag_bits(t) + frag->split_by, v);
+ 	}
+ 	doutc(cl, "frag(%x) = %x\n", v, t);
+ 
 
-diff --git a/net/ceph/osdmap.c b/net/ceph/osdmap.c
-index 619e61ae..46cbc5b8 100644
---- a/net/ceph/osdmap.c
-+++ b/net/ceph/osdmap.c
-@@ -1212,6 +1212,7 @@ static int osdmap_set_max_osd(struct ceph_osdmap *map, u32 max)
- {
- 	u32 *state;
- 	u32 *weight;
-+	u32 *affinity = NULL;
- 	struct ceph_entity_addr *addr;
- 	u32 to_copy;
- 	int i;
-@@ -1223,10 +1224,15 @@ static int osdmap_set_max_osd(struct ceph_osdmap *map, u32 max)
- 	state = kvmalloc(array_size(max, sizeof(*state)), GFP_NOFS);
- 	weight = kvmalloc(array_size(max, sizeof(*weight)), GFP_NOFS);
- 	addr = kvmalloc(array_size(max, sizeof(*addr)), GFP_NOFS);
--	if (!state || !weight || !addr) {
-+	if (map->osd_primary_affinity)
-+		affinity = kvmalloc(array_size(max, sizeof(*affinity)),
-+				    GFP_NOFS);
-+	if (!state || !weight || !addr ||
-+	    (map->osd_primary_affinity && !affinity)) {
- 		kvfree(state);
- 		kvfree(weight);
- 		kvfree(addr);
-+		kvfree(affinity);
- 		return -ENOMEM;
- 	}
- 
-@@ -1249,14 +1255,7 @@ static int osdmap_set_max_osd(struct ceph_osdmap *map, u32 max)
- 		memset(map->osd_addr + i, 0, sizeof(*map->osd_addr));
- 	}
- 
--	if (map->osd_primary_affinity) {
--		u32 *affinity;
--
--		affinity = kvmalloc(array_size(max, sizeof(*affinity)),
--					 GFP_NOFS);
--		if (!affinity)
--			return -ENOMEM;
--
-+	if (affinity) {
- 		memcpy(affinity, map->osd_primary_affinity,
- 		       to_copy * sizeof(*affinity));
- 		kvfree(map->osd_primary_affinity);
 -- 
-2.39.5
+2.53.0
+
+
