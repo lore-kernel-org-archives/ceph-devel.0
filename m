@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797841121;
-	b=VhARBxRoY1l2Q++SKHEmoiyyVD5GRj28Q0CkVrvW/Uf3tlopkPgDCbekMFj3apmKsKio
-	 a/d7+XfsJ5NqRMDpiP3tHFWRdS1sGaom+/b+oESw+YPgWhYIFEahS2ZRdVlRz2tCUjuGp
-	 r6nSYpgsdtOYH79XZpteg2wjpnDutluD+El2wA/axPYrQqyoEjmu32GrwMVqgY09+DnSf
-	 THS1207bL0sUNFM9AdV7+l8huD/2EXlSwf8un644ImJK2DgCVPWpMQeXnJXsZcB50tFuf
-	 H4FbclS5fHp5vlpRl/KLamsUFDtpRjwkLS5EHHLriDcHoNH/IQHLnC8pdcqg3CTUO3g==
+	t=1797841122;
+	b=HWLHewpd0GDdObVw3MmGkA2lW8GKSb4JZwSPhWdINTQVNqHo746IzAuu/1VPYd4Ykqfv
+	 42IL+cFBPZ1MWTMZJy+y3PSPuWSQgXUl9BBSA4OxxXp8BnzudPy+wUAtz6iuK+CaQR++d
+	 SnilirNcj6dgc9aPhKc8wXv4MDZehz6itRGmcjRXAckKQ+E8+KyUzrGb69KrmuBdYL9y5
+	 uwVGmJv4u2k4L9XvfhiXBom5JHpOilfTqnFurJ2npvr0b8AaPMdV4QKKVoxA32prCFloi
+	 GxiXI2z1+zOSGI4qqLv9/X2NZlewkWgMotu1CrkqbJoF+XL/USyoU0RELq9lscOTl3g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841121;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Z86qB6yXMKcrhsvk+agyv8P2IbS8sPiUey61Mn1JnyE=;
-	b=4kuQCXkXR5yu0836Ti0NxLf+ThDd+b6AZdlx1oMMhkr8OgbhJqt6pgnoVh3akC42FH/E
-	 CtYEy6Y1iHZT0qmsEKGEhzDnEXtpyV9uPHGZItDq6nTxIw7BCVj+puYt4+hWLbjKWkNIQ
-	 N22bjLK3++tLR8AopF/I1H54BFbfeyavukzcM0sl7eqifCR6W6999RJqwfLipE6zwjomQ
-	 LklQMcKHdrVTjcFLVFfs1fZ7+JFBvr6jR0ihG2AyDAht2929rkGd0lovFInmlx/AAX4Wg
-	 J4JqZ1sLmJFKwaoSdgezrIwnNZ9TpE0zIddphvr6AFRPdwanM6q85Pya1Dexl84CTlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797841122;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uuOpgI4OPznCFD7styjuK1dgLUmKdqOB93peKWeQrLk=;
+	b=voIO1hz22vUblP1+hUoUMw7gfr5B27iWXU/92TvwbOUBhHXNqZE7trkzM/ngv4mvIBbD
+	 FnhyPH60yRPnwB85j7nNLUB0WgzXUwGP9vNrNU2tuE/zaAmNL+FO7L4fItttLHiiqjqXT
+	 Tbm9umM3wp7tJY0E3opqF9pR0Rxb3V/JBRwpeTIXY8tXuSsT/Y6UMOVZeQWJGrRkLywpm
+	 iLqzZqmvtD2r+VEnFweSm2o3RcGSQ4LMx3ubbTMeILA7D9/EwNacLBFIm131SZiDwNDSl
+	 tLlvANGqezp1Y3zYvN0zJ6KXvQFWyBzzLru2F7zxM8aOYgwJy91uMJv42mIkRh4W2zw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGidyqCv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e5seIo2k;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9055F606A337;
-	Mon, 21 Dec 2026 08:18:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EAA5606A33C;
+	Mon, 21 Dec 2026 08:18:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGidyqCv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e5seIo2k
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797841121;
-	b=IA+OdrQJYTYW0qAl9xhnBT3SalicDt5XoHQqnBE3SY9vDfK1jeQgG7CYBZHJ3iFetLU4
-	 nGZY/6UBp04ngCsEWgdySAdFhUcGLP7nRmTsGGHUdMbboGnQlv4C66/PylyTH2hJBUsO9
-	 PZqC4rQchhYqP27K6eAYibnTD/1tUmKs5LVMs0rvX1noj+7Tkws1nIdjLQPG/uFIDBdIs
-	 SU3GVGEVOsvEnCIoMT1z2m5paXNmpeyXcnUpXVhTTVtTdyazzvo93O7utlzIuJp4hanMD
-	 s7XJ3LBQf+W6j2Dv1uvQo2faVs35edaJvODzdyfMleRYzCkxZmWspbg1xcqsrgzi0bw==
+	t=1797841122;
+	b=spLdLpTDiAVn+8L2Pi3mSCgPZk7diGT7ruQYQ1gr9mHgFh/cUN7/arVVSwR4mA/dnDYC
+	 O2FMjq4Hn8itzO7jPa3oemHHv4+whbhUQnexVBPyTlZQfWae07HnuEuHQEatBn8F727R7
+	 aCVr6wb8AWk9u0lgwAdl4p8FkaVP+7AKRZ+NDmSDkyJXWdy3YGG4PaI0YYE436u4/Uuzh
+	 dYYMbp/66m38AS45p3rFNfF7B0DOsSujsRb9fA2zkecDg2H4oH46Sabv0Q7zhpuZyozvz
+	 Az3v1BAdtRhgXx5hfNqBRvJwQvNbp9CZQFsriy11MH9AbZOe6xpceyzgTQrtGv70Rmw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797841121;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Z86qB6yXMKcrhsvk+agyv8P2IbS8sPiUey61Mn1JnyE=;
-	b=OSwdQ+zEwenFXcQoL5IH3XI3ZOJkXEdvslAaYCJgI/1vHHuKiF2yScmdtA+v8t2jKiLs
-	 lIyjQVKiUE36ZZSQvJHqKFPiZafvPkKFHzFfMhHo23s/RrrTc3y2qeCwYUtFUGG92tw04
-	 oC5w9vaRyAymS7yCUhaq4a0nAkxhB98xoxUubir94czXjLWja7Hd7tCfc8Pe0SZg2nIhY
-	 0p1Mxe5M3kDZf0qlQSHFTgnOjCbNmOqT8/b8uKA+xkr6rvsKJfdc8+cHA4/n5X9U3sBvG
-	 t524QivyDsVBTgDuhHJCicfarNjRt3f0mEPP3PWFSTVxX9g9CKMKEj5cMpuFiz1Oerw==
+	c=relaxed/relaxed; t=1797841122;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uuOpgI4OPznCFD7styjuK1dgLUmKdqOB93peKWeQrLk=;
+	b=uCKE6H8qRxLeYSOufDiWrS7pyNdlYs0RSMofA40lP3j5rzGShcJPG66jCDQTHogbJquU
+	 w+4sNqFGmf08UR9KWCuxoZCsc88jaAYD3S6Uv1dylIDOzaDcOjy+iFkPg4eSxO1xZ47oV
+	 ehWYhwJCSdFSDFhJ5mLOZEH+tRRnR0HKYUxCYqYDwuZXBsVOxCXGRlMRIhMZ8QDG28E1L
+	 wNovVtyr4ZHcCGYcv038VR/OH8UumV65Ux44++E7b9835PpK8PoEGcb5Vb8gZui4dr002
+	 bAcYWUx3heXynGb7UyCaF77aWEOcnA6VV7dqmlP1GylEk2iPl2YEXTm4YczyO1Di/QA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3E34E1F000D9;
-	Mon, 21 Dec 2026 08:18:40 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8D5971F000DA;
+	Mon, 21 Dec 2026 08:18:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797841121;
-	bh=Z86qB6yXMKcrhsvk+agyv8P2IbS8sPiUey61Mn1JnyE=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=oGidyqCvJ9ioMyS/vAC9WKIJFW0iSZYtCeVe9zb0Bm495LiJ70ANQDtOy5t6q9MzH
-	 +udjhWXg89AUZDhfrdElm5hVnMWop7h9kgas2U7utDROzv/80xh/dYY6Ap/Viqc0/F
-	 k4D0q+57uRC7LlQ9HZfSHOijqo7PIGLh1awihZthNDJ0GKzU3Yv+rjp/s08eJ65/rE
-	 63DkNFZmF4mtUxSIzIdVij0eA6veXvb1vI3Pj1+zgho6Wh8yt+6b+3pDeC/HmYYFoy
-	 E96inbodxq6rs/svUab15U6lr9+SpkgG+90Vb4Z6HDZrwtBZpKbT1XzSzeUKhHHnbB
-	 LHi/ldV/wOtPQ==
+	s=k20260515; t=1797841122;
+	bh=uuOpgI4OPznCFD7styjuK1dgLUmKdqOB93peKWeQrLk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=e5seIo2k3du/ngbVJjU5hBcKIWWWYN608H8toN62oAIQqN0Rp7E6+UdmKhQRKlaj+
+	 2pWitSxjzRFZ5DQe4Gjo7F6lzhh/sLToEXxlnvMF/uZjuEdFuI2kX9r2vXHpj1X2N8
+	 ONEj+iQWbI+5A31cSctHJxXgsUbsUp3EJMG5AtMJkqu77cfararNYE3xzJWr1mwX7u
+	 qLNDu7qyYHkfAChn7w9i+kElLHUm8kWW9DRgLIl9Whc741fa74T8Vh1+5f/lcZ8k46
+	 XFQX0oAkMT9sF0C/ytyG6ehaNk1i5iZsHySub0+xJCYs1Oh2dA5RVi4sPQBe5szGT6
+	 qgj1XR+BjogcA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8F2685606A;
-	Mon, 21 Dec 2026 08:18:39 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C8BAE560AB;
+	Mon, 21 Dec 2026 08:18:40 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Subject: [PATCH v4 0/5] ceph: tell the MDS when a closed file no longer
- wants Fr or Fw
-Date: Mon, 21 Dec 2026 09:16:18 +0100
-Message-Id: <20261221-ceph-drop-stale-wanted-v4-0-da53084d958a@clyso.com>
+Date: Mon, 21 Dec 2026 09:16:23 +0100
+Subject: [PATCH v4 5/5] ceph: order the cap releases of a request with the
+ cap messages
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -85,207 +84,281 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XOTQ6CMBAF4KuQrq2hUyjFlfcwLkoZpEYpaRElh
- LtbcOFPQly+5M33ZiQenUFPdtFIHPbGG9uEkGwiomvVnJCaMmQCMQjGIKMa25qWzrbUd+qC9K6
- aDkuaJKrQMUqegSThuHVYmccCH46v7G/FGXU3a3OjNr6zbliWezb3/o70jMY0E1xKkGmu02qvL
- 4O3W22vZB7p4c1ALFcZCEzBJDKsUOWJ+GX4B8PEKsMDw0FUPM9Fkaqvb6ZpegJ4uUv4XAEAAA=
- =
-X-Change-ID: 20261127-ceph-drop-stale-wanted-44abc0e83728
+Message-Id: <20261221-ceph-drop-stale-wanted-v4-5-da53084d958a@clyso.com>
+References: <20261221-ceph-drop-stale-wanted-v4-0-da53084d958a@clyso.com>
+In-Reply-To: <20261221-ceph-drop-stale-wanted-v4-0-da53084d958a@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
  Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Xiubo Li <xiubo.li@clyso.com>, 
- =?utf-8?q?PATRICK_B=C3=89GOU?= <patrick.begou@univ-grenoble-alpes.fr>
+ Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797841116; l=9916;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797841116; l=10319;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=/EgSIx8oO95k32+Tybn8BYvo3Y7ocxRb4bdbJcSyM/U=;
- b=HWJjWSAQDYAwoezSbDkcsVF5C78L8L0o61n/9mINHjI/W6+WjMYJWC2st8GTeERtQszhef4SS
- HaVlb8bFK/gALLwpRwlI7tHy5EsoRpfkSCJet3SFlJkC4yNe95oZb5G
+ bh=ra4JnJgmPilTOub7OofmUE1Z4D+5q92PNAXiOKlwT5A=;
+ b=6+HBBWQyrzbxxGK8oTJuacYIw5Rz0vCf//5dq3pODbm4QGytYUvHafmUNp/veez8coyO9SnHq
+ p3U/iUnAVZpAIEiJDQlUu1ZCfZ66El0P4usGClRKDYf+V3xOKq7p+S0
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
  auth_id=840
 X-Original-From: Xiubo Li <xiubo.li@clyso.com>
 Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-A single "tail" of a log file from one client can make the writer of
-that file on another client over 1000 times slower, for as long as the
-reader keeps the inode cached.  This was reported on ceph-users: a
-simulation that runs in 38 s took about 15 minutes after one "tail" of
-its log from the cluster front end.
+From: Xiubo Li <xiubo.li@clyso.com>
 
-After a file opened for reading is closed, we often keep the inode with
-only Fr and shared caps issued.  These are all caps we retain, and since
-commit fdac94fab799 ("ceph: skip updating 'wanted' caps if caps are
-already issued") nothing tells the MDS that we no longer want Fr.  The
-MDS counts us as a user of the file, chooses no loner, and keeps the
-filelock in MIX; the writer has no Fb and every write() goes to the
-OSDs synchronously.  Nothing in MIX revokes our Fr, so it never ends
-until the inode is dropped.
+A cap release embedded in an MDS request carries the 'wanted' of the
+cap at encode time, and the MDS sets the cap's 'wanted' from it as from
+a cap message (Locker::process_request_cap_release()).  But the request
+is not ordered with the cap messages of the inode: a cap message
+prepared after the release may be queued before the request, and one
+prepared before it may be queued after it.  The MDS can then keep an
+older 'wanted' than the one we recorded last.
 
-Patch 3 sends the cap message when the MDS still has Fr or a write
-cap in the 'wanted' mask of a regular file we no longer want and whose
-Fc we don't hold.  Patch 4 checks such a closed file at
-caps_wanted_delay_min, like a closed file holding write caps, instead
-of at caps_wanted_delay_max.  The writer is back to full speed 60 s
-after the "tail" with patch 3, and about 10 s after it with both.
+Note for each release the inode's cap message ticket at encode time.
+Once the request is queued, ceph_cap_release_queued() marks the cap for
+resending if a cap message was prepared since, or was not queued yet,
+and the delayed work sends its current state after them.  This may send
+one message more than needed.
 
-Patches 1 and 2 fix older problems that patch 3 makes easier to hit,
-found by Alex in review: an older cap message lowering 'wanted' could
-override a newer one queued before it, a cap message that failed to
-allocate was never sent again, and a newer cap message could pass an
-older flush, so that fsync() returned before the MDS had the flushed
-metadata.  Patch 5 orders the cap releases embedded in MDS requests
-with the cap messages, the other way an older 'wanted' can reach the
-MDS after a newer one.
+With fault injection both races happen, and the cap state is sent again
+in order.  In those tests a later cap message of the client corrected
+the MDS anyway, so the stale 'wanted' did not last.
 
-The same bug is in libcephfs; its fix and a qa test that fails on both
-clients without the fixes are in a ceph pull request.
-
-Link: https://tracker.ceph.com/issues/83627
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
-Changes in v4:
-- Patch 1: queue the cap messages of an inode in the order
-  __prep_cap() prepared them, with a ticket taken under i_ceph_lock,
-  and not only once their message is allocated.  The send bit and
-  the refresh of 'wanted' at send time are gone; the refresh could
-  also send the 0 that a revoke stores in mds_wanted.  Waiters on
-  i_cap_wq are woken also when the message could not be allocated.
-  (Alex)
-- Patch 2: mark a cap flush unsent until its message is queued, and
-  hold back a newer message for the auth cap that would pass it, on
-  the first send as during a kick: the kick sends the flushes in
-  order, and the cap check after it sends the update.  (Alex)
-- Patch 2: __kick_flushing_caps() stops at a flush that is still
-  unsent, not when another task has set CEPH_I_KICK_FLUSH; a cap
-  check kicks an inode with CEPH_I_KICK_FLUSH set and an unsent flush.
-- Patch 2: a kicked flush that someone waits for carries
-  CEPH_CLIENT_CAPS_SYNC, as its first send did.
-- Patch 2: __cap_delay_requeue_retry() does nothing once the delayed
-  work has stopped.
-- Patch 1: take the session reference in __prep_cap() with
-  refcount_inc(): a session that has caps is registered.
-- Patch 2: a cap check that finds CEPH_I_KICK_FLUSH set again after
-  its kick marks the cap for resending and queues the retry, instead
-  of sending nothing.
-- Patch 2: give the snap flushes behind an unsent flush their tid and
-  list them at once, so that a sync waits for them; send a FLUSHSNAP
-  that could not be allocated again from the kick (a sync waited for
-  it forever).
-- Patch 2: leave an inode on cap_unlink_delay_list also without
-  CEPH_I_FLUSH.
-- Patch 2: mark the flushes unsent when the session reconnects and
-  when the auth cap is imported, so that no newer message passes them,
-  and do not kick from a cap check, flush or snap flush while the
-  session is restarting or reconnecting.
-- Patch 3: keep the check of a closed file at caps_wanted_delay_min
-  owed when the inode is queued elsewhere meanwhile (write-back of
-  dirty caps, chmod or utime by path): 'wanted' was dropped only after
-  62-66 s.
-- Patch 4: look at each cap on its own, as ceph_check_caps() does.
-- Patch 2: while the session is reconnecting, a cap check no longer
-  marks the dirty caps flushing unless asked to flush: every write()
-  in the reconnect window queued a cap flush of its own (about 126,000
-  in 8 s of 1-byte writes, and fsync() had not returned after 15
-  minutes).
-- Patch 2: __cap_delay_requeue() leaves an inode that waits for the
-  kick of an unsent flush on the retry list.
-- Patch 2: a cap message sets CEPH_CLIENT_CAPS_PENDING_CAPSNAP while a
-  snap flush is listed and its FLUSHSNAP not queued yet; the MDS drops
-  a FLUSHSNAP that comes after a message releasing Fw without it.
-- Patch 3: test S_ISREG, as the commit message says.
-- Patch 4: also queue a closed file whose Fc was revoked after
-  ceph_put_fmode() left it alone.
-- New patch 5: order the cap releases embedded in MDS requests with
-  the cap messages of the inode.
-- Stable: patch 1 needs v6.13; patches 2 and 3 need v7.4 and commit
-  c9726342d640 ("ceph: flush the caps ceph_write_inode() queues from
-  the delayed work"), which is not in a release yet.  Patches 4 and 5
-  are not for stable.
-- Link to v3: https://patch.msgid.link/20261216-ceph-drop-stale-wanted-v3-0-326f3996b5af@clyso.com
+ fs/ceph/caps.c       | 54 +++++++++++++++++++++++++++++++++++++++++++++++++---
+ fs/ceph/mds_client.c | 21 +++++++++++++++-----
+ fs/ceph/mds_client.h |  3 +++
+ fs/ceph/super.h      | 20 +++++++++++++++++--
+ 4 files changed, 88 insertions(+), 10 deletions(-)
 
-Changes in v3:
-- Patch 2: queue the inode whose cap message could not be allocated on
-  a list of its own until the next run of the delayed work.  At the
-  front of cap_delay_list the same run picked it again and again for
-  as long as the allocation failed, up to 5 s per run, and kept the
-  other inodes waiting (Alex).
-- Patch 2: mark the cap that lost its message instead of setting
-  CEPH_I_FLUSH_FORCE on the inode: with caps from two MDSs, a message
-  sent to the other MDS cleared the flag and the lost one was never
-  sent again.
-- Patch 2: keep the inode queued for the retry while one of its caps
-  is marked: CEPH_I_FLUSH alone did not keep __cap_delay_requeue() from
-  moving it to the tail of cap_delay_list; the retry needs no
-  CEPH_I_FLUSH.
-- Patch 2: when ceph_put_fmode() leaves the inode queued for the
-  retry, set CEPH_I_IDLE_CHECK_BIT and have ceph_check_caps() queue it
-  on cap_idle_delay_list after sending the message, for when its last
-  read or write is caps_wanted_delay_min old: a file closed while
-  waiting for the retry was otherwise checked again only after
-  caps_wanted_delay_max.  Set the flag too when the failure moves the
-  inode off cap_idle_delay_list, for a file closed before the failure
-  was handled.  Keep cap_idle_delay_list in expiry order, as such an
-  inode can expire before the ones queued after its close.  Other
-  checks queue the inode as before.
-- Patch 2: leave an inode that was queued on cap_unlink_delay_list
-  meanwhile where it is instead of moving it to the retry list.
-- Patch 2: if the lost message carried a flush, kick the flushes
-  before sending the message again: the MDS took the caps it reported
-  as the acknowledgment of the revoke and handed them to another client
-  without the dirty metadata, while fsync() waited forever for the
-  flush.  Stop kicking at a flush that could not be sent, and kick at
-  most once per ceph_check_caps() or try_flush_caps() call; after that,
-  queue the dirty caps behind the unsent flush instead of sending
-  anything newer, snap flushes included.  Look at the caps again after
-  the kick, as it drops i_ceph_lock: the cap may be gone and the dirty
-  caps flushed by then.  Flush the snaps in ceph_flush_snaps() as
-  before while an async create is in flight, when the kick does
-  nothing; otherwise queue the inode for the check that kicks.  Walk
-  the cap flush list from its head again after each send in
-  __kick_flushing_caps(): a flush ack that comes meanwhile can free
-  the next entry.  Pass the oldest flush tid in these kicks, so that
-  the MDS acks a flush sent twice instead of applying it twice.
-- Patch 2: do not queue the inode if the cap was removed or replaced
-  meanwhile; print the allocation error rate limited.
-- Link to v2: https://patch.msgid.link/20261208-ceph-drop-stale-wanted-v2-0-b18e1efea946@clyso.com
+diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
+index 6304991cc3d6..90497b1ddfea 100644
+--- a/fs/ceph/caps.c
++++ b/fs/ceph/caps.c
+@@ -6016,7 +6016,8 @@ int ceph_drop_caps_for_unlink(struct inode *inode)
+  * drop.
+  */
+ int ceph_encode_inode_release(void **p, struct inode *inode,
+-			      int mds, int drop, int unless, int force)
++			      int mds, int drop, int unless, int force,
++			      struct ceph_cap_release_order *order)
+ {
+ 	struct ceph_inode_info *ci = ceph_inode(inode);
+ 	struct ceph_client *cl = ceph_inode_to_client(inode);
+@@ -6084,6 +6085,13 @@ int ceph_encode_inode_release(void **p, struct inode *inode,
+ 			rel->dname_seq = 0;
+ 			*p += sizeof(*rel);
+ 			ret = 1;
++
++			/* see ceph_cap_release_queued() */
++			order->inode = inode;
++			order->cap_id = cap->cap_id;
++			order->send_seq = ci->i_cap_send_next;
++			order->behind = READ_ONCE(ci->i_cap_send_done) !=
++					ci->i_cap_send_next;
+ 		} else {
+ 			doutc(cl, "%p %llx.%llx cap %p %s (noop)\n",
+ 			      inode, ceph_vinop(inode), cap,
+@@ -6102,13 +6110,15 @@ int ceph_encode_inode_release(void **p, struct inode *inode,
+  * @mds: mds that we're speaking to
+  * @drop: caps being dropped
+  * @unless: unless we have these caps
++ * @order: where to note the cap release, if one is encoded
+  *
+  * Encode a dentry release into an outgoing request buffer. Returns 1 if the
+  * thing was released, or a negative error code otherwise.
+  */
+ int ceph_encode_dentry_release(void **p, struct dentry *dentry,
+ 			       struct inode *dir,
+-			       int mds, int drop, int unless)
++			       int mds, int drop, int unless,
++			       struct ceph_cap_release_order *order)
+ {
+ 	struct ceph_mds_request_release *rel = *p;
+ 	struct ceph_dentry_info *di = ceph_dentry(dentry);
+@@ -6130,7 +6140,8 @@ int ceph_encode_dentry_release(void **p, struct dentry *dentry,
+ 		force = 1;
+ 	spin_unlock(&dentry->d_lock);
+ 
+-	ret = ceph_encode_inode_release(p, dir, mds, drop, unless, force);
++	ret = ceph_encode_inode_release(p, dir, mds, drop, unless, force,
++					order);
+ 
+ 	cl = ceph_inode_to_client(dir);
+ 	spin_lock(&dentry->d_lock);
+@@ -6155,6 +6166,43 @@ int ceph_encode_dentry_release(void **p, struct dentry *dentry,
+ 	return ret;
+ }
+ 
++/*
++ * A request with the cap release of @order has just been queued on
++ * @session.  The release reports the 'wanted' of the cap as it was when
++ * it was encoded, and the MDS sets it as it does from a cap message
++ * (Locker::process_request_cap_release()).  But the request is not
++ * ordered with the cap messages of the inode (see __send_cap()): one
++ * prepared after the release may have been queued before the request,
++ * and one prepared before the release, which was not queued yet then,
++ * comes after it.  Either way the MDS ends up with an older 'wanted'
++ * than the one we recorded in mds_wanted last, and would not hear of
++ * the current one.  Have the delayed work send it again, after every
++ * cap message prepared so far.  A message prepared after the release
++ * and not queued before the request makes this send one more message
++ * than needed, as we cannot tell it apart.
++ *
++ * The request holds a reference to the inode.
++ */
++void ceph_cap_release_queued(struct ceph_mds_session *session,
++			     struct ceph_cap_release_order *order)
++{
++	struct ceph_inode_info *ci = ceph_inode(order->inode);
++	struct ceph_cap *cap;
++
++	spin_lock(&ci->i_ceph_lock);
++	if (order->behind || ci->i_cap_send_next != order->send_seq) {
++		cap = __get_cap_for_mds(ci, session->s_mds);
++		if (cap && cap->cap_id == order->cap_id) {
++			doutc(session->s_mdsc->fsc->client,
++			      "%p %llx.%llx cap %p raced with a request release\n",
++			      order->inode, ceph_vinop(order->inode), cap);
++			cap->resend = true;
++			__cap_delay_requeue_retry(session->s_mdsc, ci);
++		}
++	}
++	spin_unlock(&ci->i_ceph_lock);
++}
++
+ static int remove_capsnaps(struct ceph_mds_client *mdsc, struct inode *inode)
+ {
+ 	struct ceph_inode_info *ci = ceph_inode(inode);
+diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
+index b849ead7de15..864ca4097e02 100644
+--- a/fs/ceph/mds_client.c
++++ b/fs/ceph/mds_client.c
+@@ -3486,17 +3486,20 @@ static struct ceph_msg *create_request_message(struct ceph_mds_session *session,
+ 	/* make note of release offset, in case we need to replay */
+ 	req->r_request_release_offset = p - msg->front.iov_base;
+ 
+-	/* cap releases */
++	/* cap releases, each with its entry in r_rel_order */
+ 	releases = 0;
++	req->r_num_rel_order = 0;
+ 	if (req->r_inode_drop)
+ 		releases += ceph_encode_inode_release(&p,
+ 		      req->r_inode ? req->r_inode : d_inode(req->r_dentry),
+ 		      mds, req->r_inode_drop, req->r_inode_unless,
+-		      req->r_op == CEPH_MDS_OP_READDIR);
++		      req->r_op == CEPH_MDS_OP_READDIR,
++		      &req->r_rel_order[releases]);
+ 	if (req->r_dentry_drop) {
+ 		ret = ceph_encode_dentry_release(&p, req->r_dentry,
+ 				req->r_parent, mds, req->r_dentry_drop,
+-				req->r_dentry_unless);
++				req->r_dentry_unless,
++				&req->r_rel_order[releases]);
+ 		if (ret < 0)
+ 			goto out_err;
+ 		releases += ret;
+@@ -3505,7 +3508,8 @@ static struct ceph_msg *create_request_message(struct ceph_mds_session *session,
+ 		ret = ceph_encode_dentry_release(&p, req->r_old_dentry,
+ 				req->r_old_dentry_dir, mds,
+ 				req->r_old_dentry_drop,
+-				req->r_old_dentry_unless);
++				req->r_old_dentry_unless,
++				&req->r_rel_order[releases]);
+ 		if (ret < 0)
+ 			goto out_err;
+ 		releases += ret;
+@@ -3513,7 +3517,8 @@ static struct ceph_msg *create_request_message(struct ceph_mds_session *session,
+ 	if (req->r_old_inode_drop)
+ 		releases += ceph_encode_inode_release(&p,
+ 		      d_inode(req->r_old_dentry),
+-		      mds, req->r_old_inode_drop, req->r_old_inode_unless, 0);
++		      mds, req->r_old_inode_drop, req->r_old_inode_unless, 0,
++		      &req->r_rel_order[releases]);
+ 
+ 	if (drop_cap_releases) {
+ 		releases = 0;
+@@ -3521,6 +3526,7 @@ static struct ceph_msg *create_request_message(struct ceph_mds_session *session,
+ 	}
+ 
+ 	lhead->num_releases = cpu_to_le16(releases);
++	req->r_num_rel_order = releases;
+ 
+ 	encode_mclientrequest_tail(&p, req);
+ 
+@@ -3646,6 +3652,7 @@ static int __prepare_send_request(struct ceph_mds_session *session,
+ 
+ 		/* remove cap/dentry releases from message */
+ 		lhead->num_releases = 0;
++		req->r_num_rel_order = 0;
+ 
+ 		p = msg->front.iov_base + req->r_request_release_offset;
+ 		encode_mclientrequest_tail(&p, req);
+@@ -3701,8 +3708,12 @@ static int __send_request(struct ceph_mds_session *session,
+ 
+ 	err = __prepare_send_request(session, req, drop_cap_releases);
+ 	if (!err) {
++		int i;
++
+ 		ceph_msg_get(req->r_request);
+ 		ceph_con_send(&session->s_con, req->r_request);
++		for (i = 0; i < req->r_num_rel_order; i++)
++			ceph_cap_release_queued(session, &req->r_rel_order[i]);
+ 	}
+ 
+ 	return err;
+diff --git a/fs/ceph/mds_client.h b/fs/ceph/mds_client.h
+index e098960c7a2f..46d9a77da00a 100644
+--- a/fs/ceph/mds_client.h
++++ b/fs/ceph/mds_client.h
+@@ -392,6 +392,9 @@ struct ceph_mds_request {
+ 	int r_old_dentry_drop, r_old_dentry_unless;
+ 	struct inode *r_old_inode;
+ 	int r_old_inode_drop, r_old_inode_unless;
++	/* the cap releases encoded into r_request, one per record */
++	struct ceph_cap_release_order r_rel_order[4];
++	int r_num_rel_order;
+ 
+ 	struct ceph_msg  *r_request;  /* original request */
+ 	struct ceph_msg  *r_reply;
+diff --git a/fs/ceph/super.h b/fs/ceph/super.h
+index 280c40f78a61..d2756836e645 100644
+--- a/fs/ceph/super.h
++++ b/fs/ceph/super.h
+@@ -1458,11 +1458,27 @@ extern unsigned long ceph_check_delayed_caps(struct ceph_mds_client *mdsc);
+ extern void ceph_flush_dirty_caps(struct ceph_mds_client *mdsc);
+ extern void ceph_flush_cap_releases(struct ceph_mds_client *mdsc);
+ extern int  ceph_drop_caps_for_unlink(struct inode *inode);
++
++/*
++ * A cap release encoded into a request, to be checked once the request
++ * is queued (see ceph_cap_release_queued()).
++ */
++struct ceph_cap_release_order {
++	struct inode *inode;
++	u64 cap_id;
++	u32 send_seq;	/* i_cap_send_next when the release was encoded */
++	bool behind;	/* a cap message prepared before was not queued yet */
++};
++
+ extern int ceph_encode_inode_release(void **p, struct inode *inode,
+-				     int mds, int drop, int unless, int force);
++				     int mds, int drop, int unless, int force,
++				     struct ceph_cap_release_order *order);
+ extern int ceph_encode_dentry_release(void **p, struct dentry *dn,
+ 				      struct inode *dir,
+-				      int mds, int drop, int unless);
++				      int mds, int drop, int unless,
++				      struct ceph_cap_release_order *order);
++void ceph_cap_release_queued(struct ceph_mds_session *session,
++			     struct ceph_cap_release_order *order);
+ 
+ extern int __ceph_get_caps(struct inode *inode, struct ceph_file_info *fi,
+ 			   int need, int want, loff_t endoff, int *got);
 
-Changes in v2:
-- New patch 1: queue the cap messages of an inode one at a time and
-  send the latest 'wanted', so an older message no longer overrides a
-  newer one; hold a session reference while sending (Alex).
-- New patch 2: force a cap message after failing to allocate one, as
-  the requeued check found nothing to send, and run that check at the
-  next run of the delayed work instead of after 60 s (Alex).
-- Patch 3: skip caps holding Fc; the revoke of Fc tells the MDS what
-  we want, and reading 2000 files cold no longer sends 2000 more cap
-  messages.  Move the test into mds_wants_unused_file_caps().
-- Patch 4: queue the early check only for the files patch 3 sends a
-  message for, using the same helper.
-- Link to v1: https://patch.msgid.link/20261127-ceph-drop-stale-wanted-v1-0-763882859c5f@clyso.com
-
----
-Xiubo Li (5):
-      ceph: don't let an older cap message lower 'wanted' after a newer one
-      ceph: send a cap message again after failing to allocate one
-      ceph: tell the MDS when a closed file no longer wants Fr or Fw
-      ceph: check the caps of a closed file the MDS thinks we read sooner
-      ceph: order the cap releases of a request with the cap messages
-
- fs/ceph/caps.c       | 875 ++++++++++++++++++++++++++++++++++++++++++++++-----
- fs/ceph/inode.c      |   2 +
- fs/ceph/mds_client.c |  23 +-
- fs/ceph/mds_client.h |   6 +-
- fs/ceph/super.h      |  35 ++-
- 5 files changed, 858 insertions(+), 83 deletions(-)
----
-base-commit: 52117d176e394dade7c2ef9d39db3d623f0d92cc
-change-id: 20261127-ceph-drop-stale-wanted-44abc0e83728
-
-Best regards,
---  
-Xiubo Li <xiubo.li@clyso.com>
+-- 
+2.53.0
 
 
