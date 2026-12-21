@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797859197;
-	b=5PrXZQMcU2hDgUDJRgdbVVIfq1tuv3Nj9gRoJOjWRQsB0bNw/j0MChIkay8IMqBVs8oQ
-	 hZVMFrRZZTov6CQtFPWfH+QZJaSRV82Ccus5iqs/sLb0a6nMvgPPAhokZDsgBnoCfId87
-	 I5vwSDA+FHUKSwfzg63HvVf2ikIsR/ib4JE9aLUbXRQ8azEj6WLxh3egW5q+EquNhT0W0
-	 v6KcaJgqlCzdMM2ZMdYI+djP/gYljfce5mbkCccDNwWVVz1ouquDPWYOvC4mVVYCSISMq
-	 g/Wk+UFhQ2ydMoIEYxDmkdAa38N2zRaBJob7P2ZS5PEA3BdjRSd/ShfNlSN32RT9hQA==
+	b=0hImfm/p4wOzzSC6zqYCiXvcYc5i8D+PPmwXcvvel8d2debkE2A1VMTAZST4D/8eqJ2P
+	 UmxIyzX2B5+7lnihNsCh4uJtEZv7bPVclXxa7Txt2kxeyKoFS7USqK9OCymd1slvxBUD0
+	 t9uFZEMtJwgZqK+0OBPeVEkMBjKw/bTamtcS00FfgmpePZSI9wQht5lhg9jhE26q92kzt
+	 7WNJotw/eWN1+7jqYiXlNULpi7bSyIcal+Zc811R9HTkREuU8sWnvzcps8V+jlr2IJZrc
+	 kI41fOzJZ//sBVixEP1yZlqT+PqkbRqyNQrvu9daRWiAd7smyedfR1sQDxFsypnefnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797859197;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tlCOMeqMWQoZFhOPdA/k/MkcISgQgww2pdn1zG/4Rrk=;
-	b=Wh3QCplhk5ZyyF9MQm0SETTLbULZ8o9vunyRHR4JhPcy/N3II9yrmGgj03ToBvB7mruO
-	 AD71dSzB2cBQDv3ah8sVLnlKRZXAQmQBcWCJxcclJ24uYuwS5C8GXZflu499RUID54joB
-	 g60S5/rg2tmd34dP4Ftr4RiYvrDOEvu3rKkOErq2KaYhlEB03SXF/4Gz654zf+K2gxzlO
-	 pesZlw9QsQXfGQXDEz5hXjkj+TynUWEf2Kr6cu5OUx4sLiy0nEEUbJ3OZa+vGAOrqHJXg
-	 IFpi8Zy6NHSAY6Ysd0XLLZTNabekiydrx413yyt2qd0JDTTHFMh4aqG/GQ3sxleIhMg==
+	bh=viMjXfeEi4Mpe5Z2TTnC5VgKAYOhOKpe+08hyHFTIlc=;
+	b=ejswpOoQZKveWHGnflFJwldYkJwb7wrbjvI8GvFq4/g86n28ZgZwBr5FyjROgx4h4FTQ
+	 vPJGGnz6WxO9gpPiXDVsROgogO9W4GLGig2wtjvwzHxRdBDtg59fhz2rEjl7rrkv85j8X
+	 Tf0vDd9eu9dofddsGPHjnWNHyViOnEK8sVRa0TV1XAFbNNWts9uE2a9gZvPNHZvJRiL0g
+	 iuFWSw3Zlus8EL3Twb6C5D+kWj4rzPc6QqF12Q4h4HHhxo8M8GOXJhiG7THsTJiq8FSQb
+	 odogxE+9kNi/FUdZU4YQ7MocCBV0ikPy7G4mrr3yeO5jH1sdeKtIGK4BzdQ3SfFixYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ionos.com;
 	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=MRbQiOKa;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=K3PpEVUZ;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3215606A686
-	for <ceph-devel@vger.kernel.org>; Mon, 21 Dec 2026 13:19:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3215606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 714ED606A698
+	for <ceph-devel@vger.kernel.org>; Mon, 21 Dec 2026 13:19:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 714ED606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=MRbQiOKa
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso39935405e9.1
-        for <ceph-devel@vger.kernel.org>; Mon, 21 Dec 2026 05:19:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=K3PpEVUZ
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso12819765e9.3
+        for <ceph-devel@vger.kernel.org>; Mon, 21 Dec 2026 05:19:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ionos.com; s=google; t=1797859195; x=1798463995; darn=vger.kernel.org;
+        d=ionos.com; s=google; t=1797859196; x=1798463996; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tlCOMeqMWQoZFhOPdA/k/MkcISgQgww2pdn1zG/4Rrk=;
-        b=MRbQiOKablqgL5mKqaX8jaJ2C1tmDSgbkiA4f6ZWHEy1tAlE3tygy26Hw9nhXIoiba
-         LidxTd8qa+ubI+mrjYbWL3DSUzt3zBLQzJ6p02qkMqGn2OC6qbJ88k4Ho/VjB3vfyXR3
-         BEPg3Usj5TJp3TE4C9otjvssF7/gQffVoWshKzhobkcvg8MIrcXiLOGIaCM5c4/+SNdn
-         HLhcAKMdkuKvh1eelYYxdWVmwH2uWArLyPsrcQ4n3hjz8f3DN5CnLUBka/K10hS86oNd
-         V3Auh+o7pQzn0hcIxCDIVpI1YmFlCVD0BTx677k1HNcB5UR/g05B+KoXe+UA1NCFY+yH
-         BXBA==
+        bh=viMjXfeEi4Mpe5Z2TTnC5VgKAYOhOKpe+08hyHFTIlc=;
+        b=K3PpEVUZdDbzRkAO5SQfzdlTFGaGEmeWdWBUUWUG4Kq9H66M8qWWNYlgamWuVsrlyj
+         czVxQJRK8EIcP7si8WdnnHxozK7YuBbExEybdM8kdyDjjBqhSNzk462xb6SunR/l+2Je
+         PxKsZQ1cgiza0a332O3TNjfZok1k3WZ7wCZ0bB0Y6uiahG6FiVf3ERwy/x3yzTEKukS0
+         myd/CnPMgfhDgRpea74CNzMgf2l+M4GFKyQUiWqTJXRoYt3MO4hSmJGZPu9kUl9RBqJh
+         8nGDCm7BwE9L6g9qdJLPPAqJZm++2giHRX72sqcqoLcEbsGhEXiPTo5QAK/RmxKasb32
+         uO1A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797859195; x=1798463995;
+        d=1e100.net; s=20260707; t=1797859196; x=1798463996;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tlCOMeqMWQoZFhOPdA/k/MkcISgQgww2pdn1zG/4Rrk=;
-        b=2jjx6MEhOwlXC4QmklvB7HSPrcs3Af/qSgUK6WGFVaZYcc1vhQ9YO0zpBJRzEWV2Yd
-         r7X3Ky838E5z9AW/sy5UI5odLN4zdFNamXKR1JpYRzwVv4+qZzfdL+R9SCQKwasQAQfB
-         7OncDnlEdQGnzn8xVy9KO+gTMFVGMDGPrLA2nn8IWOV3qUQLwlnoRJyt3J+A8zBsjMzh
-         z/NZD+bZQjqRgDAenuY3YZZLYz9eSnY5wJBGHTMje02xBoxz7AmOimRdJO1aaA7MWZoW
-         OlwZeVI3rIyRz+AeOqaP9WDQE5/WOUPwSWi7fiDhbTDCrjHck+EZA+AgvfgNU+1HqX25
-         NvOw==
-X-Forwarded-Encrypted: i=1; AL+hErHuqH6XYEjnpHKmTUTAFx++ljZupbhcosOmKFnTgmQH9JmTy3nfJ/oRL7LspVnXhJMyxvIby+AAbptK@vger.kernel.org
-X-Gm-Message-State: AB4q+uGGVKpt/CE9VOzPk/0SMp319juDBkbH5Ye4NtAI/95vV9kredRS
-	KbmiUfOcO8Su2Isx05RTZP2BrlrdGIyQGhWNRx1nPFdgPVSSrRg19AbrzKauUNaFaMU=
-X-Gm-Gg: AZFdTZdnn33AhBr1V2mHnKRrn3ceHWZuI/csj1Yt1I1D4/sJx06r3MqHx87tfMnPXdo
-	oUjjXuMt+A6JkKjDEtwiZKM8CzWaXTZgemrgKtKClehJVFQ0FYLRr1VWY+5JMpdaa7W4YvEeFx2
-	vfnJaxceKBKSDD72MmAaMvwG2pNdChDne+CrqT3n557iyNqPVZV4Q6sCquf1PCaO29ldiTxs3I/
-	0cYtnbwJaTLIHQTmRsAimZW8YNdcwowErW0gpsylB60KbhgIMKeHgtwfqMisMFnH3TJyNamhTzr
-	zl7lFfnTX4O+2aTzROO+NbUUtJjuIlM13hzvGQ7w2SxLEKwEwwJUX2Wxd04vzdD9BOuVfpHcI8w
-	dIf+yiAh0WE/lkSs5Mjsftds5/Jk35iv42OGQT0yudWzOggAQtRJ0nLyeGe8YqP55ZTOpybLpXe
-	SPRUxNRw/Cl2y5qV4qInZVdPhqCI2C/nLLDTBOEln2XNKnxc7tVQ5X1YS2AH8rop3XCA9jIBWZE
-	iAyTdnmaF3MDwB2D8dg3Jwrt6XIeXTCn4a9+S9qu3GZF4fX3VZTZxuJjel4B7+QXjXD4zAypEQN
-	IB95/20KnLogn2hla4ePlNoYbSPsNoj9BgauoWMQlivYWqMGYuvxSHTRU72gxKkWkkiSwQUyQ9w
-	uMWS2FAxfVkCcofCjAUj+wGtELF4cicuPhq2nDzoNPtZ46NE4nIU=
-X-Received: by 2002:a05:600c:8b66:b0:4bd:a4e3:a6bb with SMTP id 5b1f17b1804b1-4bdb256b11fmr113653185e9.10.1797859195213;
+        bh=viMjXfeEi4Mpe5Z2TTnC5VgKAYOhOKpe+08hyHFTIlc=;
+        b=bZh99+ZUgZud6woIbMm/28U6koth6h3FuETM4JyGZpILlBAWqyKnS25JKfnVGVMPTo
+         qgcrLg8ZjB1ZIb5c0LZgzU3ezOOPRXQqPtZSKJVXzJbA6NtNaZvDSL6Au34cqdivrUtq
+         A6Br1g7y8hh+NxHo+oZLKuEcKoLjNhFw281wikK0g1C2n3RgSsQsjg2iApNdRYNmz/yW
+         8r7/j1b47RsOi+m+Oi+2Wghgu2y3lgcBEwb5l6FE6DEsGoXp3y4Bfwkn6tn/KLERkis8
+         ApUYwFD/zUCZEh65KY9bcH5HWbZ/yt1Fduzfs8PLgcpfLSw2HOR8hGpcfBafi2WmdFYw
+         10tA==
+X-Forwarded-Encrypted: i=1; AL+hErHn2BCZDRRLl+XSRx0qPioryGGR4KqErkUQgRJ3nx1ZlFbRZ/rXzajihMs0eapRSlx6FclqXNPn9zsN@vger.kernel.org
+X-Gm-Message-State: AB4q+uG5GgzREbawUDyz5LLkD2lhnCij6R1E+KuFpegjRaSWg6D08eQz
+	RlvcVm0mRMBPZfNHsLp5SZxLNCu2iRI1tkWL6gEiFn2dnVxIUC1KJTAAzwISUkPuBWs=
+X-Gm-Gg: AZFdTZeaJivJfmDEUEvSXYdQaqa+KcyYfSNcguRKIwd+/RmkjM1qn/CFpxYZWcGZb4X
+	bnlpAv4+zRFOvBlovykQgKqTg86XwYYflSZ2I8CdhL7M1LaGUiQzMx6RihMXBmJkPZbE/oJpxge
+	UTtZgmbNPgWXNoPG0DrPdlL9TA2q+3oN/xDf8t/7/uw7Py3BtkOPYpMpFhFjYEIxtk/uvEQo6V+
+	dEGryf1Rrn9x+kGPBfUb36juvPR9uobKCIsDeZ5Eir8wEcSJUOoluhb2u478X2BhAxXhl9gs6lE
+	hjPZXWg0JYwE2+DqXkp0Br2Anm1k948pNxqsnZd3YdmEJjlN6nzeZkbYHVuh1zHHZW1+5lSMZ3E
+	RrjlwnLuu7bVcfOxtpQG10dox2Ss/vvO3JB/7SkCwfNgjLc0LY7RksHWvl9XhPSwvzFC6tICkw9
+	P1hhdecGH1NS8NBAFA4qfKnQZjH6Hrzj8Qy4M+P7DJLa8Zc/P2JamQ5RopGOu0D0Dfp9LTnIPvV
+	bFRyqhC4OjuCrl49FRWSd7Iash05z8aGKh+7UynuGJVq2oQNRWAftX6KcZeK1vHlUYvsX4aZR7x
+	aRHBoo4vGnBwXzTWgM26SBsJRlO5I12zEQDsOFQfZB++izmF9ogwi6CO8iPIsxRMrrgFbJ8LnUb
+	C8aXzKQ4SRiv4OkDtEjRCs4LI6Le6NWTldPl0v3u63oPpDu/4Fjc=
+X-Received: by 2002:a05:600c:46c9:b0:4bd:c114:f2ba with SMTP id 5b1f17b1804b1-4bdc114f501mr64385255e9.4.1797859195845;
         Mon, 21 Dec 2026 05:19:55 -0800 (PST)
 Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4ed191sm203804935e9.9.2026.12.21.05.19.54
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4ed191sm203804935e9.9.2026.12.21.05.19.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 05:19:54 -0800 (PST)
+        Mon, 21 Dec 2026 05:19:55 -0800 (PST)
 From: Max Kellermann <max.kellermann@ionos.com>
 To: idryomov@gmail.com,
 	amarkuze@redhat.com,
@@ -86,9 +86,9 @@ To: idryomov@gmail.com,
 	ceph-devel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
 Cc: Max Kellermann <max.kellermann@ionos.com>
-Subject: [PATCH v2 3/4] ceph: support RWF_DONTCACHE
-Date: Mon, 21 Dec 2026 14:19:49 +0100
-Message-ID: <20261221131950.787808-3-max.kellermann@ionos.com>
+Subject: [PATCH v2 4/4] ceph: do not fill fscache for RWF_DONTCACHE writeback
+Date: Mon, 21 Dec 2026 14:19:50 +0100
+Message-ID: <20261221131950.787808-4-max.kellermann@ionos.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221131950.787808-1-max.kellermann@ionos.com>
 References: <20261221131950.787808-1-max.kellermann@ionos.com>
@@ -103,79 +103,152 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Similar to commit 902893e39076 ("NFS: Enable use of the RWF_DONTCACHE
-flag on the NFS client").
+Buffered RWF_DONTCACHE writes still go through the usual Ceph
+writeback path, which mirrors the written data into fscache.  The data
+is dropped from the page cache, but we still spend local I/O and local
+cache space to retain a copy in fscache.  And while that cache write is
+in flight, PG_private_2 is set on the folio, which makes
+folio_end_dropbehind() fail to drop it.
 
-Set FOP_DONTCACHE on ceph_file_fops so the VFS accepts RWF_DONTCACHE
-for files on Ceph.  netfs_write_begin() gets dropbehind folios for
-such writes now, and so does ceph_write_begin_noread(), which gets the
-folio of a lazy I/O write itself, with write_begin_get_folio().
+The DONTCACHE documentation is only about the page cache and the
+intent is to avoid caching data that will not be needed again soon.
+Skipping fscache writes during Ceph writeback on such folios follows
+the same spirit: commit the write to permanent storage, but otherwise
+get it out of the way quickly.
 
-Unlike NFS, Ceph does not need to defer drop-behind until after a
-separate COMMIT step.  Ceph's buffered writeback completes when the
-OSD write completes, so writepages_finish() drops the folios.
+Use folio_test_dropbehind() to treat such folios as non-cacheable for
+the purposes of Ceph's write-side fscache population.  The writepages
+path can batch together folios with different cacheability, so track
+cacheable subranges separately and only submit fscache writes for
+contiguous non-dropbehind spans.  As the cache would keep its old copy
+of the skipped data, invalidate it.
+
+Normal buffered writeback is unchanged.
 
 Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 ---
-Link to v1: https://lore.kernel.org/ceph-devel/20260401053109.1861724-1-max.kellermann@ionos.com/
-
 v2:
-- move the netfs_write_begin() change to a separate patch
-- new patch: drop the folios after unlocking them in
-  writepages_finish(); folio_end_writeback() never dropped them, as
-  the folio was still locked
-- use write_begin_get_folio() in ceph_write_begin_noread(), too
+- send together with the RWF_DONTCACHE patches, and drop the note
+  about them
+- invalidate the cache after skipping a dropbehind folio, which would
+  otherwise leave its old copy of the data in the cache
+- rebased onto the folio-based writeback in ceph/testing
 ---
- fs/ceph/addr.c | 11 +++++------
- fs/ceph/file.c |  1 +
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ fs/ceph/addr.c | 43 +++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 39 insertions(+), 4 deletions(-)
 
 diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
-index 28463872375b..987f8e6f0999 100644
+index 987f8e6f0999..a6bbd14bac67 100644
 --- a/fs/ceph/addr.c
 +++ b/fs/ceph/addr.c
-@@ -2409,7 +2409,7 @@ static int ceph_netfs_check_write_begin(struct file *file, uoff_t pos, unsigned
-  * Returns 1 with *@foliop locked, 0 if the folio has to be read as
-  * usual, or an error.
-  */
--static int ceph_write_begin_noread(struct file *file,
-+static int ceph_write_begin_noread(const struct kiocb *iocb, struct file *file,
- 				   struct address_space *mapping, loff_t pos,
- 				   unsigned int len, struct folio **foliop,
- 				   struct ceph_dirty_range **drp)
-@@ -2427,9 +2427,8 @@ static int ceph_write_begin_noread(struct file *file,
- 			return 0;
- 	}
- 	for (;;) {
--		folio = __filemap_get_folio(mapping, pos >> PAGE_SHIFT,
--					    FGP_WRITEBEGIN,
--					    mapping_gfp_mask(mapping));
-+		folio = write_begin_get_folio(iocb, mapping, pos >> PAGE_SHIFT,
-+					      len);
- 		if (IS_ERR(folio))
- 			return PTR_ERR(folio);
- 		offset = offset_in_folio(folio, pos);
-@@ -2500,8 +2499,8 @@ static int ceph_write_begin(const struct kiocb *iocb,
+@@ -916,6 +916,21 @@ static inline void ceph_fscache_write_to_cache(struct inode *inode, u64 off, u64
+ }
+ #endif /* CONFIG_CEPH_FSCACHE */
  
- 		r = 0;
- 		if (lazy)
--			r = ceph_write_begin_noread(file, mapping, pos, len,
--						    foliop, &dr);
-+			r = ceph_write_begin_noread(iocb, file, mapping, pos,
-+						    len, foliop, &dr);
- 		if (!r)
- 			r = netfs_write_begin(iocb, &ci->netfs, file,
- 					      inode->i_mapping, pos, len,
-diff --git a/fs/ceph/file.c b/fs/ceph/file.c
-index b3e6da844762..cf7fc4e9d954 100644
---- a/fs/ceph/file.c
-+++ b/fs/ceph/file.c
-@@ -3364,4 +3364,5 @@ const struct file_operations ceph_file_fops = {
- 	.compat_ioctl = compat_ptr_ioctl,
- 	.fallocate	= ceph_fallocate,
- 	.copy_file_range = ceph_copy_file_range,
-+	.fop_flags = FOP_DONTCACHE,
- };
++static inline bool ceph_folio_is_cacheable(const struct folio *folio, bool caching)
++{
++	/* Dropbehind writeback should not populate the local fscache. */
++	return caching && !folio_test_dropbehind(folio);
++}
++
++static inline void ceph_flush_fscache_write(struct inode *inode, u64 off, u64 *len)
++{
++	if (!*len)
++		return;
++
++	ceph_fscache_write_to_cache(inode, off, *len, true);
++	*len = 0;
++}
++
+ struct ceph_writeback_ctl
+ {
+ 	loff_t i_size;
+@@ -1071,7 +1086,7 @@ static int write_folio_nounlock(struct folio *folio,
+ 	struct ceph_writeback_ctl ceph_wbc;
+ 	struct ceph_osd_client *osdc = &fsc->client->osdc;
+ 	struct ceph_osd_request *req;
+-	bool caching = ceph_is_cache_enabled(inode);
++	bool caching = ceph_folio_is_cacheable(folio, ceph_is_cache_enabled(inode));
+ 	struct page *bounce_page = NULL;
+ 	u32 alloc_hint_flags = READ_ONCE(fsc->mount_options->alloc_hint_flags);
+ 
+@@ -1159,6 +1174,9 @@ static int write_folio_nounlock(struct folio *folio,
+ 	if (caching)
+ 		ceph_folio_start_fscache(folio);
+ 	ceph_fscache_write_to_cache(inode, page_off, len, caching);
++	/* the cache would keep its old copy of a dropbehind folio */
++	if (!caching && ceph_is_cache_enabled(inode))
++		ceph_fscache_invalidate(inode, false);
+ 
+ 	if (IS_ENCRYPTED(inode)) {
+ 		bounce_page = fscrypt_encrypt_pagecache_blocks(folio,
+@@ -1876,6 +1894,8 @@ int ceph_submit_write(struct address_space *mapping,
+ 	u64 offset, start, end, last_len = 0;
+ 	u64 len;
+ 	unsigned int i, align;
++	u64 cache_offset, cache_len;
++	bool cache_skipped;
+ 
+ new_request:
+ 	folio = ceph_fscrypt_pagecache_folio(page_folio(ceph_wbc->pages[0]));
+@@ -1885,6 +1905,9 @@ int ceph_submit_write(struct address_space *mapping,
+ 	hint_ops = alloc_hint_flags ? 1 : 0;
+ 	write_ops = min_t(unsigned int, ceph_wbc->num_ops,
+ 			  CEPH_OSD_MAX_OPS - hint_ops);
++	cache_offset = 0;
++	cache_len = 0;
++	cache_skipped = false;
+ 
+ 	req = ceph_osdc_new_request(&fsc->client->osdc,
+ 				    &ci->i_layout, vino,
+@@ -1958,9 +1981,11 @@ int ceph_submit_write(struct address_space *mapping,
+ 	align = offset_in_page(offset);
+ 	for (i = 0; i < ceph_wbc->locked_pages; i++) {
+ 		u64 cur_offset;
++		bool cache_page;
+ 
+ 		folio = ceph_fscrypt_pagecache_folio(page_folio(ceph_wbc->pages[i]));
+ 		ceph_folio_write_range(folio, &cur_offset, &end);
++		cache_page = ceph_folio_is_cacheable(folio, caching);
+ 
+ 		/*
+ 		 * Discontinuity in page range? Ceph can handle that by just passing
+@@ -1972,7 +1997,7 @@ int ceph_submit_write(struct address_space *mapping,
+ 				break;
+ 
+ 			/* Kick off an fscache write with what we have so far. */
+-			ceph_fscache_write_to_cache(inode, offset, len, caching);
++			ceph_flush_fscache_write(inode, cache_offset, &cache_len);
+ 
+ 			/* Start a new extent */
+ 			osd_req_op_extent_dup_last(req, ceph_wbc->op_idx,
+@@ -1996,14 +2021,24 @@ int ceph_submit_write(struct address_space *mapping,
+ 
+ 		folio_start_writeback(folio);
+ 
+-		if (caching)
++		if (cache_page) {
++			if (!cache_len)
++				cache_offset = cur_offset;
+ 			ceph_folio_start_fscache(folio);
++			cache_len += end - cur_offset;
++		} else {
++			ceph_flush_fscache_write(inode, cache_offset, &cache_len);
++			cache_skipped = caching;
++		}
+ 
+ 		last_len = end - cur_offset;
+ 		len += last_len;
+ 	}
+ 
+-	ceph_fscache_write_to_cache(inode, offset, len, caching);
++	ceph_flush_fscache_write(inode, cache_offset, &cache_len);
++	/* the cache would keep its old copy of the dropbehind folios */
++	if (cache_skipped)
++		ceph_fscache_invalidate(inode, false);
+ 
+ 	if (ceph_wbc->size_stable) {
+ 		len = min(len, ceph_wbc->i_size - offset);
 -- 
 2.53.0
 
