@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797838300;
-	b=OTCjVrVG05LiyMa0KsVyxTPyMvxZeapWiLJwn4l1f+Nh47i+Ib4nHswYk0nvh72LBVU1
-	 XXGF1MedvAeSF3Zkqf1ZBkU+Ld4sGyF6bYAbJj2EouDgIsmkCc+0Bif9Xzzk2ulOs5pB4
-	 4FbLWDLobvpNrnWcqAPzL91+fdAUOIjm83ZlFnUjKx93PJY2oWcUYmeBPuEScw6VBVCCj
-	 SLXFHBdrrTXNHBZA6hwLbj27ST4H7KLPNpB4kUPYZAAu0iv6uIH977gOsz14beimJOmjs
-	 13zfWgZxqPNZdUco8sRJYnQxYclpDvoSH8NJvw9/OT+nAdu+p9lbLxZ2SQSjgPDQMYQ==
+	t=1797838301;
+	b=q9bDcUIsVfPHVQlXAu3YQUf1TaAf4/pjqg6O/RcXPX/Rp+sNHfYezRxV5pFTcjV0xhL6
+	 DUxsE8VATMsEPa9E9NcFQonrhA+cWvCxPNMS31GLEhBsWV96Oz/Bj2fDhjkkmEmk80Tmm
+	 OOV1RbTeJrX14sMIxiNgxTxiXex2uFHizO0PNe27C4kcMmWPct+jobzehi4jzPq14yKw2
+	 yYXUAY+igV00/UJ302nDfeNT+mn4s9Fxi86lX6BrcFyaf/+ATiwCa8u1dfWhSKwOdQQWX
+	 93sxl2oxD9i5MLoFGVaWjX18In5FbMAM9BF4OXpC6vjQwEQyMeXJVOlsMp/hXrjnl0w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838300;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=nFiimQC28G00WcCu3k1xZrUgeMFYbfCUmMyUhfTQOhs=;
-	b=pzss3ijVAfWXKQ9PiE6wR0yc5EKLlBhWtXOH6tehCv/A9yLv7E1tNdyzsYcHfx0w4r46
-	 cHH6HuljVolxdmdf4jQw61/6jNRACmPgQ32R46UhSDYbw5TV6qwU/5v8dRy59ubYohwzB
-	 Sx/kCffBIghQhYBHX2ZKV0sn06/CLwHubVnTns6IY6UFQuvoz3y6X1l17L/DuJlHhftVV
-	 1Uj/VHuEwngIrVckd05x8lzU0+AeXmo1p9Y4H5gRL/EEtYx9zC1cZaf3gwLQebwr8HuMQ
-	 FM3dPI1aNmL9mlDZy4TDUjvwydC+hoVZ8kkxKQAcmCLBuwXbIVXk+ezLSaoysJXZn/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838301;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0u4os9s1elkgwXviGkpRCXGKG43NPguUORib0HKWZpY=;
+	b=KpBwSOAODHXewM0PWwp1AWzYo0i628TwZgrYnjJPGGGIo7PpW6MYQVO1Gm0ni2zifoFz
+	 NoR3uQOcUja43Z327JHscN5MG5mVj6vPJ/BVkDK2ywJuwP2y3FkF+ZkQxqPB0k74rjQe6
+	 poIyKRRzVt8kqOauCI1U/52mq3ArTFTrWk+A+WtFLa7Ovf0KDkHVLNsqbClvA4XVbxlQs
+	 ysvw/naYiQ4fi6fyU7bnUE/M9N6dHbJ/Dp1xafqPRI+wM1sb70ps7FHu8ZGy0jIUnaLLs
+	 MkJl8NpxcTPcZE4oFUQ+GHYwgjAnYa/fjP640nMl7Vuq6CNwGqKUbgoqZz+tsiq355A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ni8UIQY/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWZWa5SS;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E6D606A333;
-	Mon, 21 Dec 2026 07:31:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DBE8606A6A1;
+	Mon, 21 Dec 2026 07:31:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ni8UIQY/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWZWa5SS
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797838299;
-	b=qc+uA/z4LfrgHUeMREbRH9FphQl5pEGDzzcXT2kf+9uK2jFgsqLdyHbnCE51qyOSt2PO
-	 29UhX5bFLmWrGhHZv62yvVVAT8p4wVcNogAHbyA18/a9e6N0kKVnLTFJYmEdhi3ULV149
-	 bq6gFch8CVD98FSSDjiejEYURI7vQXvWCeFnztGEnpQUMSCzO+BN9jQv5DYjD8ZYHoGHj
-	 5Ad3tuftNPoieYlhgehzn8HUYFhmG+mSE159JSkaVo1AqHV7RL7sAOVt3ZldG1++2oosW
-	 zAU1tRNO7RKMjZggPZgap1raxZoXeVMS4HjqnErGZ9uDAbg+KkOiDWp3E+8J4jSevNw==
+	t=1797838301;
+	b=cx4SdUja/XI8eCv3uMpoZeQnwW3pnKwBXD46OVGoZNokIKmg/PxgTVDVBZ/Y1pO65rlN
+	 gu2R8ME9XLqSZKQh0t20iMoPlkooNwMqFbdeHRJ9WfwFFGp7E3YeeJkfemzKMoJcTsukd
+	 2tDORsgnuE1+YpVxOPNacbJF/ybzO3gBhBxcH168gJyKoxWm8GvQRe0hl1IidrcGfgjMX
+	 MKDwE93O2ij8Vu0MZH2l1jSfnPdGnDje2E64A4Vn9oe1msMYUPp+Aji7jB+Ezoi/zYQ8x
+	 m7zHku5vO4PgBdoJH3BUo4Qjo1Ti3MB5ucwr4FLie/MREk4Psr0CHDOYQv8BKBrCS4A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797838299;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=nFiimQC28G00WcCu3k1xZrUgeMFYbfCUmMyUhfTQOhs=;
-	b=rleQNAw+OgljXO6RsGoBcmc5XsvOGT0xddOzJfIqwMSDwgpT6GX98J4DeWDKujrJIn5N
-	 Ha6VpNuWXBa8BOgTs4ZFAkgmW7NVtGdNJEUQMGXoZGZS7JNVcJaSku5PmV/34hptBaBdu
-	 2SaBoEQyot0DYRGgbNERqFQx1D9bJaFpATIahvmIfE0VBeW3OznXpvIeXa8zoMklzBaug
-	 +5XxJbtQyuW9rrTbAmrk5ROifkwioi26jg9ySRa/s+rJaxk7NBeVqP2PbKluGhMrVZahT
-	 NSaAhVndadoXU4q3+NR6jUVEKDbNljkY729sSEbD/JosyVQ1ysrZL+jD1nU6y7DpznA==
+	c=relaxed/relaxed; t=1797838301;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0u4os9s1elkgwXviGkpRCXGKG43NPguUORib0HKWZpY=;
+	b=RYkKmRUKifqG/9H+iIj0f9tFgZV5rsGss+OyKBdCh82zfBPSk3B/KI1RjIMTv6yP+a/q
+	 zJByb7gv1HYkiv7sax8cHPh57w64r0aW1o15L6UWeFPqqYLgYqY5m9R2NQPqUw0Rl3Ihs
+	 X2huWKF4oAjLtcVFAnU2otkfU29HkLePdUSSM49pLaXNjTMtNKbEOkuiADH+p0n9ESnOs
+	 Hhq4gzpFsTxw46Z9fbMjw/TMpr2MM6i/knWCCOMtkfr5ghYe6/GkHV8kRPs+ng0Wcqewg
+	 Ow05DbJm2jy6OfG3lU5iIe4wFyRmnRcn116as0G7AKhrS2c+2CVVUpjhyovDmjPoDaA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 380D51F000D9;
-	Mon, 21 Dec 2026 07:31:39 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6D7391F000D9;
+	Mon, 21 Dec 2026 07:31:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797838299;
-	bh=nFiimQC28G00WcCu3k1xZrUgeMFYbfCUmMyUhfTQOhs=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=ni8UIQY/AiEkx79TGaU8Z6e//BIFZ1Iq4zGMQ6Qpm1Cg/i7Ee7s/WoqZodhYYaKFq
-	 +JRw67op33n4ebrQ2spO2x9vFEbmDd4wHjpn/I8IoZXeH6FjjwQC6wV1ATssZs/+Un
-	 qBqQ3kDuJELN8t8kbnLgRaZO8Ot9Y+p19jDYOnZBtjLS07fb7dBhY33gP4rykzuVUY
-	 z+4Wq61XBfZCIiZx6kvrPfSCLnyJHtu7iAo4JDXYuVWFI4uwoKb7fEJfi1FFOjva4l
-	 oCqzxNPT16debOvig1N3B2WiIRHhQyZtXSiKxVEA5UIeCF2X0x4ozTl8yR1fwaLd0O
-	 tSsCUcyXRdwNQ==
+	s=k20260515; t=1797838301;
+	bh=0u4os9s1elkgwXviGkpRCXGKG43NPguUORib0HKWZpY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=bWZWa5SS5RqA3Nk5jHc4kImURp38JzB5b3jAcay40UZOXCTgiIjg9YlBnkBkvTQ4k
+	 bYIyZdKXuwTkB3dDGJSjOsux7TsAVSlb6DO5f/zdx/qX2yprAtr2MQ7GjAyByp7pTZ
+	 OA+4FNbCaW2wxX7zMLYSsZI7Qdw+VnOaJs4jDpH9u1ZzXm28xAoGzKg7hp1YHk4Qut
+	 vHUwgvoIpBFQ2di2UuHiUGvUm1Y30iH6KWFHgh0h6Kn894TmKLRSgfymKfu7WHBN4s
+	 ft6rzZMs3g7rNFNUuAPliwW49j8nB8s9tMaUpzKrrzKmZaa5+EpH4aJOA66756yA9c
+	 jmva9daWir+bA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id ADFCC56001;
-	Mon, 21 Dec 2026 07:31:38 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E49EF56011;
+	Mon, 21 Dec 2026 07:31:39 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Subject: [PATCH v4 0/9] ceph: don't block the monitor dispatch on s_mutex
- in check_new_map()
-Date: Mon, 21 Dec 2026 08:31:12 +0100
-Message-Id: <20261221-ceph-mdsmap-dispatch-stall-v4-0-6c17ad3aa2de@clyso.com>
+Date: Mon, 21 Dec 2026 08:31:17 +0100
+Subject: [PATCH v4 5/9] ceph: retry an owed reconnect once the rank is past
+ up:reconnect
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -85,133 +84,86 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43NQW6DMBCF4atEXncqz0ChZJV7RFnY43FxBQExB
- CWKuHsh3aAsoix/6el7d6MyJFGz393NIFPS1J2XyD92hmt3/hFIYWlDlgok+w0sfQ1t0Nb1EJL
- 2buQadHRNA6XkUdh/FRV5swD9IDFdH/jx9N968b/C4yquizrp2A23x/uE6+6towkBwRFGz9EjO
- T5wc9Puk7vWrEcTbSjElxSBhSx3tqyyCnMXn6lsSxUvqWyhgi2LKlKw7HFLzfP8B1XhvABsAQA
- A
-X-Change-ID: 20261208-ceph-mdsmap-dispatch-stall-7e4fecb5692b
+Message-Id: <20261221-ceph-mdsmap-dispatch-stall-v4-5-6c17ad3aa2de@clyso.com>
+References: <20261221-ceph-mdsmap-dispatch-stall-v4-0-6c17ad3aa2de@clyso.com>
+In-Reply-To: <20261221-ceph-mdsmap-dispatch-stall-v4-0-6c17ad3aa2de@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
  Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
+ Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797838295; l=5500;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797838295; l=2526;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=Kcpyiv8kSzodXtCbqgE8vTOUzF2OMmRuCl39d3q0TAM=;
- b=VRYpoqGxmtC7E0bLQ99RxdYlQDfXqWvyrWj5+RIWMKVLtCw8nDjrld2yZpfKNnYhWyHwkz8D7
- JBs5f56jcdgCiVzhU1OHtEzFMTei0U8y43FyN/1WfotIAjg6bFFhaio
+ bh=ibyrWxdj4QMWBe54s3qbhR1mYSNuehm8aMNIi63NFjw=;
+ b=BXPeiPW2EVjSzRNOmpnUEnKQs9p2woS8TA6DY263naZQ/2glMLhgH3NpW0LXiiKRi//ggsW3b
+ DMThs6upwDFD0g5INH8KpsaPB2IbXRJLR0wRBQq1SOI2mdLCDNa2kB6
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
  auth_id=840
 X-Original-From: Xiubo Li <xiubo.li@clyso.com>
 Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-check_new_map() takes s_mutex from the monitor client's dispatch; a
-long s_mutex holder then stalls every monitor message, and the client
-can miss the up:reconnect map and get blocklisted (tracker 84003).
-Patch 4 moves that work to a per-session work.  Patch 1 lets it drop
-messages from a connection closed for a reconnect.  Patches 2, 3 and
-5-9 fix older bugs found on the way; patch 2 is for stable.  Patches
-5-9 are about a session that is left waiting for a reconnect or an
-open that will never be sent: a reconnect that fails once the rank is
-past up:reconnect is retried (5), or the session is closed when the
-failure would only repeat (7), an open that can't be built leaves the
-session NEW (6), a forced close drops a session whose connection a
-move closed (8), and a reconnect after a peer reset that can't be
-built is handled like one after a move (9).
+From: Xiubo Li <xiubo.li@clyso.com>
+
+A reconnect that fails for want of memory is retried on the next map
+that moves the rank, or from delayed_work() while the rank is in
+up:reconnect.  When the client sees the restart late, from a map where
+the rank is already up:rejoin or up:active, neither happens: the
+session stays RESTARTING and every request for the rank waits until it
+restarts again.  The tree before the series had the same gap.
+
+Retry it from delayed_work() past up:reconnect too, on every tick for a
+failure short of memory: there it keeps no MDS waiting.  The MDS
+answers the late reconnect with a CLOSE, and the waiting requests open
+a new session.
+
+Tested with test-only hooks (no blocklisting on eviction): the client
+drops mdsmaps until the new rank 0 daemon is up:active, then the
+reconnect fails once with -ENOMEM.  Before (with and without the
+earlier patches), the session stays RESTARTING, a mkdir doesn't return
+within 90 s and umount hangs.  After, the reconnect goes out and is
+denied, and the mkdir returns in 0.65 s on a new session.  No KASAN or
+lockdep reports.
 
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
-Changes in v4:
-- Keep NEED_RECONNECT set after a failed reconnect build, so that a
-  change of the rank's state still retries it; track failures other
-  than -ENOMEM with a separate bit and retry them only then (Alex)
-- Retry a reconnect short of memory from delayed_work() while the rank
-  is in up:reconnect, until three attempts have failed: every attempt
-  resends the unsafe requests and cap flushes, which keeps the MDS there
-- Count a failure to allocate the reconnect message the same way, and
-  retry an export target's reconnect after one from delayed_work().
-  Such a failure forgets an earlier one that would fail again, so that
-  the retries go on
-- Only open a cap export's target, also when our map has the rank in
-  up:reconnect: the map may be old, and an active daemon denies the
-  reconnect and closes the session with the exported caps.  Reconnect
-  an export target only from a map that shows it in up:reconnect
-- Open a session left NEW by a failed export target reconnect once the
-  rank is past up:reconnect, with or without caps
-- Neither apply nor leak the cap_auths of an OPEN that is ignored
-  because a reconnect is owed
-- Clear an owed reconnect on a forced close (umount -f,
-  recover_session=clean), so that the OPEN of the reopened session is
-  not ignored
-- Patch 3: fail a submitted async create whose session went away with
-  -EIO rather than send it again on a new session: the MDS may have
-  handed its delegated inode number out again meanwhile, and a tentacle
-  MDS asserts when it gets it from another session
-- New patch 5: retry an owed reconnect once the rank is past
-  up:reconnect
-- New patch 6: don't leave a session in OPENING when its open can't be
-  built
-- New patch 7: close the session when a reconnect past up:reconnect
-  can't be built
-- New patch 8: drop a session on a forced close when a reconnect is
-  owed
-- New patch 9: retry a reconnect after a peer reset that can't be
-  built
-- Rebase onto the current testing branch
-- Link to v3: https://patch.msgid.link/20261216-ceph-mdsmap-dispatch-stall-v3-0-d0769f2d0cb1@clyso.com
+ fs/ceph/mds_client.c | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-Changes in v3:
-- Don't retry a reconnect with too many realms (-ENOSPC) on every tick
-- Link to v2: https://patch.msgid.link/20261211-ceph-mdsmap-dispatch-stall-v2-0-34a0793914af@clyso.com
+diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
+index 6c1f61686e51..fd958048ee03 100644
+--- a/fs/ceph/mds_client.c
++++ b/fs/ceph/mds_client.c
+@@ -7061,16 +7061,19 @@ static void delayed_work(struct work_struct *work)
+ 			continue;
+ 
+ 		/*
+-		 * a reconnect that failed without a newer map to retry it;
+-		 * only while the MDS waits for it, a failure that persists
+-		 * must not turn into a reconnect every tick: only one that
+-		 * was short of memory, a few times
++		 * a reconnect that failed without a newer map to retry it; a
++		 * failure that persists must not turn into a reconnect every
++		 * tick: only one that was short of memory, in up:reconnect a
++		 * few times.  Also once the rank is past up:reconnect: the MDS
++		 * then closes the session, which ends the requests waiting
++		 * for it.
+ 		 */
+ 		if (test_bit(CEPH_MDS_SESSION_NEED_RECONNECT,
+ 			     &s->s_recover_flags) &&
+-		    ceph_mdsmap_get_state(mdsc->mdsmap, i) ==
++		    ceph_mdsmap_get_state(mdsc->mdsmap, i) >=
+ 		    CEPH_MDS_STATE_RECONNECT &&
+-		    reconnect_retry_in_state(s, CEPH_MDS_STATE_RECONNECT))
++		    reconnect_retry_in_state(s,
++				ceph_mdsmap_get_state(mdsc->mdsmap, i)))
+ 			queue_session_recover(s,
+ 					CEPH_MDS_SESSION_RECOVER_RECONNECT);
+ 		/*
 
-Changes in v2:
-- Track an owed reconnect with a NEED_RECONNECT bit under mdsc->mutex
-  instead of s_state, so a stale OPEN can't cancel it; drop messages
-  received on the closed connection (patch 1) (Alex)
-- Keep deferring the reconnect while the rank is in up:replay (Alex)
-- Retry a failed reconnect build for maps that came in meanwhile, and
-  from delayed_work() while the rank is in up:reconnect (Alex)
-- Wake session caps with s_mutex held in the work (Alex)
-- Clean up a stopped rank in the work; requests and cap exports to it
-  wait until that is done
-- Reconnect, rather than open, an export target in up:reconnect
-- Don't let a REJECT in flight override a reconnect a newer map asked for
-- Don't queue work once ceph_mdsc_destroy() starts; flush it at umount
-- New patches 1-3
-- Link to v1: https://patch.msgid.link/20261208-ceph-mdsmap-dispatch-stall-v1-1-a21fbcfb12ac@clyso.com
-
----
-Xiubo Li (9):
-      libceph: let a dispatcher tell whether its connection was closed since
-      ceph: don't read the mdsmap without mdsc->mutex on an MDS peer reset
-      ceph: don't bounce an async request back once it was submitted
-      ceph: don't block the monitor dispatch on s_mutex in check_new_map()
-      ceph: retry an owed reconnect once the rank is past up:reconnect
-      ceph: don't leave a session in OPENING when its open can't be built
-      ceph: close the session when a reconnect past up:reconnect can't be built
-      ceph: drop a session on a forced close when a reconnect is owed
-      ceph: retry a reconnect after a peer reset that can't be built
-
- fs/ceph/caps.c                 |   46 +-
- fs/ceph/file.c                 |    4 +-
- fs/ceph/mds_client.c           | 1050 +++++++++++++++++++++++++++++++++++-----
- fs/ceph/mds_client.h           |   52 ++
- fs/ceph/super.c                |   13 +-
- include/linux/ceph/messenger.h |   19 +
- net/ceph/messenger.c           |    2 +
- net/ceph/messenger_v1.c        |    1 +
- net/ceph/messenger_v2.c        |    1 +
- 9 files changed, 1067 insertions(+), 121 deletions(-)
----
-base-commit: 52117d176e394dade7c2ef9d39db3d623f0d92cc
-change-id: 20261208-ceph-mdsmap-dispatch-stall-7e4fecb5692b
-
-Best regards,
---  
-Xiubo Li <xiubo.li@clyso.com>
+-- 
+2.53.0
 
 
