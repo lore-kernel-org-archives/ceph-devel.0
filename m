@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797838302;
-	b=LD+TwFtTgEuG1S8AnHgo+doSpiwVhRQ3QHNO+He3N+6PVaP6n1/onsFDAtVFP8M9ibCq
-	 HTVBxDrxz2xVn0ovCcoYh4vG4RNTy24EYYM4T+IfXhBGkhyMGcpgrbipMn1ZL4iORmecK
-	 nXFILb/LjzIi2Xz5Uxn4LB5FjMxUXz/2KN7B0pq6kHad7172eFxNRniPW2ITSrwQLM0nm
-	 KOOPQw27YLTWYYEXYv3RvwlM2BdHCHxna19RpfHG14rvz9QJyVVIq4wBwNCy0kd1PZIsW
-	 AJQGCHFMJXvQAUukAtM1PGkmdXki4wf55ZAeYVnRSyTG1ImBHwrhWM58wY22fXg7USA==
+	b=aBHelvj82IsdxuXUrTZq3i8tIFRC3y/TrUt5m/xVgiEqCc0wr2NTAp7FFrvew4P+lD25
+	 674TN99RLzHN0tAk3ujgsRFgW1x7pUMujK4FJb8uSBQXvaxTYy4sDo7yT0IGBXz0mSoyJ
+	 wvxSHvVBsfTAXG+fz+l05G2kbLick2/AsgFRVR+cFhv9q5Z6reYMIR/6xmxTGGJAwZ++V
+	 Fe78l37jHGLiGv2Ea/vcMsKnUQO8BwPFsLGJw7YxNo/CtLe49mlltbbRLCfCd23XTo51C
+	 SKcGxjtphgMBSr0B/0tpPmoYXEyDaJuPLnlz21zdRjapfx2gbVEKOG3dYDxgEKHDZLA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797838302;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=K9pzfUrRlqaQLjOjRIOQ38ZyeTuykASEBft4GRKqm4c=;
-	b=Pq0aF799vEY7OT0psEDyDCx5ONnXn+Lg7JAJxfi7jmjhcD6TbQZnFkOyPq4XzOv14IFG
-	 F0iTQ5n12L4URwYwkNhrTF7pmF5WujCjutqQycmn0+gnzUNk30NeZl/mB3159IMdTdVs1
-	 GKVBPbumN8uJv2d6qI7GldGFLg7GK1jWujBju9FTj1nWxemrxk0P/kBJBR/x0QBMu+E/8
-	 FphL2dMGqHqPbLIDZutjj262hJ0FbFbqLqKiD1AgI0aztAReCrlGifwoZGBb6VIV6G1zf
-	 zwpucf56YgLVF9qYv3RT4M4v584KANrOPZwVcA6lnzjDrj6BJDhr4EK8UTyfW0CV6gg==
+	bh=R9qH+ncel12LWNavCndaBkLcjPb1sP4rcaN8u/xW+fU=;
+	b=pupdwDpz5ohIk90SXkdWYuoD9dUCzltOKVzASrgDvUoJ82ZXK8sBcnJN5Kmvs6beCYoW
+	 7R9axUTIQzkpI6iA9Dwnlf458v61fiQvP1mGUE4uuq8oeI/sm/q5sChKH6iMMqkJpN93A
+	 5Ys58YnF4ztth44QFV/eV9Ajnfdax0PErJt9CcCw/iV3r21n8lACAENNxe0Yz+kfKKsZQ
+	 na5qJeS3pw1+66yaasnFuPuRxr0Rr4zcOLhg0pmgGIs9a4vX0mCNN1p30VsJWKQpeqJBI
+	 nDa8nf+Siaca9B3f9MIg08O5ydXTvSPudFXMR9OGyP4Q2KpbKYzEWYI+swNtCVbVj+A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ai5tbAAe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3rwnZU7;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A1CB606A6BC;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80CE760A2607;
 	Mon, 21 Dec 2026 07:31:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ai5tbAAe
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3rwnZU7
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797838302;
-	b=Bo7W/KYaktg7dHdCePVRrPOjXOi3u1Cnme7xyUpbvi1h9p+LLIC/F+d6Cjs6OpUuiUeP
-	 Ja1olRYsW3LfKS1CFNsb5+Rt634HuEDDNETdVHl27F+kDd0G8TB0OiCS9s3ypgLG6XJnA
-	 zhUS9oTYtuBEgc5SPRj2pm5VkxElVLpH1+yHmSZHCBzyRd97KG5UoOHzzLlugRUCwblf7
-	 8f2wGQGRj9ihRHzIhe6qxLMu4cahN8bwe6tJaDurOBIfinkK5O2hgHp940gpIflpiXr2Y
-	 LbRt/3LkMIAAuNb0zkBYp+7VNJ5pB19KaHzhMXEnOPF72lXRvHdkMBRm9VyKpiqZ/5Q==
+	b=Hk2YZV969WYc589a+6ukeh7bWHXTE2Bo3Vt7GtBQ0qk6M6poQnYCuRt6poUJ754TLDEe
+	 inVtd0lR6DHL6qStJTZMIcLVSvp8LIMa5wZhZucwRJsMX9NBoi1Pyy9APpyl861qN/L4s
+	 1EV3ytGyI/Lpnz72nZZ14h1IP/CEHeLPJbbmhT45i6MVvESh6FjFs0R3S3fDv4DhKA6wu
+	 zHLKyfH5cOvHS3O4Wq5+2zApxu09kAZhC8DFACQeiZBEyJbzKDcmx5maw2DpxSAu8A8nO
+	 61UDLmG7i3E1SEUC/bkUzXQ7mjWRRnddXtC42Y0gpnu1afPgeds/07aNC4OX20lVDAw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797838302;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=K9pzfUrRlqaQLjOjRIOQ38ZyeTuykASEBft4GRKqm4c=;
-	b=NjrAcfykTNtGVbi7FMxPnmquswoTBFaqW7uvypFnN7q9lX5H3Cjq5+HRirT5e5g0AnHe
-	 hvT6oilNm3q+WyZBHyhb+MWRDmE+p4BwvTedp+SXUbs4hT9rUOvl64ojVUxs35B0YId1X
-	 jSO5uy0kGerO+X1rITL3YGagHWhR8p9LDiy8dxvvGSsK9MH9+QbWbMlhfKLea/AZZCY4E
-	 Bn1GkKO8T1WstsnpOW6hE9x6rn0vC/noh78zHyl+xPx6Wz8t7TZEhaEj8X7J6jWEMXy9u
-	 2YQV8ttYDiIF7CtELoiYbZ6U+stvIs7KDLT2C3vledBl6M6fUGfLbwJOULcA2lj+20A==
+	bh=R9qH+ncel12LWNavCndaBkLcjPb1sP4rcaN8u/xW+fU=;
+	b=bQm7ayYRkRxsMvQBar+ZIePUOwchfej9ZLhjn6mnMogeHKpi0IEha2M8L5Dpv6O0Dd0i
+	 laJAX1QSKwP2JZ1K6Iklfr4z/+IwIw1MdOYMlnJzauZ0+4Ty/pbSXnl1F1B2AnFi9nXZn
+	 xNnJisat5fTQ3ZivpPs9kvLouNlABh6+6dTYVFmeLQjDDcSmfHQx/z4w78foWa6efJ5+F
+	 zqOnSrlAThao4Iho5Sa2InC7f+0kWJGe3kUfq5YlpkJtG0SbIbV8pbXsglG+lyP5PfPdg
+	 z4+M/+h0bJEMLovuzUDbDiHck+kCDdI7Sg8VVEaXsqs+V0oav0xY6S5kS/1XymVLqbg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 15E751F00AE9;
-	Mon, 21 Dec 2026 07:31:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D59C91F008B3;
+	Mon, 21 Dec 2026 07:31:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797838302;
-	bh=K9pzfUrRlqaQLjOjRIOQ38ZyeTuykASEBft4GRKqm4c=;
+	bh=R9qH+ncel12LWNavCndaBkLcjPb1sP4rcaN8u/xW+fU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ai5tbAAeUQVjLghYuz/xbMKzObCcxbmfXMWH7Y7wSQyLNsmwoHKCSoszKl8YsVyGl
-	 tOuer9Gp+W01uPulpf/agDbz/0f8a7ce7MXAiw3+RJSihjCEXr1p0eCi00UfPmDtuB
-	 Fd2kQ46qguvcE038crrjQYSIFKoUpsxH4Cmvt/F7tinOz4DsJ9St5FgyEiLudLWosP
-	 vyTIfVyXESFpfyDfQVo/QHA7znzgm0bQcnbOAGHI207BZkjNCftEgj85LfAzs8oCuh
-	 plKK6/0aHPO2qjJimApBo2q5bShA+BClxf4zKfbeGov6IglTfVi8LjYljQoFpLf0+k
-	 ycCecgAmCl20w==
+	b=A3rwnZU7VpgkMlkgf+mTyue1CiqpywChxfnIZ+BB6UWg8hvgcG3dc8BY/0fcoVUXB
+	 YeBuzNLZCgOnBoiZ6QyCkarM0BYj86FkusNyx8InIFt9u5o2b+dsrARUAE09/YF9+n
+	 w5C3Eq7wikXnO0VgDf2tO9Hx8mi/6kekOh0Us0GfD7B3wRnoDW1LuI0AyPTz+mtU7t
+	 Nn+TTmg3wAulbm/dXydV/fN/Dofg8t5OCspUMcjc/xddnpY0cy/tcrRkP0oHotS+OK
+	 yNBN7XeRVlM5njfB7DXSmofl/b7qUu6JOLXalVueZi3LsGw2PsRWKsflxHOAR2O5G+
+	 4bMabgX7f/XLg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9F0505601B;
+	by lkml.kernel.org (Postfix) with ESMTP id 64D4356017;
 	Mon, 21 Dec 2026 07:31:40 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Mon, 21 Dec 2026 08:31:20 +0100
-Subject: [PATCH v4 8/9] ceph: drop a session on a forced close when a
- reconnect is owed
+Date: Mon, 21 Dec 2026 08:31:19 +0100
+Subject: [PATCH v4 7/9] ceph: close the session when a reconnect past
+ up:reconnect can't be built
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-ceph-mdsmap-dispatch-stall-v4-8-6c17ad3aa2de@clyso.com>
+Message-Id: <20261221-ceph-mdsmap-dispatch-stall-v4-7-6c17ad3aa2de@clyso.com>
 References: <20261221-ceph-mdsmap-dispatch-stall-v4-0-6c17ad3aa2de@clyso.com>
 In-Reply-To: <20261221-ceph-mdsmap-dispatch-stall-v4-0-6c17ad3aa2de@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -92,11 +92,11 @@ To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797838295; l=2826;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797838295; l=4096;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=OrBtXf1bfT7Smuzhu2vYkpbnCPZ6SIMDzK0R/N4UWw4=;
- b=B13pF45cA/x/P1lMdj83f6eeoztftWw5murZEtMLt3fpItVfeA3vrITshB1lSK0pae7WyityF
- TYWDvzKn7NMDdLcHRvmz/ZLrLYzW5i4pNdkahuf7/fNmGk8DivajJZT
+ bh=mC4+iPFcE1rHuj1OYiHy0WYNUnc+1T/SDOoWFc04P/E=;
+ b=j6YV4P3d6ajL4j65RvpQXLNLy435GzhPC1bljUgiqyIS1gaRzZLv0ChOJ11pMPPHhDmIN+2Pz
+ SM4zMg79+arD2ww5J4OiLzmsR2pLPSLOwXSFQFjenBzsU1s0TH3b5aj
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -107,68 +107,95 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-When a rank moves to a new daemon, check_new_map() closes the session's
-connection and marks a reconnect owed.  A forced close (umount -f, or
-recover_session=clean after blocklisting) before that reconnect goes
-out, with the new daemon still in up:replay, say, sends the
-REQUEST_CLOSE on the closed connection, where it is dropped.  The
-session stays CLOSING, no reconnect follows (the session isn't
-RESTARTING any more, and the close cleared the owed reconnect), and the
-next REQUEST_OPEN is dropped the same way: requests and umount wait
-until the rank restarts.
+Past up:reconnect the daemon denies any reconnect and closes the
+session.  When the retried reconnect fails to build there too (-ENOSPC,
+-EIO: anything that fails the same way again), nothing goes out and
+nothing comes back: the session stays RESTARTING, and every request for
+the rank, and umount, wait until the rank restarts again.
 
-If a reconnect is owed at a forced close, nothing has gone out on the
-connection since the move or a failed build: unregister the session, as
-a CLOSE would, so that the requests open a new one.
+Do what the daemon's CLOSE would: unregister the session, mark it
+CLOSED, drop its unsafe requests, remove its caps, and resend the other
+requests, which open a new session.  Only a session that still owes the
+reconnect and is still registered is closed this way.
 
-Tested with recover_session=clean and a test-only hook that has the
-client act as blocklisted: the forced close comes while the new rank 0
-daemon is held in up:replay (both standbys stopped), and a mkdir with a
-60 s timeout follows once rank 0 is active, twice:
+Tested (3 MDS, mds_reconnect_timeout 20, no blocklisting on eviction
+unless said) with a test-only hook failing every reconnect build,
+failing rank 0, and a mkdir with a 60 s timeout once it is active:
 
-  +--------+---------------------------+---------+--------+
-  | kernel | session after the close   | mkdir   | umount |
-  +--------+---------------------------+---------+--------+
-  | before | CLOSING, then OPENING     | timeout | hangs  |
-  | after  | dropped, opened anew      | ok      | ok     |
-  +--------+---------------------------+---------+--------+
+  +-----------------+--------+----------+-----------------+------------+
+  | build fails     | kernel | attempts | mkdir           | umount     |
+  +-----------------+--------+----------+-----------------+------------+
+  | -ENOSPC always  | before |        5 | times out       | hangs      |
+  |                 | after  |        2 | answered (*)    | ok         |
+  | -ENOSPC always, | before |        4 | times out       | hangs      |
+  | blocklisting on | after  |        2 | EACCES at once  | ok         |
+  | -EIO always     | before |        4 | times out       | EBUSY      |
+  |                 | after  |        2 | answered (*)    | ok         |
+  +-----------------+--------+----------+-----------------+------------+
 
-"before" is the same with and without the earlier patches of this
-series.
+(*) The first mkdir after the close may get ESTALE: creates that were
+unsafe at the failover aren't replayed, and the new daemon hands their
+numbers out again.  A denied reconnect does the same without this patch
+(4 of 4 runs with 50 unsafe creates).  No KASAN, lockdep or DEBUG_LIST
+reports.
 
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- fs/ceph/mds_client.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ fs/ceph/mds_client.c | 34 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
 diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 87c56d05ec58..44ad954d25de 100644
+index f8ea0329c989..87c56d05ec58 100644
 --- a/fs/ceph/mds_client.c
 +++ b/fs/ceph/mds_client.c
-@@ -7754,9 +7754,23 @@ void ceph_mdsc_force_umount(struct ceph_mds_client *mdsc)
- 			 * ignored, nor a reconnect sent.  Unless a new map
- 			 * has moved the rank meanwhile (RESTARTING): that
- 			 * daemon is owed one.
-+			 *
-+			 * One that was owed already went with a connection
-+			 * that a move closed, or that carries nothing since:
-+			 * the REQUEST_CLOSE is dropped or not answered, and
-+			 * an open would be too.  Drop the session as a CLOSE
-+			 * would; the requests open a new one.
- 			 */
- 			mutex_lock(&mdsc->mutex);
- 			if (session->s_state == CEPH_MDS_SESSION_CLOSING) {
-+				if (test_bit(CEPH_MDS_SESSION_NEED_RECONNECT,
-+					     &session->s_recover_flags) &&
-+				    mdsc->sessions[mds] == session) {
-+					__unregister_session(mdsc, session);
-+					session->s_state =
-+						CEPH_MDS_SESSION_CLOSED;
-+					wake_up_all(&mdsc->session_close_wq);
-+				}
- 				clear_bit(CEPH_MDS_SESSION_NEED_RECONNECT,
- 					  &session->s_recover_flags);
- 				clear_bit(CEPH_MDS_SESSION_RECONNECT_FAILED,
+@@ -5836,6 +5836,39 @@ static int send_mds_reconnect(struct ceph_mds_client *mdsc,
+ 		else
+ 			session->s_state = old_state;
+ 	}
++	/*
++	 * Past up:reconnect the daemon denies any reconnect and closes the
++	 * session.  One that can't be built won't be either: do what that
++	 * CLOSE does, rather than leave the session RESTARTING, with every
++	 * request for the rank waiting on it until the rank restarts.
++	 */
++	if (was_needed && !unregistered &&
++	    test_bit(CEPH_MDS_SESSION_RECONNECT_FAILED,
++		     &session->s_recover_flags) &&
++	    ceph_mdsmap_get_state(mdsc->mdsmap, mds) >
++	    CEPH_MDS_STATE_RECONNECT) {
++		clear_bit(CEPH_MDS_SESSION_NEED_RECONNECT,
++			  &session->s_recover_flags);
++		clear_bit(CEPH_MDS_SESSION_RECONNECT_FAILED,
++			  &session->s_recover_flags);
++		ceph_get_mds_session(session);
++		__unregister_session(mdsc, session);
++		session->s_state = CEPH_MDS_SESSION_CLOSED;
++		mutex_unlock(&mdsc->mutex);
++		pr_info_client(cl, "mds%d reconnect failed, closing session\n",
++			       mds);
++		cleanup_session_requests(mdsc, session);
++		remove_session_caps(session);
++		wake_up_all(&mdsc->session_close_wq);
++		mutex_unlock(&session->s_mutex);
++
++		mutex_lock(&mdsc->mutex);
++		__wake_requests(mdsc, &session->s_waiting);
++		kick_requests(mdsc, mds);
++		mutex_unlock(&mdsc->mutex);
++		ceph_put_mds_session(session);
++		goto out_release;
++	}
+ 	/*
+ 	 * check_new_map() doesn't queue a reconnect for the maps it
+ 	 * handled while we were at it, as the bit was clear: retry for
+@@ -5853,6 +5886,7 @@ static int send_mds_reconnect(struct ceph_mds_client *mdsc,
+ 				      CEPH_MDS_SESSION_RECOVER_RECONNECT);
+ 	mutex_unlock(&mdsc->mutex);
+ 	mutex_unlock(&session->s_mutex);
++out_release:
+ 	ceph_pagelist_release(recon_state.pagelist);
+ 	if (err != -EAGAIN && err != -ENOENT)
+ 		pr_err_client(cl, "error %d preparing reconnect for mds%d\n",
 
 -- 
 2.53.0
