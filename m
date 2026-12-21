@@ -1,91 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797815550;
-	b=Erhl974y/vsMMiLCEqjdT8PtrCYWbkswmU1jmVvbQnN2Nlfis+EmFKHRLgzO+nIyUgdC
-	 y+UkaOLQSUieYBux0s0fwBI8wbGFAWuqilHVhxCdC+FwhLzdTCQpoTAmCbSawK/XB2aEh
-	 dBFnsVWIV79g5BmmV5IonjeGISzpIaHCtOQpkTSI/AhCrpDoxpaXLZVOlmkW7dYIlan5C
-	 kZyZvwXpDXsP+Tx8Ha9YsWAeDt95kovpdJcHkj9OS0G47yrl9uO+wo390Zx/7jZpBxztt
-	 H6IKlqd4ha7L6vdMzBd2JpAxwp7b5t5pmq9tAT0/cjtkrxGmOt0ImKsqJz/LvFSrdfg==
+	t=1797815830;
+	b=lKXjZ4LrkHY0TM7q8/7+FJEMoktJdSwp98B6R9XxUS/qkjd8aBtb35+ViUGSRQVnpUCh
+	 8lZDl2jp0z6yFNiftfGeUYQjexsVN1dJKDt4OVpIEWDLEWgKP09lopTsEPZjEK8dn0j1B
+	 4ATI/qkoaAsKK8gbo8RiQRCMUfRqkKA/MaAHIJiB/M49R3R81QvoIBa4I42VyhI6jJcms
+	 EoAS63nniwqW1J6ttVcmXygToVWwrnOWYW/O4P0PTmrZbKYhvkQVOuddsFZTLLxUnbMp8
+	 lH0ZIeArn0Nc1WidK30s8rv4NYqlFm89VRXG88Qe3KO9w2o2XctHAveZrHtfPAleZmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797815550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797815830;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=f6PFcad9PieAJCT6ZGXxKmsh2uiRo8EUtoYUs37ltcs=;
-	b=Nbtcm4JYGh+vYtzfcRDPz2mEP5ND283eiFPsqlyv+hj3bBxgwwYIzyR0T731kxQLbFp+
-	 MeamG43qlkoTmt7gwG9hXGOvZJ6ZeKmkBnh57kHjqSnR5ldZC8c6bU87p8zefnoxX6ifO
-	 j9g2tuEjG5GH5ng0NylOFZ+zc99DEdMEv4nQPUXeLoOSkrpk+C+X/gvhpabaeN1mghh4I
-	 uDDB+fxaJ6731FTvOXpb2F/WCX4XH64sg7Frc5SNMDtEsa5uI0wpjXc6CpoWCZPM4zspd
-	 1Ssa5dS+8mmnNF6TYVnn+8NAj8nSfKDipACEvA00P1/HhAk7xnVHQCxg7c2cCUpKEqw==
+	bh=Yz7votqOK298KZyztYXU/QJoY6XCO8kVAl2wd37ziOo=;
+	b=oRC4veIeREAiIspOVDk2wLDzRq7j1RK7hHqGn4shMn1+YsGHjSOxgDpMDD0yy5fR3iyR
+	 eKMKYyQ+sX7/kOV+dzihX+Ck0UyXned94VK3EnwuUS5FkTr+AfmaL4BzHQ/A4MEphQsvq
+	 zpoy2Ir6rTQ/fADRDmBGilX4RhSLXOYZHUY78hkbUYwSlgSxGV/tujVBxLjjSyKQSqdSM
+	 FuuWmnFiU95JIcPUHHht55Gbtz0CcV/IJJG6ziic/TMkP/fBCbD3Sai20w87Yb+ZyHKOM
+	 SukuNX2qXgJnYmOGSLiDUTpXN7qQzYW+grkDig3qawp/YMPv/8FKsx82W3Z7AXuwp1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=azVMlwGO;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZWWXUTKX;
+	arc=none smtp.remote-ip=209.85.221.169
+Received: from mail-vk1-f169.google.com (mail-vk1-f169.google.com [209.85.221.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B483606A31A
-	for <ceph-devel@vger.kernel.org>; Mon, 21 Dec 2026 01:12:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B483606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC5C606A31A
+	for <ceph-devel@vger.kernel.org>; Mon, 21 Dec 2026 01:17:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BC5C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=azVMlwGO
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so1160985e9.3
-        for <ceph-devel@vger.kernel.org>; Sun, 20 Dec 2026 17:12:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZWWXUTKX
+Received: by mail-vk1-f169.google.com with SMTP id 71dfb90a1353d-5f0390b0faeso2289202e0c.0
+        for <ceph-devel@vger.kernel.org>; Sun, 20 Dec 2026 17:17:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797815548; x=1798420348; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=f6PFcad9PieAJCT6ZGXxKmsh2uiRo8EUtoYUs37ltcs=;
-        b=azVMlwGOW6d7MFcwlcGsfgBSWBVY46x8ZCfIU6Rnh2spq6HOu6UP0GD6bK//E2sHoN
-         CyRdIe1v2QD04MAEbUSV+xk8VHctUQ/yUxFiKDt7rrtrkvr4XUn6YPeBp2r2Pvsyzf8B
-         o9tOA45DRQanaiCJF6Gl+D4YqkmZ7CBogL+asirPsNvurgEmJEdagdYuoMRMFl3g3DUa
-         +b9KYWdjUX2U5VRFm8F50NX8degENbwDE58uBiPVZt5DVHDwXy2DKVrvk9NOGd7P4usK
-         cVfIQ6j5Xb0sDp5TEP30P0D4758PD9cq9kn94jgos4+L54Z/rBD5mdSwBujyMrjVepm3
-         mFUA==
+        d=gmail.com; s=20260707; t=1797815829; x=1798420629; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Yz7votqOK298KZyztYXU/QJoY6XCO8kVAl2wd37ziOo=;
+        b=ZWWXUTKXA8XA9jpYjKeHEqcGxdTPIkQP7FcWmPXFU2H+joN0nrFwFuUDt74A1g+YFW
+         fftMUkdsgIbc0vTt6dQ6QKoVwdPW9gUi24LUfrrip2SYJBzkZFreGxVux9uTcjMqqR12
+         9uG2E5m5VgNoC58FUYfzhAc7Gji3rGE0LHwtJj5JuaeXKKlG0tGAEQviUA8/vZae9xSC
+         M9aYsnBGaOiMGVbozTCkFO9b4/FkErR0gxef/dg83J8vV7auAe7nrHOrX9jcnGrANs8z
+         9W+Ho4MD1EilI4QIMBPBE3zp1gMXuBXeK3rwikmH5Lxb6uN0hPCzOKkeTtwRAq/HLbCW
+         +7Lg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797815548; x=1798420348;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797815829; x=1798420629;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=f6PFcad9PieAJCT6ZGXxKmsh2uiRo8EUtoYUs37ltcs=;
-        b=O5WvZzNPDEfDYbKO8ikzvEoE+ZNaxCr8fkEumlVeu6zQB5HiveWjMelImejm01fjiQ
-         anqxd74q3ttwSGGbtJR3yFIAK4JAxKLh4kdSVWTKXtxgg8F4PG1IC/WGq4LL895ni/gW
-         39zSZxYMVR+aVSIi8EstSEOzvE4UtsORXlqUkV6kMhfs9YiwhB2H4rSeH5RE71dCgNVv
-         i0s94LzLIS9ybVjlxQug2VjZC4kw3Yb6z4GFEZN4INQJkmCVLodx4hCKrgSJ/Igt7Oqh
-         2EeADxHr8HRyMNchYiNXDttKdVvsF1IzvuD41uXg5ZMJ6pVDI/e0ir6/mM6bBstG70sU
-         v5Yg==
-X-Forwarded-Encrypted: i=1; AL+hErGzyowKO+gmM39YiyKW4qfFHnLVgPIF7VPsIshrZBbU5spe36TNR0adD1txsf4m6CMOXvCdALaoMNa+@vger.kernel.org
-X-Gm-Message-State: AB4q+uHVOILU4CF8I2MPaGpV8dlIXRpy9ZgX59xWAQngwL7oKvKuFFY9
-	Yzd/8k13CnF38JOZPm/ALS+MN/8qUwuK2pFpSqYXWgC3UTludHEj+H8OZuaWeYdOvWawiVlJG5u
-	VJKhn0Vg=
-X-Gm-Gg: AZFdTZc8xhztev49Q+OQXdVI+lGIuJz9oly3hmXHlBmGKZdWvreJAQiBTD/T4tYLAvz
-	bJmpfZB4dMZ9kQr2Z4eDGKwJkQamHGbIfx6+OiI/TAskcBAY+64WUoTmhyvOju2PKbMPe3y+wpm
-	xZABk2smRn4lIQdaBbDN635wiUzOXIUZgE8i4MfvmAq41xSwmD0cv5vN6J3pGXHGcR58HzTox/m
-	1UDpRWFjkaRMPWsmSEILlSEbORYXbRG3BC0mO8r0N62PjxwU7UwK0Zt6l/GmSgjieSkW4leyVjQ
-	mbH62rIw2dUAZxC7kL31p1IG+UP0oblFViaYAur8uN/+WZ0Z0qVjTBhy38O2spKt65UiW5tSoVS
-	ObVllKM315GIt2Ba7bECF5sf0nsp6FEG8P0ujZERBtQH9ZYhFOXYZaqyZJs6SoqDv30eyr7Xxu7
-	2uJrSopEUbW2xeeLMnlSMBurUEuwStVN1OC8hsYZ6UqZlkMlc4GoH66ll5Pxa6y220B9rE+Tlxj
-	4It+hcB7Od9VGWPcu2X5p79J+6eIN16XvQEUUIYWdIFbpDj/3tVHry92/jTBlrFKbOlPddlI5Fc
-	1BpEF9xB9AI9N7XrX5yaCs83H3H4H5yXKPiBsBys5C10vWDwM+D/8H0SrDOd1fIlr3rsY3rjtjs
-	ISfLZcg8qtHEcqYVkpPTqk3mWbzjBIhQqacMVw2swBEprQcwGi6ZUAGVzE3bwIWpeViS/2OZIOU
-	UMhSTXqgY=
-X-Received: by 2002:a05:600c:4e54:b0:4bd:afed:266f with SMTP id 5b1f17b1804b1-4bdb2546ce7mr91239345e9.15.1797815547917;
-        Sun, 20 Dec 2026 17:12:27 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4fdc52sm32567555ad.27.2026.12.20.17.12.24
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 17:12:26 -0800 (PST)
-Message-ID: <4fb938e4-2d7d-40a4-b92a-e3c63822fe40@clyso.com>
-Date: Mon, 21 Dec 2026 02:12:22 +0100
+        bh=Yz7votqOK298KZyztYXU/QJoY6XCO8kVAl2wd37ziOo=;
+        b=02OFrFcQCsf9x0YFGmkZVIbutLlp4GcxcqJFtkVn+2oTgi6rKo43kvY4gEDnIIdhAB
+         bQs8IT1iyn85v5Tq3Eou23bC3BONND0gUTzFbPJQF/7Dw5fh7pgwKxob1RuuDWFiVPA2
+         h8S9CtwlYHIWA27d0wgT3SFGqc+fh0Xwywg4BFVZOV/TIDNBFP0/B2L99IPGlxDbdT9m
+         GP/O1TCN1V5L65kWiIj1MzBDItmhRaezHLNm0lLZY9d3uQqi2/mVipK5ejSrXaHfhjt2
+         yHeVkWLifUa5u/HQC8tRXfwzkkgYTGOaptNZ+Nh50tJtY3jhem+KclA8bl4gzQtWUQZI
+         UXdA==
+X-Forwarded-Encrypted: i=1; AL+hErFBkBRJL6HNJwSMs0nWaWvIbFKXL12mRwu+A5uUByKxQ0vUkSH3dyyIKvc1OJiRc0raGUAF1xbyw4Oo@vger.kernel.org
+X-Gm-Message-State: AB4q+uEh9Wtad55orQGN1jlL0v4FQ4E7i2+fC+dzbprF4pj2PtmwzJyN
+	vE4fFbcoPNYOb+VxnVbnGuDNWIqQFmgIx0v4bR0CDzN3Ou0CZvgCrQ8K
+X-Gm-Gg: AZFdTZc3gnPc4ggL3jpVjx67XJleonkxzYMxkWi3c6bYyOmq2yc3nuTXc6eE1YRhmqm
+	phG8rZU2Y7v2C7BUXwpRZnzQExJEQCd2U7pcUfo6JymMyDWsd7Cwgh/1/mucsdBR68aXsprzVl+
+	N6Y0gpl+nyCzZRCys+v0TtX19yBlr1k0H1oFNtMyWhphagMosICuk5EL1wWsGjl2hMoe5jVHdDK
+	MNX896lZwkaYl+xDFAra55SGWXw0BHIrxdJHL8MSHFrW/bKxZv4Ve0+2TPiYPGLy6AVSHO5xO89
+	yLYuldjgSnGR1nyrumfPtbcxV+7SJkm3Y5KXETblFxzM5XwhnMCfZl4chYM/3567xpAriOwVXav
+	4uWBLI+l4UUy6Ncaw8IzHC6hOfAJTb3J7zRKDlmsdrDWfz3gz4oBGCnfNFNt2bnxuQdgBoA3gRq
+	UXBGxPOJNiT8urG0LiFDG4kWufem99oBLDxJMEbl/d7efNmcNTwLkQ9MjeeqKkofv4r/ixiYMoD
+	Eg5KTAkop/iZK1A2PNK+BBjq3RXz5hSqEssu1dq7Rr27Lhn6QvkomI+fRqIgrzeqFUQ3XauHzqF
+	5QXRPLyAyGFnxcZx4yr5ZxGJW7QvVyLQ+VmTn+UlK5BZ48BnVs3MbsM14QneA6RdmDx2XDJRlAv
+	EBxjMb3Y6PSM7w/nl7izmQL9uzclwvmhVEKSiR6a/1GKDizAaIbQ19RMSrtmppVSKE+pWzD7TSf
+	sL58UAFSn22ilYvTBBkc5sPw==
+X-Received: by 2002:a05:6122:4907:b0:5f0:31b5:2d9e with SMTP id 71dfb90a1353d-5f1d8950625mr1641004e0c.12.1797815828840;
+        Sun, 20 Dec 2026 17:17:08 -0800 (PST)
+Received: from instance-20261220-120427.us-east1-b.c.kerneles-bugger-518311.internal (31.152.196.104.bc.googleusercontent.com. [104.196.152.31])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d902913esm1466200e0c.10.2026.12.20.17.17.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 17:17:08 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: idryomov@gmail.com,
+	amarkuze@redhat.com,
+	xiubo.li@clyso.com
+Cc: slava@dubeyko.com,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Subject: [PATCH v2] libceph: allocate osd_primary_affinity before updating osdmap
+Date: Mon, 21 Dec 2026 01:16:45 +0000
+Message-ID: <20261221011645.62913-1-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -95,56 +100,101 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ceph: validate fh_len for FILEID_BTRFS_WITH_PARENT
- handles
-To: Zong Cao <zong.carry@gmail.com>, Ilya Dryomov <idryomov@gmail.com>,
- Alex Markuze <amarkuze@redhat.com>
-Cc: Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org
-References: <20261219134039.3863393-1-zong.carry@gmail.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261219134039.3863393-1-zong.carry@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Zong,
+In osdmap_set_max_osd(), if map->osd_primary_affinity is non-NULL and the
+kvmalloc() for the resized affinity array fails, the function returns
+-ENOMEM after having already freed and replaced map->osd_state,
+map->osd_weight, and map->osd_addr with arrays of size max, without
+updating map->max_osd.
 
-On Sat, Dec 19, 2026, Zong Cao wrote:
- > Both ceph_fh_to_dentry() and ceph_fh_to_parent() handle
- > FILEID_BTRFS_WITH_PARENT before checking fh_len and pass fid->raw
- > directly to __snapfh_to_dentry(), which reads all fields of struct
- > ceph_nfs_snapfh (28 bytes, CEPH_FH_SNAPPED_INODE_SIZE u32s).
+When called from osdmap_apply_incremental(), this leaves the live
+ceph_osdmap in an inconsistent state where those arrays do not match
+map->max_osd (and are smaller than map->max_osd if max < map->max_osd).
 
-Thanks for the patch.
+Allocate the new affinity array up front alongside state, weight, and
+addr before mutating or freeing any fields of map.
 
-I tested this on ceph-client testing (52117d176e39), KASAN kernel,
-CephFS from a vstart cluster, nfsd in the same VM, with and
-without the patch.  The handles were taken with name_to_handle_at()
-from d/.snap/s1, d/.snap/s1/f and d/.snap, then cut to 4..24 bytes.
-
-Without the patch, open_by_handle_at() with the short handles gave 40
-KASAN reports (slab-out-of-bounds, and slab-use-after-free when the
-read went past the kmalloc'd handle into a freed object) in
-__snapfh_to_dentry(), warm and cold dcache alike.  Through an NFSv3
-re-export, a crafted GETATTR whose ceph part was only 12..24 bytes
-still returned NFS3_OK for d/.snap/s1: __snapfh_to_dentry() took the
-missing snapid/parent_ino/hash words from the svc_fh buffer past the
-length the client sent (zeros in my runs), so no KASAN report there.
-
-With the patch: no KASAN report, every short handle gets ESTALE from
-open_by_handle_at() and NFS3ERR_STALE from nfsd, and all of them are
-rejected by the new check in ceph_fh_to_dentry() (fh_len 1..6, seen
-with a pr_info added to it).  The full 28-byte handles (directory,
-file, snapdir) and a 32-byte handle still open as before.
-
-The check in ceph_fh_to_parent() never fired in these runs, as
-expected: exportfs_decode_fh_raw() only calls ->fh_to_parent() after
-->fh_to_dentry() has accepted the same fh_len.  Keeping it there is
-fine, it matches the FILEID_INO32_GEN_PARENT branch below it.
-
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
+Fixes: cf73d882cc51 ("libceph: use ceph_kvmalloc() for osdmap arrays")
+Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
+---
+Changes in v2:
+- Add Fixes tag suggested by Xiubo Li.
+- Add Reviewed-by and Tested-by tags from Xiubo Li.
 
-Thanks,
-- Xiubo
+ fs/hfs/brec.c | 31 +++++++++++++++++++++++++++----
+ 1 file changed, 27 insertions(+), 4 deletions(-)
+
+diff --git a/fs/hfs/brec.c b/fs/hfs/brec.c
+index b8d68209f..8ef270fa3 100644
+--- a/fs/hfs/brec.c
++++ b/fs/hfs/brec.c
+@@ -150,6 +150,8 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
+ 	}
+ 
+ 	if (new_node) {
++		struct hfs_bnode *parent;
++
+ 		/* get index key */
+ 		res = hfs_bnode_read_key(new_node, fd->search_key,
+ 					 HFS_BNODE_FIRST_REC_OFF,
+@@ -159,19 +161,28 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
+ 			return res;
+ 		}
+ 
+-		hfs_bnode_put(fd->bnode);
+ 		if (!new_node->parent) {
+ 			hfs_btree_inc_height(tree);
+ 			new_node->parent = tree->root;
+ 		}
+-		fd->bnode = hfs_bnode_find(tree, new_node->parent);
++		parent = hfs_bnode_find(tree, new_node->parent);
++		if (IS_ERR(parent)) {
++			hfs_bnode_put(new_node);
++			return PTR_ERR(parent);
++		}
++		hfs_bnode_put(fd->bnode);
++		fd->bnode = parent;
+ 
+ 		/* create index data entry */
+ 		cnid = cpu_to_be32(new_node->this);
+ 		entry = &cnid;
+ 		entry_len = sizeof(cnid);
+ 
+-		__hfs_brec_find(fd->bnode, fd);
++		res = __hfs_brec_find(fd->bnode, fd);
++		if (res && res != -ENOENT) {
++			hfs_bnode_put(new_node);
++			return res;
++		}
+ 
+ 		hfs_bnode_put(new_node);
+ 		new_node = NULL;
+@@ -482,9 +493,21 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+ 			new_node->parent = tree->root;
+ 		}
+ 		fd->bnode = hfs_bnode_find(tree, new_node->parent);
++		if (IS_ERR(fd->bnode)) {
++			res = PTR_ERR(fd->bnode);
++			hfs_bnode_put(new_node);
++			fd->bnode = node;
++			return res;
++		}
+ 		cnid = cpu_to_be32(new_node->this);
+ 
+-		__hfs_brec_find(fd->bnode, fd);
++		res = __hfs_brec_find(fd->bnode, fd);
++		if (res && res != -ENOENT) {
++			hfs_bnode_put(fd->bnode);
++			hfs_bnode_put(new_node);
++			fd->bnode = node;
++			return res;
++		}
+ 		hfs_brec_insert(fd, &cnid, sizeof(cnid));
+ 		hfs_bnode_put(fd->bnode);
+ 		hfs_bnode_put(new_node);
+-- 
+2.43.0
+
