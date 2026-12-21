@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797868964;
-	b=KMdzEZVoBaNep7VEKtM3Sf+31U2/v6gWN+i3llzarHmi4ss+u4jkPEwCPbrNUh1o1QUV
-	 yJt54WFON+vTZxIC2yGd8RLxRyCaxNrc1AkbLhIKrUsERTxqlZGpKjZmj15fRiBAYGRYZ
-	 J3zpZ6l7KkgagD09bPbxAZJtjil/rBA0eBLgr8LmXaQpn7LjcQsO0W6cWVvBzmsHCvng6
-	 3s1T8lW2AEYbcSCmTheCP2XCOQjILLKQOfcQazvIVBITqLbUk9NXOgo+lOxEt/RuhYGQ3
-	 +R8zggx4CxeGPFWPUZFXlqjUM3ruyTxGEPhwqcW7ZCXq0qlufoQZCtiWD3e3tmP2Abw==
+	t=1797871082;
+	b=aAsWbEBv8hqb17Rb1aUYHEJp/B2Fh4Q2S9+OVjCctPoGAaexyZrKV4WxVldXQG4dsh9J
+	 SMlst9DUrTaLmvxNtknJ+wot4DbUor2dxYSGWY6Jg13f23MfYKwsV9kuje7rJz5kD70oD
+	 aJbzdB3riETgxZciRGPT4cRLFDFn9URLZWLRnpCky733bfsLqPMP0+Wb65PILvn8VaPK0
+	 PkG7vvbVm9Tf1owsfx+KrcxAKP7B5D5rij19NdhsG7d+ic33Q8o139AkU5+/Io2ghhf+G
+	 xMsZO+34nWgmILu1q9clfThoFkho+4eeDafuwmplWwly9w/3lkXBW9brqNZwQLxTzmQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868964;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797871082;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iR7JZ7eE+GWiPLJCWFDtuTATKw0eitKijiFeRLfx0aU=;
-	b=tWAJshmsGAsnJUJoLI2f2MSXbojlomuQA6c3kY5/eh4a8D3aps/kivCJhcOHghdyeJlI
-	 4k/5bo+6iOsPQ0CgvBlkx6Ff2nf7kogqLM3NJ7jVZOGSqS5LJTn8vLmULmtkQsoNQoU+0
-	 IQOPQLQcS7bHer5L5IIAcany/Agon2Zls00IBCawcQ3Fj6/YgzV836YSQZ9FPoRD23Oq4
-	 CU/yVekbqqg54l7BTAh7iS3VnzKQH1Dhn08fdVjs+y2PHI9s1vM4zrV28UWZBAl79x9vy
-	 xLkvR+96tMXIE4psyJImuJVhzXQnji9K2rXYh0ChJ4WunA9a3YYtYWjOkTwCNZBIbgA==
+	bh=SPVbBlo5QcpnwdrJGg6PidndcRRiNf0E0WSsZ9NakTA=;
+	b=WC5yHIEbt6ew7szzNs0TZtMwY4vw8ygIv/wr4P1ZPC37PhOHgPJwB7iAsYFpgVS41Apx
+	 Ee4jPFXMl213Yn//dsHYjOFhutalZdMbJ8gAhE4EBF/VtZCLGcJ/9p5AG5vQtkcN5DSAf
+	 gA1ddxb2CNObKo6oBOvRr/aNA2RUGFO/Id0nx55DdIpJO+eEiK1r7Xkc8OjfeqOZF2WSm
+	 FtbldTZW0uqgftLYIn0jk8hW82LQPyqfyDkOf56PcQWCswvhwAEMmh9p23nlHqiuSTiF7
+	 DsV2wZbMcThnnvijIyw6tpWKexdCj0YYHWswRLTnTdK2OqwC9RONaszSyuE9dsvQirQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ydx5PFu2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bpykwv/B";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6919D606A31A;
-	Mon, 21 Dec 2026 16:02:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C6A3606A684;
+	Mon, 21 Dec 2026 16:38:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ydx5PFu2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpykwv/B
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797868964;
-	b=VBs21xxPv4axjor91jvw3cMHvDBGYvkc06cL6oAMjkDQB9Qner8K2Lmagzj1gKkQ8TU+
-	 DyNjfRZPkclvdebkcCZtR4SYGFnsfi7OcNEFhd89t73yuy6NrN2DUTHJLn4NzQyalhBOf
-	 OOm+bpBFP0hUFKsjpg9RyHOGyMH43d5ui0SgB2mkziHQCdy/dXqxC8KZykcmNTdmzSs+Y
-	 d+FyMqNjg6i/NjZTahQyxcL5MxCtYM79A9mJ3ZmokExJ3oDwlzaWl3KQp9x3Nu55zMj4P
-	 zJp33/h0rzH1/D7Owp8790EIqz8uN4v3DlW3bfpLmXm4D87/Qt0+b9w0J2F2p2LBKug==
+	t=1797871082;
+	b=QdWcYfUTFDbS4S3+AyHc1Xk4+cH9Cm1OmNKxmvVrCxIEMBCx3wTZP+dpVBKKwwGFwNCY
+	 IKlBOkSCVMckdi+2NE+xfd5G+WqOw8+X5usOQxNUHH7oiTovD7z3tCHsNPhIEyGTv3qsF
+	 WS3MALooOX8QaspLyAYMcCebk54hhh0VVK4GDo9/yxy13l0oMFOv6V1t5x/uMxZlQvjC4
+	 KNrgykaUqnallYOMsi0xjG/zmASKEd7MJbYcN61lPgNncjsoK7iUqVfL7Vwbe0Dp1nOYz
+	 eTjd+Fwk/17vrbBnJAJ47vaPZ/Xv0KGr460GkTcC7PUwlOxi70eI+xv0lmDibaOpheA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797868964;
+	c=relaxed/relaxed; t=1797871082;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iR7JZ7eE+GWiPLJCWFDtuTATKw0eitKijiFeRLfx0aU=;
-	b=V+szgRE9Tzjl7aAgwdeDLaKxeLq1ymyHuKyvNFGy8iV0hUrY7qwLN2NRPZJ4lcXIRqRj
-	 NPpYDWkU43xc3QG3XLGV2pAn7CVro7oFyzTXqn6Xt7D+KMv7aZ8Rhl4R/xoX/xxc9Rgj9
-	 dLL8RLa2x+3EtgzWE26nX55m8h8nf05TsxInmUnxxvfVmO/u9MEasmcCr2P2ZGWETrBpH
-	 oRMXkmJwfg1jZhu1JBmuHDeJ0WnS+KV4HDC2ir7K0jgq3dqVpCJdgAi79IIfZC4Ri3454
-	 /cCwx+5OYoyK2QNL+00jcnCmXL77JQoF9VAkop4emyIo87efBFDMq1r3DNC+fobTYDw==
+	bh=SPVbBlo5QcpnwdrJGg6PidndcRRiNf0E0WSsZ9NakTA=;
+	b=y9RvZUiqmxoJ12zgmLr/puLbaEUy/vtwvpc+Atv7Bu7dQALI0IiSkXKyyTwUq2/sc9zW
+	 dj2qv2eSD87opRGBuVaIQURkx9JlUdZ4UkESM3j/CebqGEowEbjNlKcXjQ/3BCzRtTJdj
+	 Of43NbMPj4xNC1GUsWKaEOJ3pCEjaTihPkbLoVHkqPcxTjMbGfdoRNwiwEDCE4AyCMj24
+	 VakKMwMCptbQuwug4SRsUA/LlMTzRcYWJCJ6NF2rkupSoAjF/5i9QbX35NWXueyCaXz7r
+	 dlXoqSiM5Rd2OJifleDYZpSJNuqV2TA7CuizCWluUELahn5hFI9HmeGMHK/h+ACPCng==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 865F71F000DA;
-	Mon, 21 Dec 2026 16:02:43 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 79ED81F000DD;
+	Mon, 21 Dec 2026 16:38:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797868964;
-	bh=iR7JZ7eE+GWiPLJCWFDtuTATKw0eitKijiFeRLfx0aU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Ydx5PFu2iDsA9TtPJT8JZ1cgTvpexLsLCeVswlxtd6uwWdO5Yk+6ph2+/bYfJHSFg
-	 y/X8iZrzsGIqIVQAj3wJfx0iyI+NoYkS5iT2yTBlm6D7wl8hPlRhq/S9t9Af9+wZOL
-	 G4XTha2S8zqrRZOy/D+NHJuOqXnAhICx0bfwo9U7w+b3j/TR8QZkW9kbYzmRkoWj1Y
-	 xIDFMbJmpLdga2TNq33tRXWc21zEEFI78fU7xeoLECyJk/+61b+Dao45tkcPb6ri8o
-	 oS4cmFJMmtFLtxR4BQ9AQ5JD4nFBuedSJEI3tLXuaBgQt32+LqRznfLQmHESHHApcN
-	 F5nloGQ4MviuQ==
+	s=k20260515; t=1797871082;
+	bh=SPVbBlo5QcpnwdrJGg6PidndcRRiNf0E0WSsZ9NakTA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=bpykwv/BtLYVEwxCjFUf9eunMfBbh+v59KWfaRFcMP+CFiM4g6EK8mhB3HPcQhK/5
+	 K36d3qY85JSqXn/Kh+2787BH5umZpW3RHXORusFiV4CkMZXcHDpYdfHCt+Z1dk5Yua
+	 kwtoqBHl0lyOCYFOuKCASXDdUqMu8LFX4xOOSn01A1AiGBs+7zB4bqxyHRKVBy6Pm3
+	 uJ4ratoR2wNpnS7MT2t+OuIGpZMo4elME1oO6DcLs259LE79kddTRXX+iOclfPttFc
+	 OeGEOISvAto+LhueaYZPTFMvXfTlOftJzEbbqa0lV0GaZUSuMmxeotGcqc45bJJHJ7
+	 Yh51V3gFG+hBQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D21AF5633A;
-	Mon, 21 Dec 2026 16:02:42 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 06DC556353;
+	Mon, 21 Dec 2026 16:38:01 +0000 (UTC)
 From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Date: Mon, 21 Dec 2026 15:58:54 +0000
-Subject: [PATCH] libceph: don't send a paused request when a backoff is
- lifted
+Date: Mon, 21 Dec 2026 16:35:02 +0000
+Subject: [PATCH v2 04/30] libceph: decode a pool's tiering and dedup tier
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -84,21 +83,23 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-libceph-backoff-unblock-pause-v1-1-60f6ea7ca0c7@uk.ibm.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQ7CIBAAwK80e3YTgdoEv2I8AC52bQOEFWPS9
- O+iHucyGwhVJoHzsEGlFwvn1KEOA4TZpTsh37pBH/WktLK4sg9UZvQuLDlGbMmvOSxYXBPCONq
- TMZMfyVjoR6kU+f37L9e/pfkHhec3hX3/AIZ3dsOBAAAA
-X-Change-ID: 20261219-libceph-backoff-unblock-pause-f495336b4e39
+Message-Id: <20261221-libceph-ec-direct-reads-pool-migration-v2-4-4de0cb4bf3e1@uk.ibm.com>
+References: <20261221-libceph-ec-direct-reads-pool-migration-v2-0-4de0cb4bf3e1@uk.ibm.com>
+In-Reply-To: <20261221-libceph-ec-direct-reads-pool-migration-v2-0-4de0cb4bf3e1@uk.ibm.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
  Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Alex Ainscow <aainscow@uk.ibm.com>
+Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ Alejandro Pacheco <ale@alepacheco.dev>, 
+ Daolong Zhang <dlzhangak@isoftstone.com>, ceph-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
+ Alex Ainscow <aainscow@uk.ibm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797868962; l=2813;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797871076; l=5725;
  i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=9G+iE0kZRBinyADI4Qwodxt+xWoYWMS84nHrCq05swo=;
- b=xf4P/w3nLu1X4H3kEOMbhlY/isUMsijYx6drmN+cip2SvjAkQ4Dtx0tpnsGWD9X981tXmBSST
- AE44igyrrwFD3T5u2QkKRf+n3AJrIUscheRqdXM8c442vNxgB3y0v1n
+ bh=Z8S4/OKNmA0UfZa4R1PkWOvAzgYY5D6fvrnNsxoKQS0=;
+ b=b0N7uh4RygsxdkpGN+3WuhEaYI4w2RIAXw6gpBn6/jkUx2dhvR8raDHZBP0ZIiWm09X7LBSiD
+ L/bfs+Jf47TCDHCqtzBGgGKLMJxgpe2aPQk8xOJsyfFLH8mDDHYPQlW
 X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
  pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
 X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
@@ -109,70 +110,180 @@ Content-Transfer-Encoding: 7bit
 
 From: Alex Ainscow <aainscow@uk.ibm.com>
 
-handle_backoff_unblock() sends every request in the range of the
-backoff that was lifted, including paused ones: requests held because
-the osdmap has PAUSEWR or PAUSERD, because the cluster or their pool is
-full, or because the client's osdmap is older than the epoch barrier.
-send_request() then clears the pause and the request goes out.  OSDs
-don't check the pause flags, so a write held by "ceph osd set pause" is
-applied while the pause is still on, as soon as an OSD lifts a backoff
-on its PG (for example once the PG is active again after falling below
-min_size).
+pg_pool_t::allows_nonprimary_reads() refuses reads from replicas and
+shards for a pool that is a tier, has tiers or has a dedup tier.  Decode
+what it needs: whether tiers is empty, tier_of, and the dedup tier from
+the pool options (pool_opts_t), which were skipped.  Options are a map of
+keys to strings, 64-bit integers (32-bit before struct_v 2) and doubles;
+only DEDUP_TIER is kept.
 
-Skip paused requests there, as kick_requests() and kick_osd_requests()
-already do: they are sent when the osdmap that unpauses them arrives.
+This is not support for cache tiering or dedup, neither of which is
+supported with reads from replicas or shards.  It is what the next
+commit needs to tell such a pool, so that it can keep those reads away
+from it: a data integrity guard.
+
+pool_opts_t doesn't encode the length of a value, so an option of a type
+that libceph doesn't know can't be stepped over.  The options are
+bounded as a whole though: stop at the first such option and skip to
+their end.  They are encoded in key order, so dedup_tier has been found
+if the option comes after it.  Options that can't be read otherwise, of
+a type before dedup_tier, of a later encoding or cut short, are skipped
+as well rather than fail the osdmap, which only skipped them before: the
+dedup tier is then unknown, and the next commit keeps reads from
+replicas away from the pool.
 
 Written with the help of Claude Code, an AI coding assistant.
 
-Reported-by: Alex Markuze <amarkuze@redhat.com>
-Link: https://lore.kernel.org/r/20261218161255.4032691-1-amarkuze@redhat.com
-Fixes: a02a946dfe96 ("libceph: respect RADOS_BACKOFF backoffs")
-Cc: stable@vger.kernel.org
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
 Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
 ---
-Alex Markuze found this in review of the EC direct reads and pool
-migration series: handle_backoff_unblock() sends the requests in the
-lifted backoff's range even when they are paused.
+ include/linux/ceph/osdmap.h |  3 ++
+ net/ceph/osdmap.c           | 90 ++++++++++++++++++++++++++++++++++++++++++---
+ 2 files changed, 87 insertions(+), 6 deletions(-)
 
-Tested on the ceph-client testing branch (52117d176e39) in a QEMU guest
-against a Ceph main cluster: an RBD image whose data pool has one PG,
-two of the PG's three OSDs stopped so that the PG is peered but not
-active and a read of it is backed off, then "ceph osd set pause" and a
-write to the PG, held by the pause, then the OSDs started again.
-Without the patch the write completes while the client's osdmap still
-has the pause flags, as soon as the OSD lifts the backoff, and the
-object holds the new data.  With it the write completes only after
-"ceph osd unset pause".
----
- net/ceph/osd_client.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+diff --git a/include/linux/ceph/osdmap.h b/include/linux/ceph/osdmap.h
+index bdfb79d91c4c..5fb0f247f0ab 100644
+--- a/include/linux/ceph/osdmap.h
++++ b/include/linux/ceph/osdmap.h
+@@ -65,6 +65,9 @@ struct ceph_pg_pool_info {
+ 	int pg_num_mask, pgp_num_mask;
+ 	s64 read_tier;
+ 	s64 write_tier; /* wins for read+write ops */
++	s64 tier_of;	/* the base pool of a tier, -1 if none */
++	s64 dedup_tier;	/* 0 if none, -1 if unknown */
++	bool has_tiers;
+ 	u64 flags; /* CEPH_POOL_FLAG_* */
+ 	char *name;
+ 	struct ceph_peering_crush peering_crush;
+diff --git a/net/ceph/osdmap.c b/net/ceph/osdmap.c
+index 9cadbafbee4e..340f3e14bcdd 100644
+--- a/net/ceph/osdmap.c
++++ b/net/ceph/osdmap.c
+@@ -820,11 +820,84 @@ static void __remove_pg_pool(struct rb_root *root, struct ceph_pg_pool_info *pi)
+ 	kfree(pi);
+ }
+ 
++/* pool_opts_t::type_t, and the one option the client needs */
++#define POOL_OPT_STR		0
++#define POOL_OPT_INT		1
++#define POOL_OPT_DOUBLE		2
++#define POOL_OPT_DEDUP_TIER	20
++
++/*
++ * Only DEDUP_TIER is kept.  The options are bounded as a whole, so ones
++ * that can't be read, of a later encoding or of a type that hides where
++ * DEDUP_TIER is, are skipped rather than fail the osdmap: the dedup tier
++ * is then unknown, and the pool allows no reads from replicas.
++ */
++static int decode_pool_opts(void **p, void *end, struct ceph_pg_pool_info *pi)
++{
++	u8 struct_v, struct_compat;
++	u32 struct_len, n;
++	void *opts_end;
++
++	ceph_decode_need(p, end, 1 + 1 + 4, e_inval);
++	struct_v = ceph_decode_8(p);
++	struct_compat = ceph_decode_8(p);
++	struct_len = ceph_decode_32(p);
++	ceph_decode_need(p, end, struct_len, e_inval);
++	opts_end = *p + struct_len;
++	if (struct_compat > 2)
++		goto unknown;
++
++	ceph_decode_32_safe(p, opts_end, n, unknown);
++	while (n--) {
++		s32 key, type, val32;
++		s64 val;
++
++		ceph_decode_32_safe(p, opts_end, key, unknown);
++		ceph_decode_32_safe(p, opts_end, type, unknown);
++		switch (type) {
++		case POOL_OPT_STR:
++			ceph_decode_skip_string(p, opts_end, unknown);
++			break;
++		case POOL_OPT_INT:
++			if (struct_v >= 2) {
++				ceph_decode_64_safe(p, opts_end, val, unknown);
++			} else {
++				ceph_decode_32_safe(p, opts_end, val32,
++						    unknown);
++				val = val32;
++			}
++			if (key == POOL_OPT_DEDUP_TIER)
++				pi->dedup_tier = val;
++			break;
++		case POOL_OPT_DOUBLE:
++			ceph_decode_skip_64(p, opts_end, unknown);
++			break;
++		default:
++			/* its length is unknown: the rest can't be read */
++			if (key < POOL_OPT_DEDUP_TIER)
++				goto unknown;
++			goto out;
++		}
++	}
++
++out:
++	*p = opts_end;
++	return 0;
++
++unknown:
++	pi->dedup_tier = -1;
++	goto out;
++
++e_inval:
++	return -EINVAL;
++}
++
+ static int decode_pool(void **p, void *end, struct ceph_pg_pool_info *pi)
+ {
+ 	u8 ev, cv;
+ 	unsigned len, num;
+ 	void *pool_end;
++	int ret;
+ 
+ 	ceph_decode_need(p, end, 2 + 4, bad);
+ 	ev = ceph_decode_8(p);  /* encoding version */
+@@ -882,15 +955,19 @@ static int decode_pool(void **p, void *end, struct ceph_pg_pool_info *pi)
+ 		ceph_decode_skip_n(p, end, 8 + 8, bad);
+ 
+ 	if (ev >= 9) {
+-		/* tiers */
+-		ceph_decode_skip_set(p, end, 64, bad);
++		ceph_decode_32_safe(p, end, num, bad);
++		pi->has_tiers = num;
++		while (num--)
++			ceph_decode_skip_64(p, end, bad);  /* tiers */
+ 
+ 		ceph_decode_need(p, end, 8 + 1 + 8 + 8, bad);
+-		*p += 8;  /* skip tier_of */
++		pi->tier_of = ceph_decode_64(p);
+ 		*p += 1;  /* skip cache_mode */
+ 		pi->read_tier = ceph_decode_64(p);
+ 		pi->write_tier = ceph_decode_64(p);
+ 	} else {
++		pi->has_tiers = false;
++		pi->tier_of = -1;
+ 		pi->read_tier = -1;
+ 		pi->write_tier = -1;
+ 	}
+@@ -957,10 +1034,11 @@ static int decode_pool(void **p, void *end, struct ceph_pg_pool_info *pi)
+ 		/* hit_set_grade_decay_rate, hit_set_search_last_n */
+ 		ceph_decode_skip_n(p, end, 4 + 4, bad);
+ 
++	pi->dedup_tier = 0;
+ 	if (ev >= 24) {
+-		/* opts (with versions) */
+-		ceph_decode_skip_n(p, end, 2, bad);
+-		ceph_decode_skip_string(p, end, bad);
++		ret = decode_pool_opts(p, end, pi);
++		if (ret)
++			return ret;
+ 	}
+ 
+ 	if (ev >= 25)
 
-diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index 683695e38ffb..3de4da9f2aef 100644
---- a/net/ceph/osd_client.c
-+++ b/net/ceph/osd_client.c
-@@ -4672,10 +4672,12 @@ static void handle_backoff_unblock(struct ceph_osd *osd,
- 			 * Match against @m, not @backoff -- the PG may
- 			 * have split on the OSD.
- 			 */
--			if (target_contained_by(&req->r_t, m->begin, m->end)) {
-+			if (target_contained_by(&req->r_t, m->begin, m->end) &&
-+			    !req->r_t.paused) {
- 				/*
- 				 * If no other installed backoff applies,
--				 * resend.
-+				 * resend.  A paused request is sent when the
-+				 * osdmap that unpauses it arrives.
- 				 */
- 				send_request(req);
- 			}
-
----
-base-commit: 52117d176e394dade7c2ef9d39db3d623f0d92cc
-change-id: 20261219-libceph-backoff-unblock-pause-f495336b4e39
-
-Best regards,
---  
-Alex Ainscow <aainscow@uk.ibm.com>
+-- 
+Git-155)
 
 
