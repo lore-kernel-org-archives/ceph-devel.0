@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839558;
-	b=ydfCxvg6aoZNIRVpgN2WkM5KFgbf29+i48y883HrYKDfSQgkdngEivrsJSSzSFht+3wG
-	 q2pdg+f2Up4fcqPDvVoMVZVxXKCvYwMsJ1yR2D0zqMZQ5CTb6yeM6GAuC28uU6BQWRX9r
-	 DcN8GwZGvmTT49i0zSu7sFeLsYzq463uoNVZmawIqVHOOgzTYi4bMjrlMA1VOG+61EBBM
-	 Z+80dfak726mYOSXLb4gyO5ssuJ9ud7wvqwyAFaNvJGwWjq9FgwRF448Jq5AtyRdKEetF
-	 TL9OyMv4SbYf37Z/LL/1lxBD34TgxofRSl2AMgDKFr0GHVo0Gt5dCKAocq1/IOITs6A==
+	t=1797839559;
+	b=4SRetPUsKMIb68FZfG4EMWswDUlbC+lkl+Xd1OeZF/HDHw/J5IxJZJAeUWmC4dCmhGSe
+	 +ymuM7NaA8ry3j/1FiHndQEPR5AQWJRhCKqo3mwnNCUWc1xYiyom+irvScN2lFd4yE2Wb
+	 QjTVW2eIEz6wSYfkVOml/fjo0gZ4BcMD7gTo9kn23tDuxMXHMCotjlXff1V4egtWNYDAV
+	 raMuwo0YxDLBuMRGz40nAvziaRA3Xc+H1sanGj4osbkMaCptPGqliPYhtG3G21zxD3Sim
+	 sE3SWL0B/dHqiXUZZamX6mgIOvSSKT+dNSWPGZlWd1lHxVhDQfwnlVEuHR+Kz8pzdVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839559;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AIujpEJNxRdorNKXNisiuLFsHQibnx3OZVnW1gogg8Y=;
-	b=2rlRaMr09HdvfxP1t25SSEC6sGqwCDWym1GvjLXeVtK7FcrVhPK+ZzAEP2dGUFwtfP2P
-	 juhYkbzLHLt1tesQGvaMWo6WHIV73kllbFVcRINS3dhPLvrCR3N4csuDQD2ixY/q2cNzC
-	 cqzesHQM768wV88DxYX2Xf386SZ/6zpTpUKCBzbiNCdXk9ZEjjZup+vF+Uos5JzBU8wm9
-	 5IWu4BDjbWBQDrLdKK+HSF7434tGWlulP1ZNiap6SIbjySpN67b76XdL1S1OFPV3NFeOq
-	 W7p67Wit8e9U111MhusDdc5AUPyms10t6cpocxF95HB8+HoDk5vOsekZXyNs8bKfFKw==
+	bh=IvJi0qI/qk9fksBkaZwXcBrNazU0w4G0cM446P6w/N4=;
+	b=jeP/gyx9xV4C7GgFlGLeBGw+m2SVS+bs7ky90MVpeiYik2zTEgokM/nO9QYv2U+KDf1+
+	 P9fms5vgzEJ2kW0SgRxUifyl01JTLDuaJn3QYPDglYKe45K0WqHdU5MGD+FCK2Iy3Lz6y
+	 EWhexbm4BpL1RllKlFq/a44/ssSsotcNFDk6fe9JfnToqn2InMZMS3j1d0alrUH0Fx9UF
+	 nZ/inCUZsxAK5src0xjMyaN8cEbaRHvOSla04wBVU8KDixbQTSdIP6Gbh2VANUGt2DOXH
+	 vJplA4YX9gwnP2NquoKOZdPt5eIHWcqq2DS6Sn4FkbcJXLXBtWI+t2AwqJuG+jG+KLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ionos.com;
 	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=gxjvv8Gl;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b="V0nyU/Yd";
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D71760A6F6F
-	for <ceph-devel@vger.kernel.org>; Mon, 21 Dec 2026 07:52:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D71760A6F6F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA559606AA50
+	for <ceph-devel@vger.kernel.org>; Mon, 21 Dec 2026 07:52:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA559606AA50
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=gxjvv8Gl
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd84544573so28692265e9.0
-        for <ceph-devel@vger.kernel.org>; Sun, 20 Dec 2026 23:52:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=V0nyU/Yd
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ed8035ab61so1760175f8f.1
+        for <ceph-devel@vger.kernel.org>; Sun, 20 Dec 2026 23:52:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ionos.com; s=google; t=1797839556; x=1798444356; darn=vger.kernel.org;
+        d=ionos.com; s=google; t=1797839557; x=1798444357; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AIujpEJNxRdorNKXNisiuLFsHQibnx3OZVnW1gogg8Y=;
-        b=gxjvv8GlcwJ6xgPn3CQ1cZ1nludMOrGgHQow7cwjeKg7fbL8OHrIefnIv5qsXNrc2z
-         xcnnNsFMwXHlkf5h9MVgA60eT03KQKb59il6l0aFpx8fxMGpa+LjlfVkZP41WaS4NYcn
-         APKP/FAZyMTWircELP5OEwAdek1ziz91o8Q1ku9U2u+Un5yCa2f3iSXDRbPL34Dy5vEx
-         Gn83HeB3GGFOdA2Erd0xnOueV+/t0zGOac00Z/obaGHD/mkOpTTn/IVyqziYcpFtXSEo
-         cFuekaOSeslDYjv69VhJcEY5W34QIiGlqt7P1gIuaeXfqjPNLsmLzfIoDTHGVw3lOCgC
-         tl0Q==
+        bh=IvJi0qI/qk9fksBkaZwXcBrNazU0w4G0cM446P6w/N4=;
+        b=V0nyU/YdCMVHMwoa5cC1SVZf7MakeL9xvhnN9cZbuQ8JnuT49EVtDSd+4z5jSyv1n1
+         dzu1pyIU7dKnWGlhJPd8EIJK6cDuxrBJa1vcLxP/zt9i0EiG+5Oxmt1FJJscH9aAqgZY
+         5tqn3MpPoN5gV4dgKbGigu7/qfCIKb5f3d2p94cad1w+sVpx0apGZ/Ms0c4QXHa+yBdR
+         VBEuGYtrqYeOzeNwjmGg61T/q8y+iW/BiD+tbWC2hGpGOdM6FTmgDHqpcylhHobG49lW
+         kmmT91P4gfdDKgWwoa8b38upuqAerodJAwKZExqF16puWYz9Oxb4XfoIU4eRxs8a8bwL
+         puYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797839556; x=1798444356;
+        d=1e100.net; s=20260707; t=1797839557; x=1798444357;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AIujpEJNxRdorNKXNisiuLFsHQibnx3OZVnW1gogg8Y=;
-        b=B2cz7OPmG/tlVioMW1ZpCmgOMmV4Wkr1nMyd5sJRNUXVWCDe6hwUNCpr7Jh9mawMVh
-         6DNTPmGHba3dmdrvHB6uVKJ+x3KPR2paFlu8RFYfx3vkKqT/9PG1c10FUtsQGm8jR8F/
-         Ek1d+gufk3p9Ty9g75hXn0EQH0Mmrjifa8Tlv2radIjAPL0sSPCuKeovtAk8NAeB8kG2
-         oIOkAwNr19lzprhuUfCuoV1K+7NZASvd9WhemoftyKyHzP90nH1DiOXAMEQY8mVSDKjD
-         QQzSCx/ryegpRbN3TkRvJGXOF10h3/vgNwctPwiQI2Y/h3FOhZQOmjmqXFY3Di2+whQ+
-         Q+PQ==
-X-Forwarded-Encrypted: i=1; AL+hErFDkPnTHOhj5yZRWFVyEw/QO85HstwbxyTk9wRdJC/wAswCcIThMgmNM7tI9PRfDCwaz4UreTiKnBxV@vger.kernel.org
-X-Gm-Message-State: AB4q+uFssJkAvVsyMeb6KWNwh51t1wC5FbJ4praLnhpLKmP2BIz7RWP9
-	vdlJQlBVYrNt36/6Stb+hXFaF86cNVweRlR27Bqsa6vIjZcQyIi5m1AzTUS/oaUqtPQ=
-X-Gm-Gg: AZFdTZcAv2pgkVjdYh0lbp5949AHuWZz5VsxK5NfgADXeyui1idLvO4Sm1yQPU47OHf
-	PgufUBk3rcH/cKBKNC2sJZwik+cAItTetfDs4Fh9Zdua/CxwtNve1CIysPIHnp4NgOnE7uvEBeh
-	67w1PpERyCiIzo6XT6d5nHo4M+zbhGExZnR2S/kC3+0tywXyBOcxlq5ggSgdOjDcq1QVlMV0ZDN
-	XIC0JMqTObD9YvL8u7/jnq2pTBsMoTM3iZWoCbY9Cb1UB6AmH3LkNgmscQM9xpClA/TX4QylnZ7
-	Wu5JugLGgUAhXJjyq3dscPsBqyyEbviB+/zQEOGZD6jz1JOgnBpjnsudCIea4Pnb8HDq4aXHSgL
-	KfapgkopN6/H2wP0XwBGh+EJemICT2ddiBrrofAaG/2/TfKg0+pNw7k/NGsEHAYVI4PgYeenNBK
-	Xp/Z6nwPjGcR1t661KPjcQ8XP25DYy8zevArQLz/J2lR4F80/Niw9zNk3+/5qN4sGcKFOtF1ZvP
-	so7i06U+cOsE9QlZeMkc0CPa96KxPQX3aHVnp47ysD55lbpW0HrfaWjR5AvXDg+rcgf5UTZgeMC
-	5kqqfZiaNloyijGlhjlWRG5guGyWSfOea7Nh9kmog00mA6xEfXZ5rrBIG8xw018CJN/XUo1kACb
-	kr3/r4+DrZNITZfpLuX1LqLIDkhGUh+wPo5HXN1N/LPDdkuneaQ==
-X-Received: by 2002:a05:600c:198c:b0:4bd:828c:22f3 with SMTP id 5b1f17b1804b1-4bdb2568cd6mr109355255e9.22.1797839556495;
-        Sun, 20 Dec 2026 23:52:36 -0800 (PST)
+        bh=IvJi0qI/qk9fksBkaZwXcBrNazU0w4G0cM446P6w/N4=;
+        b=rdbnUw0FqqkMQa4IWEP53MCohCfdm50cLz6tBpBHYsI0G6U8Sl7ARA8MLqTwl95bQ5
+         3dH3x1Q2BT6Q75TOfy5AtJvp6dvoeaO5HwRoZLMCbrNJdYTbOmel0j6GBFwEPhZlolDN
+         TDl7WEq1yOOPFaR+gXxpz/3SukzSYwMDTQRJyt1IJU7cFc0OHSHBJ3h/5FnM33kjwvTs
+         iwtQ4J5PG+qp6/gDmmOA40B1snBcyzW573guUz1ghEHNSGQuyQMm/yw1w8U0J/XhfxZh
+         HjAncM+OmsS6api1gfL/S7PbdARk86fLvQgpE2Ds8PUObSKYHKXsUx9dJKhfSeUgWIQ4
+         gk8A==
+X-Forwarded-Encrypted: i=1; AL+hErGwWsAxvQKbdscDuC1oWXKhlBgarCvFOhL9VRMTEbG4HxlbdgiT4bcYnXQLXnnRh22j8tT36g0YLQqK@vger.kernel.org
+X-Gm-Message-State: AB4q+uFU3X+l+lRA5bWd1g+yZlqFWGq+qdF+weyDuJ0pftaKsF81+wpT
+	doV0uQnn9rLGYPFROy3DdUu/YbRj+HYjZj4iGc1+3YvsntjedjwxKOa3ZnHaWgsgFqc=
+X-Gm-Gg: AZFdTZf6mc93FNnYwpVHM+Bdfljw+LtP/Rz0tHRbxRcV9+d3ljMESkhX1xQ1Nygd39x
+	w15smFYjYdZi7Qbajr2e/sQ80U76Q7WDM/y4eQaXRJmc7TQbRG+z2DyXPNWTlnsGAiV1zQLVEi9
+	Piu31wuCJGHXOMs02Xg+fHOlz7ZsBKr+Iz2ltz8KuWEClz/ZJIFi5KsqmxBPZune2DMBFwmfCSk
+	j9Aq0kFezexCX7bJ/qyGSDdUPxilDt6hor9Kc0G+NhjcNfdo21OeuNQhA8ZdwdnhAPbNrhxbWdJ
+	r63iGfvgeFi/3HQ6P7dYncvRmugapXnCWlhfkGaFg1CMECLZcQ9EHq75+aTnPTF52LopVLR24mG
+	heBKaE2XHhRvlaz8l692qGqKkjlrBvrwCKmTctRJIfwGRb3uXhIFVgpfALO49z9quhQUUCL/JGE
+	XE0jme2iCw7pjB70WcfL7I1Rw8GxMMHHp2dxXrr8wcSEG8St/DrT5MHlIDpeQXDhY63L9TrktlK
+	1/04fqdOcnBfBJcXxRlS1IbCx3dk34Ywwb4m4Q0gsuQci8lp+kVgX4A+dCw97YTge170kkTRaB3
+	yCjjR/mjMrJwc4KyhG7A5yno2Y/qHJZjaQX4YCA8vRhUx0i/4zMFkW7GW1efazIx+NieEmW/mxP
+	denPsgBNH+tZJbREn9EwVQqYILZ+OJx/yiXbdI6IP34emEj67GQ==
+X-Received: by 2002:a05:6000:491e:b0:4ef:f2c6:e434 with SMTP id ffacd0b85a97d-4eff2c6e720mr612151f8f.11.1797839557161;
+        Sun, 20 Dec 2026 23:52:37 -0800 (PST)
 Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm4335439f8f.6.2026.12.20.23.52.35
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm4335439f8f.6.2026.12.20.23.52.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Sun, 20 Dec 2026 23:52:36 -0800 (PST)
 From: Max Kellermann <max.kellermann@ionos.com>
@@ -87,9 +87,9 @@ To: idryomov@gmail.com,
 	linux-kernel@vger.kernel.org
 Cc: Max Kellermann <max.kellermann@ionos.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v6 15/64] ceph: continue a readdir with the name the MDS sent
-Date: Mon, 21 Dec 2026 08:51:20 +0100
-Message-ID: <20261221075220.308494-16-max.kellermann@ionos.com>
+Subject: [PATCH v6 16/64] ceph: continue a snapshot name lookup with the name the MDS sent
+Date: Mon, 21 Dec 2026 08:51:21 +0100
+Message-ID: <20261221075220.308494-17-max.kellermann@ionos.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221075220.308494-1-max.kellermann@ionos.com>
 References: <20261221075220.308494-1-max.kellermann@ionos.com>
@@ -104,154 +104,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ceph_readdir() continues a listing after the last name of the previous
-reply, which note_last_dentry() saves as decrypted, and
-ceph_encode_encrypted_dname() encrypts again.  The result differs from
-the name the MDS sent if the encryption key was added or removed in
-between, or, for a long snapshot name, if the inode it names was not
-available (e.g. still I_NEW) when the reply was decrypted but is now.
-The MDS can't find the name then, and the listing starts over.
+__get_snap_name() continues listing the snapshots of a directory after
+the last name of the previous reply.  It takes that name from the
+reply entries, which are decrypted in place for an encrypted
+directory, and sends it unchanged.  The MDS can't find a decrypted
+name, so the listing starts over, and the snapshot may not be found.
 
-Save the name of the last entry of a reply as the MDS sent it, before
-it is decrypted in place, and send it back unchanged.  A name that
-__dcache_readdir() saves from the dcache is still encrypted before it
-is sent, unless it is a no-key name, which is encrypted already.
+Send the last name as the MDS sent it, which the reply parser saves
+since the previous patch.
 
 Fixes: af9ffa6df7e3 ("ceph: add support to readdir for encrypted names")
 Cc: stable@vger.kernel.org
 Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 ---
- fs/ceph/dir.c        | 27 +++++++++++++++++++--------
- fs/ceph/mds_client.c | 11 +++++++++++
- fs/ceph/mds_client.h |  3 +++
- fs/ceph/super.h      |  1 +
- 4 files changed, 34 insertions(+), 8 deletions(-)
+ fs/ceph/export.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/fs/ceph/dir.c b/fs/ceph/dir.c
-index 232e9089543a..d7cf21623d8b 100644
---- a/fs/ceph/dir.c
-+++ b/fs/ceph/dir.c
-@@ -112,7 +112,7 @@ static int fpos_cmp(loff_t l, loff_t r)
- static int note_last_dentry(struct ceph_fs_client *fsc,
- 			    struct ceph_dir_file_info *dfi,
- 			    const char *name,
--		            int len, unsigned next_offset)
-+			    int len, unsigned int next_offset, bool wire)
- {
- 	char *buf = kmalloc(len+1, GFP_KERNEL);
- 	if (!buf)
-@@ -121,6 +121,7 @@ static int note_last_dentry(struct ceph_fs_client *fsc,
- 	dfi->last_name = buf;
- 	memcpy(dfi->last_name, name, len);
- 	dfi->last_name[len] = 0;
-+	dfi->last_name_wire = wire;
- 	dfi->next_offset = next_offset;
- 	doutc(fsc->client, "'%s'\n", dfi->last_name);
- 	return 0;
-@@ -287,11 +288,16 @@ static int __dcache_readdir(struct file *file,  struct dir_context *ctx,
- out:
- 	ceph_readdir_cache_release(&cache_ctl);
- 	if (last) {
-+		bool nokey;
- 		int ret;
- 		di = ceph_dentry(last);
-+		/* a no-key name is encrypted already */
-+		spin_lock(&last->d_lock);
-+		nokey = last->d_flags & DCACHE_NOKEY_NAME;
-+		spin_unlock(&last->d_lock);
- 		ret = note_last_dentry(fsc, dfi, last->d_name.name,
- 				       last->d_name.len,
--				       fpos_off(di->offset) + 1);
-+				       fpos_off(di->offset) + 1, nokey);
- 		if (ret < 0)
- 			err = ret;
- 		dput(last);
-@@ -436,10 +442,14 @@ static int ceph_readdir(struct file *file, struct dir_context *ctx)
- 			}
- 			memcpy(req->r_path2, dfi->last_name, len);
+diff --git a/fs/ceph/export.c b/fs/ceph/export.c
+index 1466c46f0691..bc88dcd9bede 100644
+--- a/fs/ceph/export.c
++++ b/fs/ceph/export.c
+@@ -533,9 +533,10 @@ static int __get_snap_name(struct dentry *parent, char *name,
+ 			break;
  
--			err = ceph_encode_encrypted_dname(inode, req->r_path2, len);
--			if (err < 0) {
--				ceph_mdsc_put_request(req);
--				return err;
-+			/* a decrypted name from the dcache? */
-+			if (!dfi->last_name_wire) {
-+				err = ceph_encode_encrypted_dname(inode,
-+						req->r_path2, len);
-+				if (err < 0) {
-+					ceph_mdsc_put_request(req);
-+					return err;
-+				}
- 			}
- 		} else if (is_hash_order(ctx->pos)) {
- 			req->r_args.readdir.offset_hash =
-@@ -515,8 +525,9 @@ static int ceph_readdir(struct file *file, struct dir_context *ctx)
- 					rinfo->dir_entries + (rinfo->dir_nr-1);
- 			unsigned next_offset = req->r_reply_info.dir_end ?
- 					2 : (fpos_off(rde->offset) + 1);
--			err = note_last_dentry(fsc, dfi, rde->name,
--					       rde->name_len, next_offset);
-+			err = note_last_dentry(fsc, dfi, rinfo->dir_last_name,
-+					       rinfo->dir_last_name_len,
-+					       next_offset, true);
- 			if (err) {
- 				ceph_mdsc_put_request(dfi->last_readdir);
- 				dfi->last_readdir = NULL;
-diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index d9c1544c498a..489cdc3d1ad6 100644
---- a/fs/ceph/mds_client.c
-+++ b/fs/ceph/mds_client.c
-@@ -539,6 +539,16 @@ static int parse_reply_info_readdir(void **p, void *end,
- 		*p += _name_len;
- 		doutc(cl, "parsed dir dname '%.*s'\n", _name_len, _name);
- 
-+		/* before it is decrypted in place */
-+		if (i == info->dir_nr - 1) {
-+			info->dir_last_name = kmemdup(_name, _name_len, GFP_NOFS);
-+			if (!info->dir_last_name) {
-+				err = -ENOMEM;
-+				goto out_bad;
-+			}
-+			info->dir_last_name_len = _name_len;
-+		}
-+
- 		if (info->hash_order)
- 			rde->raw_hash = ceph_str_hash(ci->i_dir_layout.dl_dir_hash,
- 						      _name, _name_len);
-@@ -945,6 +955,7 @@ static void destroy_reply_info(struct ceph_mds_reply_info_parsed *info)
- 	if (!info->dir_entries)
- 		return;
- 
-+	kfree(info->dir_last_name);
- 	for (i = 0; i < info->dir_nr; i++) {
- 		struct ceph_mds_reply_dir_entry *rde = info->dir_entries + i;
- 
-diff --git a/fs/ceph/mds_client.h b/fs/ceph/mds_client.h
-index 030238d3e62e..4a59f11e3806 100644
---- a/fs/ceph/mds_client.h
-+++ b/fs/ceph/mds_client.h
-@@ -218,6 +218,9 @@ struct ceph_mds_reply_info_parsed {
- 			bool			      hash_order;
- 			bool			      offset_hash;
- 			struct ceph_mds_reply_dir_entry  *dir_entries;
-+			/* last name as sent, to continue the listing */
-+			char			      *dir_last_name;
-+			u32			      dir_last_name_len;
- 		};
- 
- 		/* for create results */
-diff --git a/fs/ceph/super.h b/fs/ceph/super.h
-index ae38cb22f29f..fa99b0c2ff20 100644
---- a/fs/ceph/super.h
-+++ b/fs/ceph/super.h
-@@ -1013,6 +1013,7 @@ struct ceph_dir_file_info {
- 	/* readdir: position within a frag */
- 	unsigned next_offset;  /* offset of next chunk (last_name's + 1) */
- 	char *last_name;       /* last entry in previous chunk */
-+	bool last_name_wire;   /* last_name is encrypted (or plain) already */
- 	long long dir_release_count;
- 	long long dir_ordered_count;
- 	int readdir_cache_idx;
+ 		BUG_ON(rinfo->dir_nr <= 0);
+-		rde = rinfo->dir_entries + (rinfo->dir_nr - 1);
+ 		next_offset += rinfo->dir_nr;
+-		last_name = kstrndup(rde->name, rde->name_len, GFP_KERNEL);
++		/* as sent, before it was decrypted in place */
++		last_name = kstrndup(rinfo->dir_last_name,
++				     rinfo->dir_last_name_len, GFP_KERNEL);
+ 		if (!last_name) {
+ 			err = -ENOMEM;
+ 			goto out;
 -- 
 2.53.0
 
