@@ -1,47 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797855312;
-	b=GSmxLgtMeiyR+aMgLnrTM0O08osZt+obdG9mGutlcLimWmM5Ia7DEvvRcQh/u7k3vVta
-	 +Ai8ipSlr5glBAJx4sOoAF7VqJiIoAz6Xeie0YFDaQPg7OqY8GpBNf93yEV7bFeLEr+/G
-	 R7cNJ51UYq6J10+xr5bSNLGUeRGfpCkjMAQN7TzNczNU9vvOjvXULw284ubTGUu4RLoaK
-	 hh/Q909mhxHgyC4wJABqApbIfCdglYgu2chpQU1jkfCh39xX5g6tXSKQG+tvgcIe68XiD
-	 a974Fn7ubYaZn0s1oSnns2kEcI6tIl8/8FeTq86q/WujiqHI4Rtag7kSzNlZRKkc7cA==
+	t=1797857411;
+	b=WItj9stdGlhk1YBwY2J4aRY2kRi6O/ttq5lDmBOT8goztvsM2VHjMYKvwQtmOVQNpz3B
+	 VdgWnsdrQ3snVThaTBOMSIqOeLzs+lW+WFnWUcwt+wVZM5v//TdNP0cUeaYnVwRlIx73N
+	 TZA/bEhkqMsdnDftmIm2aZbFTP0AcxP4ccdUQk/c+c1/Bk0NQLD0YmKDgTFlHo1f1U/4e
+	 K7lPfdxiMGpUeRZjfNmXW7v8OECkyXXdCqPEZ4ptsGUuqxG9uZl37Q9eO4/++XqtYhd1/
+	 69bhSK/DF+Lesqs/zd9XNX9jE21LOkAs+0ViLT3NNXqlkW+8JdC/wkWSzPuE/ez9tOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797855312;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0NX4w+P5ti196O9AqHruYkRA3EFZcNiTaQCAQ3xDmqQ=;
-	b=ZdtMUBe65FObTv+fCL8LdJyABGm295tu8jtn7UqrZfVQ6xDqUw6aMsDe3uEDWCHK8oMR
-	 hXKgNIlqaTLmjmwtExkQqqUbduFEowsApMZ4ApSw9UIw19tXsuamBadNGSwo5N8tKIwvR
-	 YdlqY7qhj1fR2kqbSYRr3cB2U73sajRwWt1Uh+l4xaUW+sxw3OM/N+jv+/NIca3K+nyVp
-	 2hp7WLeBbQw/oS8NnDXhQ60kIrbb77GfB6VGYyE2T34TIJH6KEfOOtEEdmSV3kvpOfI76
-	 Z+TcDNzJvFXt3cuheQH8jyWvjVQISMo03JFjMgte3cs0Y1509cXmDXqxJc0TdQ9nOcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797857411;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=IOd5+0coBBd1JwCkuWGRmxjCsH+T8LADtbkc3UaA7ss=;
+	b=Eg9onoONTFJ7bcvhVu6exsDzBImYIlgD8Z6/ofqLuQaOv2H5JDe2X3F1UwvZ184K2853
+	 PLr0yuNsCYpTtzPiNejfIoGSSCIrIqcG76ckx6sbMrbuS9199EtcdT911agVIbsE9Nvhs
+	 +3vZKhFGnPkOtTCxcFqR420eLNZ84qfvyBWLNWt98stUJaS0Oe7KcDtB5eaRDRk9nGfwx
+	 coRAgy7HbedbZo85FPokmJyF/+hjmEjVn3Hbf1SdFMJbtan3QsxGt2+lEjQ5SjB/rTI9Z
+	 lVatk+s2m3BkkPWvhcdW7Gk7wdMfBpW6DLzk1yI9n7k37b1eh8XSZ21VSVlOSp31lFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWDzBlwy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z6Fak20P;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59A5A606A332;
-	Mon, 21 Dec 2026 12:15:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A473606A31A
+	for <ceph-devel@vger.kernel.org>; Mon, 21 Dec 2026 12:50:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A473606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWDzBlwy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEE5A1F000D9;
-	Mon, 21 Dec 2026 12:15:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797855312;
-	bh=0NX4w+P5ti196O9AqHruYkRA3EFZcNiTaQCAQ3xDmqQ=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=OWDzBlwyZPtg3P3yfd3+kVs4fF5R7KY1qbXJBERVmyrUP7BhiK1I1paVK1HAOIu0h
-	 kQ0TjgX7ZtetoWr9uO0v4TnzUORh79+/a4r93ioKEm5TJQ3K25g+mH+le+MjvXFzw8
-	 Rq3+EwTOjaW91D4FzUitS7bAQzn7KrDMZCWusL7EciVmvpYSwAowe+rDp8VQHtjpjI
-	 JZKFvr0j6l+a6ksG46oDBAoyjYlH3ZVlVPLVOUr9SejHxvccImvfuJcucHRxbzsV0T
-	 xCEkiTod6p+MAwagXrtN2MQ721vgf6VpPbe5LfP1GgQcAw2ufHgz7UVlMKkrfqSS/o
-	 eQm6iZozqaxRQ==
-Message-ID: <953b151e-4168-4392-acf6-22c69fbe0063@kernel.org>
-Date: Mon, 21 Dec 2026 20:15:07 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z6Fak20P
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so916565e9.0
+        for <ceph-devel@vger.kernel.org>; Mon, 21 Dec 2026 04:50:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797857410; x=1798462210; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IOd5+0coBBd1JwCkuWGRmxjCsH+T8LADtbkc3UaA7ss=;
+        b=z6Fak20POnEiKkPW2EvlOg4J8XW2ic9pTTw19TeQTRhw66a5skNkIACAURfe5CEfu6
+         ryrm0VzwOjsmha80dioCagiYoBlOIZTZ41L1NqYzfA0V/7bxLO/Gm4bjX+ZaghdUq8MA
+         bC06jdF0taMO7c9UtSxkFhPKivRsU5781EaIyXDxyzM59uUXdqRkTZpo8LQ4Pg5McWp+
+         ejzSXE7E31ZtpP7dZFdqKdmFsdMAFEhGDy/lffnTO/Q5O4D5zm8Fn/tiDFKYkJBORoKR
+         TyCeuK14HOx9tTLCJZIo4sGJ/NSSkRcuCj0ptyLY//cYTZPGxipw03y2kbbGPDqn4D89
+         Qprg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797857410; x=1798462210;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IOd5+0coBBd1JwCkuWGRmxjCsH+T8LADtbkc3UaA7ss=;
+        b=h7rDS6VJYCD6zY5eoH32BTdPg6h5vZLSY7zouPUrQdO1mWDiIt3cmv4QokeK7EXYql
+         gboB7cHCKJS5ZKSSvxQVt0FBAksI3wV8O1VVTy9YxJJvu3L9EbbRPGrotpQ6GjJUmbZk
+         KfxLJJrIinVmIf3pdAQKeI08CU8IaIXIa6dWvwzMNPBYNZ0fWPg7v7tHySWDa9zveHNx
+         5ezOOPuSU6ErQT4x+WHBIqp73fXQvSoqgdmoVVhNwqQCVZZSm8llhhlDCbG5o8mhRoUb
+         FUSOGBZwXn0axMegGe/oZSknasRNtm3KktdtyxENUbbbuYPZJlfR5vnWS1esqk7MWy9q
+         PZZg==
+X-Gm-Message-State: AB4q+uENFnuiiZuELDNTiwLD7SEdBZd5nGBf9F8jZmuFfcB2e6YoQ3eI
+	2uXpoLiqxNiX8GaGj2O1LErAvKk2HVWAm/UCRmbuVR4eHVOBLvPCdb04qCX4wKXk
+X-Gm-Gg: AZFdTZduIjz3VcR74Y42lN5zJRCpNsS2mA6UAaFXy3r1K0VWaB9zfRtr15GvCGis3aV
+	+sXXwchcWWmecwx4QFLdeonzZm0tZJRghE7uJPnZi2TFc5ceAqyzx2LOJmqNrJ1MD/oFQD58P+s
+	0F3h5W4FrwCcncphv0QTviyOmiXaix/fFuzW3TE9XTYX2Ih0ihFVSoBdLA65NVIpXx+4p5ifdAK
+	nVrCJ4ZIcO9OOi1TQMMbZNAUffTuVkBZZ2lD5ONtrKi71/nxVmSz3ec1e9rtGvkaukSj7hh98E3
+	jQHu4nV7JuBqPbWJpZ4tp6hUR9r8JaKgXzUkN52Oe8LzOW4pvF4neHn5x9WEYzQczqp0vnvxqla
+	d3cTNX+hDCIW7J+d843z7+nIaudMJV78ceCTQAaqye2SBKBqg81nWpDUP8A5Mu6Z1Gi9Bv34Lj9
+	yQlscJGOuVDj19wOptb+lWe9pB7kLGVNQvCepjKcyg2qlRGDkwH7XpWTePCwgD6UCY2mcJVPskj
+	7Y5kssIc9lUXdu+w2MtmJIOXv+lYFTcKTMRlsT8huEoAE8wtqgCn9Ag96JTjb4JnGev+QY1H7w5
+	nOhombHiVIHw/GrGTXOkdEXqPcZ377RAt8O7KUFQryygNq0=
+X-Received: by 2002:a05:600c:a00e:b0:4bd:a1a5:4503 with SMTP id 5b1f17b1804b1-4bdb2482340mr117880345e9.0.1797857409522;
+        Mon, 21 Dec 2026 04:50:09 -0800 (PST)
+Received: from zambezi ([2a02:8308:b10e:9400:faf:460b:2f23:8f6f])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm174835215e9.1.2026.12.21.04.50.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 04:50:08 -0800 (PST)
+From: Ilya Dryomov <idryomov@gmail.com>
+To: ceph-devel@vger.kernel.org
+Cc: Dongsheng Yang <dongsheng.yang@linux.dev>
+Subject: [PATCH] rbd: don't load object map for a snapshot of a clone
+Date: Mon, 21 Dec 2026 13:50:01 +0100
+Message-ID: <20261221125001.2472480-1-idryomov@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -51,165 +91,92 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org, Jaegeuk Kim <jaegeuk@kernel.org>,
- linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
- linux-mtd@lists.infradead.org, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] fscrypt: don't report errors as policy violation in
- permitted context check
-To: Xiubo Li <xiubo.li@clyso.com>, linux-fscrypt@vger.kernel.org,
- Eric Biggers <ebiggers@kernel.org>
-References: <20261218120533.2866891-3-chao@kernel.org>
- <20261218120533.2866891-4-chao@kernel.org>
- <b08c8359-0a79-4dae-ace4-34b1de4a9556@clyso.com>
-Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <b08c8359-0a79-4dae-ace4-34b1de4a9556@clyso.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Xiubo,
+The object map for a snapshot is truly immutable only if the image
+is standalone.  For a snapshot of a clone the object map is mutable:
+it can be updated by a copyup (either individual as part of someone
+writing to the clone or in bulk when the clone is flattened), meaning
+that the object map loaded at time of mapping a snapshot goes stale.
+This doesn't cause immediate harm because these updates just reflect
+the fact that parent data has been physically brought into the clone.
+However, if the clone gets flattened and the parent snapshot or the
+entire image is later removed, reads that previously returned and are
+still supposed to return parent snapshot data start returning zeroes
+(in case the entire image is removed) or parent image's HEAD data (in
+case only the snapshot is removed).
 
-Thanks for the review.
+This affects clone snapshot mappings ("rbd map cloneimg@snap") as well
+as clone mappings ("rbd map cloneimg") where the parent image is itself
+a clone (i.e. the mapped clone has a grandparent, etc).  Intercepting
+such object map mutations isn't really feasible because snapshots are
+always opened in read-only mode, so the only remedy for these scenarios
+is to treat the loaded object map as invalid or to not load it in the
+first place.  This patch does the latter and adjusts use_object_map()
+accordingly.
 
-On 12/19/26 14:41, Xiubo Li wrote:
-> On Fri, Dec 18, 2026 at 12:05:35PM +0000, Chao Yu wrote:
->> Let's introduce fscrypt_check_permitted_context() which returns 0 if
->> permitted, -EPERM if forbidden, or another -errno code on error, and
->> convert all callers to it, so that they only warn on and report a real
->> policy violation, and propagate the real error otherwise.
-> 
-> I tested this on ceph-client testing (52117d176e39, 7.4.0-rc2, KASAN),
-> with a full kernel built with and without the series.  The test
-> injected -ENOMEM with failslab, limited to stacks through
-> fscrypt_get_encryption_info():
-> 
->   ceph open, uncached child:  before 1/2: EIO + WARNING
->                               1/2 only:   EPERM
->                               1/2 + 2/2:  ENOMEM
->   ceph rename into subdir:    EXDEV -> ENOMEM
->   ext4/f2fs lookup of subdir: EPERM + "Inconsistent encryption
->                               contexts" -> ENOMEM, no warning
->   ext4/f2fs rename and link:  EXDEV -> ENOMEM
-> 
-> A real policy mismatch (another key, or an unencrypted child) still
-> gives EPERM on open and EXDEV on link/rename, on ceph.  There was no
-> KASAN report in any run.  fs/{crypto,ceph,ext4,f2fs,ubifs} also build
-> with W=1 and no new warnings, with UBIFS enabled and with
-> CONFIG_FS_ENCRYPTION=n.
-> 
-> Two other changes are not in the table in the commit message:
-> 
-> 1) ceph: if the MDS sends an fscrypt_auth that ceph_crypt_get_context()
->    cannot parse, it returns -ENOBUFS.  I set such a value from libcephfs:
->    1 byte long in one test, an unknown cfa_version in the other.  On the
->    first open(), link() and rename(), the error changes:
-> 
->      open:         EPERM -> ENOBUFS
->      link/rename:  EXDEV -> ENOBUFS
-> 
->    The "Inconsistent encryption context" message is gone; only
->    "fscrypt (ceph, inode ...): Error -105 getting encryption context"
->    is left.  To be fair, a second open() of the same file already
->    failed with ENOBUFS before this patch, through
->    fscrypt_file_open() -> fscrypt_require_key().  Is ENOBUFS what we
->    want to return to userspace for a broken context?
+Cc: stable@vger.kernel.org
+Link: https://tracker.ceph.com/issues/74554
+Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
+---
+ drivers/block/rbd.c | 27 +++++++++++++++------------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
 
-Seems even w/o patch 2/2, previously, open() may return ENOBUFS when dentry
-cache exists, then after patch 2/2, it becomes more consistent for all error
-paths now.
-
-openat()
-  -> path_openat()
-    -> vfs_open()
-      -> ceph_open()                              [fs/ceph/file.c:386]
-        -> fscrypt_file_open()                    [fs/crypto/hooks.c:47]
-          -> fscrypt_require_key()                [fs/crypto/keysetup.c]
-            -> fscrypt_get_encryption_info(inode, false)
-              -> ceph_crypt_get_context()         [fs/ceph/crypto.c] => -ENOBUFS
-
-And ENOBUFS comes directly from ceph_crypt_get_context(), fscrypt_require_key()
-and fscrypt_get_encryption_info() just propagate it to caller, I guess if it's
-not appropriate to indicate the error ceph suffers in ceph_crypt_get_context(),
-yeah, we can change it.
-
-For the log, we can return -EPERM from ceph_crypt_get_context() to keep caller
-to print "Inconsistent encryption context" message, or maybe we can print more
-details in below error path inside ceph_crypt_get_context()? Do you have any
-suggestion on this? :)
-
-static int ceph_crypt_get_context(struct inode *inode, void *ctx, size_t len)
-{
-	struct ceph_inode_info *ci = ceph_inode(inode);
-	struct ceph_fscrypt_auth *cfa = (struct ceph_fscrypt_auth *)ci->fscrypt_auth;
-	u32 ctxlen;
-
-	/* Non existent or too short? */
-	if (!cfa || (ci->fscrypt_auth_len < (offsetof(struct ceph_fscrypt_auth, cfa_blob) + 1)))
-		return -ENOBUFS;
-
-	/* Some format we don't recognize? */
-	if (le32_to_cpu(cfa->cfa_version) != CEPH_FSCRYPT_AUTH_VERSION)
-		return -ENOBUFS;
-
-	ctxlen = le32_to_cpu(cfa->cfa_blob_len);
-	if (ctxlen > ci->fscrypt_auth_len -
-		     offsetof(struct ceph_fscrypt_auth, cfa_blob))
-		return -ENOBUFS;
-
-> 
-> 2) ext4: I removed the encryption xattr of a subdirectory offline with
->    "debugfs -w -R 'ea_rm <ino> c'" and kept the encrypt flag. Lookup
->    now fails with ENODATA instead of EPERM, and the "Inconsistent
->    encryption contexts" warning is gone; only "Error -61 getting
->    encryption context" is left.  The kernel-doc says the lookup/open
->    check is there for "malicious offline violations".  Eric, should a
->    missing context on an inode that has the encrypt flag still be
->    treated as a violation?  Either way, the row "error getting
->    context/policy, e.g. -ENOMEM" reads as if only transient errors
->    change.
-
-In an earlier version I mapped -ENODATA to -EPERM, and Eric suggested
-returning err directly since IS_ENCRYPTED() is already true for both
-inodes, making -ENODATA an unexpected error, let's see what Eric thinks.
-
-Either way, I'll update the commit message table to not imply only
-transient errors will be propagated.
-
-> 
->> -EXPORT_SYMBOL(fscrypt_has_permitted_context);
->> +EXPORT_SYMBOL_GPL(fscrypt_check_permitted_context);
-> 
-> The export change is not mentioned in the commit message.
-> 
->> Cc: stable@vger.kernel.org
-> 
-> This does not apply to v6.12 or v6.18: fs/crypto/hooks.c and
-> fs/ext4/namei.c conflict there, even with 1/2 applied.  Together with
-> the errno changes above, maybe it is better without Cc: stable.  1/2
-> alone already fixes the ceph WARNING/EIO, and it applies to v6.12 and
-> v6.18 as is.
-> 
-> Nit: checkpatch --strict reports 6 "Alignment should match open
-> parenthesis" checks: fs/ceph/file.c:994,998, fs/crypto/hooks.c:118,125,
-> fs/ext4/namei.c:1801 and fs/f2fs/namei.c:546.
-> 
-> Not caused by this series, but I noticed it while testing:
-> ceph_atomic_open() is the only place where ceph does this check.
-> ceph_lookup() does not do it (ext4, f2fs and ubifs do it in lookup).
-> So for a directory with a mismatched or missing context, only the
-> first uncached open() fails.  The second open() of the same directory
-> succeeds, and so does stat() followed by open().  This happens without
-> the series, with 1/2 alone, and with both.  Regular files are still
-> refused by fscrypt_file_open().  That is a separate ceph issue.
-
-Thanks for catching that, I will update them in v2.
-
-Thanks,
-
-> 
-> Thanks,
-> - Xiubo
-> 
+diff --git a/drivers/block/rbd.c b/drivers/block/rbd.c
+index 54892ea50548..e8b02d625707 100644
+--- a/drivers/block/rbd.c
++++ b/drivers/block/rbd.c
+@@ -1678,19 +1678,22 @@ static u8 rbd_object_map_get(struct rbd_device *rbd_dev, u64 objno)
+ 
+ static bool use_object_map(struct rbd_device *rbd_dev)
+ {
++	if (!(rbd_dev->header.features & RBD_FEATURE_OBJECT_MAP) ||
++	    (rbd_dev->object_map_flags & RBD_FLAG_OBJECT_MAP_INVALID))
++		return false;
++
+ 	/*
+ 	 * An image mapped read-only can't use the object map -- it isn't
+ 	 * loaded because the header lock isn't acquired.  Someone else can
+ 	 * write to the image and update the object map behind our back.
+ 	 *
+-	 * A snapshot can't be written to, so using the object map is always
+-	 * safe.
++	 * A snapshot can't be written to, so using its object map is safe
++	 * but only if the image is standalone.  For a snapshot of a clone
++	 * the object map can be updated behind our back by copyups, hence
++	 * rbd_dev_image_probe() doesn't load it either.
+ 	 */
+-	if (!rbd_is_snap(rbd_dev) && rbd_is_ro(rbd_dev))
+-		return false;
+-
+-	return ((rbd_dev->header.features & RBD_FEATURE_OBJECT_MAP) &&
+-		!(rbd_dev->object_map_flags & RBD_FLAG_OBJECT_MAP_INVALID));
++	return !rbd_is_ro(rbd_dev) ||
++	       (rbd_is_snap(rbd_dev) && rbd_dev->object_map);
+ }
+ 
+ static bool rbd_object_map_may_exist(struct rbd_device *rbd_dev, u64 objno)
+@@ -6938,15 +6941,15 @@ static int rbd_dev_image_probe(struct rbd_device *rbd_dev, int depth)
+ 	if (ret)
+ 		goto err_out_probe;
+ 
+-	if (rbd_is_snap(rbd_dev) &&
+-	    (rbd_dev->header.features & RBD_FEATURE_OBJECT_MAP)) {
+-		ret = rbd_object_map_load(rbd_dev);
++	if (rbd_dev->header.features & RBD_FEATURE_LAYERING) {
++		ret = rbd_dev_setup_parent(rbd_dev);
+ 		if (ret)
+ 			goto err_out_probe;
+ 	}
+ 
+-	if (rbd_dev->header.features & RBD_FEATURE_LAYERING) {
+-		ret = rbd_dev_setup_parent(rbd_dev);
++	if (rbd_is_snap(rbd_dev) && !rbd_dev->parent_overlap &&
++	    (rbd_dev->header.features & RBD_FEATURE_OBJECT_MAP)) {
++		ret = rbd_object_map_load(rbd_dev);
+ 		if (ret)
+ 			goto err_out_probe;
+ 	}
+-- 
+2.55.0
 
