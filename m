@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797815215;
-	b=ce3IijtIgld26xZDGXUe6c82v3Pi+IzZqlokQXy5cfZQIq0mxOdPhq+aXJ0JT1M573o4
-	 lDbM2iHgr7usxND8R3zrwPamvIhbYAyq8tmkVbNH4QZ28qCFI7LQ6PVzVTws4PVT4xXUI
-	 EwOzIEjj3t6yeD0+bjA4YE86lO4LJSFD76O1lm3P43Uyb4lFFw17vTXjkUsGVGmSJgunY
-	 tSQKl0qw5B/hsDxk8lnMULREQhrPy6KQJ9+74bJctK/5FgqhoOruaRpVdDuDusIOsoUBd
-	 uWiU95RB3k5VM245AFpY2iPlQEATuX9qpmRUcdef1+JBgioIGZj3MAvfGCj4tijrBSQ==
+	t=1797815550;
+	b=Erhl974y/vsMMiLCEqjdT8PtrCYWbkswmU1jmVvbQnN2Nlfis+EmFKHRLgzO+nIyUgdC
+	 y+UkaOLQSUieYBux0s0fwBI8wbGFAWuqilHVhxCdC+FwhLzdTCQpoTAmCbSawK/XB2aEh
+	 dBFnsVWIV79g5BmmV5IonjeGISzpIaHCtOQpkTSI/AhCrpDoxpaXLZVOlmkW7dYIlan5C
+	 kZyZvwXpDXsP+Tx8Ha9YsWAeDt95kovpdJcHkj9OS0G47yrl9uO+wo390Zx/7jZpBxztt
+	 H6IKlqd4ha7L6vdMzBd2JpAxwp7b5t5pmq9tAT0/cjtkrxGmOt0ImKsqJz/LvFSrdfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797815215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797815550;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=NZrIMilvt/LFgMunzNAEnrE9h2S8JU1e300uLuWFBNk=;
-	b=W29EVcXOM/U1+7Wlr5BEKZR6gU7GCNOiEK9hy2vxP2ktpHPq/zhXDJeazDtlh5aC1DKn
-	 sp7rLXpOPXC/MDPhZbOtu6NNBqaErynhPdw4lEQvZqh4pQbBYnWFaTSxoWGMPEd14ApNy
-	 ZrLDFrwO9eoZOS9axKAzv55tBDhl3O1hTlBR8MDC0+/B9jLadPYyukqVsob4bxBZa6iwA
-	 54r7uVkMOn8yuMZmSQC4rGjZcWUCUsixvMNF6qQ8Rvdg1Zqr9HDKDXJHdPvFxhMKk3TqO
-	 c1jkuVYsWqvk/upWuAZ8PSL048i2zoIAcbbQBhYppeVXkPo9TYFpq9KCPSBuPG7i7xQ==
+	bh=f6PFcad9PieAJCT6ZGXxKmsh2uiRo8EUtoYUs37ltcs=;
+	b=Nbtcm4JYGh+vYtzfcRDPz2mEP5ND283eiFPsqlyv+hj3bBxgwwYIzyR0T731kxQLbFp+
+	 MeamG43qlkoTmt7gwG9hXGOvZJ6ZeKmkBnh57kHjqSnR5ldZC8c6bU87p8zefnoxX6ifO
+	 j9g2tuEjG5GH5ng0NylOFZ+zc99DEdMEv4nQPUXeLoOSkrpk+C+X/gvhpabaeN1mghh4I
+	 uDDB+fxaJ6731FTvOXpb2F/WCX4XH64sg7Frc5SNMDtEsa5uI0wpjXc6CpoWCZPM4zspd
+	 1Ssa5dS+8mmnNF6TYVnn+8NAj8nSfKDipACEvA00P1/HhAk7xnVHQCxg7c2cCUpKEqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=clyso.com;
 	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=m4OD1vpi;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (unknown [209.85.218.52])
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=azVMlwGO;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0768606A31A
-	for <ceph-devel@vger.kernel.org>; Mon, 21 Dec 2026 01:06:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0768606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B483606A31A
+	for <ceph-devel@vger.kernel.org>; Mon, 21 Dec 2026 01:12:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B483606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=m4OD1vpi
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c526cd606f0so560683166b.3
-        for <ceph-devel@vger.kernel.org>; Sun, 20 Dec 2026 17:06:54 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=azVMlwGO
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so1160985e9.3
+        for <ceph-devel@vger.kernel.org>; Sun, 20 Dec 2026 17:12:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797815213; x=1798420013; darn=vger.kernel.org;
+        d=clyso.com; s=google; t=1797815548; x=1798420348; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NZrIMilvt/LFgMunzNAEnrE9h2S8JU1e300uLuWFBNk=;
-        b=m4OD1vpi6reAeLktpg+BW6ViiCyV/qzkpMHHLQOUR5JFhvYtjCkaY00Hk2SGVHRm1e
-         F/M2kYhAJFvMlZhW++b4/gA7bZ7cpq8+5RfDm4mgVcxvMLi4ulLsxRd58IPYBRRFpWDr
-         SEFH/v7DErdlO3I4XkSzBW8mYIipj4iuTYSL9vJgTP4u8dKIjEzthfT+i6YNZ5PP+EoZ
-         yXK/oO6giTkEPNIKa71z3ulHZ98M7f/aDbdvQGiOUx4pfSAERRxQyrZpmzInxNLgLOvw
-         W6lzuRQyhqssU7ouCXrCOmn+GmjX3jO7dtPHqi6RiGYL7jiBlKwRQ5XoxZrFPJKGBQHd
-         gFWw==
+        bh=f6PFcad9PieAJCT6ZGXxKmsh2uiRo8EUtoYUs37ltcs=;
+        b=azVMlwGOW6d7MFcwlcGsfgBSWBVY46x8ZCfIU6Rnh2spq6HOu6UP0GD6bK//E2sHoN
+         CyRdIe1v2QD04MAEbUSV+xk8VHctUQ/yUxFiKDt7rrtrkvr4XUn6YPeBp2r2Pvsyzf8B
+         o9tOA45DRQanaiCJF6Gl+D4YqkmZ7CBogL+asirPsNvurgEmJEdagdYuoMRMFl3g3DUa
+         +b9KYWdjUX2U5VRFm8F50NX8degENbwDE58uBiPVZt5DVHDwXy2DKVrvk9NOGd7P4usK
+         cVfIQ6j5Xb0sDp5TEP30P0D4758PD9cq9kn94jgos4+L54Z/rBD5mdSwBujyMrjVepm3
+         mFUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797815213; x=1798420013;
+        d=1e100.net; s=20260707; t=1797815548; x=1798420348;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NZrIMilvt/LFgMunzNAEnrE9h2S8JU1e300uLuWFBNk=;
-        b=wqMvXlTSuOwCiRRRtqj3erIbwsyl9zlgBA8DNtCYnH3LImT6pOrwEjMjJuZyGDKZSb
-         yeLtpc8hk0hww7/a5UvrPBvkBfs/3xg6EomQnn2LDJUdcVJGcKOxoXMj1Tg47FxdBRJM
-         iD6A7KbtZBbTYulQNA7DwphGvpTxezTGqbBfyVtzK5dSVj6TOwVyyvrmXvA8SCnlN5Ts
-         7jIddDuvapNlgDnBtot3r7/vgddhMjr6oHneyJshkuWay1j/J3baccReN1zWBFRHwDTF
-         KvulDzAS6k+0d/vWbWyV33RXIdecLtfO4JFVdLFeIcZxM8pEKrpuGO63IfW7MvFLo0ZG
-         bqbA==
-X-Forwarded-Encrypted: i=1; AL+hErHRlVlIMabhe1stgRTpxOJURJqcKQlguvvfoe0FdLpsaCHCE4tK8B4TQsMhtOXVm148wXVPf1V2OiuH@vger.kernel.org
-X-Gm-Message-State: AB4q+uEGqP9KfWZvcLNRmL51H3leQcsFXk8Kv8vTq5A48H3nSbUMcc+A
-	wVis6mXfQzVNtV/g5KwDaPpj3baHpiEM1StwS3K4qTPcTObUg8jAejSnJRbhvZqbMGV2WOa8ENx
-	KESyIpp0=
-X-Gm-Gg: AZFdTZdb0yVyMUOQg9XUZJqb8zj+FExsC/T9ICqrHR3tFrjSh+D7jv+xTkNfehMMzpJ
-	42bbzVt5BjCy9+2Pi+A0YLmTGebiUpCeSP5OHbBkdNk7wVpZbmsFJK6ni3botOBpSYKq+oPTBVb
-	yHFAG3AxDFnNdKAWHukWaV9pstGfvnswn679jeJcudEOAAk4wYm97dzIOZVW5/jTSxcAjtkDqrp
-	hZzQ2Ab0aBbRnN4f+ckpJsMeOQMmP1/uejJv//optYuQF2U/qE96LzzPyS2BezAFJeN/mLYZ2k3
-	96mOEdftnn88dlNLs9tbQq4SXV/9oALzySv8AvUtzPYvYeBLQVwxje99HDQw11xyJPT82zhpVpw
-	ih6kUdk1WbyU3SsjuTyC9iS0kiwe4e3LlecFKjTuZ5Iq9BXYGXWmSFTMNBQkFQ3krl3sYiKEMo1
-	K31ckcSB+6xqOkTEzi/MoVmwXC2b186c7PvIa9ppxpJSgDbGIBPnYd+v1Y7phjT+01pu2/04H9Y
-	L3BlXfn1cA9NS8aWAIkdx/vEAi0gIgHsY2mtcg9yunCGqfpyXH6Q1MzEXSYyIxhbZnlSG4qDX3T
-	i1+bBJVclVa6i43YVK+mpDJYktms9pD+f6jN0djlCJ84CERjsBQJJsOO9rLvYLntyOu/seuyfiP
-	5EHrYPfIfCDrpl3Jeh169qC3vXGIWd/5gaI4JqfEw7Ic+emV9bEQnY8+uBl4i5tlg20ihdKGnVP
-	ufgNaCiLI=
-X-Received: by 2002:a17:907:6093:b0:c56:c70a:7fc3 with SMTP id a640c23a62f3a-c599c65525dmr306416566b.15.1797815212615;
-        Sun, 20 Dec 2026 17:06:52 -0800 (PST)
+        bh=f6PFcad9PieAJCT6ZGXxKmsh2uiRo8EUtoYUs37ltcs=;
+        b=O5WvZzNPDEfDYbKO8ikzvEoE+ZNaxCr8fkEumlVeu6zQB5HiveWjMelImejm01fjiQ
+         anqxd74q3ttwSGGbtJR3yFIAK4JAxKLh4kdSVWTKXtxgg8F4PG1IC/WGq4LL895ni/gW
+         39zSZxYMVR+aVSIi8EstSEOzvE4UtsORXlqUkV6kMhfs9YiwhB2H4rSeH5RE71dCgNVv
+         i0s94LzLIS9ybVjlxQug2VjZC4kw3Yb6z4GFEZN4INQJkmCVLodx4hCKrgSJ/Igt7Oqh
+         2EeADxHr8HRyMNchYiNXDttKdVvsF1IzvuD41uXg5ZMJ6pVDI/e0ir6/mM6bBstG70sU
+         v5Yg==
+X-Forwarded-Encrypted: i=1; AL+hErGzyowKO+gmM39YiyKW4qfFHnLVgPIF7VPsIshrZBbU5spe36TNR0adD1txsf4m6CMOXvCdALaoMNa+@vger.kernel.org
+X-Gm-Message-State: AB4q+uHVOILU4CF8I2MPaGpV8dlIXRpy9ZgX59xWAQngwL7oKvKuFFY9
+	Yzd/8k13CnF38JOZPm/ALS+MN/8qUwuK2pFpSqYXWgC3UTludHEj+H8OZuaWeYdOvWawiVlJG5u
+	VJKhn0Vg=
+X-Gm-Gg: AZFdTZc8xhztev49Q+OQXdVI+lGIuJz9oly3hmXHlBmGKZdWvreJAQiBTD/T4tYLAvz
+	bJmpfZB4dMZ9kQr2Z4eDGKwJkQamHGbIfx6+OiI/TAskcBAY+64WUoTmhyvOju2PKbMPe3y+wpm
+	xZABk2smRn4lIQdaBbDN635wiUzOXIUZgE8i4MfvmAq41xSwmD0cv5vN6J3pGXHGcR58HzTox/m
+	1UDpRWFjkaRMPWsmSEILlSEbORYXbRG3BC0mO8r0N62PjxwU7UwK0Zt6l/GmSgjieSkW4leyVjQ
+	mbH62rIw2dUAZxC7kL31p1IG+UP0oblFViaYAur8uN/+WZ0Z0qVjTBhy38O2spKt65UiW5tSoVS
+	ObVllKM315GIt2Ba7bECF5sf0nsp6FEG8P0ujZERBtQH9ZYhFOXYZaqyZJs6SoqDv30eyr7Xxu7
+	2uJrSopEUbW2xeeLMnlSMBurUEuwStVN1OC8hsYZ6UqZlkMlc4GoH66ll5Pxa6y220B9rE+Tlxj
+	4It+hcB7Od9VGWPcu2X5p79J+6eIN16XvQEUUIYWdIFbpDj/3tVHry92/jTBlrFKbOlPddlI5Fc
+	1BpEF9xB9AI9N7XrX5yaCs83H3H4H5yXKPiBsBys5C10vWDwM+D/8H0SrDOd1fIlr3rsY3rjtjs
+	ISfLZcg8qtHEcqYVkpPTqk3mWbzjBIhQqacMVw2swBEprQcwGi6ZUAGVzE3bwIWpeViS/2OZIOU
+	UMhSTXqgY=
+X-Received: by 2002:a05:600c:4e54:b0:4bd:afed:266f with SMTP id 5b1f17b1804b1-4bdb2546ce7mr91239345e9.15.1797815547917;
+        Sun, 20 Dec 2026 17:12:27 -0800 (PST)
 Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246264330sm3892888b3a.32.2026.12.20.17.06.49
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4fdc52sm32567555ad.27.2026.12.20.17.12.24
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 17:06:51 -0800 (PST)
-Message-ID: <e246ff43-7c70-47f3-8a4c-d3a8fe7eb02a@clyso.com>
-Date: Mon, 21 Dec 2026 02:06:47 +0100
+        Sun, 20 Dec 2026 17:12:26 -0800 (PST)
+Message-ID: <4fb938e4-2d7d-40a4-b92a-e3c63822fe40@clyso.com>
+Date: Mon, 21 Dec 2026 02:12:22 +0100
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -96,73 +96,55 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] libceph: allocate osd_primary_affinity before updating
- osdmap
-To: David Maximiliano Hermitte <davemadmaxxx@gmail.com>,
- Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>
-Cc: Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261219213053.21970-1-davemadmaxxx@gmail.com>
+Subject: Re: [PATCH] ceph: validate fh_len for FILEID_BTRFS_WITH_PARENT
+ handles
+To: Zong Cao <zong.carry@gmail.com>, Ilya Dryomov <idryomov@gmail.com>,
+ Alex Markuze <amarkuze@redhat.com>
+Cc: Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org
+References: <20261219134039.3863393-1-zong.carry@gmail.com>
 Content-Language: en-US
 From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261219213053.21970-1-davemadmaxxx@gmail.com>
+In-Reply-To: <20261219134039.3863393-1-zong.carry@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 19, 2026 at 09:30:53PM +0000, David Maximiliano Hermitte wrote:
- > In osdmap_set_max_osd(), if map->osd_primary_affinity is non-NULL and the
- > kvmalloc() for the resized affinity array fails, the function returns
- > -ENOMEM after having already freed and replaced map->osd_state,
- > map->osd_weight, and map->osd_addr with arrays of size max, without
- > updating map->max_osd.
-[...]
- > Found by static analysis; compile-tested only.
+Hi Zong,
 
-Hi David,
+On Sat, Dec 19, 2026, Zong Cao wrote:
+ > Both ceph_fh_to_dentry() and ceph_fh_to_parent() handle
+ > FILEID_BTRFS_WITH_PARENT before checking fh_len and pass fid->raw
+ > directly to __snapfh_to_dentry(), which reads all fields of struct
+ > ceph_nfs_snapfh (28 bytes, CEPH_FH_SNAPPED_INODE_SIZE u32s).
 
-Thanks, the analysis is right and the fix works.  I reproduced the
-problem and tested the patch on top of ceph-client testing
-(52117d176e39; it applies with a 13 line offset), with a KASAN kernel and
-a vstart cluster (2 OSDs, kernel CephFS mount).  A test-only module
-parameter failed the osd_primary_affinity kvmalloc() in
-osdmap_set_max_osd() once:
+Thanks for the patch.
 
-- Shrink: osd.1 primary-affinity 0.5, "ceph osd setmaxosd 16", then
-   "ceph osd setmaxosd 2" with the failure injected.  Without the patch
-   the incremental fails with -ENOMEM ("corrupt inc osdmap (-12)") and the
-   live map keeps max_osd 16 with 2-entry state/weight/addr arrays.
-   Reading the osdmap debugfs file then prints garbage for osd2..osd15 and
-   KASAN reports slab-out-of-bounds (and some slab-use-after-free) reads:
+I tested this on ceph-client testing (52117d176e39), KASAN kernel,
+CephFS from a vstart cluster, nfsd in the same VM, with and
+without the patch.  The handles were taken with name_to_handle_at()
+from d/.snap/s1, d/.snap/s1/f and d/.snap, then cut to 4..24 bytes.
 
-     BUG: KASAN: slab-out-of-bounds in osdmap_show+0xfc2/0x1180 [libceph]
-     Read of size 4 at addr ffff8881079b0748 by task head/52450
-     ...
-     Allocated by task 48468:
-      __kvmalloc_node_noprof+0x31e/0xa30
-      osdmap_set_max_osd+0x115/0x644 [libceph]
-      osdmap_apply_incremental.cold+0x3ea/0x560 [libceph]
-      handle_one_map+0x235/0x8f0 [libceph]
+Without the patch, open_by_handle_at() with the short handles gave 40
+KASAN reports (slab-out-of-bounds, and slab-use-after-free when the
+read went past the kmalloc'd handle into a freed object) in
+__snapfh_to_dentry(), warm and cold dcache alike.  Through an NFSv3
+re-export, a crafted GETATTR whose ceph part was only 12..24 bytes
+still returned NFS3_OK for d/.snap/s1: __snapfh_to_dentry() took the
+missing snapid/parent_ino/hash words from the svc_fh buffer past the
+length the client sent (zeros in my runs), so no KASAN report there.
 
-   With the patch the same failure leaves the map untouched (max_osd 16,
-   all arrays of 16 entries, affinity values kept), no KASAN report, and
-   the client applies the epoch on the next map it receives.
-- Grow (2 -> 16) with the failure injected, and grow/shrink without any
-   failure, with and without an affinity array in the map: the map is
-   consistent, existing affinity values are kept, new slots get the
-   default affinity, I/O works, no KASAN report.  Without an affinity
-   array the new allocation is never attempted.
+With the patch: no KASAN report, every short handle gets ESTALE from
+open_by_handle_at() and NFS3ERR_STALE from nfsd, and all of them are
+rejected by the new check in ceph_fh_to_dentry() (fh_len 1..6, seen
+with a pr_info added to it).  The full 28-byte handles (directory,
+file, snapdir) and a 32-byte handle still open as before.
 
-The early return goes back to 2cfa34f2d67a ("libceph: primary_affinity
-infrastructure"), but there the arrays were resized with krealloc(),
-which hands back the same buffer when shrinking, so the old entries
-stayed valid.  The arrays really became smaller, and readers bounded by
-the old max_osd started to run past them, when they were switched to
-allocate + copy + free, so I think this wants:
+The check in ceph_fh_to_parent() never fired in these runs, as
+expected: exportfs_decode_fh_raw() only calls ->fh_to_parent() after
+->fh_to_dentry() has accepted the same fh_len.  Keeping it there is
+fine, it matches the FILEID_INO32_GEN_PARENT branch below it.
 
-Fixes: cf73d882cc51 ("libceph: use ceph_kvmalloc() for osdmap arrays")
-
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
 Tested-by: Xiubo Li <xiubo.li@clyso.com>
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
 
 Thanks,
 - Xiubo
