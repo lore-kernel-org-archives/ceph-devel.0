@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797838302;
-	b=YgGS8lhHzwalfZFnSJ9iIbP21L7jeR1KwlP/zLKgvs1DFW+85DNl5cOW9jncz47m+gcr
-	 JlmdUkmdkPT8G+seJanlJOqMDO6MpJwS8qCHC3UPmQHpzFrDDyQqpaqJNGtJD4zUscPZN
-	 d2ZoKkM+yipte00R3x89lPwQkdty0fuXzjPOECVbAcU+fM+nkzmvmMvPgCb7AN1IlAnni
-	 OcWiyMnDxb/Ok8X9WqINzfFeo1zunK52zavIsy8INKcjBIe8BpkoZ/9EzCf9zbcC55NdA
-	 FGqBCLzm7BBwqZpFcgycQwhFg0xhZAEcAtNVv/5mn7A4mFnr/Js4TZF+7w9mDrFjkbA==
+	b=LD+TwFtTgEuG1S8AnHgo+doSpiwVhRQ3QHNO+He3N+6PVaP6n1/onsFDAtVFP8M9ibCq
+	 HTVBxDrxz2xVn0ovCcoYh4vG4RNTy24EYYM4T+IfXhBGkhyMGcpgrbipMn1ZL4iORmecK
+	 nXFILb/LjzIi2Xz5Uxn4LB5FjMxUXz/2KN7B0pq6kHad7172eFxNRniPW2ITSrwQLM0nm
+	 KOOPQw27YLTWYYEXYv3RvwlM2BdHCHxna19RpfHG14rvz9QJyVVIq4wBwNCy0kd1PZIsW
+	 AJQGCHFMJXvQAUukAtM1PGkmdXki4wf55ZAeYVnRSyTG1ImBHwrhWM58wY22fXg7USA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797838302;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6wIiywihMt9+0HmNYwqTq+wqU/cx2AeR6r8UVPhZK60=;
-	b=xIU7Fty9snkDqTK0NNRR/0wEHDbaRWQlY95ptOsQC++5dWW5l+zbKmntEVrPX3I929PJ
-	 PqmOMvE5W4bnURPwSghGN26+dPAmFrflSmwjmc+X0eOSli7qpIziZUmlHE2N/XlFon5Up
-	 auybgnnWF3rOh7MArB7DJcNDoTNvgS0+12JgpsgH6qKlDHwvjgC0GJ/Ge7bZu+iQgYsbs
-	 C5GE7fKA+tdTa15+ymJDRyzpXXmKHqCPhCfxDPE4TW0fGTV5IVY28d//U7/9zAilgBerj
-	 yG23EnvBb8QCPVcfGIFLUrR5aSiaWyt7I3lwfV/O2xxK3qhNqj8xbJa6kYSXCCpNvOw==
+	bh=K9pzfUrRlqaQLjOjRIOQ38ZyeTuykASEBft4GRKqm4c=;
+	b=Pq0aF799vEY7OT0psEDyDCx5ONnXn+Lg7JAJxfi7jmjhcD6TbQZnFkOyPq4XzOv14IFG
+	 F0iTQ5n12L4URwYwkNhrTF7pmF5WujCjutqQycmn0+gnzUNk30NeZl/mB3159IMdTdVs1
+	 GKVBPbumN8uJv2d6qI7GldGFLg7GK1jWujBju9FTj1nWxemrxk0P/kBJBR/x0QBMu+E/8
+	 FphL2dMGqHqPbLIDZutjj262hJ0FbFbqLqKiD1AgI0aztAReCrlGifwoZGBb6VIV6G1zf
+	 zwpucf56YgLVF9qYv3RT4M4v584KANrOPZwVcA6lnzjDrj6BJDhr4EK8UTyfW0CV6gg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxlYu48+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ai5tbAAe;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43AD2606A6BA;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A1CB606A6BC;
 	Mon, 21 Dec 2026 07:31:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxlYu48+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ai5tbAAe
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797838301;
-	b=qruVEJ/osrPAvpS0rZ09+2OxklXV702X6Wz9snBxt4RnDVo9f9viuyjXqA5jojb2lOZs
-	 cmjLMvljHp1bp5RLf6A/h9hCgLzzFruzydp5gGupk+jVl1L4zR13J8bnT7/BkvDwyN3Ki
-	 oeZJ+nSVut9i/t8zVBj3brtNrf2BOERtcGlEZZ9VAOg5g3GC9AP0SmBbjhPxyFmPkYXnv
-	 BPIT5QEMIVUAzE1HDLEzQKj+7z9Be+47wrtnBCiriOIDqMB0bXcqAdqSdeB1vFwAk890l
-	 XhDPVDV4v7ZIegSym6cMDy03dwKC0peCIuQXjDHtoVcqFWncuLSWARllKNVsPrxdsIg==
+	t=1797838302;
+	b=Bo7W/KYaktg7dHdCePVRrPOjXOi3u1Cnme7xyUpbvi1h9p+LLIC/F+d6Cjs6OpUuiUeP
+	 Ja1olRYsW3LfKS1CFNsb5+Rt634HuEDDNETdVHl27F+kDd0G8TB0OiCS9s3ypgLG6XJnA
+	 zhUS9oTYtuBEgc5SPRj2pm5VkxElVLpH1+yHmSZHCBzyRd97KG5UoOHzzLlugRUCwblf7
+	 8f2wGQGRj9ihRHzIhe6qxLMu4cahN8bwe6tJaDurOBIfinkK5O2hgHp940gpIflpiXr2Y
+	 LbRt/3LkMIAAuNb0zkBYp+7VNJ5pB19KaHzhMXEnOPF72lXRvHdkMBRm9VyKpiqZ/5Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797838301;
+	c=relaxed/relaxed; t=1797838302;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6wIiywihMt9+0HmNYwqTq+wqU/cx2AeR6r8UVPhZK60=;
-	b=y8yoAzDvJbmFCqL4bQy897xBEc0Uabpd7i0OAFXu74ZxSc48cdPdkUxq7XSr2lKehs2Q
-	 j34gyQ2CGyyOAltcjGt1Jmv7S0Q2dhO/vlADASLpkFSY3tF97ph7bwXgnnUGHetClZSfA
-	 7X7hwAGw8lYxGvf1VESgDbevFXnpBBuVu53AnPPQpSnVe0EaJB29RgqCwFGiqqe2PDcU8
-	 KxJGFIn6CfucmoFYPu/vWi3WKreiGs8tbqTQywwLC2YztJptwd9NLJNwuFp/tdnDQn0C6
-	 3hy4eI0J5Uc9Svy+W+I/JmEc668U8bZehFqaqGuSha0I9+QnRbetshurjQRjJC2ichA==
+	bh=K9pzfUrRlqaQLjOjRIOQ38ZyeTuykASEBft4GRKqm4c=;
+	b=NjrAcfykTNtGVbi7FMxPnmquswoTBFaqW7uvypFnN7q9lX5H3Cjq5+HRirT5e5g0AnHe
+	 hvT6oilNm3q+WyZBHyhb+MWRDmE+p4BwvTedp+SXUbs4hT9rUOvl64ojVUxs35B0YId1X
+	 jSO5uy0kGerO+X1rITL3YGagHWhR8p9LDiy8dxvvGSsK9MH9+QbWbMlhfKLea/AZZCY4E
+	 Bn1GkKO8T1WstsnpOW6hE9x6rn0vC/noh78zHyl+xPx6Wz8t7TZEhaEj8X7J6jWEMXy9u
+	 2YQV8ttYDiIF7CtELoiYbZ6U+stvIs7KDLT2C3vledBl6M6fUGfLbwJOULcA2lj+20A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 97AC01F008B4;
-	Mon, 21 Dec 2026 07:31:40 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 15E751F00AE9;
+	Mon, 21 Dec 2026 07:31:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797838301;
-	bh=6wIiywihMt9+0HmNYwqTq+wqU/cx2AeR6r8UVPhZK60=;
+	s=k20260515; t=1797838302;
+	bh=K9pzfUrRlqaQLjOjRIOQ38ZyeTuykASEBft4GRKqm4c=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZxlYu48+eGPlhMDTH78NPJGppjtmeI97Rx44SXM9a3MB3TBPPQyNRkBG12PHuslZV
-	 UvkTFC55ywOFEoIkHLe8cCok9Hfdvkwkf8QGjmfqYV7mZpAcMaBcyyROiruxD09iFQ
-	 u7lp08d+B7UCCU8nt8wn0wOglxUlSipN+TvET7mQk6YO8v98GNIDJr9wlCVQPMLwpx
-	 iNQvQ5Tzy+60BgLpP2NUZTzCwqwnkCxLlKIdM9u15yiLShVFZbF9WfN5PLwz1ZMpou
-	 9xeZaR8gXSvn+62cOYbkVvkgbVVMnzyf5JfAtxeQYlvbe5eKUnoHLsGO8bz6hFgxSk
-	 QiJ/c4bLCTDFw==
+	b=ai5tbAAeUQVjLghYuz/xbMKzObCcxbmfXMWH7Y7wSQyLNsmwoHKCSoszKl8YsVyGl
+	 tOuer9Gp+W01uPulpf/agDbz/0f8a7ce7MXAiw3+RJSihjCEXr1p0eCi00UfPmDtuB
+	 Fd2kQ46qguvcE038crrjQYSIFKoUpsxH4Cmvt/F7tinOz4DsJ9St5FgyEiLudLWosP
+	 vyTIfVyXESFpfyDfQVo/QHA7znzgm0bQcnbOAGHI207BZkjNCftEgj85LfAzs8oCuh
+	 plKK6/0aHPO2qjJimApBo2q5bShA+BClxf4zKfbeGov6IglTfVi8LjYljQoFpLf0+k
+	 ycCecgAmCl20w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2A80656015;
+	by lkml.kernel.org (Postfix) with ESMTP id 9F0505601B;
 	Mon, 21 Dec 2026 07:31:40 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Mon, 21 Dec 2026 08:31:18 +0100
-Subject: [PATCH v4 6/9] ceph: don't leave a session in OPENING when its
- open can't be built
+Date: Mon, 21 Dec 2026 08:31:20 +0100
+Subject: [PATCH v4 8/9] ceph: drop a session on a forced close when a
+ reconnect is owed
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-ceph-mdsmap-dispatch-stall-v4-6-6c17ad3aa2de@clyso.com>
+Message-Id: <20261221-ceph-mdsmap-dispatch-stall-v4-8-6c17ad3aa2de@clyso.com>
 References: <20261221-ceph-mdsmap-dispatch-stall-v4-0-6c17ad3aa2de@clyso.com>
 In-Reply-To: <20261221-ceph-mdsmap-dispatch-stall-v4-0-6c17ad3aa2de@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -92,11 +92,11 @@ To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797838295; l=2200;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797838295; l=2826;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=ge2zyAr5nXoiJPfcSm3KWda0F2DmtVe/i+mtF5JUOOc=;
- b=GkArSkIPq6X0j3C2sOp89ZKr8f5snL2HXpJq2hRBZ0VUkGZ8TlwItPthZGQC952FlOxCs1xil
- mhceQV5f7+dARlF+U1YkyBIRiDFFzpav2DP96vgItmZHqcOyqX0+wVk
+ bh=OrBtXf1bfT7Smuzhu2vYkpbnCPZ6SIMDzK0R/N4UWw4=;
+ b=B13pF45cA/x/P1lMdj83f6eeoztftWw5murZEtMLt3fpItVfeA3vrITshB1lSK0pae7WyityF
+ TYWDvzKn7NMDdLcHRvmz/ZLrLYzW5i4pNdkahuf7/fNmGk8DivajJZT
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -107,59 +107,68 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-__open_session() sets the session to OPENING before it builds the
-REQUEST_OPEN.  If the build fails for want of memory, the session stays
-OPENING with nothing sent: __do_request() opens only a NEW or CLOSING
-session, so every later request for the rank waits on s_waiting
-forever, and umount with them.
+When a rank moves to a new daemon, check_new_map() closes the session's
+connection and marks a reconnect owed.  A forced close (umount -f, or
+recover_session=clean after blocklisting) before that reconnect goes
+out, with the new daemon still in up:replay, say, sends the
+REQUEST_CLOSE on the closed connection, where it is dropped.  The
+session stays CLOSING, no reconnect follows (the session isn't
+RESTARTING any more, and the close cleared the owed reconnect), and the
+next REQUEST_OPEN is dropped the same way: requests and umount wait
+until the rank restarts.
 
-Build the message first and change the state only once it is ready; a
-failed open leaves the session NEW, and the next request opens it.
+If a reconnect is owed at a forced close, nothing has gone out on the
+connection since the move or a failed build: unregister the session, as
+a CLOSE would, so that the requests open a new one.
 
-Tested with two active ranks and a test-only hook failing the next
-REQUEST_OPEN build of a client that has no session with rank 1; its
-first ls of a directory on rank 1 fails the open, a second one follows:
+Tested with recover_session=clean and a test-only hook that has the
+client act as blocklisted: the forced close comes while the new rank 0
+daemon is held in up:replay (both standbys stopped), and a mkdir with a
+60 s timeout follows once rank 0 is active, twice:
 
-  +--------+---------------+--------------------+-----------+
-  | kernel | session after | second ls          | umount    |
-  +--------+---------------+--------------------+-----------+
-  | before | opening       | timed out (60 s)   | hung      |
-  | after  | open          | 0.05 s             | ok        |
-  +--------+---------------+--------------------+-----------+
+  +--------+---------------------------+---------+--------+
+  | kernel | session after the close   | mkdir   | umount |
+  +--------+---------------------------+---------+--------+
+  | before | CLOSING, then OPENING     | timeout | hangs  |
+  | after  | dropped, opened anew      | ok      | ok     |
+  +--------+---------------------------+---------+--------+
 
-A cap export recovered before too: the importing MDS sends its own
-OPEN.
+"before" is the same with and without the earlier patches of this
+series.
 
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- fs/ceph/mds_client.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ fs/ceph/mds_client.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index fd958048ee03..f8ea0329c989 100644
+index 87c56d05ec58..44ad954d25de 100644
 --- a/fs/ceph/mds_client.c
 +++ b/fs/ceph/mds_client.c
-@@ -1861,14 +1861,17 @@ static int __open_session(struct ceph_mds_client *mdsc,
- 	mstate = ceph_mdsmap_get_state(mdsc->mdsmap, mds);
- 	doutc(mdsc->fsc->client, "open_session to mds%d (%s)\n", mds,
- 	      ceph_mds_state_name(mstate));
--	session->s_state = CEPH_MDS_SESSION_OPENING;
--	session->s_renew_requested = jiffies;
- 
--	/* send connect message */
-+	/*
-+	 * Build the message first: in OPENING with no open on its way,
-+	 * nothing would ever open the session.
-+	 */
- 	msg = create_session_full_msg(mdsc, CEPH_SESSION_REQUEST_OPEN,
- 				      session->s_seq);
- 	if (IS_ERR(msg))
- 		return PTR_ERR(msg);
-+	session->s_state = CEPH_MDS_SESSION_OPENING;
-+	session->s_renew_requested = jiffies;
- 	ceph_con_send(&session->s_con, msg);
- 	return 0;
- }
+@@ -7754,9 +7754,23 @@ void ceph_mdsc_force_umount(struct ceph_mds_client *mdsc)
+ 			 * ignored, nor a reconnect sent.  Unless a new map
+ 			 * has moved the rank meanwhile (RESTARTING): that
+ 			 * daemon is owed one.
++			 *
++			 * One that was owed already went with a connection
++			 * that a move closed, or that carries nothing since:
++			 * the REQUEST_CLOSE is dropped or not answered, and
++			 * an open would be too.  Drop the session as a CLOSE
++			 * would; the requests open a new one.
+ 			 */
+ 			mutex_lock(&mdsc->mutex);
+ 			if (session->s_state == CEPH_MDS_SESSION_CLOSING) {
++				if (test_bit(CEPH_MDS_SESSION_NEED_RECONNECT,
++					     &session->s_recover_flags) &&
++				    mdsc->sessions[mds] == session) {
++					__unregister_session(mdsc, session);
++					session->s_state =
++						CEPH_MDS_SESSION_CLOSED;
++					wake_up_all(&mdsc->session_close_wq);
++				}
+ 				clear_bit(CEPH_MDS_SESSION_NEED_RECONNECT,
+ 					  &session->s_recover_flags);
+ 				clear_bit(CEPH_MDS_SESSION_RECONNECT_FAILED,
 
 -- 
 2.53.0
