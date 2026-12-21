@@ -1,79 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797851149;
-	b=gM3aoriDlci1y7YnM6aeExi4du1lAsE1hP7ifM+r9lQPkc0hZUQhSKItmAcBnUo784it
-	 YvUyc0nmF03Fo8Adhx1GpWP2OVwq4KSd6JRd3E8O6HYMbLtHgGRIk7bNnwF91qGDWfkCi
-	 p6/aVzhnB8te4TjCiBkWi6BiG3B2n30CqV5uUjsfSCJ4KyZpJIBXs7OaL4awGeHdzX624
-	 JZDwW6gYJfWBF4K0lMU3y0nQ/GKp96Wqb8xOUhRlDLICNtietkeDOEqWyPkcEDThIByfG
-	 Y5wwRJPaS536GmSvlf87t7oGWi2jf3W89UGLfqk9/GST+6sax+yQIBLAtQadErAAy0Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797851149;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/Er6eudVpDXiUfbB+veK6aEivTUcebzD4JE9oEumhxA=;
-	b=B6iQXwxLFaDe9hefngS1uZBUUmqLsTOIsg55WUsUrwqu9ukpfmRQ17h23NXbuZtWIsek
-	 d2aWxL4GiZOGl86uEMfebQ8/MBDBhnjR4yHPYs8Tu6xU2EyFnT7gDb5IiOL8Lvdspb490
-	 +b9OJ/nQci6xXBjqada7CgX+Tr215No5c9bqR5taIEuW5pKnHeYL0naClHRkLTgqaKEQ9
-	 7gm8NGFpQnlpTITJvD2h/JidN+tOn8Qu8NSYCtpjcdcaIhaqbyONx8lcg/XaSq8VMMSaS
-	 WjbZuSNfqrLkmTjArwS9SPjSKgZZHtHPUYDCXG2isubiBMav9HYOUdTtmE7wCvoJmyA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0g0y0Oa;
-	arc=fail smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 778FC606A6A5;
-	Mon, 21 Dec 2026 11:05:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0g0y0Oa
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797851149;
-	b=1ZfnLTyrOzz/eZ9n2RjdpTZA9QkvK7XsiXFov9TJadz6V+u5NTrv2JEnpR+v0wjkl2OI
-	 KIcdI2DTJDG6mXWHSStQGlE9V+VcvQrJTiqVyXc6Hm+Zvm3eMrg6IxOAdlJQ83+riHJoJ
-	 SyNMlAALHGJOsaXm6yZtYmr6yT5mdh7oa6wVVD3xRrCCPxeeMPcU9r4+GqxSLqmHDvl8R
-	 KgntyemChBxi8BLz8At8h+KCL2kt9TbzFPlcFB1LM83B7zz1YPOJ1wbgVJN2vc9Tg4q0G
-	 54dRyx56aiNBzHMalXtyCIV1XlxUriK0wfBNhvNYXaS+2qplsy5S2NySM9I6ByO2r2g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797851149;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/Er6eudVpDXiUfbB+veK6aEivTUcebzD4JE9oEumhxA=;
-	b=xw2HeE5XBxy8cTBHZS2W9Z1m7RiD2Nc3GDKb9JPPmshNH39nGVi5TYQ1ZJVraXK1oVOt
-	 5u5PE2XEegtjo7ukCzhd36hCjxg44TX4W3HvIwNzkZLrTlqnEU+yxFr2c4U2vMUDnznRL
-	 ItVxRDXdoeytHCVvW794z4W3Rys0qbUx9O86UgqM/5rCCTyh1ZzOFL4JFsmt2U8O5lDx9
-	 iRKGsaBjsRmOtdKs9vX+aot3Hfcj2ESQIf/ggcDGn9pNuxJjE8soVY2ffUgE+Ih0WMcX2
-	 KCB/F9x1zuQpa4kKQ9vfDtRRdTekhG6vXLxMVER+X4iIZDJ5qO5rTwXfwtozQV0x5eg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797851462;
+	b=L4Acc9+wXBa0aXwUljTGYxvVCfekV6IYZThg5H6k2AqZmpxX2DE9ZJBEHDa7gMxwVdja
+	 TBAyo28NQJrcqt7xbxFVCz/Oh/yoUTAYE4QymzlQJUEGQgWfR83+kETuXOOa0E2H666CM
+	 grwaVhs7HHxHyA0+/Uy3A+vc/AaQ1KerBEXb+mSnrebb2ImcveIsR28YfrMQ8HYV330vC
+	 1h6qOEzhZ0tGxaa6gFrUAJx5Gpv4Vmm1IDdqOq/rvd1FgoH+zw5HxGmAbbHgjptf8rpvt
+	 S3tUj9t1jzunhnD0XLBtS1D05mhqXFPI5ZBFHijiYocXgLu9qcnOpMJXBWRNi5vrnWw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797851462;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YQW5x3oasT7KMWmXq5jMmp+NBcNhCsjlch3nmheZeWA=;
+	b=LZ2AZA4mTrkf/VO4czPXAzwIgekcgHHQrWBtvYWO8t8hu993auhCcHr3lXDgVeb7Ibk7
+	 93jFCkxVaEZjThfqwWBpFfwafff6+UvYaVf1+Z90mEs6phViW5Kj+JaQoV0aPM2RXG1mw
+	 vo9m/+lSgc6RB+GWxIW1/mnuQYJXXqhJGtJH7Hp+nqGsHqBivDLEkxWjAoM7PzOo0QZP3
+	 OlZN1HFK0u1qumHkTHcIEpzuMUXq1EujA9me67UtF3qWNvix6tL7IWJYRGt8sUJRYO1xQ
+	 2toTGsC7BgOAJ5ZNeQL+9WLzVif4kRTDR4gqGI0fG9ukA+GQoz/d4oUcTOespiNlM1Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=oZkhLjLA;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E09B91F000DC;
-	Mon, 21 Dec 2026 11:05:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797851149;
-	bh=/Er6eudVpDXiUfbB+veK6aEivTUcebzD4JE9oEumhxA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=N0g0y0OaSfy+OfBp9lNLtyg2/l3LAQnGULKbhboBMvvw/sDoBcHaIS7sslrW0eUwi
-	 81Jo2JO/Nk3wiLm9mmxlEOR2f1DbqHzpyed8U2HKW8jUQpr8JHL6V/RMEouojSx25J
-	 VIWrDflq9zGF7jnQqh3d68/4IKoWQJM5nIq8r2r3eAGE3jLPYkbsZYYs2Ya/0PSaOH
-	 Y5yrv94F1z5UTqaZ8+X3Dog+JqjZFGHd8Vu+WFDCUs2Oejn549iZZ3VKSD4Npcy/3U
-	 QxS/+SP5lRmQnmyDZhzRqyVgyYt8fb0XR8Uq0pI63Hy5SCKRQG56Bm5EKSXKADz23j
-	 mGZe6Q6iR4xvA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 676F5561EA;
-	Mon, 21 Dec 2026 11:05:47 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Mon, 21 Dec 2026 12:05:41 +0100
-Subject: [PATCH v2 5/6] ceph: drop a session message or reply for a session
- torn down meanwhile
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAFF6606A31A
+	for <ceph-devel@vger.kernel.org>; Mon, 21 Dec 2026 11:11:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAFF6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=oZkhLjLA
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5678b92ac1so598233066b.0
+        for <ceph-devel@vger.kernel.org>; Mon, 21 Dec 2026 03:11:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1797851460; x=1798456260; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YQW5x3oasT7KMWmXq5jMmp+NBcNhCsjlch3nmheZeWA=;
+        b=oZkhLjLAHvGkCX4if0L1C2oDwqE5J+jMCf7UBgEv0gtm04MiyRck3zXCsfElA3b61I
+         oBUmopjqnejdKcQioNcTzEKc5QVN2simUaUZ3MR3WfghKKlmgidunP8YyDYYu3L+sLGP
+         018wv+mY93H7Ag/Jk4JpyBSqGUYpsvMkRwvntEIm92I//rC4IFlwBEY+oEk0l05NTssq
+         VjMYurEfJFU9NfKMDLShaLABKJkJwE27X66SNMPlMzxTK7vVWIiaIHlLhXqQYCDsdal3
+         buhlQXdGYAeR7r9JK1HEq9dbxRP7aymIDuKkpyCyl5w76CcSAcSdDWnXoOOVRRAUn9Xg
+         nUaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797851460; x=1798456260;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YQW5x3oasT7KMWmXq5jMmp+NBcNhCsjlch3nmheZeWA=;
+        b=Ln/cwQsFPsaSE/uIGAuH4EZVlcRJSiLPuDOCno7RlsHpYEDDqQqbiQVQw43Ft1TaPc
+         YmtCKir2xMgtP5hbiGnsg9jsq8yhFEE3fgRFcVc++fkbQATHKOvANrcijiF6yD/29QJP
+         XjvyphiShI0jZdq11znG1Pnx4E0cE+yUM2uRCqI45g+SdtOgSRGygxFcPexrsRmHieiO
+         1HbPOlonAOVPXxp9fFoBfq5KCpl/0yQNuEIFMEeCcKtpFzV8y6MQ1SWadxG9y/AMXWDX
+         QQeg5KyffNtt1sp8jG1vePbNtjLv7iib1y/eGuRl9K3Z47JE4X+HfD704PRisAvV3vQq
+         Dpkg==
+X-Forwarded-Encrypted: i=1; AL+hErHswswqowNRYFcLdnmNnzVPcaiQOYoJwPqxgK1+Qm3uZIc00tYGGzA9IVm3IS6s0P95jnm65/dV2iGy@vger.kernel.org
+X-Gm-Message-State: AB4q+uEbuU6uR/4ND/USdUrx6M/393ME/OQUjLy3OAIdmYMecIMYhet5
+	zA/0lUjsVOjqiB+chzh587BTR0NqftRii17JC0HxiqRyT1PcLPIiRpItJETDqYq47Mc=
+X-Gm-Gg: AZFdTZdemznhUpvkI/0WwR46AIUQKIg68mhlasFP3lQi3MWGDJMqU+kmMYsWh+iw+t/
+	whebbD1T2+5zLKb2xl1wFnR7p4ZQF7fsf7e23oM3m6aYpRpNKZ/0H1Al91Kx6MpeuedW7b9t+We
+	Df+SOzW4vSHOpn3x76GkHPmoTTfGofSjvqVfXha+98UBvdWGPCj1rKtDMD9vcStVTK2424ozAus
+	/2sNWS9Tu3PIeyg0swYXsXGNDBV4Ltd2LQz+xYnWlz/U3FLYyejumVdqvfTCJWhRm2Zap6XMPzm
+	ezWJzZGXiDNovt0bWfUFyeuCorvb5HomuH3r00oyL7QHt/WWsUjoTRgjpeMedRXQu4uYX1FWHdy
+	+Z2BwB8Cq7/GylYLxOlbIAbViiFBhHrgDH/CuNjaVqGpM7IMOudSgGbQniQhNQovhcA6RQMzDGM
+	9A0qNlEv2Ex9y9USw1hsDK1htox2fkmVvOdOPM8lk8qhoykPjg23zmxk8vgu6288bC6RDEHHocr
+	+G6SHlV0nOzj44ZAhnzESmFWGqItqvMdVqm9zLC9PkCaaxbdNgGsNNB7hAuIt2M1AVWnbkbTC8+
+	aV+Kp+5KsiNcuqYnsu3Odq0N2Yo64eMhHU+ykMHiSXlrukBXt0n+oaV0Y4dwaeAUO/DDXUyYYkB
+	hRi1DIrQ0B660vyElrkfCgTMQFLNdCDWBR+MsO+reTWpgpEcWBpMMd+xTkPGJfghB91cv0O1uSS
+	YtLMmQWbU=
+X-Received: by 2002:a17:906:8e17:b0:c50:5d6f:df2 with SMTP id a640c23a62f3a-c599c7693dcmr430935066b.45.1797851460052;
+        Mon, 21 Dec 2026 03:11:00 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246098690sm5299695b3a.2.2026.12.21.03.10.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 03:10:59 -0800 (PST)
+Message-ID: <3a3b6606-c3c9-4d47-9b28-a970c1f7ff58@clyso.com>
+Date: Mon, 21 Dec 2026 12:10:55 +0100
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -83,125 +94,87 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-ceph-session-reset-fixes-v2-5-1e25b17ed818@clyso.com>
-References: <20261221-ceph-session-reset-fixes-v2-0-1e25b17ed818@clyso.com>
-In-Reply-To: <20261221-ceph-session-reset-fixes-v2-0-1e25b17ed818@clyso.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797851142; l=3992;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=pIMlPs6/KH2OFo0l3dBFYLuuWlWlFsgGrLq6+O89FiY=;
- b=PP7CqiqI9B7N4MaepWv0Mqcc7VR0Ux9QbIMKu742queHKlSPL5Df6oQUyIh7U6LAwGNNhLQjH
- ySvb9b1lbaqD5npm23wyTYU8jHOGZTXwQ0sQeAmA3kohCnKoQbtCXjO
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/4] ceph: fixes for session teardown and request resend
+To: Alex Markuze <amarkuze@redhat.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>, Viacheslav Dubeyko
+ <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261211-ceph-session-reset-fixes-v1-0-63caba1e7917@clyso.com>
+ <20261218161629.4034173-1-amarkuze@redhat.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261218161629.4034173-1-amarkuze@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Xiubo Li <xiubo.li@clyso.com>
+Hi Alex,
 
-mds_dispatch() drops a message for a session that is no longer
-registered, but it drops mdsc->mutex before it hands the message on,
-and the manual session reset, check_new_map() and the unmount can tear
-the session down before handle_session() or handle_reply() take
-mdsc->mutex again:
+Thanks.  Both points reproduced here (KASAN kernel, two active MDSs plus 
+two standbys); v2 addresses them.
 
-  - handle_session() unregisters the session on a CLOSE; when the
-    teardown has unregistered it already, __unregister_session() hits
-    its BUG_ON().  The manual reset sends a close and tears the session
-    down 100 ms later, about when the MDS answers it.
-  - handle_reply() puts a request that gets an unsafe reply on the
-    s_unsafe list of the session.  The teardown has emptied that list
-    and is about to resend the requests of the session, but it skips a
-    request that got an unsafe reply.  The safe reply comes on the new
-    session, if at all, where handle_reply() drops it as one for a
-    request on another session, so the request is never done:
-    sync(2) waits for it forever, and the unmount for mount_timeout.
+ > In 3/4, handle_forward() drops mdsc->mutex before logging
+ > req->r_session->s_mds on a session mismatch. A reset can move the
+ > request to a new session while the old forward is in dispatch. The
+ > request reference doesn't pin that new session against another reset,
+ > so the debug print can dereference freed memory. Please move the
+ > doutc() before the unlock, as handle_reply() does for a mismatch.
 
-Check that the session is still registered once mdsc->mutex is held
-again, and drop the message, as mds_dispatch() does, if it is not.  A
-REJECT can still come after the teardown, between mdsc->mutex and
-s_mutex: leave the session CLOSED then, as the OPEN does.
+Right, fixed: v2 logs the mismatch before it drops mdsc->mutex.  This
+was the only req->r_session dereference the series adds after an
+unlock.
 
-Fixes: 2f2dc053404f ("ceph: MDS client")
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
----
- fs/ceph/mds_client.c | 32 ++++++++++++++++++++++++++++++--
- 1 file changed, 30 insertions(+), 2 deletions(-)
+ > The closed-session case you mention in 4/4 can still leave the syscall
+ > waiting even after the peer responds. If CLOSE aborts a request waiting
+ > for a remote xlock, request_start() drops the same-rank retry while the
+ > old request is still active. The lock ack then lets the MDS clean up
+ > the aborted request without replying to either attempt.
+ >
+ > Please pair 4/4 with an MDS fix that queues the retry until the
+ > detached, aborted request finishes, and document that dependency in
+ > the resend patch.
 
-diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 61ea5ee2e991..f876ca954091 100644
---- a/fs/ceph/mds_client.c
-+++ b/fs/ceph/mds_client.c
-@@ -4228,6 +4228,17 @@ static void handle_reply(struct ceph_mds_session *session, struct ceph_msg *msg)
- 	/* get request, session */
- 	tid = le64_to_cpu(msg->hdr.tid);
- 	mutex_lock(&mdsc->mutex);
-+	/*
-+	 * As in handle_session(): if the session has been torn down since
-+	 * mds_dispatch() found it registered, its requests are sent again,
-+	 * and an unsafe reply would put the request on the s_unsafe list
-+	 * of the torn down session, where no safe reply ever takes it off.
-+	 */
-+	if (__verify_registered_session(mdsc, session) < 0) {
-+		doutc(cl, "tid %llu on a torn down session mds%d\n", tid, mds);
-+		mutex_unlock(&mdsc->mutex);
-+		return;
-+	}
- 	req = lookup_get_request(mdsc, tid);
- 	if (!req) {
- 		doutc(cl, "on unknown tid %llu\n", tid);
-@@ -4870,6 +4881,17 @@ static void handle_session(struct ceph_mds_session *session,
- 
- skip_cap_auths:
- 	mutex_lock(&mdsc->mutex);
-+	/*
-+	 * mds_dispatch() found the session registered, but it may have
-+	 * been torn down since: drop the message, as mds_dispatch() would
-+	 * now.  A CLOSE would unregister it a second time.
-+	 */
-+	if (__verify_registered_session(mdsc, session) < 0) {
-+		doutc(cl, "mds%d %s on a torn down session\n", mds,
-+		      ceph_session_op_name(op));
-+		mutex_unlock(&mdsc->mutex);
-+		goto fail;
-+	}
- 	if (op == CEPH_SESSION_OPEN) {
- 		if (mdsc->s_cap_auths) {
- 			for (i = 0; i < mdsc->s_cap_auths_num; i++) {
-@@ -5012,6 +5034,14 @@ static void handle_session(struct ceph_mds_session *session,
- 		break;
- 
- 	case CEPH_SESSION_REJECT:
-+		if (blocklisted)
-+			mdsc->fsc->blocklisted = true;
-+		/* as for the OPEN above */
-+		if (session->s_state == CEPH_MDS_SESSION_CLOSED) {
-+			doutc(cl, "mds%d reject of a torn down session\n",
-+			      session->s_mds);
-+			break;
-+		}
- 		WARN_ON(session->s_state != CEPH_MDS_SESSION_OPENING &&
- 			session->s_state != CEPH_MDS_SESSION_RECONNECTING);
- 		if (session->s_state == CEPH_MDS_SESSION_RECONNECTING)
-@@ -5023,8 +5053,6 @@ static void handle_session(struct ceph_mds_session *session,
- 		session->s_state = CEPH_MDS_SESSION_REJECTED;
- 		cleanup_session_requests(mdsc, session, false);
- 		remove_session_caps(session);
--		if (blocklisted)
--			mdsc->fsc->blocklisted = true;
- 		wake = 2; /* for good measure */
- 		break;
- 
+Agreed.  The MDS fix, "mds: run a retried client request once its
+aborted attempt is gone", queues the retry on the aborted request's
+waiting_for_finish and dispatches it once that request is cleaned up.
+The aborted attempt never got all its locks, so the operation cannot
+run twice.  I'll post it as a ceph PR; 4/4 now documents the
+dependency.  With a cross-rank rename whose peer rank was stopped
+during the reset, mv hung without the fix and returned 0 with it.
 
--- 
-2.53.0
+One case is left, and 4/4 says so: if the session closes after the
+peer prepare was sent, request_kill() detaches the request without
+aborting it, so it completes without a reply and the retry is dropped.
+Queueing the retry would run the request twice there; that needs its
+own MDS change.
 
+Other changes in v2, from going over the series again:
 
+- Patch 1 also covers a session torn down while handle_cap_export(),
+   check_new_map() or an OPEN waited for s_mutex (KASAN use-after-free
+   in __cap_is_valid() and ceph_kick_flushing_caps(), or a CLOSED
+   session marked OPEN or RESTARTING again).
+- Patch 2 needs a second MDS fix, "mds: don't assert on a retried
+   create that opened an existing file": a resent O_CREAT open of an
+   existing file hits ceph_assert(created != inodeno_t()).  ceph-fuse
+   can hit it today.
+- 3/4 sets the cap ttl before it handles the replies it kept from
+   before the open.
+- 4/4 doesn't pin a resend to a stopping rank that closed the session
+   by itself, since it drops a new session open; a reset still keeps
+   the hint.
+- New patch 5: drop a session message or reply that comes after the
+   session was torn down (BUG_ON() in __unregister_session() on a
+   CLOSE, or sync(2) stuck on an unsafe reply).
+- New patch 6: take the MDS's message count on the first open of a
+   session; otherwise the MDS dropped our close ("old push seq 41 <
+   126").
+
+Each fix was tested with an injected delay that opens its window,
+against a control without the fix.  A 15-minute stress run (fsstress
+on two mounts, session resets, MDS failovers and pin flips) completed
+every request; without the series it hit "got corrupt reply" and tasks
+stuck in D state.
+
+Thanks,
+Xiubo
