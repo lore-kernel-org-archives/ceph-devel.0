@@ -1,91 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797840504;
-	b=lG14pxAQGT2HxlaIa2phIKRUZQ4ydkOQc/hBXOnrqMuyfymVsH5rU1sno9lVyCwA0HiU
-	 GgNJU4b+fD7J0QxcvDBMBsN9VXyRL1pmjDubRF0JUc2hHFX5sAaky9czZYxbWzDw3X1qi
-	 DF8aF5rfrdYxycLcRoFTTua+7v0Wj/7xi3P+Zz6lxI9b23yP17ZNe/PrfwJdatILh8PLZ
-	 89MTuuX0fEw8XklSjoynjR9nG4LOXkKJcKNaHvUiHhXzBH2VwK0guyKi6Q2wz8BFnU8k4
-	 X5C+UB94Ma6YFQ+1e2rvj7e5YWbCKB+RwCGgoPtddz/uIWDin1ajTGf6LDpG637VqpA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797840504;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ymJF43kUdV6rBF1gnN6/ftY36CTzTGO+7M6rSO9Sp0w=;
-	b=TlxZ2mVoi/n7GArO8tZIY4w0e1pFDCNK20KrHzspskupV4Dq9KEouIn9hyyAh02LRvTk
-	 HxIdato1kqwF9k0Oj/3yr/FV3YrXbUpQeOzc1bJjljKLu58BVw790GFsaOjSXTzfhwHz6
-	 kmgDL1ZBGiVb2Ts70btek8c8S+ymnRqISm+mT5DBXSapeu18QzUTZbPvZqqtnXK5CVRca
-	 Ml/ryjo4IO4HtULqe5vHcJizRAVV03Qra2neL0gj5VNxf4wV5pvZg8w7NwBXpCCKGeqM/
-	 SwIyZ56nNV7/YqyQN4V64wPJ6QDxbOa9R9c1EGdxukDD3mFdXexh8k/Tfx1c5FIt+4w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=MBxJ0rra;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797841122;
+	b=X7Jg+CbXluaBDbp+lMUft6C3rL4ht08oYVXFJFlSxA3deHTCp4QYjcrNrXPXxobtmBb7
+	 3QFZC1R9WlP5brO8KtTTILgi1SQ9WNujKHG8IRebRzVT5DQ6TRva9QbeYBKZKEbzv8oFJ
+	 Ju46vg0yZxzANwBi+VSUOfthIrh1PMkHScFc+gbGme2cx5ziUL+sI5PpVeHqzWQT47oPv
+	 QIIHqU/ge+hjWafcygTLXi+LhitKeOaGyKWIDDXXSf6bJMo2MInQbqR+X9VDWqxGC4cqh
+	 PW0TGMgIG4SuBLCbXL64jQfodHbzh8memki43+84wJcq98NnCx845+1Xt/Ew9Nnarhg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797841122;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=AUVYngSUpRYqwV2vaHqdHZZsPNuZqhYseDOsMOLmuqM=;
+	b=3aCeBi7zAyuLfUxUzdQsjOsxrzWpq44XN7KF1EcBRiV3jAgFpzf5FY0bMkEgX+DprkFZ
+	 /Xz71IS1z3vu2k/APKzUQLg9d7LczZs8l8Tej/Km9luGXW6bHPXGvk88mbva2Neb+wQTs
+	 2H5JXW41Pdq6/gtRb3N2DQPk2KMYe8gpHRe8opOtjMoVkgk28N0g6pbbmEzjJoEyRuLFS
+	 jXvqfYBUXXLSci+vBpiJYTYpI6gpEpMtY03wr0AkeIdJpDMc0PI4zzgIBCtXUjbw0mvFW
+	 +FCIaOkREq8GH9JSPNlK4bVeAPEhufhXdXk92iqHGVZt4SfoHMdis0cwpAijl0OBt+g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TberAZZK;
+	arc=fail smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50778606A33B;
+	Mon, 21 Dec 2026 08:18:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TberAZZK
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797841121;
+	b=TqMKztQ/EyWrWFgb4WfSicx5TC+qr/d1HCB9Fs8XpIVYwd9MY2v9PvachJPSZiyBUiIM
+	 kqR31RgkzRCjoQ/bBODJPkf7Fu1Jlzz/oIZ72P1IqNrnyPSK7BS7Ekpi4PcaPr7j3vFc/
+	 3PfwZFJ11TrRY0VG/5vo89pp5rhvTbKtWnppwg/dfAx1rDPKFpldg93xt7lDDfwcG75uy
+	 SrEJnquiVoGjS8uLyNhdP9CDVPZh01obnx40KFOokQ7Z964Qaq5wI9YxJmzk1dcjh3E8g
+	 LMva65AUwTKmhgwM34o71ZrcVKejDupJu3KdP82vMz0VLKuyg3ywVP0gOhhLLSQahaw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797841121;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=AUVYngSUpRYqwV2vaHqdHZZsPNuZqhYseDOsMOLmuqM=;
+	b=JVLsB8P+0y0D9RCPwysiel4vGsR0vSA22+zaH41YqiI0X0N2vM5lPswFVPdVqdZhKyIB
+	 o30QzdOXHabJxGQy2Wh0+OJcN/kefy7lwEvVhh0HqpB8fKYh54Z8p4GxBphQyOZUnYSzw
+	 ol5A2qaMqIaIk1QbAmNTLQEg8eswZ9NxbIMn52UX3vL1c1EgQT8oZp3yoqJezkLMILPD+
+	 tekHqRYIWF3mHu+oDQ5oT7Ln4afljOUfc/3mwN0iVfpfLX40ldFKFpzQ16JjrRRM/S572
+	 0FPaCkGG+2B3P0CwjkROeXKR//uF5xADbkMQE6uIbyUuUAl1xF+cB4QPzhRw/xFSPoQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51503606A31A
-	for <ceph-devel@vger.kernel.org>; Mon, 21 Dec 2026 08:08:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51503606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=MBxJ0rra
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5552e47aa3so549369166b.3
-        for <ceph-devel@vger.kernel.org>; Mon, 21 Dec 2026 00:08:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797840502; x=1798445302; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ymJF43kUdV6rBF1gnN6/ftY36CTzTGO+7M6rSO9Sp0w=;
-        b=MBxJ0rrag3nPJF3FNJ1AVICdAc40aBidBPCPiTYCjW9RfNUU1bWV+VlB10+VxZnxLF
-         bIjD7FvWZiwrPiFYlp+wvJ9OIc7qdJp/YAXhId5zjbclPVFa6HS7k+RRcRxOGDQKew/l
-         A8rLGEheaFZzsVsphd4mpTc5jq29kTZESOPZH+Ckhh564+/H0MmJuypBg9f1nr2rqLWT
-         f8rEIiMPA6xFfm+e4f3i0ZBz1x6oHZLDHbr7DVaAjd2RTHTWyScI6rzpJirgolQkFALg
-         E6RVU4lmY6HwfRLis1hjRyL/jDYVg9rTIbPtfjrm/u//Y6DWdfekZ9H3NNPWrrb7mOS3
-         +LPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797840502; x=1798445302;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ymJF43kUdV6rBF1gnN6/ftY36CTzTGO+7M6rSO9Sp0w=;
-        b=aNh1p9oT5BrJN0ImDUwr6+NOYRgJFUVLXJncb95KwgnWlvGcns4xlDu6rJFxbWUpup
-         QgAkoyVcDPK9vQWm6JtSdLp5CvBttS6K128584w4zE3XTG5J7PIImTpYerkm98Ac/RiD
-         qdnDDGBl1+fpOyxDfUAlTMKoDuyhmC4O4pgmCxQUpBVhCVmSyDKWfNvb1dRa8ZkDcv3U
-         tE2WsgFlCSDamfUdwbe+kb6VrAI5dsVN3Re62GAI2oeEAP7+pTbINmD4OMIus82mo9Pw
-         sy/B7dUch166HeaJxYc5JbUPUvKYBlRg56oXfteviwQ/KlNMQU0kt+6/tzKkYnZjO9VG
-         PvyQ==
-X-Forwarded-Encrypted: i=1; AL+hErEqDj7Q2pIou2QCxYpBvdKhA5anMjVoZpanyjOzzVBY0uHwvNOv7MlLJvXpPpT6aWE2d9YnJPQiAQjl@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTOzHPTybc/ZhP9gXkuH3kMC85/rhJ8hOKUdGzcdmMoGbZ1h2D
-	nEUlg5EHe0Vy7E5AeHGD+uolOMfHwrKOcC2SC0hOy/Y4tiBBfVXqYhO8CKVkby/1V4u0tfxnwoa
-	QXp+Aezg=
-X-Gm-Gg: AZFdTZcoIB5ih/FROilPgq2e5yn8ACjZCF2mDIdvlF7/MLN7/cWJcmxz7Rq52EeDZSz
-	1Ysmcx0xcPgYK9eS3ez747oU4KzFQLEuGmAno4cgx4cACbEOtCNLkAAVqYBiM1LUX4t4flmNuLh
-	wACGKX5FQr+sIzGGCh/+60pQFGW/C3VSXMp9N06wCFcNfeJPrQTH5iEkPVVRkrMZo8eLL6ad5ZN
-	6BB707UJeonTq8TmSIMxiKTO1C0zvMA5UVCttGn1h2tN0RFIIegvDQ4+z/cfDI6WGDQHcf9W89o
-	PEji13Ra/JsVO9dtCKoepHp6RXhuNgN9qg6zBcdhY0fSHbYGBjMbNOX5Dm8UdGXovnXLV6jLno6
-	4saFonKRQrWQTmKUTWHlxCqSAbG/8JqZTe+RBAnB6OOWqA9VV/q0K40M/f290PU6LYG29DNNDkp
-	URFBy46JtZHInjRunMf0qo/lYBc8gMeQj5vmxrrKXWVblMVhMol5gAxd82YC0STPP+vL4YuXAy+
-	UKUhDVHtZ9P8TKHyY3nBLeIdTIo8CUUYtcxqKm2kbrHoul5rWqs5WqdD94DxNBWKTcaIxsDR+gO
-	SYCx8p5n2TPVrXyRe3TB4Lf7n+uf/kMvqlZUWlECxGzXQmZ/Y/GHBf3Plxr0IxmJzTGnPrL4Sib
-	GSjDBJTJPo6cVrtBAIz5QN1CaQPZiLB+qHbY1Yk6XMEt4Xa6JrJMFbc/n+MrAH40NEXAfv8awqj
-	CO+QnvRCE8
-X-Received: by 2002:a17:907:72c7:b0:c52:5165:9f15 with SMTP id a640c23a62f3a-c599c71f82dmr334263366b.33.1797840501664;
-        Mon, 21 Dec 2026 00:08:21 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9893b2baasm9300467a91.1.2026.12.21.00.08.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 00:08:20 -0800 (PST)
-Message-ID: <ec05d994-83d7-4cd2-8d9f-16d1aef76882@clyso.com>
-Date: Mon, 21 Dec 2026 09:08:16 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 0E56B1F000DD;
+	Mon, 21 Dec 2026 08:18:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797841121;
+	bh=AUVYngSUpRYqwV2vaHqdHZZsPNuZqhYseDOsMOLmuqM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=TberAZZKpPvN0sYAR+5IhC/p4hzbt7AbUa+BbSsB/9QeAqQFMKPxgtmNbSJqINWGf
+	 oUmbd8SRAbcAy05ZDTwEdcr0x+JyaYz/6FCNBaIbejVF7FbqGKqPM2MDbdGrKfk5Cw
+	 9qKKKzqpRg4hzCrMET8iYIqc4GDX3ruJJWw4dGIOQQIr/s6RaonTs/jEnAmjHwFu1j
+	 +pZ4cYpzAx2tLy0MdxKZeCHZ6OdLpLZ3uLlyQbbHGYBngnCTHgeKB8ZTEak7ycgIdC
+	 9oq0a3lY/v59C3cRXDvvZFd6sUVWncAGt+8qtO83ebmtVzBbBnaxDA6IqS95p17jI8
+	 yCQfbmhrDPCuw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8E132560A7;
+	Mon, 21 Dec 2026 08:18:40 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Mon, 21 Dec 2026 09:16:22 +0100
+Subject: [PATCH v4 4/5] ceph: check the caps of a closed file the MDS
+ thinks we read sooner
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -95,111 +83,132 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/4] ceph: don't block the monitor dispatch on s_mutex
- in check_new_map()
-To: Alex Markuze <amarkuze@redhat.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Viacheslav Dubeyko
- <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261216-ceph-mdsmap-dispatch-stall-v3-0-d0769f2d0cb1@clyso.com>
- <20261218194641.4056932-1-amarkuze@redhat.com>
-Content-Language: en-US
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-ceph-drop-stale-wanted-v4-4-da53084d958a@clyso.com>
+References: <20261221-ceph-drop-stale-wanted-v4-0-da53084d958a@clyso.com>
+In-Reply-To: <20261221-ceph-drop-stale-wanted-v4-0-da53084d958a@clyso.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?PATRICK_B=C3=89GOU?= <patrick.begou@univ-grenoble-alpes.fr>, 
+ Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797841116; l=4284;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=WBS2vBNbvgMkku0UdPP4eCUJ+KXQtuIaFROV+o5vAmw=;
+ b=NJytqgMYwlFZUamgX9N2j/2keiJbTgGA6iLNNtyG0W6R4cxoY3DUq/uLWtJyMi1W3iO/2xnn8
+ xSJUbbrmW81AvAsyohvRCAZcxOu3xaLrcmMamLZx30fngIq9WlOlZ6a
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 8bit
+
 From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261218194641.4056932-1-amarkuze@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 07:46:41PM +0000, Alex Markuze wrote:
- > The -ENOSPC change also disables the next map-driven retry.
- > send_mds_reconnect() clears NEED_RECONNECT before encoding, and
- > fail_restore sets was_needed to false on -ENOSPC. That leaves the
- > session in RESTARTING, but check_new_map() now tests NEED_RECONNECT
- > instead. If the rank goes active at the same address, we won't retry
- > even if the payload now fits. Requests can stay on s_waiting.
- >
- > Please keep NEED_RECONNECT set after that failure and suppress the
- > periodic retry separately, so a rank state change can still trigger
- > the reconnect.
+A file closed after reading is checked again only at
+caps_wanted_delay_max; the check at caps_wanted_delay_min is for files
+holding write caps.  Until then the MDS keeps Fr in our 'wanted', and a
+writer elsewhere stays in MIX without Fb for up to 60 s after one
+"tail" of the file here.
 
-Hi Alex,
+Queue a closed regular file for the check at caps_wanted_delay_min
+also when the MDS has Fr or a write cap in the 'wanted' of one of its
+caps and we hold no Fc from that MDS: the files for which "ceph: tell
+the MDS when a closed file no longer wants Fr or Fw" sends a message.
+ceph_check_caps() does the same for such a file whose Fc was revoked
+after ceph_put_fmode() left it alone.
 
-You are right, thanks.  I reproduced it on a vstart cluster (one
-active MDS, two standbys, mds_reconnect_timeout 20) with a test-only
-hook that fails the reconnect build once with -ENOSPC after a failover
-of rank 0.  With v3 the client did not retry on the up:rejoin map; it
-only came back because the MDS evicted it and the reset of the
-connection reconnected (denied).  The tree before the series retries
-on that map.
+Same test as in that patch:
 
-v4 keeps NEED_RECONNECT set after a failed build and suppresses the
-same-state retries with a separate bit, as you suggest.  With the same
-hook it retries on the up:rejoin map, like the tree before the series.
+  +--------------+---------------+----------------------------------+
+  |              | before "tail" | after "tail"                     |
+  | kernel       | ops/s         | ops/s                            |
+  +--------------+---------------+----------------------------------+
+  | before       | ~120,000      | ~85, as long as the test ran     |
+  | that patch   | ~120,000      | ~110,000, from 60 s after "tail" |
+  | this patch   | ~115,000      | ~120,000, from 10 s after "tail" |
+  +--------------+---------------+----------------------------------+
 
-Testing that turned up more, which v4 also changes:
+Reported-by: PATRICK BÉGOU <patrick.begou@univ-grenoble-alpes.fr>
+Link: https://tracker.ceph.com/issues/83627
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+ fs/ceph/caps.c | 41 ++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 40 insertions(+), 1 deletion(-)
 
-- The periodic retry from delayed_work() wasn't limited to -ENOMEM.
-   Every attempt resends the unsafe requests and cap flushes before it
-   fails, and the MDS extends up:reconnect while it hears from a client
-   (Server::reconnect_tick()).  With an unacked cap flush and a build
-   that always fails with -EIO, v3 retried every 5 s (17 attempts in
-   75 s) and the MDS stayed in up:reconnect until the hook was turned
-   off.  In v4 only -ENOMEM is retried in the same state, and in
-   up:reconnect at most three times; any other failure waits for the
-   rank to move on, as before.  With -ENOMEM on every build v4 makes 3
-   attempts in up:reconnect and the MDS leaves it after 27 s; once the
-   rank is past it, the attempts go on until the build works.
+diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
+index 36fe836a5639..6304991cc3d6 100644
+--- a/fs/ceph/caps.c
++++ b/fs/ceph/caps.c
+@@ -2652,6 +2652,26 @@ static bool mds_wants_unused_file_caps(int issued, int mds_wanted, int want)
+ 	return mds_wanted & ~want & (CEPH_CAP_ANY_WR | CEPH_CAP_FILE_RD);
+ }
+ 
++/*
++ * The same for a closed file, per cap, as ceph_check_caps() looks at
++ * it: Fc from one mds does not tell another one what we want.
++ *
++ * Caller holds i_ceph_lock
++ */
++static bool __ceph_mds_wants_unused_file_caps(struct ceph_inode_info *ci)
++{
++	struct rb_node *p;
++
++	for (p = rb_first(&ci->i_caps); p; p = rb_next(p)) {
++		struct ceph_cap *cap = rb_entry(p, struct ceph_cap, ci_node);
++
++		if (mds_wants_unused_file_caps(cap->issued, cap->mds_wanted,
++					       0))
++			return true;
++	}
++	return false;
++}
++
+ /*
+  * Swiss army knife function to examine currently used and wanted
+  * versus held caps.  Release, flush, ack revoked caps to mds as
+@@ -3014,6 +3034,19 @@ void ceph_check_caps(struct ceph_inode_info *ci, int flags)
+ 		goto retry; /* retake i_ceph_lock and restart our cap scan. */
+ 	}
+ 
++	/*
++	 * A closed file that ceph_put_fmode() left alone as we held Fc, and
++	 * that no longer has it, maybe revoked before the file stopped
++	 * wanting its caps: the MDS may still have Fr in our 'wanted'.
++	 * Queue it for the idle check, as ceph_put_fmode() would have.
++	 */
++	if (S_ISREG(inode->i_mode) && !__ceph_is_file_opened(ci) &&
++	    !test_bit(CEPH_I_IDLE_CHECK_BIT, &ci->i_ceph_flags) &&
++	    __ceph_mds_wants_unused_file_caps(ci))
++		__cap_delay_requeue_idle(mdsc, ci,
++					 time_after(ci->i_last_rd, ci->i_last_wr) ?
++					 ci->i_last_rd : ci->i_last_wr);
++
+ 	/* periodically re-calculate caps wanted by open files */
+ 	if (__ceph_is_any_real_caps(ci) &&
+ 	    list_empty(&ci->i_cap_delay_list)) {
+@@ -5920,9 +5953,15 @@ void ceph_put_fmode(struct ceph_inode_info *ci, int fmode, int count)
+ 		 * the exclusive caps from us first when another client
+ 		 * looks at the file, e.g. stats a file we just created.
+ 		 * Check again after caps_wanted_delay_min instead.
++		 *
++		 * The same goes for a file the MDS still thinks we read:
++		 * it keeps the filelock in MIX, and a writer on another
++		 * client has no Fb, until ceph_check_caps() tells it we
++		 * don't (see mds_wants_unused_file_caps()).
+ 		 */
+ 		if (S_ISREG(ci->netfs.inode.i_mode) &&
+-		    (__ceph_caps_issued(ci, NULL) & CEPH_CAP_ANY_WR))
++		    ((__ceph_caps_issued(ci, NULL) & CEPH_CAP_ANY_WR) ||
++		     __ceph_mds_wants_unused_file_caps(ci)))
+ 			__cap_delay_requeue_idle(mdsc, ci, jiffies);
+ 	}
+ 	spin_unlock(&ci->i_ceph_lock);
 
-- A build that fails the same way again once the rank is past
-   up:reconnect (-EIO, -ENOSPC on every build) left the session
-   RESTARTING for good, before the series as well: nothing goes out,
-   so the CLOSE that ends a denied reconnect never comes, and requests
-   for the rank and a umount wait until the rank restarts.  A new patch
-   closes the session there, as that CLOSE would.  The -EIO run now
-   makes 2 attempts (the tree before the series made 4), the MDS leaves
-   up:reconnect after 23.5 s (27 s before the series), and a mkdir after
-   it opens a new session and returns at once, where it hung before.
-   (It returns ESTALE when the creates just before the failover were
-   still unsafe: no reconnect replays them, and the new daemon hands
-   their inode numbers out again.  A reconnect the MDS denies does the
-   same, also before the series.)
+-- 
+2.53.0
 
-- A reconnect that fails once the rank is already past up:reconnect
-   (the client learned of the restart late) was never retried, before
-   the series as well.  I made the client drop the mdsmaps until the new
-   daemon was up:active and failed that reconnect once with -ENOMEM: the
-   session stayed RESTARTING and a mkdir hung.  A new patch lets
-   delayed_work() retry it there; the MDS then answers with a CLOSE and
-   the mkdir completes.
 
-- A REQUEST_OPEN that can't be built (-ENOMEM) left the session in
-   OPENING with nothing on its way, and every later request for the
-   rank waited on it (also before the series).  A new patch builds the
-   message before it changes the state.
-
-- Two more ways a session waited for good, before the series as well.
-   A forced close (recover_session=clean) while a reconnect was owed and
-   the new daemon still in up:replay left the session CLOSING, then
-   OPENING, on the connection the move had closed; a new patch drops the
-   session there.  A reconnect after a peer reset that couldn't be built
-   was never retried; a new patch handles it like one after a move.  In
-   both a mkdir hung before and returns now.
-
-- Patch 3 of v3 sent a kicked async create again on a new session once
-   its session was closed.  The MDS purges and then frees the inode
-   numbers a closed session was delegated; when another client got that
-   number meanwhile, a tentacle MDS asserted in
-   InoTable::project_alloc_id(), and so did the daemon that took over
-   the rank; main since df466e8568d creates the inode under another
-   number.  v4 fails such a create with -EIO.
-
-A single -ENOMEM in up:reconnect is still retried before the timeout
-(the client reconnects; before the series it was evicted), and after
-the -ENOSPC a second failover during up:reconnect reconnects to the
-new daemon.  All runs are on a KASAN + lockdep kernel, with no KASAN
-or lockdep reports.
-
-I will send v4 with these changes.
-
-Thanks,
-Xiubo
