@@ -1,91 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797935906;
-	b=tp0H+xcU+lxFyb967P49meatxY8ljXX0Ihbo4JaZKVrv5sVnyL4GmxC0VfV8KA6jKI+9
-	 jqsDDr6g0nnwfcQnrbDnIhpeGzIMTYvDpaE+8x/3We9nLe2OkLahJ9F9nb0mHPh82qSrf
-	 tb9+uuOZpfihyRUOaKMqhqJJOw7uTjzUFQ4JOSkQbuAnUoN/jQUKvYKCuVGssShIgWOyi
-	 TyhiMHL68w5ycCyuRBICIQVqewmUBZIS5d2XGbt5pfN4jzZNGFd8yHAPnjmhxYR3+0xd5
-	 J8r4Y+jOspRP3BpCDqHBwNcuUU6urS6ERPXjc0L8gbo13WKBnawxYtBcEIPMH8hF35g==
+	t=1797935950;
+	b=ntz+18w2JhoeVM0qLCX9BYvvX34SxDbM3kehuxky6cN5CNDOUETsvMLAMwqtmDKqOIxY
+	 r/v9D6cwNhpaVzIyoteMIoa45EVdGSjFX9Sb+61CXOD7dtxX1JRzUJdNJcpvvX1nm3Sfk
+	 N45qoNftJ9fQrmKVeD1RxJwWi+XieWS0E/+BazduRm1ixwopAE8yItqB117Tjd/iSYlIN
+	 yV9lPArrF3WsAsR/eZP+tD/Lbj1eD643YGcW14i4ahXopZrhMC0GbknC6plBVvmAk5qKx
+	 sUJDAzRhBpCx9zhK9SJ3h+bff1ogKmCP1PWjrM9ofq7v70NmTPt9UjTnMPoDp9XbZeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797935906;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935950;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=2qT6RTSXj7qT2qSlZiESEb9H/AIQoSHOPhZ3YtR+obY=;
-	b=jKnYr5VAlyLm+ZRys4l1FmyXPhiLcW9vfU3Ki4IvtT1p/SYj46zyCknR4aK+JncaONNN
-	 S5D5ukyDqBZD1Gq+aGNt/Wmr+K9/wzwNHQLmZcJaYuErcajh8TkrXS0xuFNFcEhwe61LF
-	 +KDaMOhXulPWiBUCGwVNK24i8QQmuQW1K1e7yWGjVKlDq1GxtIaaoYwIDxg8vU/HV8qf6
-	 dIbZ6lVv+QxFYxHWUshgHf9qISyHijcFfNdJWHgO14KxIdoDdN8VYmPJvozYqsbSynrEw
-	 mI1sTQBLPgGZtRu6PEdzQA1xGlmrjklDDN7Gp1L3YJtSKZoJCyJeaU/YtQLjz6yZP/g==
+	bh=NiuA0mCqt27DBBQyZqar3h0KrIXLT5YLio5aWbCDFrE=;
+	b=TmYcXa5oK6juiIMTyUk+SIEGLJR84vvsMsa7or0WTUSK9kPDf/yKLhiPxVroS9c2SxJ9
+	 m/w4YsclQKwS0rY0y68xixMnptouqrHq8tIS/BSpmeTxWrM8HJQsj8rHGDm2DIMZ3Ucf0
+	 tDfu2tihDOj97aCKVHa8Ke9M7mKkqtoWnsiwovcmsJi6lqSBGSNnv7SxwlfpGHUMC4eMq
+	 cwcEuY2x1+iFbPG4kKLQWmrI2YPOfY1hYRJWh87kLFHts6hoqvkJBP1f+ygDyoSXAOw6u
+	 KRrKsmDWC9to2LnHOHXm4wiJXoBRBeGC0fWBkGwfy7/Dcn45E5zr1yaJr6vtBzVOjig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=clyso.com;
 	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=h7p8ci5I;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=mmZU5xJC;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3DCD606A33B
-	for <ceph-devel@vger.kernel.org>; Tue, 22 Dec 2026 10:38:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3DCD606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A8C2606A333
+	for <ceph-devel@vger.kernel.org>; Tue, 22 Dec 2026 10:39:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A8C2606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=h7p8ci5I
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso5919665e9.1
-        for <ceph-devel@vger.kernel.org>; Tue, 22 Dec 2026 02:38:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=mmZU5xJC
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so5727345e9.3
+        for <ceph-devel@vger.kernel.org>; Tue, 22 Dec 2026 02:39:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797935904; x=1798540704; darn=vger.kernel.org;
+        d=clyso.com; s=google; t=1797935949; x=1798540749; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2qT6RTSXj7qT2qSlZiESEb9H/AIQoSHOPhZ3YtR+obY=;
-        b=h7p8ci5IMlTOxGgjOF9btsfNPDzoAhXmLcwQT/qKtDH44JOCn7fTEfkyH1zwwomIFC
-         O/cSf3S7W+TtBx2fwHWv8h90dKo1T9fn+D/279sJb46bq4paprcZgmZbpP8+7qrpUIhS
-         0wq4brBj2ZCkGc8r3QEuO7wi2Bmwu0Zbf+GfyIFQSRUA+oIq46ePoLgWbaXiwQ9klbLM
-         cbL14eAMkwdfTxFN+hLYx1PC3lpxtUc9J2lgzycfakuSQOqNqhIu+UJJ8ZjSlztLCQgi
-         KyQX8+urEYTncadphhXn944ry1+L1oAbRkRT0fSY5DkpsApxgdJxYtWMde7R9OcYzb9M
-         /rlA==
+        bh=NiuA0mCqt27DBBQyZqar3h0KrIXLT5YLio5aWbCDFrE=;
+        b=mmZU5xJCMbTjQgLIpe2AbZEXOgnzR5MSLG8t5Yf119/9al3AXyoW7nHRrBA/Irqa4c
+         Ilc4bVkAV9Mm6COstqO5h26kuIqZZuG1DxVMjhsQhT0AbUY0oN2TE2zu73NREU6pwnQ1
+         5MtWhUoFMsIfLU+WgJ+4BttDbAbzF44GqAOYoxNVNs2UpzRPO3jZTlBdr+EraMWvJmBw
+         68MUVNVgusceiBjpglJEsRUymctPShIEajIdwytek+vK5BO6HJq8E/WbGxTsmJlheAZK
+         F4bz9xKJ4s/aCoQr+thCc+l1ht7GDrUhnXa/w02kLq2ELx7LbyMnn5eSxNlEi8qpJ03A
+         8bXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797935904; x=1798540704;
+        d=1e100.net; s=20260707; t=1797935949; x=1798540749;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2qT6RTSXj7qT2qSlZiESEb9H/AIQoSHOPhZ3YtR+obY=;
-        b=CNFpnZh1vDcdGzG5NzOZKcvT+amaFv7R0IfaTnugXaRIhtI9s5cq/OiC7bLBWImfny
-         ovmHBq1s1IYNipoNvvQ/oFJvAAKFx6YPML9ObPL83L3qyt6xku5HybjTJOar4Wz3iajN
-         pW85wa4SonkswRtXqxz0Oj4QpdWMXZAZOUzpjgjFxfFumCFF8IWxAKr5WNfkqjEcIziR
-         89UBfMkvOtdepW0o3pLq5hXRz//vXlTiitv8QildWAH327t9GL/Y85HQBCv15Yuf8VzD
-         b24YNnSs3OWDFdM9aFdk4sW56MSUTXFHNQthpCt42UHhfWq8nJ+OmvH6OsRPGZRtDYqL
-         cenw==
-X-Forwarded-Encrypted: i=1; AL+hErG8kzo7Xh3GygzqwMxf/aUVn/hpNDKVksQjU3MBDy6HgLlNrNKp54M8X8gUiA1TvhgKIEkiPWi/lTxE@vger.kernel.org
-X-Gm-Message-State: AB4q+uHXmrtzMnsB8QDG6CW8FSVqHcda1O03swZG/5BlK76Eu7If7wq8
-	GSJ+GM5KMimlsTPi1Pa8S5D8GX4Nt4SUNuKlziwI+g7G/hesa1rq1Nautwxz+yDNTpr8MtdTKbG
-	cTCI5Dqg=
-X-Gm-Gg: AZFdTZfO0ylJz2PgbT+YMevbmJlxzkZxDN34io25s0sLo2kaC9QLO68foM672UYcJ2X
-	BLTbzjRHTmiQRofZRf1x1kw7Z2xz2Ds6VdKITjm7qvYnUTWjnlSQNbZJLIXTRPwITKjUcXIig2/
-	ivyiV8zwKnmPB58+FdI/G4X0vqbnyrwx5Qatq8xL3VwPDi2VcEb7LNHQ6djbq+Jl7GqPSjWrFeE
-	y7+8z/YRcd/5ivPSDb19QqYTTGoX0zN9vDVt2ZypsSBLu6+ttQVqHW3fFAg7cuFjVqt+uWd5DFN
-	vOYOMJg4yUpx3ktsKUN81bKfJcFtUD1d0/InHbl/rAksMlsJRz9AC+zynjl9ZqSouKVujV9C9pK
-	6VCLdkEYXh0MItXHQGT5qfoWTKR/SXlAtviAB+WJBO4atGghdBkDGz1/+51vUhGkP14fHkjDeUd
-	s59VWDOdCpzkEVtK50GuFkTFKmDcOg4oO/AGrbZr7vwh3Xo7yl8XHnIbB74zDaZxPfkt1y2Kzw/
-	Dcr/ajOwifVMGARlQ4U+x/ZhWG8ZVpJoVQ9ERcFxX9gkSQDAD1rxJm6ZUBmDREjMVX39AzWbIlR
-	ukv3etr+VmGR/0yK8+ADoeQFcTeokmzq30585plVirS4A90OW3Qaxt05TrBm85AD/64H5+atYPj
-	Ta6PIpUAuw03oVLpS5jgfS+ijk3kFQRjoDD1GQMSJ9t+x7kbk1RW8ENIffDJUJyE5W27odr0gn6
-	90qL5yG+g=
-X-Received: by 2002:a05:600c:8b71:b0:4bd:c099:7cba with SMTP id 5b1f17b1804b1-4bdcf8dca05mr28552655e9.31.1797935903789;
-        Tue, 22 Dec 2026 02:38:23 -0800 (PST)
+        bh=NiuA0mCqt27DBBQyZqar3h0KrIXLT5YLio5aWbCDFrE=;
+        b=SCl/gssYQCs/6ylCjfppCZdmDAiiUHMkbPd0wpqj11N+JkahLBdISBnIiUPx1lBxvy
+         ujNHxTP8XAQv0I1hBi/aYCeiFahgwGT0dI1+ZI8J1a/srR34BpuqqwL0WQENwdyplFbe
+         wVdtOEr1PtFG5tIzrpKQNP4+WFECMZEFYr8HO3WPBrSyG3OzaiWM18BpEtS7cDEKiAOY
+         RQeZ+K1y8jkEfZiUBRZdipPgDs3bPQvcRUGxDzgE0cV4/KKevIiavsyvNQq/P0qq5zN6
+         x2WuzgccfQcFqY+sgJOFdPX0Rl1+gftmRKkdExhPMM2oN8TfzIO3V10oqLDrTBgm7/+X
+         gpvw==
+X-Forwarded-Encrypted: i=1; AL+hErGUa1QrKrJDWhVDUC40C4CVZfHVfjx3iuDwMynqc4BHyYYpu9xz9CfzoeQb6zCLTyXPJp6T/BmKhKAi@vger.kernel.org
+X-Gm-Message-State: AB4q+uHphwGpsJnXLT14w4kTbkbiZYjGY5THM+gNlVVHIiLeTBSV7Fbn
+	Nl1sDNaEsuzncF/mpGdunapNdE6L7l1tUQg6rv6zub48ropSNU6yds/kgfZgImp3X/M=
+X-Gm-Gg: AZFdTZdOqZ6uL8gIMCkXnobdJdEjp+b4kKUsLUmlUoPEx8xg3pD/IEiJFS2CpcpEuMu
+	lUpzCJDlSP7vZBRST893S7XWqAdNrcwpmc15wfp52GaQTPDllzOAjYnk8PDlUUWYvyix9uhLjuy
+	Ye35gS1P3XUlerdwS5nYK3v15Fkw7+usNG4UEOro98pk8hB6VAO7Zl+ggvdXyV6usdmqp61PBv7
+	ta/gIcKjanBQItMFz3IplPvKyWur3dA6aDcY5NtxI+paB0Kr/c1KCDgUaVS9dBQiq8syvB2cMqQ
+	j77ocSxtqnZU9gdbcyYVgX5Y1lsZtSsXmxVOqNX6H220MEkDrpdXnRbTKMaDxrHFJYAqVufsjey
+	m9l8LAYz86G6UzUQXKCBxP094Uxa1ifmnHEfsTdU/OE8Qi9FTa45qd8zxE6NvXSwpcK9uO8znym
+	gFZ8Pwzm3VzoAO8jjGdOoIIT54kATM6S/WjIPyLEjW0avqWw+pZxXzhghLsMBh+D14hP6XDan3R
+	oNdKWgVtSRFBkH0K9lqG6iEJkqHu80OX3OCrg0qJ3Xb5DR7JAVMHlw64HvMWXr4vFCVf/uCI5x1
+	0bYWl/GSnDOF5BzF9g859WYgUP4eu+bevh99uOHIXb7ONGvtyrj2s1Vu71/xZprvH+uMDgJpPFA
+	laheMaI8UGxing5uH/SdKf6oCeeXNCb0Rks8ueZ9pr58wgejJnwxQRT0xW1RkNMYbmSoTKraOKY
+	Utf+qJzzNn4/1zqkRZmCRDG1GCyqg8
+X-Received: by 2002:a05:600c:3485:b0:4bd:c354:3886 with SMTP id 5b1f17b1804b1-4bdcf8e79fcmr27142115e9.34.1797935948900;
+        Tue, 22 Dec 2026 02:39:08 -0800 (PST)
 Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34aec5sm8220576a12.22.2026.12.22.02.38.20
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a0644bf3sm58691965ad.70.2026.12.22.02.39.05
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 02:38:22 -0800 (PST)
-Message-ID: <96c06627-c15f-4b0c-b90f-3b33c27ec059@clyso.com>
-Date: Tue, 22 Dec 2026 11:38:18 +0100
+        Tue, 22 Dec 2026 02:39:08 -0800 (PST)
+Message-ID: <edb17913-b28e-4efa-b456-8f643662ff9a@clyso.com>
+Date: Tue, 22 Dec 2026 11:39:04 +0100
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -96,55 +95,76 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 30/64] ceph: don't add caps to sessions whose caps were
- removed
+Subject: Re: [PATCH v6 35/64] ceph: shut an inode down if its dirty auth cap
+ can't be exported
 To: Max Kellermann <max.kellermann@ionos.com>, idryomov@gmail.com,
  amarkuze@redhat.com, ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org
 References: <20261221075220.308494-1-max.kellermann@ionos.com>
- <20261221075220.308494-31-max.kellermann@ionos.com>
+ <20261221075220.308494-36-max.kellermann@ionos.com>
 Content-Language: en-US
 From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261221075220.308494-31-max.kellermann@ionos.com>
+In-Reply-To: <20261221075220.308494-36-max.kellermann@ionos.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hi Max
-
-On Mon, Dec 21, 2026 at 08:51:35AM +0100, Max Kellermann wrote:
- > +	replaced = !ceph_mdsc_session_registered(mdsc, tsession);
+On Mon, Dec 21, 2026 at 08:51:40AM +0100, Max Kellermann wrote:
+ > -	if (target < 0) {
+ > -		ceph_remove_cap(mdsc, cap, ci, false);
+ > -		goto out_unlock;
+ > -	}
+ > +	if (target < 0)
+ > +		goto lost;
 [...]
- > +	/* unregistered: try its replacement */
- > +	if (replaced)
- > +		goto open_target;
+ > +lost:
+ > +	/* nothing can flush its dirty state any more */
+ > +	if (__ceph_cap_strands_dirty(ci, cap)) {
+ > +		mapping_set_error(inode->i_mapping, -EIO);
+ > +		iputs = __ceph_inode_shutdown(inode, &invalidate);
 
-In handle_cap_export(), retrying with the replacement session leaves
-the inode with a cap that the target MDS doesn't have.  The cap id in
-the EXPORT belongs to the old session; when the MDS evicted that
-session, it dropped the cap with it.  The placeholder is then the auth
-cap, the dirty caps are flushed through it, and
-Locker::handle_client_caps() on the MDS drops a flush for which it finds
-no cap without sending an ack.
+This loses data that the base kernel keeps.  The dirty state is not
+always lost here: the client session is still fine, and a later cap from
+the MDS becomes the new auth cap, through which the dirty data is
+written back.
 
-I reproduced it with test hooks: a file with dirty Fw is exported from
-mds2 to mds0, the IMPORT from mds0 is dropped, and handle_cap_export()
-is held for 15 s after it opened the target session, while mds0 evicts
-the client.  v6 then takes the "replaced" branch and adds the
-placeholder to the new session.  syncfs() never returns:
+I tested an EXPORT of a file with dirty data while the file is open for
+writing.  Test hooks removed the peer from the EXPORT, or set it to a
+rank that doesn't exist, and dropped the IMPORT from the real target:
 
-   still waiting for cap flushes through 3:
-     30000000001.fffffffffffffffe Fw tid=3 last_ack=2 wake=1
+- Base: ceph_remove_cap() warns, but fstat() shows the right size,
+   further write(), fsync() and reopening the file work, and another
+   client sees all the data.
+- v6: the dirty data is dropped, and fstat(), write(), pread() and
+   reopening the file fail with ESTALE, also after it was closed.  The
+   other client only sees the old content.
 
-The bug the patch fixes is real: in the same window the base kernel
-hits a KASAN use-after-free in __cap_is_valid(), followed by a soft
-lockup.
+It also happens with an unmodified EXPORT from the MDS.  I raised
+max_mds from 3 to 4 and moved the directory of the dirty file to the
+new rank, while a test hook made the client miss the new MDS maps.
+register_session() then fails with -EINVAL, because the rank is beyond
+the client's possible_max_rank:
 
-I removed the "replaced" branch, so that this case is handled like the
-rejected one (target = -1).  With that, syncfs() fails with EIO in the
-same test instead of hanging, and umount returns at once.  The tests
-for a refused placeholder, a failed placeholder allocation, a forced
-umount during an EXPORT and an MDS failover give the same results as
-with v6.
+- v6: the dirty data is lost as above, in 3 of 3 runs.
+- Base: if the client gets the new map and then opens a session with
+   the new rank, e.g. to create another file in that directory, the
+   dirty data is written back and the file stays usable (2 of 2 runs).
+   If it doesn't, the client is evicted and blocklisted about a minute
+   later, and umount hits the "Busy inodes" BUG in
+   generic_shutdown_super() (2 of 2 runs); the data that was dirty at
+   the EXPORT still reached the other client.
+
+So the base needs a fix here, but not one that drops the data.  I tried
+handling -EINVAL like -ENOMEM: that saves the data if opening the
+session works again within the five tries, but not if the map arrives
+later than that.
+
+v6 loses the data in the same way when allocating the target session
+fails for all five tries and the IMPORT arrives about 4 s later; the
+base keeps it there, too.  When only the first two tries fail, the
+retry works and no data is lost.
+
+Could the dirty state stay on the inode in these cases, without the
+WARN_ON, so that a later cap can still flush it?
 
 Thanks
 - Xiubo
