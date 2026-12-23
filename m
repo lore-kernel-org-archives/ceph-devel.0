@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798016517;
-	b=XVCIIBcqGDmb5KQWikDnqFCQLh8yZ5n9A2tuFduwprbLvY9at/8We+dAktJaQ5NWGnad
-	 GokrsF/s8PVXq2w31DduNhtObvd2NM/j3ji5NP0e9B4YofUdiLCKJ4s/yUGMU5Er2REco
-	 /W32RyguFL/kYhm29S/QEtrYRZVLh7kQR12DbJu7rJemPI8wtcMtOzA+y8/YxN3HaHVDe
-	 XYGFHS8XfWW/ykuDOFF2ZWW63n2VB7PIThGAPZYMfDbZnMXFkWFotnv3k5FQdfoYyc0Y9
-	 /mczcnlsGSYT5Ko1UZIje8KJ4onQIyzAm+6T8MNUgn+HJ+E2AhaZfppRVMX147FFa/w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798016517;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=G5EJzOEfgDmZSfg30CPLjzlVHWmpxfwLk66wmQ0CCwE=;
-	b=m5FAq1hNsjO/G8XQQS+AuXVNUWIHGm/WPHQIs6cSWdXdP+Aeef9ApWcYgKqr+KgeBiD3
-	 agQV43xUyoNyQFZ+Dz+vm38fvKY2DEWLwAmfKW8tGWyE9JlGGh5QloX9pL08vmz9x1Lju
-	 AvtnDlWAg/Y+2Z0snUbrxkkzUQCDEwInqRD+vyXGEXI7c8RYNqiXEHLFH6GdvC6s8vn/N
-	 DBSHhA5XCoawuJcgRYGomyqozZH7yHQQS5dINdR+7idiNpeHXjf4fGxQKXllq0v8htyM4
-	 JIbmW+jcC7x8j6Q+Z0DTm+QcqWWEqvbPnD8bkj3ca/vxOztjLpfGpl4Xa7xWI7OewKg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=aSm64E6w;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798016530;
+	b=QFm3e9zYoE4zM20wYUljt+HoloTEpwkhe0TkbOXPoF26QiahqIXklcU3vS6g8yoUHQdw
+	 ws2dSulqQpMERgJF4SY1U/BhuH6hYugWMKPYDMkx4ebutQ+Qd9n8y4pq2mMhHvxeRfZ6H
+	 tIwBlBpoOU6ri99Ec1O7IL0NtZKd+w0XPBPdDeLnHeib0z26mnTFn1KsEYoaxIVyrtj/R
+	 ISjmcMmK9KZsVtkBnuhQjPXYESom6SdzrQzNgfkqoCGk+Ny4vDg5unnvPklHwsW+8k+yb
+	 evPQ5CDCgY/+xnIxdUt7zTRWeZZfTuC9YZ8S3R+Ziixltb/xERBdDHENAndwCrvtyqQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798016530;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UXQANbRAd/klC4ijBOWyE2UVrJzyxgOI+wEXEOwdALY=;
+	b=b0hA22qkYnRamrGQphvityB6I9aAF91Oy4HVb42b57XTJNPt+kzfHLEeUVtSQdBYgstZ
+	 VgwLP+qf0K1UPviFOy8Au433DVXh1vMr4XNbCYBy+31Cc4mrEDS6OwyogARmuzpnOdrzM
+	 ZfcYKJiIcMiMl/dueONPersLgumk+R0bdwFmuknhYwufb7kKUprAoVs+8jMCsVwvoZiVR
+	 2bhnJeEbxzkPKZJ2P+zN33hfjlYxRrqqOOqDOzG2qkhL7+MpIjcHrekQdHzXv13Lj/Mid
+	 TD5PGJeLIjvlf0O9lm5HqvreLXOQ5smXmjCxtahxkS9BPbfJxqHDeHH06u2MYPkQwSg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WJm/J9tN";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36669606A31A;
+	Wed, 23 Dec 2026 09:02:09 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WJm/J9tN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798016529;
+	b=E8iSexCQrRrfxfgqLkxnpYvYpy5gLnczyqs3fJ7joTTCQMeSSJ3lBve8xZW2v7vnoG/D
+	 cfBaSRD1AOE+u4fudfTYKGsIs8Rb5EERnE0dwjqe7xN9zc1DxWurCaBrKv+F83Z+XXDyP
+	 Hm511XigTGVe+nOgt9deatewT/7+yzhpuT4MGrh3TneOIjRgVrQABiZOeVsKUHg10XAPD
+	 7VGn4NDXQBGn+WL9/Fh8aCPPIE7azBbQUoKySFVqftEs7QYEIWnAzZuDM5lKqR+JJRPHq
+	 ufyesi3iXV+SFg41M+vYcZOirAhpIM1rwdkMEsWjhdtMUmFFoHgnZWyTrCa5i3iBC6Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798016529;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UXQANbRAd/klC4ijBOWyE2UVrJzyxgOI+wEXEOwdALY=;
+	b=C8C5jbfYvNeWyFmZVJFWbeVe498zsRtndyAJBa1IUm8XtU9tCFOrnCAUea2+0Jm8yZJ3
+	 O5y0UChPhk52+aseyIC2Ms7yu/NEO92rKQCZt8U1+V20WDry9o1v0Mwi5r0JBpqS5dV9T
+	 Q+Sd4YcI1ywfUVBcnwNtuZkhc0AGkEulQ28K2BV4k8IPowqUuQW/KU5e2c+5NBrYoEvuH
+	 63TStTRrfwtHP5MAKy2qjIJ0zyIHwMGFxLaU/4OizSSZW1pwsWjFwlWH0R+Xa/8oHnTyP
+	 zT8tYl1Af5v2zzps9XG3Lu9ZftYs+l92sHW7g5n8IkdedTCZT270+Znh37FLeQvvqKA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D34606A31A
-	for <ceph-devel@vger.kernel.org>; Wed, 23 Dec 2026 09:01:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9D34606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=aSm64E6w
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c598e30a5a8so245344866b.2
-        for <ceph-devel@vger.kernel.org>; Wed, 23 Dec 2026 01:01:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798016515; x=1798621315; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=G5EJzOEfgDmZSfg30CPLjzlVHWmpxfwLk66wmQ0CCwE=;
-        b=aSm64E6wLCKEmSf/9bxHtczrdJIN3BZA29tbbUFUCGk5hMsTftsGZSuuD2ucL/4hs1
-         my+Ew3U6neqdqLEQ9IyXVDmQZ0R5HhlghfwfWuvzicnn3DpvCFCpCcUv4XQNT5bY+amU
-         FlJmz4B9pOqW57zTXe/GNyvrXVuPHBEavQ34wUevDhxyjH5VawJckqVd1KSyDBeM1UdM
-         0dc9O8PlwqDGz+AQs2dlWxBpQXWVMX6/KPeeXCA4wUeNI4yOnyqPUt3AjRvAG02uBaWy
-         StQc4Se2yRq3eP0IM2pqrrSbWV0Kg5uVYF1hoo1lY7YvKw4AB4o3ueXka1CxjO5LVZU8
-         XEOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798016515; x=1798621315;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G5EJzOEfgDmZSfg30CPLjzlVHWmpxfwLk66wmQ0CCwE=;
-        b=mIqxbpZZE9h5rc4C9sUhT0SFf1wSbU9Gftqf46xb5hS2q1lQeLhhQ5Vi2t6NHfDBtj
-         ASrNloB+0nyEN1fZlvM+bWoAH1tCIAcvItGuiB0bvYALBsHr44ZgOulszF0asBqEKqYo
-         F49ZpkIjfYYni02gnTMQ8sIaM4YavbA5OMR0WSkXSWV0iWCs5sBJdyUcJTJVjz5hLlKZ
-         aHpBMgTtd0iBz2jX/UCXBuOhaz6GNoDFUokNqQQS8wDA22N0+RRBmN8bNMK1v4czWnUC
-         vEwqHxkLbZHehge/k/nn6njSmw8aMTabQ7jRlLKmdTZB7tRwAkcIP5mpItRXUloa+ah5
-         JY2Q==
-X-Gm-Message-State: AB4q+uG8DJpPDfHr1ivz5sdaMvlvco4LONood3R7yVuFqIDQVvNhjaJh
-	+y47WMCtTPBQMne4d6vu7kAyI/obdinxU8R0GDEMN2KzJ6Xsy1uuAGaFY8AQzq8sja0=
-X-Gm-Gg: AZFdTZe0V54pXiVidCeKqUI6IJaGdCCmOMNvPd9T3EbxNM+cKGdYEb36Y0lGx0/7g3R
-	9n/14H/j04pfjUaN+/xWX5ZsviHscbu19u+PF85hMj3oXGyzs4t5zp7bVRzhzp2Met3IjpAt/qJ
-	Dz6zlSFWa5/bKDjBc5FrvwDyEAllBRJ3Gb1SEVNGWudAuf3LPwt5oCpRdUjcf06YizVPzJk4NGH
-	xIZT/vVqqTLc/jSWMgijFfEiR4CDXJvdjPRiD3yaVuqtnYyT3iD2egVqdUa23jUG/ZQBn+IkaRs
-	EoHipl7v+wT3QbeXJ7Iue6U/FUgBVXz84TsrhL859mwHATUHAKA6lyC1wD1wExLF/dMGSj+FJqy
-	HNKJYpf3TVUgonvMpjZY7bSSFJlz+Uj+iinWZ2PxZQ0cGaTd83SGZvODC9krQMlZj3qDfI+00iW
-	W4wRsJgFcVmH42F8/Ty3BQ2R/Yma1YMx6QMkJ5sTMJyO/FBbHqt1smoborojJVEchGUe89sQ6QS
-	6WmOVwzd2f8DTi/+kTnUoDtT7/DgbN/DMkImQOPrqCQmWfjem9nGrzUifxI9iOb1ygZ76Rprmi+
-	Gw76SMcwZYecDWyN5enVzGUm3Gct5Fy/kesFQkZvo3mdMHLz1kOcRxb2dI+qRVk9/y/kltDuH0a
-	VWeaZ2Ho3RM+LKW4KN6bd4MRqUQvPf0vjodroYS8B8greWawYNOrbbT6h3XlGxDI9gsVprIgF1t
-	QwLRyfCqE=
-X-Received: by 2002:a17:906:9c82:b0:c49:8fa2:4a22 with SMTP id a640c23a62f3a-c59ea82ef99mr329955566b.41.1798016514508;
-        Wed, 23 Dec 2026 01:01:54 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm17614627a91.17.2026.12.23.01.01.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 01:01:53 -0800 (PST)
-Message-ID: <5fdbc4ea-c9e1-4613-b390-c269e26ece7e@clyso.com>
-Date: Wed, 23 Dec 2026 10:01:50 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 32DA61F000DA;
+	Wed, 23 Dec 2026 09:02:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798016529;
+	bh=UXQANbRAd/klC4ijBOWyE2UVrJzyxgOI+wEXEOwdALY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=WJm/J9tNhdYNw6C6MToYlHyXkWdI2JvktcI5UaeDcRFezvd0cWWdCfaKKEjzgw46f
+	 ecSd/WISl2NzzwjJwATkROtHh/vjki8LEUao/0U5tpaQ6iruznjtpcemP9W84ztVCS
+	 Yq8zWjJRckX7zJVxRYXqfAM/idOX4JPjsLF5uE7T//N0ChLcIEP7hFJ53zy2yf8YKj
+	 AFfaxfFD8K/8VvV8j+rE6CcjDh7ak4oT0sfWcal/jHiPfknWAfiE5Fl3KJpeOm2w1Q
+	 /3mNAmLZ+XfWdQNwud31XWiobcZ1uz0bfAhy+7BNpBOTndnI5w4WMG5k+Z76jNKOs5
+	 2YDLDQ4XEaipg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B8D5956EC3;
+	Wed, 23 Dec 2026 09:02:08 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Wed, 23 Dec 2026 10:01:04 +0100
+Subject: [PATCH v3 1/2] ceph: take a forwarded request off its wait list
+ before resending it
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -92,65 +83,80 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [v2] ceph: unregister aborted requests in
- ceph_mdsc_wait_request()
-To: Alex Markuze <amarkuze@redhat.com>
-Cc: ceph-devel@vger.kernel.org
-References: <20260829-b4-ceph-fix-abort-request-uaf-new-v2-1-b5e73c6b2550@clyso.com>
- <20260905155747.3447366-1-amarkuze@redhat.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20260905155747.3447366-1-amarkuze@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-b4-ceph-fix-abort-request-uaf-new-v3-1-72a73b04e011@clyso.com>
+References: <20261223-b4-ceph-fix-abort-request-uaf-new-v3-0-72a73b04e011@clyso.com>
+In-Reply-To: <20261223-b4-ceph-fix-abort-request-uaf-new-v3-0-72a73b04e011@clyso.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>, Sage Weil <sage@newdream.net>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798016526; l=2020;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=zdcux0jAt3OR1Q5JbBZFL00Fx0TJVPgI8OX59ep4CRI=;
+ b=4FmHYVuxczujP6NzPtPok+AivnZlhqC6D0zSEFcJSOIgr0vUjZYNsZnUKc1kFSuoLnH0l18T2
+ lre3ksdXis3Cn7iQhH7cvyS9cx+A/XW8/nPaDjkEKY+TVKHIrpoHAvR
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
 Content-Transfer-Encoding: 7bit
 
-On Sat, Sep 5, 2026 at 15:57:47 +0000, Alex Markuze wrote:
- >   1. fs/ceph/mds_client.c:4038: Abort unregisters requests that still 
-need an unsafe lifetime
- >      Xiubo, `list_del_init(&req->r_wait)` is the right UAF fix.
- >      Always unlink `r_wait`. Call `__unregister_request()` only when
- >      `CEPH_MDS_R_GOT_UNSAFE` is not set. Leave an unsafe request
- >      registered until the real safe reply (or existing session-drop /
- >      umount paths).
+From: Xiubo Li <xiubo.li@clyso.com>
 
-Hi Alex,
+handle_forward() resends a forwarded request with __do_request(), but
+unlike __wake_requests() and kick_requests() it does not take the
+request off r_wait first.  The request can still be parked there when
+the forward is handled:
 
-Thanks, you are right.  I reproduced it: with v2, a mkdir whose waiter
-is killed after the unsafe reply is dropped from s_unsafe, and after an
-MDS failover with the journal paused the directory is gone; base and
-the fixed version replay it.
+- the forward was queued while the session was being torn down, and
+  the request was kicked and parked waiting for a new MDS map before
+  the forward was handled;
+- the forward is a further one, with a higher sequence, for a request
+  that is already parked.
 
-I went one step further in v3, though, and only unregister a request
-that is still parked on a wait list (it is not in flight to any MDS).
-Keying it on CEPH_MDS_R_GOT_UNSAFE alone still unregisters a request
-that is in flight, and its late unsafe reply is then dropped as an
-unknown tid.  Tested with the MDS stopped while the mkdir was sent:
-after SIGCONT and a failover the mkdir was lost the same way, and a
-killed readdir of 300 entries left the MDS with 302 caps issued to the
-client while the client held 2.  Base and v3 keep both.
+__do_request() then either parks the request again, adding an r_wait
+that is still linked to a list once more, or sends it with r_wait
+still linked, and the next wake-up of that list sends it again.
 
-v3 also moves the r_wait unlink into __unregister_request():
-handle_forward() aborts a parked request on a forward sequence overflow
-without going through the abort path, and a further forward then
-unregistered it while it was still on the wait list (WARN + KASAN
-use-after-free in __wake_requests(), reproduced with the unlink only in
-the abort path).  Such a parked request, and an unsent file lock
-request whose wait is interrupted, are now also unregistered when the
-waiter returns; they complete the waiter with 0 and were left parked
-and registered.
+Take the request off r_wait first, as the other two callers do.
 
-v3 adds a patch in front: handle_forward() resent a forwarded request
-without taking it off r_wait, so a further forward for a request that
-is still parked added it to a wait list a second time ("list_add double
-add" and a BUG with CONFIG_BUG_ON_DATA_CORRUPTION on base, with an
-injected forward).  The parked-only rule above relies on it, since a
-parked request must not be in flight.
+Tested with fault injection (a test-only module parameter that feeds a
+forward with sequence 1 to a mkdir parked waiting for an MDS map while
+the file system is failed) on a KASAN and DEBUG_LIST kernel with
+CONFIG_BUG_ON_DATA_CORRUPTION, against a vstart cluster with one active
+and two standby MDS daemons:
 
-The handle_reply() change of v2 is dropped: a request being replied to
-has reached the MDS and is no longer unregistered by the abort path.
+  base     "list_add double add" and "kernel BUG at lib/list_debug.c:35"
+           in __do_request() called from handle_forward(); the mkdir
+           hangs in D state
+  patched  clean; the mkdir completes once the file system is back
 
-v3 is on its way.
+Fixes: 2f2dc053404f ("ceph: MDS client")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+ fs/ceph/mds_client.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Thanks,
-Xiubo
+diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
+index 3a208accd422..74f694425a69 100644
+--- a/fs/ceph/mds_client.c
++++ b/fs/ceph/mds_client.c
+@@ -4476,6 +4476,8 @@ static void handle_forward(struct ceph_mds_client *mdsc,
+ 		req->r_num_fwd = fwd_seq;
+ 		req->r_resend_mds = next_mds;
+ 		put_request_session(req);
++		/* it may be parked, waiting for a map or a session */
++		list_del_init(&req->r_wait);
+ 		__do_request(mdsc, req);
+ 	}
+ 	mutex_unlock(&mdsc->mutex);
+
+-- 
+2.53.0
+
+
