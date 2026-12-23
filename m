@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028649;
-	b=Sh7PYWT3ogKwDFoYFfW2Rrx/XDKkvHnsJ/BCICrQgz7wbmA918ql5IuMJ9p00vVl9uwK
-	 vD5siU8U3F72y0K0Y331BzAHDOohus3/rd6uxOlfepwWFjNzE/TtIidypNLeTZ7O0Zdio
-	 d9Pnu5N2+JSiXdtQS1OdvfkB37WLgDcNsyGxEtJQ8oietb4EV2VeaZt9QrVFyz2UwRCAO
-	 g2kC8mwagKtrsibgSxnmk2U5HvsQ4JDNP+gKoHOE6Yp8SBPNMJFgbxR5Si+UhO1E0Zvxs
-	 gGifAd3NeraZi+dzjquGHLPO6BdKiHPpQijywMR2pB9aUhzRqksG1GO5ooT4aJ3gC+A==
+	t=1798028908;
+	b=iLmR5WQrDLywOnyeXA+5gySUvXBskNWPWQXxyTIwxr23ZsDna/TnvUSTlrs0JR5XsjK7
+	 OR+1lksCaqn7SRT+XND30VA3qJ8VCZQnkpRTCfcDAm8dsx8ExWZ0B4YJG59jTYHK1F2CK
+	 QpOErD7MMKpcOHmGExh29BXgY0B+9cWDxgXit7Nb8uffiXOR1HiRgRVcLXIcQ4eFY8v4D
+	 TgEvuYGMvynWrsXYvkGaOllMwAoE5XRCEXLRDoXtgN7xVjMLvl6RSQjbaroqRs9dNXD6P
+	 cwkMerXKjy6ltHqG/9aTiJ8HiMGS/uZiMsYDvnF5Izgm23ifj9GarX9yyupjT6OgtHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028908;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Qgmo2zOCGPU+Q467PqEqzXYcec+lF35XWPGwg17QOTY=;
-	b=BraH9+bpstTg/S6qM1OPJD24mCI81W1MDbWYOHBV+9o5Jo39BGgE3+nEDYSp/eYIxvZ0
-	 v2aEvHhxAej5RZtAapISuFMy8TDSrb7/PCJkJidRVtUYJ/DP7ClEADahl2ETI2YyQ8sww
-	 qgLqLjidnG7TYh4bJiRQ5vP3RpkfDnmBCHUfJBq1ZZ5zfLrZ/cdMpLZpXXHs5fuqvOC50
-	 imiiAZ0+R6+y/esdxfxgPeEuyTsheNo0RKZnP7+QGDl/4/vnMk0xgn+tEPpUrXpycyek8
-	 0zczEd6k2GhdKl9umxmPq958pgha6D5sk+eHvFGz1TWvMWmpxRhm27Eq/8yRrl/yynw==
+	bh=TWyH/wbB44hZBLvocFRRb8YMLPw4S3D42mj8f+Vos10=;
+	b=1ZcZN4pEAA1wP/VmqudY3l3BeGb1nFicQJnVc7swTHlfroLxC3ZVmOI86TXWURcrlL8M
+	 j52x5x+c5ZeIwwcPFCyHB3KyVWNy7PGuzRUw946Da7CcOKoyQTkZvnIxoCMnzFSi0G80a
+	 01cghCtJin4zfFXzmGzzIY2Ucy3FM/H1iOEKj1PDXxvzk+3VKgUUrJxS3xz17FsevT4Ts
+	 fQTkgjGVFrmkSw1tiZHzewtlEZgT3yBNZBuprWd14yvA88l4y0Z/fzQa3D74GCB2UzwLY
+	 AvECHt9SxTcXedVwhbIJyFOOaASQwucC+MbXtAB3uElMYf0AftF8tIFiNKNmrOZVAgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=clyso.com;
 	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=mQCY4yVH;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=FRsxOLma;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7AB1606A31A
-	for <ceph-devel@vger.kernel.org>; Wed, 23 Dec 2026 12:24:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7AB1606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E12606A31A
+	for <ceph-devel@vger.kernel.org>; Wed, 23 Dec 2026 12:28:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9E12606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=mQCY4yVH
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso16972385e9.0
-        for <ceph-devel@vger.kernel.org>; Wed, 23 Dec 2026 04:24:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=FRsxOLma
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdbc3dd062so13425085e9.0
+        for <ceph-devel@vger.kernel.org>; Wed, 23 Dec 2026 04:28:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798028647; x=1798633447; darn=vger.kernel.org;
+        d=clyso.com; s=google; t=1798028906; x=1798633706; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Qgmo2zOCGPU+Q467PqEqzXYcec+lF35XWPGwg17QOTY=;
-        b=mQCY4yVHae9EV6xwhrsSuPidWmKC3AaPm0UrZUWI0TX6iufxLF6BY1vKn8B+irmRwh
-         AkB5ID+a8fkDqzGuNlzOa/2w152PNbMluACAfVkEkpyee6NEDzKemBP+d5L7GTQtNOPi
-         4iidoKZ++0ZL5SBMIRuYA+v+xfI1elqaDUeRk0Mz32qyp/nTif3CaAtPui3khgEXh7bH
-         Lc2tu0WX9xxluBkgdv0Pbl/5f4zGA18tD5Kojr3Mku4sL6/XxNwxk2h93erIykAv0+qL
-         XDqbOAWIWQDtvAo9V1xDF3lH2/CGd1BDvfd0t1/t/SuLXY4wDBt3sIhQHDLAx6clLoPz
-         oV5Q==
+        bh=TWyH/wbB44hZBLvocFRRb8YMLPw4S3D42mj8f+Vos10=;
+        b=FRsxOLmaE2rscKAlbS/t3kuxX6lEjZS1hrZ2umEvwXHKuu0LPu2x2n8UCDhdiAR6Cx
+         XF55fRsMkOeKAMhdqvv6Mo9RNTjkho2OAI04MuPOP9jmz6daZm23Ojlql222qwgaYLRS
+         5XND2UGjwD7wyH+Oqvo9tZkdYv89fOzJYjUJNFqG3M/A+QZWXXxERlW1aba857SOU5rk
+         InPJF+67x4SMCL9zDH9Xtzl4KU43z9rKskQfw+/gxmhq/FWLzRjZW29PeBg2Rk6//CUd
+         r3hgA4azt07uoigpbywqK6v2E9SK9+kluCsKFXFKvRtgs8Sj2r90BwGxFiNtAtvuKDdN
+         Gcgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798028647; x=1798633447;
+        d=1e100.net; s=20260707; t=1798028906; x=1798633706;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Qgmo2zOCGPU+Q467PqEqzXYcec+lF35XWPGwg17QOTY=;
-        b=jSAUWbzgiFpjg06/dYCr9Dg/9quPch8/yR7DXoAZWX9CmglOz9OXd8zNYNu+Fmu6ZI
-         ZVUNgFmkdwnK7eiLghOw8ZACXtzSBgn9IrpUbdS6rzv83tr0BXGKPkGvXLHLrhAyIXCh
-         QRP20wQldSylgSZbnS48x11IG4ED/4U2MEWglxqNBeQRN0AIfoeVU76J8k8qPJKJSW7p
-         5yVaFo4oQbIVv5bJDlwSGcsQJf95T30hidbNF6Fg2FA03znVVyavwL1CPgJvD7YzTNcl
-         vfy+dOUl2YOamah9jsGSScc05W3nBln5AcpqD4e+fIGgaPC8z/BWNy8bxaWJ4+hEWoi8
-         buHg==
-X-Forwarded-Encrypted: i=1; AL+hErEmPaN8ymhkcjSv9OX6DjJ9AQ6oYxWvPhv601AQCjrWSnTmOLuESsLKzc8M59hBHi8JqncQD+tY2ZZx@vger.kernel.org
-X-Gm-Message-State: AB4q+uHlGKUukIcABAmBld7z8yRMu8xkDEHPbahGh/8I09rFdw+cR6k9
-	qMJyR19p4R5cxO3LUdOaWkrgfiNfOfqJ5jb5SJUKyknyH9zIiRZ68Pg1dhH3gWn5TDI=
-X-Gm-Gg: AZFdTZe/sqR+OoiKco0He/W/ewRH6GJFUhCm38eSfZFuA2DDUD8ae0SmbYoCXLXqAd7
-	2soI1vzeKGRW7FdVo+kpsGiwx5ebI2+3tDwDAzUJYmbbpL7lPMVt3WiYHnOn6CviqV5YtSnritl
-	Bj+mNJNDODsPWaxGOb1QrFvphEfHDxJtxJag2Ytmz4iTExnp0m0KAUKrHr/aKBQWiyVvqSP7GTO
-	r7LfLq3JsMoEdCvGoMq315jaJKk8CH5lLuROAnUYdM1wp8qpnO0v7Zkp2/8LlxaS5Ra+tkfFazG
-	+Jwk8Po8s4zfX7KK8n5a4THYpZLDjGQMERnzaWYXd7hTf5EIruzhRUQdEPDF+ETp/T20vcENaGU
-	MccIYcDcEJZ73t/KeyUywhH8xsKKATob9B/H1xfDyLfXkcyOWHa0rj1fKW3cybLV9og3gEISFde
-	nKjZaZv/PICvpcnPjcNaIb7s+TDZ691TgpKksbq81Clk/TsTwQSKEg6luIfOxHHfIPA68KLVVGF
-	sjySb9b/3I+KIhk+eJXygY01i4LZhxRSKsDuzaP6c0K/Iptf3c4VJPy6xlG3YlUd14ZEVqNNzcn
-	p5cY00nhZ6MS85VJ7w6mh1yzDJA63UVsdwEyELq0lEPyV5CeDFZwlpwXVSzKfESFZCtz47wZx+x
-	vYhWRcSmEVdInjeTbL9Jcz/g9knzOpeBhQGzoYB1rYaeimXnYJsch5fAR0FSlvA4vh//aLLOuei
-	Ss+wIsATZj
-X-Received: by 2002:a05:600d:650f:10b0:4bc:2433:5213 with SMTP id 5b1f17b1804b1-4bdcf80da83mr68252335e9.0.1798028647249;
-        Wed, 23 Dec 2026 04:24:07 -0800 (PST)
+        bh=TWyH/wbB44hZBLvocFRRb8YMLPw4S3D42mj8f+Vos10=;
+        b=MQ0BWsEZFWt2x61Iohu6p0CLTCznnt5easFBoCJRGy9Xf71OBKQecT3+5+FtxwKeaE
+         6VIgDv+ux5aeODpQ5mmUWqiXkuqndJHwy17BNjFrvJ9RAKVaTV9LNvB/8Td+S3JdzN+J
+         K3OPoxVsNBcsJpT1H8Uw2bJuDBMO9rrqg91kQN//qs06nVmv7P1w5p0FvS6r9kqMCGry
+         pCi2AX/Aom1ej3m+VL0sFvTXm34CJzPn1M3ZmCNdumvFGZbFwlGD1RrZOGeQelXqba0z
+         PXonZ/R+2UbOERYCfEkrlnfuDQMw9rcZn60RS+W95TgGVLmAeQeSvNC3VceUojngmH//
+         TPGg==
+X-Forwarded-Encrypted: i=1; AL+hErGirwKUgXB0LOFygp4OxngabFMGhpnFRIAYQ4AfMRg9EmDIbCJLzJ+z38UP9L8NO8PEPZ+fN8fCubUu@vger.kernel.org
+X-Gm-Message-State: AB4q+uHOvtJZGHPgtFhxTORDg6mypA+JdSeNUfhxQB07NkfjGiZNoPyi
+	OoAiTtr++hEykihhpq6taVjj9SfGwV7hSksjR2W09azrX8/+QJMVt6JpLCiZGFhOzvw=
+X-Gm-Gg: AZFdTZdhSIuEVT0SS9HnJSAZm4oH7Jsxxzxtde97+AsfwWCl78fsmeNPCa4HibxLrE9
+	cB+s0CBMDRredQMFfsqWYDksgKKlg5Wv/d2SZqI51IijQCPWEqXflf5PbAMRSgeyr8yppv+MKdi
+	Znji3U808lvMANb8kyxExzR7infYTY91Nu1GKCdblK5yVLau7vRzo9zNIZk78xcunEcDhd/kwOq
+	h+FUwNUcUxgmCHka0QhYbPBdisqyNpL9/vq09tdtkK2iB7muQOQCzvs/aTfoNEYnq6p5JZ9HGjG
+	AMOGfAhUlxOZlRRx5X0d4T4qvtclEtaHqNKKT2lK355+j6tBVZ2rJEQENXZsptWSqd02V5iYBH6
+	QLXyMq0zE7BcDvvIcySmQY4j9ls/E8k12rT/IAiozAvJKhdu3WdJxDZy+xTIoAqC3bahT9v8kil
+	AqJ+tGmnFX+l6HzrJrgYYhGBHYLaQ8Jdx82G++4fbD6d8mSVI7aw/osZ26sTCB4TRLfw5txktP7
+	HX5M9UksFZjxJbXTlSEVaIMVDJ6DUZ1UejT9tUA27fQV4Jix35Pwn4bE2c7KoKEu3xlALR1AbBV
+	dXJvGjoLwZo+LnUiSQKGnwvFOSqlieFLnAMiCFKm7G1jAS2yr7/msBUFKM52SlC1sUg/39/Qqyc
+	IM/V335uxUk/hfT8mqIQMYx3ep/qVDFED5gT9PgI4yLVEEu6JVP6STyvIhphj25JbtMCbqfl6xh
+	+/N/ZCleM=
+X-Received: by 2002:a05:600c:a47:b0:4bb:e7e2:ad1b with SMTP id 5b1f17b1804b1-4bdcf8b79d0mr108185095e9.6.1798028906237;
+        Wed, 23 Dec 2026 04:28:26 -0800 (PST)
 Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce434e9e5ecsm7598686a12.26.2026.12.23.04.24.04
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b060bc78sm22511864a91.6.2026.12.23.04.28.22
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 04:24:06 -0800 (PST)
-Message-ID: <8700a04c-6de5-45d7-861b-ec4636c1ad05@clyso.com>
-Date: Wed, 23 Dec 2026 13:24:03 +0100
+        Wed, 23 Dec 2026 04:28:25 -0800 (PST)
+Message-ID: <04d97fa1-af3e-4be3-9f1a-b5b1cc07cf96@clyso.com>
+Date: Wed, 23 Dec 2026 13:28:21 +0100
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -95,61 +95,47 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] ceph: don't BUG in ceph_dirty_folio() without a head
- snap context
-To: Zong Cao <zong.carry@gmail.com>, Ilya Dryomov <idryomov@gmail.com>,
- Alex Markuze <amarkuze@redhat.com>
-Cc: Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org
-References: <20261222023831.3389607-1-zong.carry@gmail.com>
+Subject: Re: [PATCH v3 1/3] libceph: cancel linger on ceph_osdc_unwatch()
+ allocation failure
+To: Daolong Zhang <dlzhangak@isoftstone.com>,
+ Alex Markuze <amarkuze@redhat.com>, Ilya Dryomov <idryomov@gmail.com>,
+ Jens Axboe <axboe@kernel.dk>
+Cc: Dongsheng Yang <dongsheng.yang@linux.dev>,
+ Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261222005849.455903-1-dlzhangak@isoftstone.com>
+ <1797901130.6B29CB49.002.4jtcFk2M9tz23p7@fangwg01>
 Content-Language: en-US
 From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261222023831.3389607-1-zong.carry@gmail.com>
+In-Reply-To: <1797901130.6B29CB49.002.4jtcFk2M9tz23p7@fangwg01>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 22, 2026 at 10:38:31AM +0800, Zong Cao wrote:
- > Move
- > atomic64_inc(&mdsc->dirty_folios) below the snap context check so the
- > early exit does not perturb dirty_folios or delay umount.
 
-Hi Zong,
 
-Thanks for the v2.  I tested it on testing (52117d176e39, fs/ceph and
-net/ceph built for a KASAN + lockdep kernel), holding the OSD that
-serves the O_DIRECT read until writeback of the mapping is done, so
-that the race is hit on every run:
+On 12/22/26 1:58 AM, Daolong Zhang wrote:
+> If ceph_osdc_alloc_request() or ceph_osdc_alloc_messages() fails in
+> ceph_osdc_unwatch(), the function returns early without calling
+> linger_cancel() or linger_put().  The sole caller,
+> __rbd_unregister_watch(), clears rbd_dev->watch_handle unconditionally,
+> leaving the linger request registered and leaking the caller's
+> reference.  If another mapping keeps the ceph_client alive, a queued or
+> incoming watch notification can still invoke rbd_watch_cb() after
+> rbd_device has been freed.
+> 
+> Cancel the linger locally and drop the caller's reference on both
+> allocation failure paths, while keeping the existing cancellation before
+> wait_request_timeout() so a timeout does not drop the reference twice.
+> 
+> Fixes: 922dab613417 ("libceph, rbd: ceph_osd_linger_request, watch/notify v2")
+> Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
+Hi Daolong,
 
-  - testing hits the BUG_ON() with both a sync and an AIO read; with the
-    patch both complete, with the warning instead.
-  - fdatasync(), msync() and syncfs() return -EIO, fsync() returns 0,
-    and -EIO too with my writeback series on top.
-  - umount takes 0.3s.  With the increment left where it was, it takes
-    62s, so moving it is needed.
-
- > On this fallback path, the newly written data is not written back to the
- > OSD; the folio stays uptodate and clean in the page cache with the new
- > data, so local reads on this client continue to see it until it is
- > reclaimed.
-
-One nit: that holds only until the folio is dirtied again.  A later
-1-byte write() to the first page sent that whole page out, with the
-"dropped" data in it, while the other 15 pages stayed old on the OSD.
-Maybe "is not written back to the OSD unless the folio is dirtied
-again".  No need for a v3 just for this.
-
- > +	} else {
- > +		/*
- > +		 * A pinned folio can be redirtied after writeback or cap flush
- > +		 * dropped the last reference to i_head_snapc.  Without a snap
-
-Not for this patch: a plain buffered write gets here as well when the
-realm's cached_context is NULL, after build_snap_context() failed to
-allocate.  It then no longer hits the BUG_ON(), but the next fsync()
-oopses on the NULL i_head_snapc in __prep_cap().  That is the separate
-bug I mentioned for v1, and I'll send the fix for it on its own.
+This looks good to me. The test results are in my reply to patch 3.
 
 Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
 Tested-by: Xiubo Li <xiubo.li@clyso.com>
 
 Thanks,
 Xiubo
+
