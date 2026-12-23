@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798016151;
-	b=MwzBMbFnRTwVvImdVgAgYaifq/iTXnHmk6k0gp76B80V5rArLdu3rEZMmdL1iVukpgc0
-	 uLMaHXuXTb5W0XVdRG+ZWJXMweFRWyfvNtpSRjp8IWsl6sRMfDcJYYf01ayz8kRXa7Y2+
-	 cAqWsvdKUwIGuHDnVnYBfHYma/rdbmfIhGNlq7sTfaFLg8/chyyZS4+YyYWOMrxhxKyJd
-	 QNJocCPkMqgxO7EKcGashJwUyQH7ByCi/HI6ZXoCXWYFiCGiZmn7J0u1R8YH7ORzxmjmT
-	 j9nMaCqS2RU3b/7Q2r3KFJApo1j6sDyHsL1Xlez+alsx7M0Km67NGW0OP4EeNpRgZqg==
+	t=1798016152;
+	b=zaTAWE59eXhZO6ATNj8KalINHg8yq0DABF5MZwI4f7XEsMs8504fIGRjL0NHIMnRU724
+	 BTcDZ48ytBCAvjChCHg5Du8JrfC7qgcq6+xY31bIbq3Jg2iJyi15NFPeAjuulOJJCWmkT
+	 hf6srFf4JPiql3NkFhU2G88HTbMYtIGo0k2KGRLM0O5NNsSd3eyogU4PKFkqtCbJFFFZe
+	 uJpzZ/tXCmfjyR/tbKs8LUZI/6CMr+VsZhTM/Vo/dei+R9q5wdKJk+tDg27PhO0pD6+U4
+	 R/7AHpsYtnMdltWgTn7VMAWY7dKcNV/7pfdSYDdvquljFDSC6KToL/ZbRlVXH+LIBFw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798016151;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=OZLB+N1BO89S14ORyXDILinkmuuO2OzToJZrngPZgBc=;
-	b=jeTqlwOrLE4/ENMf/zmOLb/UYPfJaE3whPJESSQEyUMG3v8mR34o8wXec+l4yh4oWkfi
-	 4clPf5PDWQ5ut5nhEYjaspnh8DK1QIJIF1H3hNQHIvPceErGRHekWhk1k2klJkmBSshCN
-	 RFp6sfznjj8N+bQHkTxcQTkXsj1+ONofpIzEmHCZ59BXr4Vf6uDBHGIBpNdfZbr1RRNMP
-	 On+mugTLfDjtkJA/wnbKW9Dhs5zWKExLnRiKpm2kDPViQW+6CFXFwsKS0gwwLNmzdbkyq
-	 qKzQkczdL3KATk6yG7q3yp9y6BV715NbYHMb5RnU1LpeH8IpfBEB1WWX6663nBatKkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798016152;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=X/gu9PRjaPA//qrcoZH72OQ/1ybvyfAQ6UK0gjyBCEQ=;
+	b=5ZQstIzSlTsycAxuemfFziubRdJP708cBrTruQFXV1YJbsOtQcU+26wZRvGktae5RGEC
+	 s4OnuTLI5vhC9gQbwNYkVF9CXso+MZNpluT8uvx5fM3z8etmO4bU1lDWWFH2OZ5B914iH
+	 0GBz6h2S/iikt2djEw3Evcyp5mCBDLrgsc4JhVYs2sIjIfOiLcIruH/1utu5gfy9amwh5
+	 DxL8y+8cQdSvmAYEoDehbtFRo14vTlncnJ5ZMpzcxbkU5ovmLZp6nIvF7nUZxJIkHABZn
+	 q8NI1LHDU9YyM/uEEd3+q3HndOCXd0xertW3uwQEKFj84zJwhUmh3+iRzxZHMks6LzA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmlL9F+n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmxaGfAO;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FFE4606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3932606A33A;
 	Wed, 23 Dec 2026 08:55:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmlL9F+n
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmxaGfAO
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798016151;
-	b=RsgQy8OIIHnjn+5oOjCB9rgnRIzBY5YQpw68JHNUqz6HmjZqPiH0NF3TfR2mjH06FC/F
-	 nvOVkQF3O1MUjfJSy/yIQ50D/HtE8i1FXoxcgfAiC+ioxZJbneKXhuaIX2BLFzEOfTKt5
-	 kEfVmMRGNZUeGYexk7GeaKPeKTg73darrWKqeKpIMvdpULlUmyR5AEBlD69IQcLRM7ctU
-	 sLrP7Y4y7RUnq+TWdAeJWNn0BHab9xGBubGLDVjWj6/XNt891FaF26WK2EX8UgUZ7YUkt
-	 vSJcs+Ug4gjoZVglcIaMAqmOIyzvOqGZnX/qWkTRL22NYTQGAx6kpr48lAhUR1F63Sg==
+	b=q0QVb3F7rVMagh8JyDh7kb1nmUHA9cxDyeqCsIYIJPAjOmX+AgqAnXa8NJx4dP2h+D2f
+	 AjVk51Iq/VkrMtd898KrsY8KXNzMVgF16OWiqk/YXzDHyr7y0voyEXRP6E4isE837AmG3
+	 icBED0woX5XTT3yyuL3bjoJE4fq7u1+zKB3zb2+UuavpvqRrheErqsKwKYoCYI2ftBP4a
+	 B9U9yNVbo6lMLTjbNoHBXzK5AS9l9KuVrJfTURzXtM4P08pCsxXJEq66Y1fnGoPsocE3x
+	 lOX2lZEWfWs5SoN+0kRJrYLXC7Tze65FazU2gl5aRYOKkUd1q9Hb5+xpLDkrXK0SmHw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798016151;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=OZLB+N1BO89S14ORyXDILinkmuuO2OzToJZrngPZgBc=;
-	b=PAPB9NBiV3QAiPNr4tA8tCNuZGn4v74ldfppUyQ3i8powUxp0kacwhth6/XEhU+Wh4TD
-	 eUkjebqpziXEcfUarGlzAkJj4h544lCviF/AEBinNIOynb6mMW0tOb92EWOCsldGuT4HY
-	 r0QboeSIhhwDNeoMGZFa3q57SmrApwJ7YHzNY/a+e5qWEH+6iOoysLVVhPa50fqcyBhNT
-	 TShE9grDxdIyETQXWsTmqSDY/RUhxr6J8NXVFrRJ2GtHIqVcV0Zr7Iz92YvVSxkdQs8bP
-	 VrIPF1zF3nMGQ9LlkDMKyqZqfyaK7gOroQBwbj1UCSR/6OdlHgqZj7W9y8x7WXRycqA==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=X/gu9PRjaPA//qrcoZH72OQ/1ybvyfAQ6UK0gjyBCEQ=;
+	b=KZvz69a2dWV3GATf9FpdTCb7JTZdhaAUUv/r2svBBolen1Jekd63Jw9UTXVWyvoSovxr
+	 bLcOiIf4aFJs/gJ2N10Cy3AIuQ4zys9X1zk+xixqwx4mJCA2sC88Aow3g2mssJiD6pOCd
+	 lDVfB2o7wfDPePSKMZVr4ffr2mkJoaNeHZCfs3DMGR/fLKw2TPWU+ZTGnpP1h7xIPx+rM
+	 Tkn6FOaAHgHJhUDN8UDF/5L4QsaWDEnNOl4dgbQ37mhS8jhIsMiIHdLPFjcKQqHHjBPdS
+	 B7uxwLO6ug3B5OAZjI3uHERDGW4VHtKRvKUZeME04N2H0vAdZtPgVesPld+L7befyxQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B9F631F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id D25D21F000DA;
 	Wed, 23 Dec 2026 08:55:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798016151;
-	bh=OZLB+N1BO89S14ORyXDILinkmuuO2OzToJZrngPZgBc=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=dmlL9F+nADS7bmLgou3PU5vO0cnHY631LfJ0Z+l68FWb+ZFRXcn4T//1FalfcDejI
-	 +zkafuFc5ZYxFHvlHSDxaEqVgt3JPQXVQ0V+w1DwqVU0YbGCIkt0TliWnk2RcYDyev
-	 GwQkp7hkKXj4251rkpU5q253+xXeixyuiCXY7BTCcpFU1SAa5tTorjC7F4WZ52RiX7
-	 0o+oxVebSjNNpxuaO8GkwUX7KNidPYH1GW42g0C9T/8dSsV4yL4KBPuIDoKoEjYFZr
-	 4jiIbChwbYiQsOPMI7g/Sfw9nAa+QJjkmZQfF0s63hdIT47r89P3CmYp0/NEYrgyQ4
-	 h9UYDt94ODFLw==
+	bh=X/gu9PRjaPA//qrcoZH72OQ/1ybvyfAQ6UK0gjyBCEQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=mmxaGfAOGmG6NUNtDugm0PtF6AUkCgcUa7AAodagO1gJZnewhLW6VV13rnf4O59R/
+	 ooScVdQWel6jZOmWWBz1muYag5Znm0RHmqkSIkKj/wccP8OO8XBRRgDDJ18R1gc+bN
+	 4ZCRnZMw0UmWquKQdeShV09KdXvGo7aXoVpI7Nq5FJGWEyS/ZYIBlUjdx/Mi3yeFMm
+	 pEfpGBBASVA1V2CKJ1Nf8xCGdoso3LWCjUK/LF/B0wF6ZIw1n9oxS/ueJkNeMXvLqG
+	 0GudNd+weQvC2shIhJFOIJ9LuueYLvR3hjbzMh3vT2JPWIZzV9d7StH35IhE6gqmFZ
+	 3sSo+Xi2HB4rw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1984B56EAA;
+	by lkml.kernel.org (Postfix) with ESMTP id 5FAB256EBA;
 	Wed, 23 Dec 2026 08:55:50 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Subject: [PATCH v3 0/2] ceph: handle a NULL oldest snap context in
+Date: Wed, 23 Dec 2026 09:55:40 +0100
+Subject: [PATCH v3 1/2] ceph: handle a NULL oldest snap context in
  writeback
-Date: Wed, 23 Dec 2026 09:55:39 +0100
-Message-Id: <20261223-b4-ceph-fix-null-oldest-snapc-new-v3-0-40b4e2512a43@clyso.com>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -85,92 +84,154 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OQQ6CMBQFr0K69pu2Vtq68h7GBZSP1GBLKKCEc
- HcLxoQly0leZt5EArYWA7kkE2lxsMF6F+F0SIipMvdAsEVkwilPqeIScgEGmwpK+wHX1zX4usD
- QQXBZY8DhG1KpFOZSoKCMRE/TYhyvjdv9x6HPn2i6RbwsKhs6347riYEtu39P7egNDBgUBcWzZ
- FKXGq+mHoM/Gv8iS2/gW6PeY+RAQbIyF1kmtE7V1jjP8xeUCl4sNgEAAA==
-X-Change-ID: 20260827-b4-ceph-fix-null-oldest-snapc-new-6788eb74e401
+Message-Id: <20261223-b4-ceph-fix-null-oldest-snapc-new-v3-1-40b4e2512a43@clyso.com>
+References: <20261223-b4-ceph-fix-null-oldest-snapc-new-v3-0-40b4e2512a43@clyso.com>
+In-Reply-To: <20261223-b4-ceph-fix-null-oldest-snapc-new-v3-0-40b4e2512a43@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
  Viacheslav Dubeyko <slava@dubeyko.com>, Sage Weil <sage@newdream.net>
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  stable@vger.kernel.org, Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798016148; l=2961;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798016148; l=5383;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=e9y+h/Vh+U51NZmFRbYIlak4I9f5E6zfwbjmxZ2gwmA=;
- b=onO5K/f1lkEnBWp3Ozw6xfkEILOSvD+rE9PGHdO6s/iZVVQoe3Jvo3qLeEQUPX61jxfObUh26
- 28ZRw4uGctTCduYLIn3Ad5lZmSuJrDPDk7yZ/krVw/iMD2Q/NVrJ9ZH
+ bh=5SUgxNdJSLjy5KaPshzE1N7XV2blaUk1AdoUXHWSvrg=;
+ b=aEqskQOWN+PxAymqWCaNenoKDFrV2YbsVBwiPQc2C4xrXgVZB+b6hfAtMwFRObLzDILR+Kt8P
+ F93C2AHc03eBsPEcO+pVd13B9pbfbnXYLP5f0Q7Pof0qhojSQ10eNYp
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
  auth_id=840
 X-Original-From: Xiubo Li <xiubo.li@clyso.com>
 Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-A session loss makes ceph_purge_inode_cap() remove all cap_snaps of an
-inode, while the dirty folios referencing their snap contexts stay in
-the page cache and their refs stay in i_wrbuffer_ref.  Two places
-cannot cope with such orphaned folios:
+From: Xiubo Li <xiubo.li@clyso.com>
 
-1/2: get_oldest_context() returns NULL once no cap_snap and no head
-     ref is left, and ceph_find_incompatible() and
-     write_folio_nounlock() dereference it.  A write into an orphaned
-     folio oopses in ceph_find_incompatible().
+get_oldest_context() returns NULL when the inode has no dirty capsnaps
+and no head writeback references.  That is a legal return value that
+context_is_writeable_or_written() handles explicitly, but
+ceph_find_incompatible() and write_folio_nounlock() dereference the
+returned pointer without checking:
 
-2/2: the flush loop in __ceph_do_pending_vmtruncate() waits for refs
-     that no flush can drain and spins forever holding
-     i_truncate_mutex.
+  BUG: kernel NULL pointer dereference, address: 0000000000000008
+  #PF: supervisor read access in kernel mode
+  ...
+  RIP: 0010:ceph_find_incompatible+0x75/0x1d0 [ceph]
 
-Not addressed here (pre-existing, unchanged by this series): orphaned
-folios below the new size of a truncate stay dirty and keep Fb/Fc in
-use until they are written over or the inode is evicted, since
-ceph_writepages_start() never writes them back.
+Skip the sequence comparison when there is no oldest context: with no
+dirty accounting there is nothing for the folio's snap context to
+conflict with and the folio is writable.  In write_folio_nounlock()
+also fill the writeback ctl with the inode's current size and truncate
+state in that case, since get_oldest_context() only fills it on the
+capsnap and head paths and the uninitialized ctl would otherwise be
+used for the EOF check and the OSD request.  Read the truncate state
+under i_ceph_lock, as get_oldest_context() does, so that a racing
+ceph_fill_file_size() cannot pair a new truncate_seq with an old
+truncate_size.
 
+Such folios are left behind by a session loss: ceph_purge_inode_cap()
+removes all cap_snaps of the inode, but the dirty folios referencing
+their snap contexts survive in the page cache.  With the NULL
+dereference gone, a later write to one of them writes it back from
+ceph_find_incompatible().  Once the session has reconnected and the
+inode has a new auth cap, ceph_put_wrbuffer_cap_refs() then finds no
+cap_snap for the folio and trips WARN_ON_ONCE(ci->i_auth_cap); so it
+does when such a folio is truncated or invalidated, or when its
+writeback was in flight across the purge.
+Nothing is left to account for in that case: drop the warning.
+ceph_writepages_start() still never writes such folios back, as it only
+writes the folios of the oldest context with dirty data.
+
+Tested on a KASAN kernel against a vstart cluster (1 active and 2
+standby MDS).  Orphaned folios were made by evicting the client
+without blocklisting it while a cap_snap still had dirty pages, then
+one of them was written to:
+
+  base:        NULL pointer dereference in ceph_find_incompatible()
+  this patch:  the write succeeds and writes the folio back, its
+               writeback finds no cap_snap, no warning
+
+Fixes: a6d37ccdd240 ("ceph: remove the capsnaps when removing caps")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
-Changes in v3:
-- [2/2] Keep flushing and retrying while any cap_snap still has dirty
-  pages, and skip the flush only when none has (Alex).  v2 skipped as
-  soon as the refs exceeded the cap_snaps' dirty pages, which drops the
-  unwritten folios of a live cap_snap when orphaned refs are present:
-  with test injection, v2 lost all 4 pages of the snapshot (0/16384
-  bytes), v3 keeps them (16384/16384).
-- [2/2] Fixes: a6d37ccdd240 ("ceph: remove the capsnaps when removing
-  caps"), which made orphaned refs possible (was 355da1eb7a1f).
-- [1/2] Fixes: a6d37ccdd240 as well (was 80e755fedebc): a NULL oldest
-  context for a folio with a non-head snap context needs orphaned refs.
-- [1/2] Read the truncate state under i_ceph_lock when filling the ctl
-  for a NULL oldest context.
-- Both: commit messages describe the removed WARN, the residual
-  orphaned folios and the test results.
-- Rebased onto the current testing branch.
-- Link to v2: https://patch.msgid.link/20260829-b4-ceph-fix-null-oldest-snapc-new-v2-0-71fb4aa49968@clyso.com
+ fs/ceph/addr.c | 21 +++++++++++++++++++--
+ fs/ceph/caps.c | 13 ++++++++++---
+ 2 files changed, 29 insertions(+), 5 deletions(-)
 
-Changes in v2:
-- [1/2] Folded the missing-cap_snap tolerance in
-  ceph_put_wrbuffer_cap_refs() into this patch.  The addr.c part is
-  unchanged.
-- [2/2] New patch: skip the vmtruncate flush when the dirty refs
-  cannot be drained (reproduced under double-MDS-fail stress: a
-  kworker looped for ~10 hours).
-- Both patches carry Cc: stable.
-- Link to v1: https://patch.msgid.link/20260828-b4-ceph-fix-null-oldest-snapc-new-v1-1-dd0e57179f9e@clyso.com
+diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
+index 66aeb41d0a73..70710bfb1960 100644
+--- a/fs/ceph/addr.c
++++ b/fs/ceph/addr.c
+@@ -1089,7 +1089,7 @@ static int write_folio_nounlock(struct folio *folio,
+ 		return 0;
+ 	}
+ 	oldest = get_oldest_context(inode, &ceph_wbc, snapc);
+-	if (snapc->seq > oldest->seq) {
++	if (oldest && snapc->seq > oldest->seq) {
+ 		doutc(cl, "%llx.%llx folio %p snapc %p not writeable - noop\n",
+ 		      ceph_vinop(inode), folio, snapc);
+ 		/* we should only noop if called by kswapd */
+@@ -1100,6 +1100,23 @@ static int write_folio_nounlock(struct folio *folio,
+ 	}
+ 	ceph_put_snap_context(oldest);
+ 
++	if (!oldest) {
++		/*
++		 * No dirty capsnap and no head writeback refs: there is
++		 * nothing to conflict with and the folio is writable.
++		 * Fill in the ctl as for the head context, since
++		 * get_oldest_context() only does so on the capsnap and
++		 * head paths.
++		 */
++		spin_lock(&ci->i_ceph_lock);
++		ceph_wbc.i_size = i_size_read(inode);
++		ceph_wbc.truncate_size = ci->i_truncate_size;
++		ceph_wbc.truncate_seq = ci->i_truncate_seq;
++		spin_unlock(&ci->i_ceph_lock);
++		ceph_wbc.size_stable = false;
++		ceph_wbc.head_snapc = true;
++	}
++
+ 	/* is this a partial page at end of file? */
+ 	if (page_off >= ceph_wbc.i_size) {
+ 		doutc(cl, "%llx.%llx folio at %lu beyond eof %llu\n",
+@@ -2308,7 +2325,7 @@ ceph_find_incompatible(struct folio *folio)
+ 		 * context!  is it writeable now?
+ 		 */
+ 		oldest = get_oldest_context(inode, NULL, NULL);
+-		if (snapc->seq > oldest->seq) {
++		if (oldest && snapc->seq > oldest->seq) {
+ 			/* not writeable -- return it for the caller to deal with */
+ 			ceph_put_snap_context(oldest);
+ 			doutc(cl, " %llx.%llx folio %p snapc %p not current or oldest\n",
+diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
+index 83d98c6d27d5..748bcb69469e 100644
+--- a/fs/ceph/caps.c
++++ b/fs/ceph/caps.c
+@@ -3667,10 +3667,17 @@ void ceph_put_wrbuffer_cap_refs(struct ceph_inode_info *ci, int nr,
+ 
+ 		if (!capsnap) {
+ 			/*
+-			 * The capsnap should already be removed when removing
+-			 * auth cap in the case of a forced unmount.
++			 * The cap_snap may be gone even though the auth cap
++			 * is present: a session loss removes all cap_snaps
++			 * (ceph_purge_inode_cap()), but the dirty folios
++			 * referencing their contexts can survive in the
++			 * page cache.  Once the session reconnects and the
++			 * inode gets a new auth cap, those folios write
++			 * back and no longer find a matching cap_snap
++			 * here.  There is nothing left to account for.
+ 			 */
+-			WARN_ON_ONCE(ci->i_auth_cap);
++			doutc(cl, "%p %llx.%llx snapc %p no cap_snap\n",
++			      inode, ceph_vinop(inode), snapc);
+ 			goto unlock;
+ 		}
+ 
 
----
-Xiubo Li (2):
-      ceph: handle a NULL oldest snap context in writeback
-      ceph: don't wait forever for undrainable dirty refs in vmtruncate
-
- fs/ceph/addr.c  | 21 +++++++++++++++++++--
- fs/ceph/caps.c  | 13 ++++++++++---
- fs/ceph/inode.c | 41 +++++++++++++++++++++++++++++++++++------
- 3 files changed, 64 insertions(+), 11 deletions(-)
----
-base-commit: 52117d176e394dade7c2ef9d39db3d623f0d92cc
-change-id: 20260827-b4-ceph-fix-null-oldest-snapc-new-6788eb74e401
-
-Best regards,
---  
-Xiubo Li <xiubo.li@clyso.com>
+-- 
+2.53.0
 
 
