@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798080350;
-	b=cDM9fZmDgf7eueKlsn3aCEfooT/Euhl/5EDkfhvUbXYDeYyhOESo7xnxyY2E7c9MRGph
-	 9ST4H5bacwvlEGgpoaXFcI67/Yx5BpcJb51qPauYXmcC1BKgwDfRMPXtrirx1nKRbrMJJ
-	 cuBGLgmozbNvcVHJq+UTpLXcLATPVKoPZ3ua/r74CAjoxTOoAz+SpAYGHrRoNMnPHB3MO
-	 DwrvJ1hkse6TVMFyVoxIx7fNy1YHAbLA8wv10ULDgdXloa6je08Fyse0OO4YEUdUIH7sp
-	 r6/nlxTtnI0Ac9zUBe8u9BueBI0CLZC6CsQmUiskY975wVrxHsFMdIjdivzHdzXj1GQ==
+	t=1798085145;
+	b=VBzt2f3Aeed6MmJ5ldFm7n0wdrXiH38p5YbK5FlKh6+dXJmQEB3G1nod6m7pwSPwjXIn
+	 MP6VAVGULV30mtzrf7gb7PtXY6m4IMV0O57dQ0oo8cMNy5juBM/fHWkkIkjT6JT29dt1Y
+	 oGLLJWIusf84VHH876KkUJI3aRAafjCK6sDYPNLqQ8V9Kso7oiBxPp+QYH5GMjSYlyAZq
+	 iKGDd7QgfkVuhh488cCckmjskEBqlqtyIOgG+FTzJbMUSjpgS6UGrsWYjvh6muNiXTsOV
+	 PrbbTAfvigg+mIXP0btdKToMBwyRrFTrNWln4kRQKhrBRNkXTkt5reLB31LB5IpMv0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798080350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798085145;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=YCvkp9Dng/4OxMNemjhuUPJaG5YBYnH0aBLGaWfv1HY=;
-	b=i2uV2Zg7UIyMeryOECMhZL0TZ4pXmrdfjY4J9WxDl13H7UZVKdqDJl+INpEugWKqzsm/
-	 Z2sTnWAPnp76wj4ZcdCWSESU7BA3MiBZ5QDNZZeJ+h0sqLYk3ZkY8hyeSQpXQr6E+neGf
-	 /tNYd9Oa451aIA9/89n0P7qGNc97zl+TbcNWMeocKWB5zZdR4BsaONvhdp0Yzp9gGyHfK
-	 oDWu2kSEGOjfG7B1C8g3eZwjII7YnK6wp81k3WfwWFQwb0EDRx/vEzZzVKkz8U0cmIQnA
-	 jSJyAq+lMdcHKyuxmEmHh3MqKj1g4aVrLYFtjmebUY2/VYHWV4iBIoKDLQ2347Jvn1g==
+	bh=Zm6UjAIkVDlocLVjeqO0ptznImW+DdKyMdVZfKZ7bxU=;
+	b=qXA0iMFgDozXCQ5fAB2nSPezfuqAnuQOnZYFPJ+Ah4CwO/ZCjOdE9xCeYmhlSpsfGOmN
+	 ENiVfbX4SP72ZVh75GYC4PTW3C/18hj6JVyXzhSD/VzAOOdWTKCfp5vGIRZcmJxejJ1ch
+	 4TQSzym9So6kIwMg1YM3XTlPgH/Z7p4IXAAXc2vCvNNebOM2rNMgQbCz1ucQXtOLslUXv
+	 trVhGL/bbtrAO1PVx4F0AmlTJWglZDtPtY3DjiI0MZQu+tUbRQaPehpByzU7dMbVWGQmv
+	 w5uSFdOHXU5z6REpM2Mm1XP2/Uo1SdRlErQfwWgPQ72aufShi89+wTn2aupHvtlWaow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=clyso.com;
 	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=H2UZMGCb;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=kiADnkjT;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27A2D606A334
-	for <ceph-devel@vger.kernel.org>; Thu, 24 Dec 2026 02:45:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27A2D606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E86E5606A31A
+	for <ceph-devel@vger.kernel.org>; Thu, 24 Dec 2026 04:05:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E86E5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=H2UZMGCb
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so19425975e9.2
-        for <ceph-devel@vger.kernel.org>; Wed, 23 Dec 2026 18:45:48 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=kiADnkjT
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so17053955e9.3
+        for <ceph-devel@vger.kernel.org>; Wed, 23 Dec 2026 20:05:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798080347; x=1798685147; darn=vger.kernel.org;
+        d=clyso.com; s=google; t=1798085143; x=1798689943; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:to:subject:user-agent:mime-version:date
          :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YCvkp9Dng/4OxMNemjhuUPJaG5YBYnH0aBLGaWfv1HY=;
-        b=H2UZMGCb8+G5opdhvge2ycAZooHaH0ejdMhISU8Y7EhddJT0aLCaGIhOu4zpzUB26q
-         1JTFy44SMAbgWdMVajgSAowjPi1M3DUw/jHy21ldBpL6L7EwF4T+nJ1+z36dROEvAInP
-         34w2L9/RS+fVPW0rv2pwkVyVR/znGGocruIEXFD4IdwC1UuaJeGwHE8MH+nGjByu4+If
-         X30EXK6iu5SR8JGeGtbm6Wg4FRohHT1AiGg0T73gJCdGGHst5LYd/IxUrlgZY4xqTIjx
-         qCHlpmYNaH4XBWt3lyaByKMQbHzxnExWwq8fWJ3ar/gTKMhQhnbEsqtd7jOjdk313cmN
-         CCog==
+        bh=Zm6UjAIkVDlocLVjeqO0ptznImW+DdKyMdVZfKZ7bxU=;
+        b=kiADnkjTBjJi7wZR+s/a8nhSxU2CeDQW4xBWCISDov12BXdQ1T54q1+Pwr2caY+VwE
+         38t1yOCSKJlz+LqaUuqozoNhfKyYIcjL8YBFYY5Ozx3ZELG2uGy5ytoCIuk7Lvrlwvyx
+         /vmcDYAGQr1sfyunVQKNqQPVnOH6Ypizn0SRt+TCKvHC/6PSmA+v0V4f7jOMC+wB3djZ
+         +5oK1w86/F/18nBn/RzZAwQFLtSpNk1ysGRYsa5PIWg93Wi9mcsbgWUq8xXrIFrU3mYN
+         BGM3/bytzi1hkr0lgZd8wmX9btLx0E2JFr5ZbBW3lwoAk6mZ5ZnYx7WJOcEph688rsSS
+         n+bg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798080347; x=1798685147;
+        d=1e100.net; s=20260707; t=1798085143; x=1798689943;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:to:subject:user-agent:mime-version:date
          :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YCvkp9Dng/4OxMNemjhuUPJaG5YBYnH0aBLGaWfv1HY=;
-        b=OC5rwN51LIj3zOeoteIKqNpXJBqMBkRwPPJ1eEZCJkRwWt/ZuwGkbmWD4J2iBmbADW
-         AkqHoMT6YvsKtN6f5ts9NJzmabAMjzuL2FuwEJALGGTb6YuF+4TxNjLyTYArihdM3KUE
-         MpQoqpz7Va3yFiTf7v3fWOpiXZoPQsqU+p82a21l9Bhycwty14nKTnhA9KloAAaC/D0X
-         G7RMskvDqUmQTBUymq+xJJGAa0Qowgul1VWFV4I7ZJ6t2WdNXbfDtN9V4or15mJV3Gq8
-         2h0alE2A86LCbjIImd/v/iCe0OcozIvjD/z0m52KxPaB7FprJ06fe9tEx6W9mz0dYzhL
-         x7NQ==
-X-Forwarded-Encrypted: i=1; AL+hErFhp+DPS+k1APwPNSYwmIiUWnAR4GSy9kH6WpV6i33YYCyBavYXrwexIpeGq4670hTSuA2GLqekenwU@vger.kernel.org
-X-Gm-Message-State: AB4q+uEDZ+DyPpMjxSgGlCj//G1lu/nnk4+SwMxGdA0ycvS7DPmQ2CuN
-	npmEBlEH6a4e4+cHtMpktiE16g1i9Dqclco3F4LIm4aoOUu2QEZ2WeoV5X7uyl3FUOmPsFA0zsK
-	54ufHAwg=
-X-Gm-Gg: AZFdTZc3jnFeftFcblCCsplBw7UE6N1WobntwxFIXm38oGw780Rto4OE+3OVkCyzgdy
-	CV1jMvuuOmCJnJNByjuqo1gYRln6rDdMfXGqfJGaL8kq6IzzM73Xz1px3TZjwMRHQb69LPfCuz0
-	UBx6CaeesOnI87MJcNZkIcpQ5go2/sak9XeVg/GtUavS2+aL/lBzq9qFaY9zW6do7GBreVILNYu
-	Xcz7KfeQRGAzjn2ri5hzh1TW9zXcyZBVSZwomfV7ZqDfbtQ9oUBMYjgYkIwayQs0FH/gfL/SPZu
-	r+2h/vhJ9lOhAoVzu0zI/8uTpQ53q5tsuyxarAwixm54C4/7d6kzyYTeG81vjE7crSLkcGhGheb
-	uQMXpfio4P6WOdpPTxLBbRyBTbTcmkMyz88bEjRg9KrNx72dM+L10hBmTWR5wWXTkP3WzRM14gN
-	MY1pCzCtvlT41QW5nKwd+l3Vcdc2yna71CKAC2QYv2KjmG7iG9jMeVtTP9ZbhvPSHr91hTvD7kS
-	MnfueP0NecOI8gJSyzVVRZr6abwyfHq5j41lozYVBylpjfary7/5yhZ88VfhpNZycZk0701Cvo9
-	atE1GQE8f2NTTRfQHSRdR1BrJtUOAhUDGkg7q2iUFUOccIzT+4oaDu0GcNVa5148DwhYUc+b9Nu
-	HvBI2EcLsp2r5NHR4HfZdr0/qjNvO6Bv89g==
-X-Received: by 2002:a05:600c:3b9d:b0:4bd:ca55:7184 with SMTP id 5b1f17b1804b1-4bdcf85be56mr128917255e9.3.1798080347425;
-        Wed, 23 Dec 2026 18:45:47 -0800 (PST)
-Received: from [192.168.1.5] ([112.22.250.236])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb830e7970sm18839047a91.15.2026.12.23.18.45.41
+        bh=Zm6UjAIkVDlocLVjeqO0ptznImW+DdKyMdVZfKZ7bxU=;
+        b=wsy37XRM239rF5USGx6/GX3B+W6AYAiPaoFsj+/0SHmsYHElt9Gsf9QAk1aGiLjY4f
+         6NEAmPuxB4PYbpqFnjIAAMtJa73uYYS4Dw9B/C6bs+AlNrBzfvjh7w+ZB/6zv317i+W5
+         Vqvu1bhV9VLwOp/25pqHtCjS1/OYoRD9ieCAvmkM1SseIJ6wv/ufaN56sh2qiwUMdetY
+         WuC4KQjua5yZQHjzTrRNClk77lkX4JiDy3FrvHXnA+GNs5wBewXGLjquUdM5qwJG7q4C
+         cvQXNHV49sule9R8Gx66kS9avCeVVzk5EMB99pN0x0EgFOk7A7MJz4XNbAG5N4LnfdiH
+         A01g==
+X-Forwarded-Encrypted: i=1; AL+hErGli8gC0arjUituZVr9ewiwt8Cu3tLNRa+Y/9qont1o+TvZquJn+nLLF0w73/wEE36ZvgQ8Zly4qhe1@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4AKhjDehmrHj8iPAMosqRhQEHguU/2Lw3j27smivLbf2mGS2W
+	MidfDpYDSexO472PDelg8FIsTw1sFIVxJbg6RoS7MKCiJTyPin06wXkuRRCBdB10+kbh1UeHx+F
+	IzYmoDXA=
+X-Gm-Gg: AZFdTZd2fPwpWrzKOC/+hN5MynAM1HcYOFkbq0ZuUSXEUmDMj+Syzqfjgm+m9EMnSG8
+	3tlSE+EZUvroRaA/5r9JtBhWjiYHit8Hhhip8/Y4E81+ik7QBCRcZDLNX9OZTCscepu8brHuHn5
+	kRl4G6AmKf3PGKnqVnqZKgDvkuedb0h6EqEAyNZYhtyFNw57E/cg8noSHeIx9c08/r5RY9aZpE2
+	zIJY/2ZFHCajnNTndANQnHx37exJZjxTcm/PuiNyJv7RE+v5VhcFSlQUz6bXGjzeOBxGrTCm6Pu
+	Pjfi5k9G6hguI+Bu8BnWAmK19AetjzerW+kG1OwJEAU4GbeEi7BRHnwEq2hhtyjH41R5lH1ZfTZ
+	uY5YOBzx1uKddcKOon30RkBXr6CACmam4KVMHRrh827vC8u4soTDt6l+vh5Hcw6gZF8VmH6Sknz
+	IB8eJeXzjprxNCB1Gs48RrqtUZTdr7b5L/OlG8tIfWF7IKcTTqw3BddVYGDAFMy1jl8J1c51akB
+	Qh96z/SYNZr4/JlyBstSaj0jYxTacb1+ett+dnjriVWRgJ5eysvWB23zNOv7+zOrp27ld7hnpBw
+	/7DH0IED0yOIOJfgPRRLy33Gvc+I92H/E8C4A18XUzhNfXtnD7ze9pgE9TTDtKVp5g66t+8Uf3B
+	SL8AKMNMRd10meg7KOgJR2hblAN3n7nXc9kma0NG7FeuY8L0N16OFJGOxNtBxOluhqxh2xLY9sT
+	T1oA9n1Wpa2Eued1pdn+3QPk5PxEWs
+X-Received: by 2002:a05:600c:6287:b0:4bc:c059:a342 with SMTP id 5b1f17b1804b1-4bdcf891a69mr123428015e9.9.1798085142661;
+        Wed, 23 Dec 2026 20:05:42 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7c841951sm19936527a91.14.2026.12.23.20.05.38
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 18:45:45 -0800 (PST)
-Message-ID: <9543b260-7631-44cc-83a4-0301a720f0d3@clyso.com>
-Date: Thu, 24 Dec 2026 03:43:27 +0100
+        Wed, 23 Dec 2026 20:05:41 -0800 (PST)
+Message-ID: <9bc3df02-4c86-4a21-b4de-c233b9759bff@clyso.com>
+Date: Thu, 24 Dec 2026 05:05:36 +0100
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -94,67 +95,64 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/4] ceph: support RWF_DONTCACHE
+Subject: Re: [PATCH v2 4/4] ceph: do not fill fscache for RWF_DONTCACHE
+ writeback
 To: Max Kellermann <max.kellermann@ionos.com>, idryomov@gmail.com,
  amarkuze@redhat.com, ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
 References: <20261221131950.787808-1-max.kellermann@ionos.com>
- <20261221131950.787808-3-max.kellermann@ionos.com>
+ <20261221131950.787808-4-max.kellermann@ionos.com>
 Content-Language: en-US
 From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261221131950.787808-3-max.kellermann@ionos.com>
+In-Reply-To: <20261221131950.787808-4-max.kellermann@ionos.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 Max,
 
 On 12/21/26 2:19 PM, Max Kellermann wrote:
-> Similar to commit 902893e39076 ("NFS: Enable use of the RWF_DONTCACHE
-> flag on the NFS client").
-> 
-> Set FOP_DONTCACHE on ceph_file_fops so the VFS accepts RWF_DONTCACHE
-> for files on Ceph.  netfs_write_begin() gets dropbehind folios for
-> such writes now, and so does ceph_write_begin_noread(), which gets the
-> folio of a lazy I/O write itself, with write_begin_get_folio().
-> 
-
+> Buffered RWF_DONTCACHE writes still go through the usual Ceph
+> writeback path, which mirrors the written data into fscache.  The data
+> is dropped from the page cache, but we still spend local I/O and local
+> cache space to retain a copy in fscache.  And while that cache write is
+> in flight, PG_private_2 is set on the folio, which makes
+> folio_end_dropbehind() fail to drop it.
 [...]
+>   
+> -	ceph_fscache_write_to_cache(inode, offset, len, caching);
+> +	ceph_flush_fscache_write(inode, cache_offset, &cache_len);
+> +	/* the cache would keep its old copy of the dropbehind folios */
+> +	if (cache_skipped)
+> +		ceph_fscache_invalidate(inode, false);
 
-> diff --git a/fs/ceph/file.c b/fs/ceph/file.c
-> index b3e6da844762..cf7fc4e9d954 100644
-> --- a/fs/ceph/file.c
-> +++ b/fs/ceph/file.c
-> @@ -3364,4 +3364,5 @@ const struct file_operations ceph_file_fops = {
->   	.compat_ioctl = compat_ptr_ioctl,
->   	.fallocate	= ceph_fallocate,
->   	.copy_file_range = ceph_copy_file_range,
-> +	.fop_flags = FOP_DONTCACHE,
 
- > @@ -3364,4 +3364,5 @@ const struct file_operations ceph_file_fops = {
- >  	.compat_ioctl = compat_ptr_ioctl,
- >  	.fallocate	= ceph_fallocate,
- >  	.copy_file_range = ceph_copy_file_range,
- > +	.fop_flags = FOP_DONTCACHE,
- >  };
+The invalidation is needed: without it, my test reads old data back from
+fscache.  But it drops the cached copy of the whole file, not only of
+the range that was written.
 
-This enables RWF_DONTCACHE for reads as well, but with "fsc" most of the
-pages read are not dropped.  After reading an uncached 16M file with
-preadv2(RWF_DONTCACHE), whole series applied, the page cache still has:
+With a 32M file completely in fscache, I did one 4k RWF_DONTCACHE write
+and fsync(), and then read the whole file again:
 
-   without fsc:     0 of 4096 pages
-   with fsc:     2560 of 4096 pages (2816 in some runs)
+                reads from fscache   reads from the OSDs
+   1-3/4 only           6                    0
+   1-4/4                0                    8
 
-They are still there 4 seconds later.  The data is also copied to
-fscache, which 4/4 avoids only for writes.
+With 1-4/4 the whole file is then also written to fscache again.  And a
+128M RWF_DONTCACHE stream invalidates the cookie about 130 times.
 
-The data is correct, but the flag doesn't do its job here, and it is this
-patch that enables it for reads.  Please fix this in the series: with
-"fsc", RWF_DONTCACHE reads should not leave their pages in the page
-cache either.
+This comes from this patch, so it needs to be fixed here: a small
+RWF_DONTCACHE write should not cost the cached copy of the rest of the
+file, and it still must not leave old data in fscache.
+
+Unrelated to this series: while testing I found that reads with "fsc" can
+also return wrong data (zeros or old data) on the unpatched base, with
+plain buffered I/O.  I have fixes for ceph and cachefiles and will send
+them separately.  They merge cleanly with this series.
 
 
 Thanks
 - Xiubo
 
->   };
-
+>   
+>   	if (ceph_wbc->size_stable) {
+>   		len = min(len, ceph_wbc->i_size - offset);
 
