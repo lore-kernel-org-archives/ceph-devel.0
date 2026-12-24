@@ -1,65 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=118.184.176.68
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798117676;
-	b=Obxqh6J0/RmgW3zUvPzaEo6c/81/V9CF6g4aOCPU7uRStsDZXMgv70zAFZEY/cFI3daV
-	 ybd21KVmXLAOxD/HWaRL2Frs2BxQZbjILXsj8euHNQH8CxDdpKNsc5Lh5L7yAVr7D+8Xf
-	 afrJV9WzH4ZpLeQZ4mcYC/AGVZZLnI03DiC+GmLxzIuS79V88QJEjOtEGBzdP9jS4Ph9U
-	 xtcOoz0QUt6f40+Wp3er7QxzbI2Xhxs6KAv5IkhlhaK2UTIF+RGb8jwp9p3OizBon8Tnl
-	 i2IcbO7eg8oQFEXlEkgP4z1pk5NGQOX0Hup645MVoWkc1RTsAtJP6NbwxwVv5jex75w==
+	t=1798117864;
+	b=XA+phVgR9tudAUeROQeIjpez38rMCZgadEdUZabaPH8/C462fqKYx4dtcJSo1s4/S6C3
+	 xSCXinrAgcF8F1FEE6vEXb0hYm0ZmdOHbmUiz0Llg27cdMxD7Vi95tQSvOcYHrpqCPFMG
+	 Yj+1TBD86SX5uEFYp5QOcmsA+s6kGs+1iteHzbCxIX2ca1qf9Lwz5ucpDHailTZHy7hCG
+	 abSfjHzn4/SadcGIMSd3TiaKIPRDD+nvbx5pw13cUL2TKOBtg40K9IMNpFI5XiJUdos20
+	 +Qc8u38NYANMN+aJLwo47T7HJuRqr7eRGIMe0hXlMmlHYtzgGyVM7nv87a1JauE+fRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798117676;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=89cbTc0UqulHj5crGxRxHUqMMRV9II3f+tb5SZ8AcS4=;
-	b=V4hgf42/l0wbni44IaIn7/LrOgjSJyAxkIPxLWyE8XWB6wk3MxvtczdtVbUFxpx3h4V8
-	 ZqVfcWa/iemLbUN46WGk3jfU7lYdhv0SqKfxT2bM1t5eTZw84aJd9miAoMe4heX2rMyNz
-	 uPR7NKQtMrKXVwq9qmI7cv2a6IoOCAbkA4WpjinrbzDR9PjpaiEYhcFwkhmY9tNc0JDqT
-	 4G2d5Q3EYn93d61Mqb7gZL2rkP155PSN6JvzxlGeR/D6R6HgsnQr3cloksMtg3g0R7AiC
-	 vDTxtlRKzHFcbb0qEJfuFtNlHNYXm4Vd+NatyUsZeLMmHhaFaAHVJmTEEBMCEM4At5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798117864;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/rnq7ipvc31owtJAaaGuMgYfUU/49D1mtDZ/ge+FjSk=;
+	b=1F6uwMRmIHoOD8XZCGOt3/mCOeIrPHMY4E8q51looa9mSCg6DhQlAR+xWb+3j80JQXK+
+	 iefy3bEZI7qMCig77vFEuyKBEYrV801mhgUZEF7a7tlf6N83V2EigO7o8fN3RRZbJSk9J
+	 5gEVzSmYQscRyakezmGuATG+vyaKayH3Wk9BPQWyk+OFuscxg7jcnx4zu/XbuekqLqaGJ
+	 lblGb7zCm4HRCPz4KTAlsRnaS/hMsDEMOok7TdTxokUdTdT1nEdKgAJwtgIH7kajxxKWv
+	 wZ4kamW8Lw1OfU+klnuJWdEJ+7ztkLe/Gfy6m5h3kWvk9jwvJQrn+JiZETUBh+EchUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pubyun.com;
-	spf=pass smtp.mailfrom=pubyun.com;
-	dkim=pass header.d=pubyun.com header.i=@pubyun.com header.a=rsa-sha256 header.s=mta header.b=ffU4L8AX;
-	arc=none smtp.remote-ip=118.184.176.68
-Received: from mta.pubyun.com (mta.pubyun.com [118.184.176.68])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B6FF1606A31A;
-	Thu, 24 Dec 2026 13:07:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6FF1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pubyun.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pubyun.com
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Wr+dwuh4;
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39562606A31A
+	for <ceph-devel@vger.kernel.org>; Thu, 24 Dec 2026 13:11:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39562606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pubyun.com header.i=@pubyun.com header.a=rsa-sha256 header.s=mta header.b=ffU4L8AX
-Received: from mta2.pubyun.com (localhost.localdomain [127.0.0.1])
-	by mta.pubyun.com (Proxmox) with ESMTP id 4AB4B30ADB30;
-	Thu, 24 Dec 2026 21:07:43 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pubyun.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:from:from:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=mta; bh=89cbTc0UqulHj5crGxRxH
-	UqMMRV9II3f+tb5SZ8AcS4=; b=ffU4L8AXK9eG0GVI3I+WtqYZD7CXzjZdlKgNp
-	AT+srCAVI5e9wS4mM0DJjMmk6Rkcw55/nnMQ5xILZiHPF274u62jyzMCl3uuyWOy
-	n5Oyw308JtaqirLPHm687RpV32POkxueys8ute8w7zEGj9R3yNuwb0oT6ozDVclq
-	NNufRekaHaONv/15HT08IK7n6r3DpypFqvCGvTLhLBUgHQVr0Ddustgbf5a4NRtH
-	w9VgQO0bp4WJMyBw93ZXqS44plOnpT+BIQ5ykmCTvUhR+3JqfTpp95TsqknMOGs/
-	kLeWkJ8OmkYh1HT8vLqTOF44bGfOerygSaDYDFGjWC1IrPKJA==
-Received: from pubyun.com (service.pubyun.com [118.184.176.3])
-	by mta.pubyun.com (Proxmox) with ESMTP id 2090730ADB47;
-	Thu, 24 Dec 2026 21:07:43 +0800 (CST)
-From: Peng Yong <ppyy@pubyun.com>
-To: Daolong Zhang <dlzhangak@isoftstone.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
- Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>,
- ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ceph: refresh stale truncate_seq during writeback after
- concurrent truncate
-Date: Thu, 24 Dec 2026 21:07:43 +0800
-Message-ID:
- <179811766305.876788.16788963310842109530.ceph-m1-review@pubyun.com>
-In-Reply-To: <1798096836.6B2CC7C2.002.4jw0dH1B73z49lS@fangwg01>
-References: <1798096836.6B2CC7C2.002.4jw0dH1B73z49lS@fangwg01>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Wr+dwuh4
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c5552e47aa3so388212466b.3
+        for <ceph-devel@vger.kernel.org>; Thu, 24 Dec 2026 05:11:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1798117862; x=1798722662; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/rnq7ipvc31owtJAaaGuMgYfUU/49D1mtDZ/ge+FjSk=;
+        b=Wr+dwuh44ZXW1iyrbx4nA5jd4pHFY5AiAyyi4pg7mgfYwj31a2Ea9XOapSbtzAMdAP
+         oWU8sAgeNhl+3PzONaOX9UvnkCZGNfZbr5hBc7b8nOdK+GLH05pUEbJOqjHDVQnyJsH/
+         7u5NniRfYoLCVy1Z+HwrerM+au/HpUNz/RthQMvVUv1yF0SQKLygE72g900tLaKRy22h
+         /yt+TZAnLadqzZzjDnmAQz+0W9M9gI3sbHmclgnmk8mdIU8zGZjvqT4cEhLbGCJLW54O
+         7bOdl9QXU7WC4kN9W2t86Vzx9QZj6w+NZ8NQHdUkc4nUHcX23isBL1+90fcIsQp86T2N
+         mlQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798117862; x=1798722662;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/rnq7ipvc31owtJAaaGuMgYfUU/49D1mtDZ/ge+FjSk=;
+        b=F5PIw9W2L1eY4KnkbXecWoMQ86AnFplirXixqNQyNPk7Jw5+6zdlt72r8wu7YqWTtp
+         c0b9ngDP+BufrrAfO29X2jvQpn8Ets89EbepH1UMCRI6ftfJtlr6WFS2sEuSqppJFOIU
+         B8nPI8bLIfg8/u0Qko6m+ILBk6qfWotZjWbJiJ1gWPrmuvuIBQRkoUjmmZE6dWYci/Yq
+         jZSq86MauHCp1YbvyS8PbMTMt+S99tXKE7s0lq8kHqvy4ai23sqdlfYfDXc8TahwraCQ
+         walzGZwGGc+bUI5L2Rg/7YrZIoS/Bc9Vy/aij7Olv/5QVtdcjmAr3UrV6K5JV3/V/S5w
+         mTLA==
+X-Forwarded-Encrypted: i=1; AL+hErFliok18BHZsK3Bpd6Ny9hhF5PBFSun5N2sQHwDm1YSHGFEdYh2M0R3c2pJMFIyevECG+I8gGaTJ4Sr@vger.kernel.org
+X-Gm-Message-State: AB4q+uHHXNjcxufr3agz8ByXStqVDOxLYXLAAT2CiFwUTJKchB3/K4gz
+	hyLEXKoiabuRtymmlvoDzdbbbvGQG2txOjVqEFiuuEP/V0FcU3c9mVO5AYMYO84qak5u4wSMXMy
+	aOLMWvvc=
+X-Gm-Gg: AZFdTZfRLN9zex6DaDJyqFNCO8k+uP9vvLnV2aADLzHmP3bb+ypACz4mPGJw0dii//Q
+	/KM4IJHNcfMzD7q3pprDjjuQgn35GYLL+3917P2pxQbZzUu8cbjitXHesrJ5GZdfGo30rBWdCZj
+	KxOKQMUazEc/pTBRMAKCEp6YZAchQNd3SZby3sbTwXbmhtH09JPD7OE1AJ68S7piiPVtc9W2bwR
+	TvMV0zhMTS2NxaxZ66lRVqS1cv/ZbBkMw4saofU0mjYks41apGTWtUxSYGApan58tG5ARRFmKpF
+	7qaaU0oWE6O+A+TbY/v3QKqIGHM/6s58KKuccYbK4ckxMWQu6RckZxlQfcWiMMNHGd7xBbD09jS
+	R+okVrZcrN2KZodAKRQN2s69SZlJ0e3xGtuWcL/yU5ic2XmoyBDy/wBHi8Jem66wO3EuNthYUvd
+	agpT/yK63IF7er8139vhhCLETV6Hjpg5oHKsTOvHzQIH6jNmaIJw91TWGtgh31wW8VNam9EaglA
+	JVp7im958ACi13nErHGbyqZrXLyiebAQmlBPzoFrcGb/SLXwbB2A//SqzPm2nHqM7oa/8Tyl652
+	LyUUmbIcb3TVfwrQilHiy+koeblW82OJmOZswv/HmUY8RK3vj99uYsUQClwg5KVST9oftjwnu4E
+	G/462jrKrF89JKp2+9ecRnVxH0WReK02M3RXBm72latyTtLFDErMR8oGUyPD2scDZ9ZJyEcMgaL
+	TIdauIj7RlCRSrIQKrOrx8Ow7Ocnc6
+X-Received: by 2002:a17:907:3f0a:b0:c56:79cf:1b13 with SMTP id a640c23a62f3a-c59ea801fcfmr585992966b.14.1798117861548;
+        Thu, 24 Dec 2026 05:11:01 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f245d9c3a2sm13141531b3a.0.2026.12.24.05.10.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 05:11:00 -0800 (PST)
+Message-ID: <a474ac94-77bc-4b4b-9256-616f1ad7ba58@clyso.com>
+Date: Thu, 24 Dec 2026 14:10:53 +0100
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -69,92 +95,81 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ceph: fix inode refcount leak in queue_realm_cap_snaps()
+To: Junwoong Doh <jdoh.kernel@gmail.com>, Ilya Dryomov <idryomov@gmail.com>,
+ Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Jeff Layton <jlayton@kernel.org>, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261222062729.1905662-1-jdoh.kernel@gmail.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261222062729.1905662-1-jdoh.kernel@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Daolong,
 
-Thanks for tracking this down and posting the fix. We independently
-reproduced the same stale-truncate_seq writeback bug on Linux
-7.0.0-56-generic against a single-node Ceph 20.2.0 replicated pool (no
-quota, both 64-page and 2-page unaligned shrinks, with wsize=4096 and
-wsize=65536), and tested a very similar fix (flush already-locked
-pre-truncate folios first when locked_pages > 0, otherwise refresh in
-place).
 
-A few review suggestions on this patch:
+On 12/22/26 7:27 AM, Junwoong Doh wrote:
+> queue_realm_cap_snaps() walks realm->inodes_with_caps and takes a reference
+> to each inode with igrab(). That reference is kept in lastinode and dropped
+> only on the next iteration or after the loop. However, if the capsnap
+> allocation fails, the function returns from inside the loop without
+> dropping it, so the inode stays pinned and can never be evicted.
+> 
+> Fix this by adding iput(lastinode) to the early return path taken when the
+> capsnap allocation fails.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 1ab36c9dfa01 ("ceph: allocate capsnap memory outside of ceph_queue_cap_snap()")
+> Signed-off-by: Junwoong Doh <jdoh.kernel@gmail.com>
+> ---
+>   fs/ceph/snap.c | 1 +
+>   1 file changed, 1 insertion(+)
+> 
+> diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
+> index 895968ab6a1f..177efb218075 100644
+> --- a/fs/ceph/snap.c
+> +++ b/fs/ceph/snap.c
+> @@ -749,6 +749,7 @@ static void queue_realm_cap_snaps(struct ceph_mds_client *mdsc,
+>   				pr_err_client(cl,
+>   					"ENOMEM allocating ceph_cap_snap on %p\n",
+>   					inode);
+> +				iput(lastinode);
+>   				return;
+>   			}
+>   		}
 
-1. Avoid taking ci->i_ceph_lock on every folio in the hot path
+Hi Junwoong,
 
-In ceph_process_folio_batch(), this patch acquires and releases
-ci->i_ceph_lock for every head-snapc folio even when no truncate has
-happened. Because we already hold the folio lock here, a lockless fast
-path works cleanly:
+The fix is correct. I tested it with an injected capsnap allocation
+failure on a KASAN + lockdep kernel. Without the patch, umount reports
+"Busy inodes after unmount" and then hits the BUG in
+generic_shutdown_super(). With the patch, umount is clean, including the
+case where this iput() drops the last reference.
 
-  - Use WRITE_ONCE(ci->i_truncate_seq, truncate_seq) in
-    ceph_fill_file_size() (its only runtime write site).
-  - Check unlikely(READ_ONCE(ci->i_truncate_seq) != ceph_wbc->truncate_seq)
-    under the folio lock, and only acquire ci->i_ceph_lock on a mismatch.
+The same return has a second problem from 1ab36c9dfa01. It skips all
+the remaining inodes in the realm, not only the one that failed, so the
+snapshot gets their post-snapshot data. I wrote 'A' to six files and
+left them dirty, took a snapshot, then overwrote the files with 'B'.
+When the first allocation failed, all six files read 'B' in the
+snapshot.
 
-Any party that puts post-truncate data into the folio unlocked it after
-ceph_fill_file_size() updated i_truncate_seq: write_end(),
-ceph_page_mkwrite(), or -- for a partial page at the new EOF that retains
-a writable PTE -- truncate_pagecache() itself. Our folio_lock() pairs with
-that unlock, so the lockless read is guaranteed to observe the new seq.
+Continuing the loop fixes both problems and restores the behaviour
+before 1ab36c9dfa01, where only the failed inode is affected (1/6 in
+the same test):
 
-2. Consider whether the pending_trunc wait / WB_SYNC_NONE early-exit is needed
+			if (!capsnap) {
+				pr_err_client(cl,
+					"ENOMEM allocating ceph_cap_snap on %p\n",
+					inode);
+				spin_lock(&realm->inodes_with_caps_lock);
+				continue;
+			}
 
-For local truncates while i_truncate_pending != 0:
-  - For non-encrypted files, inode_lock keeps i_size == T until
-    __ceph_do_pending_vmtruncate() finishes, and get_writepages_data_length()
-    in ceph_submit_write() already clamps the last locked page to
-    i_size_read(inode), so stale tail bytes past T are not sent.
-  - For fscrypt files, fill_fscrypt_truncate() already flushes the last
-    block via filemap_write_and_wait_range() before sending SETATTR.
+Could you fix this at the same time in this patch.
 
-If the pending_trunc wait_event() and retry_folio loop are dropped, the
-fix becomes much smaller, avoids uninterruptible wait_event() inside
-ceph_process_folio_batch() while holding fbatch folio references, and
-no longer depends on the companion has_writeback_done() fix to avoid
-looping on WB_SYNC_NONE.
 
-(There is a narrow pre-existing theoretical window if a remote client
-issues SETATTR(shrink) immediately followed by SETATTR(extend) while
-another client still holds Fb and has not yet run async
-CEPH_I_WORK_VMTRUNCATE, because LOCK_XLOCK keeps Fb. However, that
-already affects newly started writeback passes via get_oldest_context(),
-and if worth addressing separately it could clamp writeback EOF to
-min(i_size, i_truncate_pagecache_size) while i_truncate_pending != 0.)
-
-3. Move the check into ceph_check_folio_before_write()
-
-Placing the check inside ceph_check_folio_before_write() -- right after
-the !dirty/!mapping and snapc checks and right before the
-folio_pos(folio) >= ceph_wbc->i_size check -- skips the check on non-dirty
-or non-matching folios, immediately uses the refreshed ceph_wbc->i_size
-for the EOF check, and lets the caller reuse the existing -E2BIG
-unlock-and-break path by returning -EAGAIN when locked_pages > 0.
-
-4. Commit message detail on OSD behavior
-
-In addition to the two TRIMTRUNC orderings described in the commit
-message, when the object does not exist yet at truncate time the MDS
-TRIMTRUNC is a no-op ("object dne, truncate is a no-op"). The stale-seq
-write then populates the object while leaving oi.truncate_seq at the old
-value (we confirmed oi.truncate_seq == 0 vs MDS truncate_seq == 2 via
-ceph-objectstore-tool). Readers using the newer seq then get zeros from
-the OSD read path (latent state), and the first subsequent write with
-the newer seq physically truncates the object back to T, turning [T, X)
-into a permanent on-disk hole.
-
-Also, on the companion ceph_fsync() patch
-(<1798096834.6B2CC7BE.002.4jw0dC023Dz3jxb@fangwg01>): note that Xiubo Li
-recently posted a more complete fix on Dec 19 ("[PATCH 1/4] ceph: don't
-lose the writeback error in fsync()", Message-ID:
-<20261219-ceph-writeback-fixes-v1-1-8acecdbadf26@clyso.com>) that also
-preserves the writeback error across -ERESTARTSYS signal restarts and
-ensures the final file_check_and_advance_wb_err() does not override an
-earlier writeback error.
-
-Best regards,
-Peng Yong
-
+Thanks,
+- Xiubo
 
