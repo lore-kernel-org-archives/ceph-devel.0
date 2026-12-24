@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798088897;
-	b=zX7FD/YH2YGnkW7hrFgB4YAXJCcUQK0SIvDEuwmzBlIDPJSekb35n9WSfeR/QEbU4AW8
-	 kj+vQ3SDkSEYQUm5ykzmjj1ATHVi87ExVvAbCopDTgYO2FzJLBZOp8wTz2oU6t4xnxN51
-	 OIR1xXBpXanjvbx/8eTaaiIxxsM1EOTHhZO5lyuVcd2b/cjnBs7/PUt60Tkm07Iy4MxJu
-	 5T0s4mRQGlGfLc7Qw5V/MxqpwwTe7rMko9mXngFjomYo2zUZaTX2Vs6cpcJ2Y36SVheEO
-	 EwGA8l+G/agoK7yk4ipvYwrFu110O7MsHib87soj0207yQZW4CWkc0qoj/oIMp0cvsQ==
+	t=1798089746;
+	b=d1lfkQrzifUyaz+8AujZKdc6Mj0P9wgfXokx9R74Zzcj/UAQXMkI77vGjL4XWLDFOYfj
+	 /+hMEqLXwK9pfTil1kis0nP06PeWnCfeUW+zTutWrufkCSmOaUaopi07SSkMUG5A8a6Gz
+	 e6kR50IIA48O6Xal0kXpeFq2DZ69d7rZX2TO/FVOwQQRRoRdm5Wh6gIyHl3bd0VmyCo4o
+	 40F+j+oA9il2JLU/v41Tt1twDpxeDD3VsVaG5QKGQFmMdMTBHtUpjRRv0RNGSWNG8TTVA
+	 dHXSa2iaSQXM89qMo6T13H9e4mN44+OD83FH9xe7aLEnhm1CfkHFxMVXzoHeQbJdb0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798088897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798089746;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=HS6Pis6WaFyibHajtPUaUXzkw2lIxRUfxBVqoZH60L8=;
-	b=p++OnaKt2Xa/jY4sUQwpGhOR/+FqJcdzjhfwnljL3FwOqt+FlmTbGJ4db/OJQhLlW6tY
-	 PeBDyK44ehLnjglsjT4qh7tJhHeyHLsw+YwrSzl/fmW+NvhdgGevfOSBPQdQa8wmK8pP+
-	 psBaRqjU50wcYkInU8p9NRZ2CkxoeNiPexA3VzL65EwbHbiZiCbtoGbJXq5QjU5HNgMir
-	 wrXZjAsyVFy3kZCFbmTqG4B2WeAdj5oFS9KirAFt6cSZcFPty9+g+n69dp14uza15Nb9J
-	 fU/xWc9hXLYwLJLvqbGeJGZW7mXVSKUIOEpClgoktYbN/ZJQD4mYu/o8gCC0tzihGJw==
+	bh=o8rQv4l9tQ+FgXiPhyXIdZAxLDsSeUHTJtwXnD4RzU0=;
+	b=ia3mAwnQ1tV1jHKvJwWCZag/CVG5lLyzx8fn3EWhDxIuWZOOaBdWvoW5X2dx8fnf92gs
+	 DrgF70kAWNJJQGn7H/PD2rcfZpAMUJnu+1ya6klYS8EbM/QnFSPuLa7KsfR782Zcv+ua4
+	 Emz8IEeH7wXXDudrfj6Uri3ugCPL5nSm9lOTdFtuWE8SqCAFYbR6g0SjQ2FcKzUMq+W6Q
+	 6q22/EpBKJG9wX17fwXG7DwknXSmXIeFUI6bwPEQMVCtINFwzkc7jIpghJHWvr/occt5a
+	 t/MqQf8KoQM4Emh8S1rMBPzdTBKKOm2ewrE34iClomR9SJN0V28Sg4Y5ica+uJGr1zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=clyso.com;
 	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=RSmQlezC;
-	arc=none smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=QQU2GvwU;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25758606A31F
-	for <ceph-devel@vger.kernel.org>; Thu, 24 Dec 2026 05:08:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25758606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E9B606A31A
+	for <ceph-devel@vger.kernel.org>; Thu, 24 Dec 2026 05:22:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95E9B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=RSmQlezC
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6c930481f2cso3388701a12.0
-        for <ceph-devel@vger.kernel.org>; Wed, 23 Dec 2026 21:08:15 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=QQU2GvwU
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdd1aca7c7so15856945e9.2
+        for <ceph-devel@vger.kernel.org>; Wed, 23 Dec 2026 21:22:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798088894; x=1798693694; darn=vger.kernel.org;
+        d=clyso.com; s=google; t=1798089744; x=1798694544; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HS6Pis6WaFyibHajtPUaUXzkw2lIxRUfxBVqoZH60L8=;
-        b=RSmQlezCJyRvCBJTkyRnPWdGH27SEdyOSMEOSCLiCOYFv15z9GBg7swm1A4fGvRwbj
-         QtCxeUQJqR3dJFZAmfUiKqjZBGSS6keNhKHEKU1eiQE6461sdHj+TlejWcwLa5JTDkTX
-         JUnzwzkrbJ4/+Z8gBQ7UCMhjrHYECFxPQ2dz9iO1lB0dTNsKxsF6ts6c9S/uBSUbgue2
-         J9BpTcnNwS/EeqBToIeaOtqyCKLFmeFAig3+BKPCtaTP1C/lPSaCoTYNUNDwdoGuodIO
-         IAGfzyURqrZ4NIXJVsM3IPFzxi+s+QP5erQmHGjD88NHjmX/V9bSPZ4SGbCSjwtExBh3
-         I83Q==
+        bh=o8rQv4l9tQ+FgXiPhyXIdZAxLDsSeUHTJtwXnD4RzU0=;
+        b=QQU2GvwUnohcaDAuBnsN0vTCrYr3Q8hL4nzennuxEvXUrBjVebUjvBqSKsrPeAROcc
+         6LOHojOemiBD8LFU9wYnh81n19sIoyud2HyWKnVkEk/n9YG5d/FqrymHm583MJ91zPoh
+         6etzOdX2/phRyyYMsa1SZA56Wi9JFEjJK082mPnUpgUALA06RvlVa1GcOlVnAeRxxdWz
+         bOb/jCs17gmaRGJvvJ05wyf4JbA8oivORrd7xLFtpIKTSySJlfdynuax9zTKYkDWF1xX
+         OpcjxG8FJShMFwCExxLG+F8xmqKZSHRxBXn198l3mEH7sQiV5VF1WbjMM5tsCPKB2rZA
+         R2tg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798088894; x=1798693694;
+        d=1e100.net; s=20260707; t=1798089744; x=1798694544;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HS6Pis6WaFyibHajtPUaUXzkw2lIxRUfxBVqoZH60L8=;
-        b=daz0cljQRe2w/xLZMgLwtXzrvQfYOiCe4gWY65lfx/nrh57fingWfwZVfhZ7G1KlCe
-         kCpE6r/Dcb/SE1M3wsNWzHQYHXL+wsKcuOtXeKOJ0NavdZHrGvpSJ2R52gexjd1/Nn85
-         d9FqMeuBvYneHtOpWctituN/8bEMRd0u94ZN40nVAHCGznIUIhUG5wCvm0UuhA9OimLQ
-         aR1pvPl2wHO/zswX2oHXtc+ZAtERPR4RsBRyUvKexezlcEVfQEHtgJuB4NNcUFBInzrf
-         rce98egiGRkwTlXNbfI8XGijf5PinYjNNSz9TCiVpxvqMwQOQMpOavjOpK57OTEzqROv
-         c+Uw==
-X-Forwarded-Encrypted: i=1; AL+hErGhjXbbcv6e67dh2yEWfFExfgp416lRhi8T9LKeJzHm5bu/j4dWyzVArU+FGNrg00cYQ8sy9EwhTD6K@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKeRWv/YzqL++YzN6T8hzPNO1GSn3rj5+EtfoQi84oQudp42TP
-	FgZtgl6VufcFzb/klsombP3GFm9Ikccf4nMKj/WMKIyEwr/cx7JXHsLxUe8G9gIP3TY=
-X-Gm-Gg: AZFdTZcbHGikXKTCND2PmN4rjjepaI1mvIt+zjnyH6qGZYRBsC8Ehd1Uck9PRUUvdB7
-	Me/cMiMTiMAA4WEOFKGrUlZoq66YF9CYu1NUDHt5T0MRUH8C2/uds0LrZLNeUAk2w6iGxxQULoV
-	qaTuD+jsMhpY6MxFoHe+3M/buvFOp6h2CKPAVd9gHJKWqjO/XUYvgDi42/y7yhXyKyFgaZx4jkN
-	NcLgqfvA9jWph29IXQJgcZTkAuBpFuP3S56f3Gr+iUc3XQz4oBIr30hliuYhGNr3OveLMDc4Kgz
-	mrlf4rW3VQ6MVlP7qAbHCiauPEPtkHMkRlFCM27081e/irk+tEt9hD+d/3xodJkaFKKVCPHZjQi
-	t7ORTyLydiWCan/n7xp4rMEHUfjy3Rvvi2+6ylILa0V2HTEmunc246WjbtqK275xeUAiwXJzLNr
-	VTAiMkH+UEJk6WaPQKX8izq56pQ4BumCQWl9sKZcd2jEpQwu235oNliG4pF2pGCkkoyuEnaONgv
-	OlJ+hrWWc5z5BACowJBcdo41ZovlDMw+i789riBsPuLRNmsibRuhNiSkHP7Hqhe/+SaXwIpWJ2J
-	rI3VE/t4NCi0cLEv8Ocr09rMLVzk34QaF/q35sgHxL8u2JvO/5h5bdcy264F6q4lP0F1R2+SFtW
-	QJDRXjqSdwxGkUkJ0yEV74XfT3W7G/M6YRBFTO3rArJD8x8MiiBGeDyyBOjNb7mgCyB9UljiXOm
-	dnvFsj/uo=
-X-Received: by 2002:a05:6402:2707:b0:6d2:850c:d96f with SMTP id 4fb4d7f45d1cf-6d2ff4efac1mr3982539a12.11.1798088894021;
-        Wed, 23 Dec 2026 21:08:14 -0800 (PST)
+        bh=o8rQv4l9tQ+FgXiPhyXIdZAxLDsSeUHTJtwXnD4RzU0=;
+        b=Tupb3F3JwAn1y+LoNPccDdBewrK3xJKo3ypvsZTC05Jtghhw6MAPUEINx95KRdqLS/
+         M6nHhIEw7+Ot/mXlebgqeYiOqdBcsXY/Eq30qnLMPTwYDMCXJGlWxFijG0TfZcG5Bjjo
+         hsfOFMWIlmpnhXF7B0WY66u5wxkaJ3WiS2d2r/fpBTMPo7/+6J18OpUEvZZYF43VDPy0
+         5qJXaBN1rB8Ulx1hDf0+WlOKWGeR7zIjj50OrTqnojo/cccLSTqE+zP9+BA1w5LsVQ4O
+         mNftausoa57H2P+wG6nHYe5InkiDSlrK+b5HCWC/M+TXBvSGYTDaSJETyThVGlh55m6A
+         3Giw==
+X-Forwarded-Encrypted: i=1; AL+hErHFFh2/rHWEANOPZb0MoO9SUiWjbvBG9UVU5nVZyIzHKqKuwAGcwRFOAZT6ARt5Xi5lJl5i5CVcucXT@vger.kernel.org
+X-Gm-Message-State: AB4q+uELKr/gFFTwNavwHVJzkOo6YfPG3tfJvb//KGS1i0zwCp2D1vlw
+	UEJ63rbq+Crdpob5xv+2e1s8BZsKF6sFcjY6knHAq/oNFeOUTLeweLM7NLUWwH48Glw=
+X-Gm-Gg: AZFdTZevWzS+x+Zom3BREEEIWoK/5zXAv0oS6w/ek8lJzrwYp5G+mrcKaYutcJJWa60
+	zFUgVqRTES49aJfZnSNKG5NJ/lNOXwctFmX+gGNcunFr+t92ocgemouYa8xeH9K7hFe63Of2cTd
+	sz3Sy7QWFb0iwLTe+XClI9IEJ1fCtosj3IwMwb8p9yXpbdsnceBt4AbDdnoz3kXIDSHy7q+INIK
+	gnP0/2K+NdRxjtIi1g3BaK49sXaCQGk+51GW2URSAqmRqetTmNoCGseAP4Jlpd16r9FJZ4MMHgs
+	Q8YD7Sau69EvkrW8b8RqGvNARhP+SGeP75pEKr1T06lzTybYnceJcX3d9l9x+HbSQPoXtTcbhq/
+	eQS/63SbOF4xHVFcTcsvJ1p4AbOZ1JbSRbGveyQgKIq5C2RyqLirMHhoCSe+1/0AkeJP5Q/i593
+	KVzec3f104i04J3Ipx+xfwrzWIhu8H4np+Eg84hDLt7CsewajKaz9la+juSUxoe2lpNymnY4+dF
+	J5BFMUfSAaRyxL1XjqLlhNsamkeJDSrM9brXVSdpbqLjhFw7iraotupUffTq8p2vOJhqH+eR5qx
+	EK6o0NUoIIyQWUxe9jo1V+SlSRzT1mlr2wQSympjsSgme29gWHLG/3NG5+FE9PuvFNnGx50Mob/
+	XKONv9L8wqTClSBsYfk2PLdlHM2Eq5gsAlckj0B8DZ8VwBAqDQIgzIobUspo9GGDqtVEw9C43wj
+	A/2KwqZ08=
+X-Received: by 2002:a05:600c:198b:b0:4bd:d50f:5342 with SMTP id 5b1f17b1804b1-4bdd50f5b43mr137280705e9.15.1798089743872;
+        Wed, 23 Dec 2026 21:22:23 -0800 (PST)
 Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cba8sm12526005b3a.35.2026.12.23.21.08.10
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f722b71a38sm90406585ad.48.2026.12.23.21.22.19
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 21:08:13 -0800 (PST)
-Message-ID: <d729f10a-9715-42d5-8fd7-ec727a5b23ad@clyso.com>
-Date: Thu, 24 Dec 2026 06:08:06 +0100
+        Wed, 23 Dec 2026 21:22:22 -0800 (PST)
+Message-ID: <249a368a-adea-4a2f-a22b-5d42e031c835@clyso.com>
+Date: Thu, 24 Dec 2026 06:22:16 +0100
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -95,52 +95,54 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ceph: validate file layout from MDS replies and cap
- grants
+Subject: Re: [PATCH] ceph: reject empty MDS reply trace when is_dentry or
+ is_target is set
 To: Zong Cao <zong.carry@gmail.com>, Ilya Dryomov <idryomov@gmail.com>,
  Alex Markuze <amarkuze@redhat.com>
 Cc: Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org
-References: <20261223001148.1211325-1-zong.carry@gmail.com>
+References: <20261223001140.1211223-1-zong.carry@gmail.com>
 Content-Language: en-US
 From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261223001148.1211325-1-zong.carry@gmail.com>
+In-Reply-To: <20261223001140.1211223-1-zong.carry@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
+On Wed, Dec 23, 2026 at 08:11:40AM +0800, Zong Cao wrote:
+ > Reject replies with len == 0 when info->head->is_dentry or
+ > info->head->is_target is set by jumping to bad (-EIO).  Empty-trace
+ > replies with both flags clear (such as error replies without a trace)
+ > remain unaffected.
+
 Hi Zong,
 
-Thanks for the patch.  I tested it on testing (52117d176e39) with forged
-layouts injected into handle_cap_grant() and ceph_fill_inode().  The
-WARN and the divide errors are gone, with no regressions.  One problem
-remains:
+Thanks for the patch.  I tested it on testing (52117d176e39), with
+fs/ceph and net/ceph built for a KASAN kernel against an unmodified
+vstart MDS.  A test-only hook in parse_reply_info() drops the trace of
+one chosen reply and sets the flags as needed:
 
- > +		ceph_file_layout_from_legacy(&layout, &grant->layout);
- > +		if (S_ISREG(inode->i_mode) &&
- > +		    (!ceph_file_layout_is_valid(&layout) ||
- > +		     layout.pool_id < 0)) {
+  - LOOKUP with is_dentry + is_target, with is_target only, and GETATTR
+    with is_target: testing oopses in handle_reply() (null-ptr-deref at
+    0x0-0x7).  With the patch the stat returns -EIO.
+  - LOOKUP with is_dentry only: testing oopses in ceph_fill_inode()
+    (null-ptr-deref at 0x98-0x9f), as in your changelog.  With the patch
+    it returns -EIO.
+  - GETATTR with is_dentry only (no r_parent): testing does not oops,
+    it hits the WARN_ON_ONCE() in ceph_fill_trace() and returns stale
+    attributes.  With the patch it returns -EIO and does not warn.
+  - Unsafe MKDIR reply with both flags: testing oopses.  With the patch
+    mkdir returns -EIO, the safe reply then completes the request, the
+    directory is there, and nothing stays in the mdsc debugfs file.
+  - Empty trace with both flags clear: LOOKUP gives -ENOENT, the same
+    with and without the patch.
 
-(and the same check in both hunks of ceph_fill_inode())
+After each case the mount kept working and umount and rmmod were clean.
+A regression run with ENOENT, ENOTEMPTY, ENODATA, EEXIST, ENOTDIR and
+EISDIR replies, a 1513-file copy checked by md5, a rename loop,
+hard/soft links, xattrs and find after drop_caches gave the same
+results with and without the patch, with no "parse_reply" error.
 
-ceph_file_layout_from_legacy() returns pool_id == -1 only when all four
-legacy fields are zero, which ceph_file_layout_is_valid() already
-rejects.  Every other pool id is a zero-extended u32, so
-"layout.pool_id < 0" never matches.  A GRANT with valid striping and
-fl_pg_pool = 0xffffffff passes, getfattr ceph.file.layout then hits the
-WARN_ON_ONCE(id > INT_MAX) in ceph_pg_pool_name_by_id(), and reads fail
-with ENOENT.
-
-	(u64)layout.pool_id > INT_MAX
-
-in all three places works in my tests: that GRANT is ignored, a new
-inode gets -EIO, and the other cases behave as with your version.
-
- > +	if (pool < 0)
- > +		return -EIO;
-
-(ceph_pool_perm_check())
-
-This branch cannot be reached after the checks above; a printk in it
-never fired in any of my runs.
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
 
 Thanks,
 Xiubo
