@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798186740;
-	b=qh/PLgxd9OS1G8EtY4r+CnfnQ/X4cadEeZ9gDfwPj3ZtjTn+td3UW5P6I1O6DcvE4HuO
-	 jP64A0r0DiLe5Mkhr8f3GQgATp+Lya/ioEDUk6gFzkdW070R/ddLWdb7CMJz92uGKfr4i
-	 zK3SC0dZKEl8Q8bfMGORNUHgLHPMOLvmd/hn10oD0OBO3g+8st+WSA/rISipIoJCp7a6i
-	 wihPllbZqGHUS1TTwZdST7vM9rN/CHnHVxqqCPy56HVly2+axH4RslLniDLH4J3BRKL95
-	 HnZkzeVPAaaJ6KCm9Gsf04Nycxu8bRkuBxH1DVBNh35pJZL+l1riT2NRVRBUjzVL3hg==
+	t=1798187263;
+	b=fVYVjXB2H/Cwy/OUUYvrVXsw4kzn07M0rqeYy5jZHzQSByH6wJpAd0sG0GPSnAxcIE9i
+	 tfVm1uGALf6XozwFM7uWP5sUzhHFObBerSt9Wm/IZvKsjH0UDomX5sl6G7Nx0Q4yLxT7X
+	 gl1cG6SDZnsETLhVF0XStE+iA/4lMyl33I0RHPeNr1gBIY/LeeZlNgihdU5LSZ5zfiIZD
+	 TY5vI8vfkVvuBsGpUOkY5FowWfvydsBxwWXFKHp3W9x3k2L6bwZGrF0O1jol2a556gZs/
+	 yz53dKASkgUO+xEGE8LoEjqkt7wT7Umg8Clk/ZxQeYhqcnG509ICfcF/TPpfq299Ehw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798186740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798187263;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=U9bpdX1TUdZjm9hXN3LFjjkyFRnseb3NP1HQr5OWyQE=;
-	b=XB4yeFjZMcJDKrduLXnzdAXZV+KEYy6yfo0ufd3ci350lmcE+zjiKOYUolJZ9icEWLvY
-	 RWXTZtYABkPPtD1UZNIb367RVw5pOIs4G7SUIugyVIaPQ3jEgf9qFtcf1UXaWY4Tc1ZOz
-	 8thPbuuAOZ3L9XIZIjCVFC1qhokYCSV4Mne7GsLpoFdMqP5GV4qB3FBaR31GmZQ9w5dWf
-	 lvi0GzMKJ9YNXVMr3egc9qxRH8lsUJ+F9YU3ocvAr/kOQgA4owWY5sQsNrOiODggeX0hQ
-	 648WXhAUoBY06XZ91X3Vg5Ybon5MGnGuveglackJ+df0ZPTcAqfp3h5eNKPShBkPlgg==
+	bh=HHMDHHA/n2k+q4bKUs/slv62zrJQnd4CCGpOkhcoXn8=;
+	b=G9WuKv7xJbHN3SvB5578f7MXFj6wyZkVewMXiT3m73Af+ymt37LUBTJ+z8b6g0k/HlQa
+	 6YhI8bt0sKFFE5D8iqvnsO73BUwyHgCvNI39VyeoxSeryn/cCkzjLTBuUN3wwVDoSIeeA
+	 XsXEG0e8aL1k6D45kiAMvl+r+Oq+uMO5iC5EFVwUI+cLdgysotefElxuJ5Ig7ZkBbci5M
+	 Q4B3pnjVrBldqMg5WJ7aiLO8+TmgcVj9IRAgkcsCrBmQ0kNp2InNUvq3JJISGZcdNuRuc
+	 XcNy6sOu3mz7JfyRPBz/SQ0v8/DwXcNRz25UnUGs10wFAUOZ2HlwRk+f0piQ05GFt+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=clyso.com;
 	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=KucRYnNl;
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=ddWWK+S8;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DAFF606A31A
-	for <ceph-devel@vger.kernel.org>; Fri, 25 Dec 2026 08:18:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DAFF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72400606A31A
+	for <ceph-devel@vger.kernel.org>; Fri, 25 Dec 2026 08:27:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72400606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=KucRYnNl
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b7ddb99db4so4248117a12.0
-        for <ceph-devel@vger.kernel.org>; Fri, 25 Dec 2026 00:18:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=ddWWK+S8
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so31890135e9.2
+        for <ceph-devel@vger.kernel.org>; Fri, 25 Dec 2026 00:27:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798186737; x=1798791537; darn=vger.kernel.org;
+        d=clyso.com; s=google; t=1798187261; x=1798792061; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=U9bpdX1TUdZjm9hXN3LFjjkyFRnseb3NP1HQr5OWyQE=;
-        b=KucRYnNlzPenEpAV9V4bfu2Vej2tCN6ADJK1PjF5OkvemRX8rjqkir5R1ZpdezXScT
-         h5JlA4hv85pKwUjQqNrbEW1Py5UqNGhvP7OaBpgSIpEbMH2srcCumblDiRE+TPncl7rr
-         QzGo7i0yceZFB4B1lK7lnGctWcnIy6l5jObHnQjSwpk4wqZyl4HtOCw3exHDbz+hxUlw
-         Hv/f8FM3E7iPpQvqaRMkVSIp0evJHNyBD/fwyOORUCVzfXYGBvYaSepRRoAGaUsdyJO9
-         w8apeG5tY6+iLYKCGovbP/xD2e0nvA+DOwvk6qeoqVfhn2/pvhfalqpAo98PkZavxlhM
-         CMzw==
+        bh=HHMDHHA/n2k+q4bKUs/slv62zrJQnd4CCGpOkhcoXn8=;
+        b=ddWWK+S8qMSqmJ/5DbeWqA0grmDyBI46P+VgJSA01yf0/0m85QidTrB8Sy+OeYSGPD
+         SllQr60sMIj85BdOJiRKcqo2EXl+4zpjImEbehwSRS3yvAqRD6xRhnTqsXdw+Jtd5NCu
+         uWlV6Q/uuKq8JGQ7tiv1Wr1XghcaovMTO2hFRD2tUSSEVvkwOugHOd1gIVO8Tqt9eAeG
+         Ba0FhH805YOJUal8XzMvlUHJTxdZm0AJ7szp+Ie5hG8UVM7nivhlmn6HdKL3uk0exvRG
+         sxDyr8zJc44JLVi8pnUXCYs1iVWj/ZtR2ISGtU9vgOXUmLRiP2kgEG71fXnjBuV2pH+f
+         I4Ew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798186737; x=1798791537;
+        d=1e100.net; s=20260707; t=1798187261; x=1798792061;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=U9bpdX1TUdZjm9hXN3LFjjkyFRnseb3NP1HQr5OWyQE=;
-        b=VIELPoXbkohRHAy7jrl+bizIt5pZXqtGq1YiK83KbuEAmk4f8KEShaoQ+X2dgHH8V8
-         KnTqtwTIbo/dyKq8QbLukriwR1dsP7OehCSEaUu42Wc5QokTlRwr/TDHIfC3/JC1AWJT
-         NAT6srMEdXxy1jQ5jtBuBUTi8SReDswnFgcCHLy3cljriY342Lic7VrNvN9mfTZmJsjW
-         Rc8r3xed+kmloEcLgrW9slvMx6y20hL6kG9U0yIJe+HpTfTqe69iZrbv1JlApCNRLRxv
-         ywc1YFtL1kgYJEZsdMsHjCl96MFqra2Clrdup2KpIU1hpL3eBOrJyvDYxji9UrcDp1Ru
-         bopQ==
-X-Gm-Message-State: AB4q+uH9fbxoZcuSBNs6jLsbz5IXQxjeyGYV5g2UshNXVTJM2WLfeGeI
-	r71gp33oW7E0IRC7j0h/+oij5kcYXnn2kiNWFjBHkWKfy65ZA/NiWnLuqxFdq+Wv5VWBWlp/95o
-	evsFREWQ=
-X-Gm-Gg: AZFdTZfL+DIt72y6I4wRV7qNZev/EgdkF3FzzSJXGZyW2bxqqrwW47yqn/Idc6dOLkr
-	RnkFSSuj3lQzp6oaJpgm9ePpXlEUCKwJZRdRQiwcE6Ns0/piLgjbXkyF5jy1e+7quVQoKxxVRl3
-	rASS0qFlohvJ/zhbEskEHpvvqTSp3Sb22R48o7ESgixOkVmP1V4N5l2qrvELxOaMqfsnFwndjDA
-	Q7T1r1g0hrEnsRODJZvvrysJsxQAQNiX+0xAD5cWOXJIR4+GD3ayh5V4kO7qid2MM+qtfbzQGsp
-	DDTeHi/F65vo/rMuhMibmVS7DxwhNEoZq6JYfk9SdLmXOVMrU+bcPTNXOKKi5ElZVNfMuopPyLT
-	vzjZEuSxEREOXvv+80BYTNtM7SpKFf/wrymNPDN1yI/se7U8NRbXbGKF/+3dNcGRUTL27wEBkXn
-	iKG/0u2CvFpAXMPmgzF4aIHD2UgFG4wT6beGSGH1t+/LZY/bYuA57+jdFl283bX5iDJ30uFC53O
-	w9acmQAIeINNFgrig0GMCEoie638fZXdZK8y1BqPl2fSybxs2lkBJr0CIT9FQ4162Xnx9JgdGxz
-	JZrrSZfFkC3AYMNTiWnEVEulK16XX1/haxFrRU2FY10fMZvTqYKa9dc1/qwj3/jwBQnH1B79fri
-	7YvPIfXgTCDJ5urLXrIctgQtzCmvpjdWx
-X-Received: by 2002:a05:6402:4287:b0:6cc:db97:4d9b with SMTP id 4fb4d7f45d1cf-6d30055976fmr6485677a12.43.1798186736997;
-        Fri, 25 Dec 2026 00:18:56 -0800 (PST)
+        bh=HHMDHHA/n2k+q4bKUs/slv62zrJQnd4CCGpOkhcoXn8=;
+        b=2KDknmtx7TBxU+Bse2IA67IqUOuBnztc6Z0B5+xTFl2IZW5quMQx+V5ks4GbN1JDPT
+         9P8a/ZniCYAhh02spY5Dz6/eGUduD+bbQPwoj2gRmpUwvMsUeK29ANUZAukcWBCewHPa
+         kJ4kpCnODyuWZwXYxtf8rfzC5g4U67//8a1wufGqQxnRFbx4N+/OH9KByM1PRUFnVEu0
+         K/YkzEqzbZ2xAMhJdd1uAu2jcLlcqOVMck0e512aIw952rL83k2SFSzR2Y/1Awtm3v+R
+         jPzq+Avs5dVWVyXVxXY07NL5dKsQG84Bl4YX3cRb06Dn6jnHA8Vnr71p0m+cPkyA15pm
+         Mx3w==
+X-Gm-Message-State: AB4q+uHhpGpNaygFoDvt1sujVdxeEGQAs3ATQkrJ4IYgzxD4kj5oXDiw
+	cRwI05iT47r7aXS21CPr+4KbtZmyo2Z+GWzNhwvy6HZrIDaesDHUf+oM8F6UGROmfuQ=
+X-Gm-Gg: AZFdTZd8E4iwyDZaNZ5DjmBymuKeZ/yyeBCKAfbE+w9S3gQEAeewr4Z/MNEgkclTiuy
+	h6EoYPK1BiPI/MYBDn7UrReEWxATBPRofMrTJsVsBjZVfszSZfjtoy/bKXcWaxAnsk2Q5F3nk+y
+	m6JaEQwFn14l3OEwsMX+v/7lGTBiAQDHSWtbGFrlEPucyN/uGB9n/QWmd9i6dLOnhyfuKnq+h5+
+	KZQWwjPMpCARdh/sDcaMxHwN6YS8qOWHd4cDmUgvt72frejincwJdPofYOnr8M/WFXkjYxY3Icb
+	pVlrh7Cxf6aS2v4b2/xZDVIzdkitSPwMG8NYsPkyU/e5vJ8REg/HrTsO3J8PvcTlrd96fSwfKvc
+	MoGQWTuKbrVFbjET8APusJVuADzJVTd5cLz84jMi4obYFVlC6i3XEfVa+BePt6Syi+dRSv9BcW/
+	P6cBC0IJkiTVK3kr1lmn6ll0mMYkxtgPw2Cv1sfiIJTUWe7PgTOnqhudxJp/vYDBtrPWVYmBGRL
+	Vc7I+oHXnLqhPk3afziHVHdpX+na0uMvT3P95dph7p78yWIC0q8efqheeWXAUK+5nvZ7P8aDBHj
+	oCeduyyrKUfkob/9+SdJ5hTxbyX9PrIlhCujGwX3rHaJ8UZ5LHfnkeTWdsh3AZNBk/k5s6ZqgaT
+	3JVxJmHNb+C0GDhXurjParKl2E/q8jdMM
+X-Received: by 2002:a05:600c:1d83:b0:4bd:813f:558a with SMTP id 5b1f17b1804b1-4bdcf8c0766mr188913215e9.13.1798187260950;
+        Fri, 25 Dec 2026 00:27:40 -0800 (PST)
 Received: from [192.168.1.5] ([112.22.227.25])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246294ab8sm14599421b3a.52.2026.12.25.00.18.53
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b43a6fsm32102112a91.12.2026.12.25.00.27.37
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 25 Dec 2026 00:18:56 -0800 (PST)
-Message-ID: <b45a903d-ee91-43b5-ba4d-dfd9acf848e1@clyso.com>
-Date: Fri, 25 Dec 2026 09:18:50 +0100
+        Fri, 25 Dec 2026 00:27:40 -0800 (PST)
+Message-ID: <1fec0627-d227-46cb-b21e-10ad32cd1964@clyso.com>
+Date: Fri, 25 Dec 2026 09:27:34 +0100
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -93,124 +92,51 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ceph: drop failed writeback folios and report wb errors
- on close()
+Subject: Re: [PATCH] ceph: fix inverted condition in has_writeback_done()
 To: Daolong Zhang <dlzhangak@isoftstone.com>,
  Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
  Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <1798096837.6B2CC7C5.000.4jw0dK1rYMz5Z5T@fangwg01>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <1798080023.6B2C8616.001.4jvtPy5Ymnz3jSw@fangwg01>
 Content-Language: en-US
 From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <1798096837.6B2CC7C5.000.4jw0dK1rYMz5Z5T@fangwg01>
+In-Reply-To: <1798080023.6B2C8616.001.4jvtPy5Ymnz3jSw@fangwg01>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 Hi Daolong,
 
-Thanks for the patch.  I tested it on top of ceph-client testing plus the
-patches queued for it, KASAN + lockdep, with real -ENOSPC: dirty the file,
-let the data pool go full through a quota, then start writeback.
+Thanks for the patch.
 
-The case you describe reproduces.  Without the patch the writer still reads
-its new data, another client reads zeros and close() returns 0.  With it both
-clients read zeros and close() returns -ENOSPC.  On an encrypted file
-the failed folios are dropped as well.
+ > -     return ceph_wbc->done && ceph_wbc->index > ceph_wbc->end;
+ > +     return ceph_wbc->done || ceph_wbc->index > ceph_wbc->end;
 
-The queue already has Andrew Morton's "ceph: preserve data writeback errors in
-fsync()", which fixes the same bug as your "ceph: do not clobber writeback
-error in ceph_fsync()".  With it fsync() after the failed writeback returns
--ENOSPC, so that part needs nothing more here.
+The change is right, but the same one was already posted as patch 1 of my
+mmap series, first in v3 on Dec 10 and again in v4 [1]. So please drop this
+one, I will carry the fix.
 
-Some problems remain, though:
+While testing yours I found that this line alone, in my patch as well, is
+not enough. After ceph_submit_write(), ceph_writepages_start() goes back to
+process_folio_batch while the batch has folios left, and that skips the
+check of nr_to_write, so done is rarely set:
 
-On 12/24/26 15:20, Daolong Zhang wrote:
- > +static int ceph_flush(struct file *file, fl_owner_t id)
- > +{
- > +	if ((file->f_mode & FMODE_WRITE) == 0)
- > +		return 0;
- > +
- > +	return filemap_check_wb_err(file->f_mapping, file->f_wb_err);
- > +}
+                 if (folio_batch_count(&ceph_wbc.fbatch) > 0) {
+                         ceph_wbc.nr_folios =
+                                 folio_batch_count(&ceph_wbc.fbatch);
+                         goto process_folio_batch;
+                 }
+                 ...
+                 if (wbc->nr_to_write <= 0 && wbc->sync_mode == WB_SYNC_NONE)
+                         ceph_wbc.done = true;
 
-1) After one failure, close() keeps failing for every later writer.
+With 60000 dirty pages, every 2nd page of a file, and 13312 pages asked for
+by the flusher, one call still writes all 60000. With the check moved in
+front of the goto it writes 13312. I will add that to my patch, and Cc
+stable as you did.
 
-filemap_check_wb_err() does not mark the error as seen, and errseq_sample()
-returns 0 for an error nobody has seen, so each new open starts from 0 and
-finds the old error again.  After the failed close() I removed the quota and
-used the same file again, without fsync():
-
-   open(O_WRONLY), close(), no write     close: -ENOSPC
-   open(O_TRUNC), write(), close(), x5   close: -ENOSPC, all 5 times
-   cp /etc/services <file>               "failed to close", exit status 1
-
-The data of that cp was complete when read from another client.  Without the
-patch all of these closes return 0 and cp succeeds.  With it the failures went
-on until somebody called fsync().
-
-This variant marks the error as seen but leaves f_wb_err alone:
-
-	errseq_t since = READ_ONCE(file->f_wb_err);
-
-	if (!errseq_check(&file->f_mapping->wb_err, since))
-		return 0;
-	return errseq_check_and_advance(&file->f_mapping->wb_err, &since);
-
-With it the first close() returns -ENOSPC, the later opens above all close
-with 0, and fsync() on another fd dup()ed from the closed one still returns
--ENOSPC.
-
- > -	remove_page = !(ceph_caps_issued(ci) &
- > +	remove_page = rc < 0 || !(ceph_caps_issued(ci) &
- >  			(CEPH_CAP_FILE_CACHE|CEPH_CAP_FILE_LAZYIO));
-
-2) With "-o fsc" the unwritten data still comes back.
-
-ceph_submit_write() copies the folios to fscache before the OSD has replied,
-and nothing invalidates that copy when the write fails.  For a file that
-already has a cache object, I overwrote stored data and let the writeback
-fail: with the patch the local client still read the new data, also after
-closing and reopening the file, while another client read the old data.
-
-Calling ceph_fscache_invalidate(inode, false) in the rc < 0 branch at the top
-of writepages_finish() fixed that in my test.
-
-3) write_folio_nounlock() has the same problem and is not covered.
-
-ceph_find_incompatible() uses it to write out a folio that is dirty in an
-older snap context.  On an error it sets the mapping error and leaves the
-folio clean and uptodate.  To reproduce: dirty the file through a mapping,
-let the pool go full, take a snapshot, and store to the last page again right
-away.  The store gets SIGBUS, and with this patch the local client still
-reads the new data from that page, while another client reads the old data in
-both the head and the snapshot.
-
-Removing the folio there after folio_end_writeback(), in the branch that
-sets the mapping error (not for -ERESTARTSYS, which redirties it), fixed
-that in my test.
-
-4) A shared mapping now loses its content while it is in use.
-
-A program that stored to a MAP_SHARED page sees the page go back to the old
-data as soon as the writeback fails, before any call has reported an error.
-Without the patch the page keeps the new data.
-
-Recovery changes too: I overwrote a page with write(), let its writeback fail,
-and after space was back stored one byte to it through a mapping and called
-fsync().  Without the patch the whole new page reaches the OSD; with it only
-that byte does, and the rest is the old data.
-
-iomap stopped dropping folios on writeback errors for this reason, see
-e9c3a8e820ed ("iomap: don't invalidate folios after writeback errors").
-
-Skipping the removal for a folio_mapped() folio kept the mapping's content in
-the first case.  It did not help in the second one, where the folio was not
-mapped yet when the write failed, and the local client keeps reading the
-unwritten data of a mapped folio.  So I would like to hear what you and the
-others think is the right rule here.
-
-The two changes are also independent of each other, so please split them into
-two patches: one for dropping the folios, one for close().
+[1] 
+https://lore.kernel.org/ceph-devel/20261217-ceph-mmap-no-overwrite-v4-1-a672de671598@clyso.com/
 
 Thanks,
 Xiubo
