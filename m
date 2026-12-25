@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798199743;
-	b=RZR2067r/vUMjDDJ4k8gPsUhTM96bl66jIhHk8qdAU9vB2alBa4SqSJpvMJwBKz3N/3x
-	 RgTl7hO6w3GRoPmCrPL18pFiq8hvFrlPwAaBlEegRXkDmMkBhGROBd7xqXgUVrCsSBv+h
-	 bz3JssZX7UOKPQn3TDXroh0fmBDlfQMMcTtFoXKh++u5b6unWMjA/y25LPGR0OaJsMVhJ
-	 IOuWZ2BCzZoJ2F9Fzy1Q4XSFoC+PZCGlWBtdggPXnEnETF5o+v727fED6brD94z72lHvA
-	 nEfdlqcV5istaPFj917SDpVRhf0W6KALTuaXzn531ExYlbCLKQaLc2Dy6TJTWbCl93Q==
+	b=Q7sHMyaZDLosLkxbsI94+1YCuyZeZfpX733uXpz9GvO3UhyQSkHuSCWr9aHS9VpxVAg0
+	 /ELccOSJ/WlQDI36v8n/1XG+KD6Pi+IVDKQEk6b3DwJqM1JJu2wO7obx8HOBh6bst6HG6
+	 AV3tOazINYUPR9TaDblT6g9VNsWBt6JkhYJ/mKavhhZaegjYfJR7crTwLStS1t/zMgf43
+	 x5LiYvWylYryYkpbd6ia3fX900rKm2nuhpeq6iQS/BEt1D1cz9V5VYptjtiK+4deqEFZi
+	 6jj9jigcKfKq7ThtfriIyXYpj0lBKXQYlMwXHrvLP4x/KJqAJbs8ef9k/z7wBeleHqA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798199743;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vtAdZ8sUHyDBPmM5FRGNOaYuxoqt5SPa/UfwQOJxe60=;
-	b=ObgxBc25x/i3zt8+llMxgp2YyDJlb4BoU1rH0ejYSTKfaK4KJO5q0fPyaQQQOkHLOLn+
-	 1ARxxJSX1PZof91vy9VE4mr78xzUxxQxjAjJv7GabNNxdgKchI9hKCxMrDPnxsnb94tZH
-	 uNsOfIJ7tcUhfMZtNLe4zlOQpV0eebdBO5L1qsITuO2RD/wtPGRyPlRQYkVlQrEZuC4n6
-	 aVLh4ceO5v1NpCvRZ0do85jorlSz5zvP+m9Hqtnuc1WURqW8FdALbb/EC5J4lcg9SZfbu
-	 dMLTS4w9SAr+KFERo4eNX8PEMHYZk+F4Uplbg/eIIRz9lZOphzftC/eGXehStjUQzIg==
+	bh=gncPEkMqJDgBtMXGm9Yef4uPl0hief25D+uMBKsback=;
+	b=l3Jx0uWRE1GoWOBqrw0t7qR1Pd+RLKajTA/of2UR762kr92JR4dUagD9I1SQUwXpmyPA
+	 uQyP55TAxLtIvBm4ss9o87GQwGHeAx4J3WqIvwrC+v6dXLYEAy/ZuXClwaEtXYzjMkfBY
+	 utqOlztnhcf8zLCfzX5yDT8yS6NHThpsd9ZbQzRjzFZwVB0B10Mfz7fB/w+k/vl8rBBtb
+	 t/vuJwEC3i65z1Ww2c6V13pfBOpx1lgoaN1Uq2IA6jaZMEwiWRjih/cOSiJ/c6KJHHHwJ
+	 sa5a8gFen0M5BDE7cBAxdLFrC0ZsAN0RppWgbPtfEqdkbDY7HtL0OYHCFb8+p8BD1nA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYzokaDz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMxIDqFB;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05FB7606A333;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45C37606A682;
 	Fri, 25 Dec 2026 11:55:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FYzokaDz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMxIDqFB
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798199742;
-	b=N9Sp1c9dU7tinnc0jmHZz0siXkGGdSFSF4XBezf4EtuOmScVj2LBbuov/ZDIH2nuMGpI
-	 fjhtuwaLJ+5zqX+rhTJ+6eui1RGLpd3AYnszvC8a6goJsz25a9gbb2ZFKi8WIN9GsfCTe
-	 dZgcGdEy4/o0zpwPZ4uNeHj4192eiv5F/bcX84iC3MK9n1uukXd4A3qtGwI97fXq3dIBN
-	 BtWZRpTqfNVzt746spCb8RRV+oCpRVsvtCgwoftfYMs7B+OKLXbG847j9RGML7luv+Mtz
-	 4xxtEaqaBes1XSZo9v6TTfIegH6YeyM2B50YqFjF9iSfy4GZHJWw9wwnz6GLRK5wWBQ==
+	t=1798199743;
+	b=GJLOZGepsqhiPheVkx6Z7aMqscpWYE7leSSpqnZdaPp/MrfFwrzF3jES5Lpw4wDgRUqq
+	 fNeGKWyyKlYTwSVwgQ7h2ZWrgZPjwjxZlbLDvwAXgAXeyQnrDDbz87BypktEmrlP2LMsa
+	 KCZtICLw/RdT2KPc376SRTG4YP42AaCSJTi22y0brH5tcPp224yJOvLekOC/jHoaToEmx
+	 G0QqnPGYPUF19qJHl4CNyjuYKwrWHHHLLACapa9Wl1nozK/MmImNFzZKuN8UXkCG1Ldz9
+	 1uRH/Svd+ADo811VWDznFmrNZWfWrawIJjYtLb9DhuuMHxApUtLiLdSAy8a2FeIMKgA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798199742;
+	c=relaxed/relaxed; t=1798199743;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vtAdZ8sUHyDBPmM5FRGNOaYuxoqt5SPa/UfwQOJxe60=;
-	b=b452vNjz9UMyaeHAPSR0AA73EjMna4KBAWx7XWJCCEIX1ZktqPiMsN0cthw7+t9Iz36f
-	 ta4tB+Oldeuioq0LUwQYZpKoOVZgUO/m+05DvyBzg07DLNYVgzoDJhGPLbC6WRlOPkJUP
-	 BaQfcPVjmwXGw5ddoqwk/2nMR+Wdm+p1xkQgC/XesVcjOps6uRLVM6x11b92Kgv/Pt+C+
-	 ke0na+W7Yb8lXx18Lc/eorVNcEzsh3TV0ZvFRst7oDr7iKM9+d5h1gzDt9p2p8QecE4CQ
-	 QhGNJXSRjTj1TTNMD4bkWd4BYCV34fXZ7ax2OqwujswqR+vUMyV0OCg4rUMeaDI99Sg==
+	bh=gncPEkMqJDgBtMXGm9Yef4uPl0hief25D+uMBKsback=;
+	b=IAWWrU64RLoABbcY0tqP3JN/UKc1KgDVYEbJYZGt24YnCcZH9jXVjcn9xAyY9eQVjfwE
+	 kgQ2aZx9uPyf1ss31xGk+TcROtVkXVd1SV4DvGI21pjeBS2YditrNKyKmqFulJEhXYlw/
+	 lTAGwgdeVKLzT9QlgTn241M6uXuuORB1xPq5u769+ydkQ4zASMjLhHlaNQc2+KnW2oRFG
+	 uchhmCp9gwAwH4ozhc8ZlvhLfpYnKfezf5vUI6tUpGEH3oUeXJp+6ABfug9/JL+ALZGUi
+	 ySXYWrNluzagioRtAl5k63z6PfMcW+n11haqvewYOTuyBXHBcMn+EUBKHpwIKIsdkXw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EC36B1F000DB;
-	Fri, 25 Dec 2026 11:55:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 36F6C1F000DC;
+	Fri, 25 Dec 2026 11:55:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798199742;
-	bh=vtAdZ8sUHyDBPmM5FRGNOaYuxoqt5SPa/UfwQOJxe60=;
+	s=k20260515; t=1798199743;
+	bh=gncPEkMqJDgBtMXGm9Yef4uPl0hief25D+uMBKsback=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FYzokaDzOnkUSN4jUrkJfZdXqufPkJg/OAGOiHjKn2/VzIIwnc5dhO1ZtDBhDZweO
-	 6IVVypre1MrZNPztsWPpUVr6OTBHr5p0IvQdK8BfLRfD+Me59gKA8u0iiFcbzPUPOD
-	 kP43sQOBBZ6dl1vpEiT5lJt7AwTTnVw/R5VgR46mhsUHNgdO/qgtpsxTAmYMRi8c1M
-	 a7nLtupD5BqioSr65zw4EUMes6+J1dEVB/FVPxG0HYIsj2lMx3fn02w/tSAxxkMSpi
-	 M4/40+WvRdxcyroOgRE84Y0gHvONorbYSl9NiY1gATlAjeiwFLzGbLOP61No1nxvA2
-	 iryTmz3pTEeLA==
+	b=gMxIDqFBPMV2pCsjeCMbE/uLnWZciftTm3XlJ41rfUT0q3+2A92HXo7QJh9HLa20l
+	 +8QW2aO6Sexhtsl0JZPuziYSFrRhfZSxjRmNZlJEJtHlkwv8Ur7NGkx73V9eKycbQk
+	 PcAOmZ43G5pk7FHj9nhxqr//KX6YLCugmNP8M8gM1OQzz7YEyQev6yZ+faVtIJbauO
+	 0s7LniyfNJ2OW9eooH4eQtfRY1KTZsipNXDEMU5Fxi3hYpkYBFaUlKt/Gm8akjVNrC
+	 Ip8byAbY85tQYZDEC0AjdLKkdgqGfalLbjeVUcLcREDC7jGcYaEFyWkOcEhJpWEaxY
+	 PZuxgkWiz9zkw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 74C8D57946;
+	by lkml.kernel.org (Postfix) with ESMTP id B31F557949;
 	Fri, 25 Dec 2026 11:55:41 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Fri, 25 Dec 2026 12:55:28 +0100
-Subject: [PATCH 02/11] cachefiles: lower read_limit when the backing file
- is shortened
+Date: Fri, 25 Dec 2026 12:55:29 +0100
+Subject: [PATCH 03/11] cachefiles: reset the state of an object when it is
+ invalidated
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-cachefiles-state-v1-2-583240f65562@clyso.com>
+Message-Id: <20261225-cachefiles-state-v1-3-583240f65562@clyso.com>
 References: <20261225-cachefiles-state-v1-0-583240f65562@clyso.com>
 In-Reply-To: <20261225-cachefiles-state-v1-0-583240f65562@clyso.com>
 To: David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>, 
@@ -93,11 +93,11 @@ Cc: netfs@lists.linux.dev, linux-fsdevel@vger.kernel.org,
  ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798199734; l=1211;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798199734; l=5044;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=Gxr2Xom3J2t09NpQyP7+RC6IEToKJvU4MDZ17aLjS7g=;
- b=g1VaBAxOmwhpKjvwslGiNHkmB+HfzWZ8ajTjGC7EE5c2p0kegWpSlnlo+AQK9FVGfv1thzOhY
- jlqkgVaSFvLCq0543oqbdJu872zxecDrKMuy0HDsUkx6hGEf9batFCy
+ bh=dJBwhmzGaBhYhM9GWOh3SUgFFbfk7sDkLipDj1gCu1o=;
+ b=3T35iLHUu3q3OSe41IwjHGOImPMsCGN4+hpkkEMFvXfCs1kI84Ljhtp2nB7jFv5EeU5WDSwcF
+ lh8SsXlrXsTBZSaP2Ar6bG9nhs6XJRAHL4MGcBYjYchDngd7MHpwsiN
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -108,34 +108,131 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-read_limit says up to where an object with CACHEFILES_CONTENT_ALL has
-data.  It isn't lowered when the file is truncated.  When the file grows
-again, the part that was cut off is still taken for cached, but reading it
-from the backing file hits the EOF, and the read fails:
+An invalidation gives the object a new, empty backing file, but
+object_size, read_limit and CACHEFILES_OBJECT_UNCOLLECTED keep describing
+the old one.  Requests that were started before also go on with the old
+file, and when they are collected, their data is accounted to the new
+file, which doesn't have it.
 
-  - ceph mount with "fsc", read a file of 1M, drop the page cache
-  - ftruncate() to 102405, write 200k there: ENODATA
+Reset the state under size_lock when the file is replaced, and ignore
+collection, legacy writes and resizing for a file that is no longer that
+of the object.
 
-Lower read_limit together with the size of the backing file.
+Also don't let cachefiles_create_tmpfile() set content_info.  That claimed
+CACHEFILES_CONTENT_ALL for the old file, even if no new one could be
+created.  Set it when a new object gets its file.
+
+Tested together with the next patch, see there.
 
 Fixes: c990057233d1 ("cachefiles: Don't rely on backing fs storage map for most use cases")
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- fs/cachefiles/interface.c | 3 +++
- 1 file changed, 3 insertions(+)
+ fs/cachefiles/interface.c | 11 +++++++++++
+ fs/cachefiles/io.c        | 17 +++++++++++++----
+ fs/cachefiles/namei.c     |  2 +-
+ 3 files changed, 25 insertions(+), 5 deletions(-)
 
 diff --git a/fs/cachefiles/interface.c b/fs/cachefiles/interface.c
-index 0fbf305bd1dd..6013047001c2 100644
+index 6013047001c2..5e291f845d89 100644
 --- a/fs/cachefiles/interface.c
 +++ b/fs/cachefiles/interface.c
-@@ -198,6 +198,9 @@ static bool cachefiles_shorten_object(struct cachefiles_object *object,
- 		}
- 	}
+@@ -227,6 +227,12 @@ static void cachefiles_resize_cookie(struct netfs_cache_resources *cres,
+ 	nofs_flags = memalloc_nofs_save();
+ 	mutex_lock(&object->size_lock);
  
-+	/* What was cut off isn't cached any more, even if the file grows. */
-+	if (atomic64_read(&object->read_limit) > dio_size)
-+		atomic64_set(&object->read_limit, dio_size);
- 	object->object_size = new_size;
++	/* The file was replaced by an invalidation: it has no old data. */
++	if (file != READ_ONCE(object->file)) {
++		cookie->object_size = new_size;
++		goto out_unlock;
++	}
++
+ 	i_size = i_size_read(file_inode(file));
+ 
+ 	/* If the file shrank, we need to downsize the backing file and clear
+@@ -362,15 +368,20 @@ static bool cachefiles_invalidate_cookie(struct fscache_cookie *cookie)
+ 
+ 	/* Substitute the VFS target */
+ 	_debug("sub");
++	mutex_lock(&object->size_lock);
+ 	spin_lock(&object->lock);
+ 
+ 	old_file = object->file;
+ 	object->file = new_file;
++	object->object_size = 0;
++	atomic64_set(&object->read_limit, 0);
+ 	object->content_info = CACHEFILES_CONTENT_NO_DATA;
++	clear_bit(CACHEFILES_OBJECT_UNCOLLECTED, &object->flags);
+ 	set_bit(CACHEFILES_OBJECT_USING_TMPFILE, &object->flags);
+ 	set_bit(FSCACHE_COOKIE_NEEDS_UPDATE, &object->cookie->flags);
+ 
+ 	spin_unlock(&object->lock);
++	mutex_unlock(&object->size_lock);
+ 	_debug("subbed");
+ 
+ 	/* Allow I/O to take place again */
+diff --git a/fs/cachefiles/io.c b/fs/cachefiles/io.c
+index 6e3aae6645cc..a8c93d59ece2 100644
+--- a/fs/cachefiles/io.c
++++ b/fs/cachefiles/io.c
+@@ -503,12 +503,16 @@ int __cachefiles_prepare_write(struct cachefiles_object *object,
+  * after the EOF.
+  */
+ static void cachefiles_note_uncollected_write(struct cachefiles_object *object,
++					      struct file *file,
+ 					      uoff_t end, uoff_t i_size)
+ {
+ 	mutex_lock(&object->size_lock);
+-	set_bit(CACHEFILES_OBJECT_UNCOLLECTED, &object->flags);
+-	object->content_info = CACHEFILES_CONTENT_BACKFS_MAP;
+-	object->object_size = umax(object->object_size, umin(end, i_size));
++	/* Nothing to note if an invalidation has replaced the file. */
++	if (file == READ_ONCE(object->file)) {
++		set_bit(CACHEFILES_OBJECT_UNCOLLECTED, &object->flags);
++		object->content_info = CACHEFILES_CONTENT_BACKFS_MAP;
++		object->object_size = umax(object->object_size, umin(end, i_size));
++	}
+ 	mutex_unlock(&object->size_lock);
+ }
+ 
+@@ -537,7 +541,8 @@ static int cachefiles_prepare_write(struct netfs_cache_resources *cres,
+ 					 no_space_allocated_yet);
+ 	cachefiles_end_secure(cache, saved_cred);
+ 	if (ret == 0)
+-		cachefiles_note_uncollected_write(object, *_start + *_len, i_size);
++		cachefiles_note_uncollected_write(object, cachefiles_cres_file(cres),
++						  *_start + *_len, i_size);
+ 	return ret;
+ }
+ 
+@@ -690,6 +695,10 @@ static void cachefiles_collect_write(struct netfs_io_request *wreq,
+ 	nofs_flags = memalloc_nofs_save();
+ 	mutex_lock(&object->size_lock);
+ 
++	/* What went to a file that was replaced by an invalidation is lost. */
++	if (file != READ_ONCE(object->file))
++		goto out_unlock;
++
+ 	data_to = object->object_size;
+ 	uncollected = test_bit(CACHEFILES_OBJECT_UNCOLLECTED, &object->flags);
+ 	inode = file_inode(file);
+diff --git a/fs/cachefiles/namei.c b/fs/cachefiles/namei.c
+index 9acb97692056..be63db390811 100644
+--- a/fs/cachefiles/namei.c
++++ b/fs/cachefiles/namei.c
+@@ -473,7 +473,6 @@ struct file *cachefiles_create_tmpfile(struct cachefiles_object *object)
+ 		goto err_unuse;
+ out:
+ 	cachefiles_end_secure(cache, saved_cred);
+-	object->content_info = CACHEFILES_CONTENT_ALL;
+ 	return file;
+ 
+ err_unuse:
+@@ -507,6 +506,7 @@ static bool cachefiles_create_file(struct cachefiles_object *object)
+ 	set_bit(FSCACHE_COOKIE_NEEDS_UPDATE, &object->cookie->flags);
+ 	set_bit(CACHEFILES_OBJECT_USING_TMPFILE, &object->flags);
+ 	_debug("create -> %pD{ino=%llu}", file, file_inode(file)->i_ino);
++	object->content_info = CACHEFILES_CONTENT_ALL;
+ 	object->file = file;
  	return true;
  }
 
