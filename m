@@ -1,89 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=118.184.176.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798173260;
-	b=uxMp8xIDraTJL8ucDV8FOrjxY4ShgX0laSnrqYbUh5X5h4W9u+h5guI2lqedzYo3dhqY
-	 Ff+zkCm63uSzPYGATZo15Ct7e53PLKZeLb0uHMDnbRLHzxPBOxrF7r4A6tJhNkG5qZAkF
-	 BUM+N1si/4PIY7kWLrSRwCkZaJGe7pVVgrX7qKZzearXdpmh7nmvWPiuY/Sd2GoMIT91k
-	 2Ub+qpyhELXJZfII3Hv95dDU0zlZz6zFnhytuW3jzeznyYPw43v5uOHOuVmYN0o7ppOBQ
-	 qjRKrQpFK3uaaX3jVsAzdFNe2qpWYsKpzvCdMPikqYhSJkeGyuQNB+eMtU2KXJCFciA==
+	t=1798173614;
+	b=niyF7TtEyz+cI2rH6/cPIcooKguRciv8CA9GwmuY/YbsK6EffI2I3YTFB488eGknR5ek
+	 U1yX29tkh93xP37jko1hNHSDvehayVrM8N9pFBnom1WtdRxNkymrT7ap/Uu0HgCWB2ea9
+	 ldqjKJAhxMfr/fUPVr63pS0gfe8CT+SlCIsbSHlKrcuF1LwnqVAOpAXqmFN38Xkph2HdC
+	 DjaQCRmCU/YHvU52fIW0lyUw061ML05cuQ6R+pug9w9ZLENVYeEfwntTJMrYQYkIqJfNm
+	 3+eeLDyq81DnkklJMALn7gMPTh2ny2kenAo2uRwQvmYDRxZaBRwocorzQNTh9YSoCxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798173260;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ENAa72D6sErN19OIJ10VMW7NxydYKoh/hXZnWeSgjVY=;
-	b=xhM3xi9/nkbtNELcaAKgwd19nNCc1O5dU0q39zwfP+9x9FG+UtyTpYvNwgLh1uAq2dKU
-	 BpBBi1wgOec5ZW0hyc6t2S80Y5i59JktVZGCxssqy3RHOzeJ0LvkvkwrugUnr52IMeEnt
-	 FBKILugCwAIksFJOyjqMaW6FdsQ6iPvdRpM/q1OEKlntxT7JQ30g8eruiRW1rV9lQwHuW
-	 6dBUNDn5bmbsZWnPiXfIJNDOsrLz/v2nnIolel8CYhreRebCxvYVXDYhqIjxZBT9dvm49
-	 ZWE/TMwxhYoQPqTaHLuz/eXliHRTmtJtgnsExKKI7xbqtY2f25CuPWAOQHkyPc5pUQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798173614;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=w21SNadT88DFFaEMgDuOq4b56x0ScbrSi3yUpgVVUCo=;
+	b=qfC8up35yii4/lpgI5+GdnP8PuqL6PpKSwojYDyU06G7G55g61HTGec1wF2Yiao2/EO8
+	 nFCAFUhpqzvkzEr7TSklWgSd4Fmr9lhc80t1rosJg8zf8p5R6yY42ducOKJAihvs2wJFz
+	 iMCzD4SSmYJ/Te1GFJr8cjxYswWRzDEJEL6Xk/R6HUpWROKFXGvrhczyjPxHy0rj5eB0x
+	 cT1tIkBUd0Q/UEVafbd8uOmkv1RYB3+Kbrzhc/TpQuG7JzVQsgIa86AINLGy7gGwLnoxv
+	 zkMchAfw7HR5xZ4MqV1t0HFPKppkl0x6RLB2ZlQZstv507tDI6KjDO4u5few2RRkLHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=CUsOYFNR;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95DCC606A31A
-	for <ceph-devel@vger.kernel.org>; Fri, 25 Dec 2026 04:34:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95DCC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	dmarc=none header.from=pubyun.com;
+	spf=pass smtp.mailfrom=pubyun.com;
+	dkim=pass header.d=pubyun.com header.i=@pubyun.com header.a=rsa-sha256 header.s=mta header.b=l6Fcx70g;
+	arc=none smtp.remote-ip=118.184.176.68
+Received: from mta.pubyun.com (mta.pubyun.com [118.184.176.68])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9BAB606A31A;
+	Fri, 25 Dec 2026 04:40:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9BAB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pubyun.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pubyun.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=CUsOYFNR
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so23742865e9.0
-        for <ceph-devel@vger.kernel.org>; Thu, 24 Dec 2026 20:34:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798173258; x=1798778058; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ENAa72D6sErN19OIJ10VMW7NxydYKoh/hXZnWeSgjVY=;
-        b=CUsOYFNRu71xb2dW/vewbE0qUksv+26pdL9iWUcCxJnTm/1ufd1k7k2QVJgqNHJDSo
-         358J7CXkX55RGCs6Yw/wXwczqsF8VPcufiIoNdfZx7N4AUbrhrUz1smWm6xlQvi2fWWO
-         iNSdhOAy5AA6kIB9Q0rdTHfKzxZEWZUykPtnJVtQyTcqGJ8UOG2xhoDMiaPtPeB2rdJ8
-         fqZnKwdpYVU+L7Ltz+qdEy1owmODZ7sJ+Q940XfTIIK95H6Kl7tr+K7yD2vDDrze1WIl
-         qcLScOpgbZUVuZfKndQ/HBYEK6E++o+vodssxuSDd4VdTs393EMnAJXkobxUmHXIOaP+
-         kp9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798173258; x=1798778058;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ENAa72D6sErN19OIJ10VMW7NxydYKoh/hXZnWeSgjVY=;
-        b=v5hGiEgVheBNHY8dwfV7lDznvoytBSxu6/ChoEYcfvdsUmsmByRsVT+4nyMpIwNOYS
-         4pPdAFmkjQPOEXXp9kr0dQXW/QeY+34tWZu9riaRY3/3S29y58NAycxPbbl658uw9Szz
-         lpYsIGTBNNZkHWSmczD5egS1XOi0jP9QxgD1EDJanWg4Sqgr09a3j34KNQz91MU8nTHu
-         PgwIbA8rGz35IQ3eqbL80rcWYZNUmAQCd5I1X+c7pkYuFNJyjS/h665fDWl/mHHGa7v3
-         Dwtz/VNMJeu/U/3VQBWNSy+Lc7h/lOlYrEg2wBXVWNSfuc7s4T1ojvkqMpYNogDdCMG/
-         X1Zw==
-X-Forwarded-Encrypted: i=1; AL+hErH0GeYAhevnR2yIfEvn3EGi4N+Q9lhJ8iEN6XHa1+BlgWeXse5GcfZLKoG6u0y9XErjqhtqA7QzpHcC@vger.kernel.org
-X-Gm-Message-State: AB4q+uFRvxMIhosqn4pfrsLDZxGk6KTuY5ieTBPWy20ep1kZ+qturG9V
-	BUL9TcGH++b4s4oiFc8y6OgxO7kKYGM8GRPHOCVitX0vzC55StL+yf4q0yVr2w/6fyI=
-X-Gm-Gg: AZFdTZedNDes7ejcek85Ue+8PJW2FTNaroF2VxFIqR+kY+5FgxOKaarsySLQGrXpUOj
-	qKYqF104E4rnftIgyOdlrGCWj8A2iVw9+MQ9fkqdBb+O7U/EHVAW+ulSDPsBuc4lLmmRiTjCUHk
-	YYsnNhQTrVvo94VgB7/wG9pxtjOBwcLQrRorZjHms5ffP3OAP19RjQKNpwjGpAdGXyzZKmB0GHK
-	pgJzDmOl8EWqrNFasA02X3p2F1IuNTy/lS13L64K/mqBFPoj39DjPpMitRUyEvNqVJUxgRyLL8s
-	oKfAkxH3MODMSALzMeXns2dlWHHiTMget5P0VYkK8seRYBGlyhFgG/Rnzos3dtBX43Mktc+so85
-	x2vjqTyyGSc3dHDYBVpbjZzVSZk9xzkrrz+ttragZbwLWP20hZYnS9qaT6tOPvMFZuUqAWbqs56
-	mnM1VlbkBxsy0Bbtt/McRKY/BF5RyV3KJauJ83tyLOhjTOmxotI5Kwgo6LAVYfl2Zat65KE4n6J
-	BRgANhTd/iu096G42HYfebQTNADPYzr6Bmc6ACPGDx6tX5/SfOllZpZfd/FvUtb1PXqGoUx9Za9
-	N9ODVIUzdQtY5xw9KyTqKnxP8AY40vAoHAR+dMmVo8UJVsbDnaTdOF782TBL2njbqyLProIX1/O
-	qEDQQhQheM4WdJIMO1X56CoJhuD3hkLKg
-X-Received: by 2002:a05:600c:c096:b0:4bd:c6db:18ab with SMTP id 5b1f17b1804b1-4bdcf8c0893mr150358435e9.14.1798173258038;
-        Thu, 24 Dec 2026 20:34:18 -0800 (PST)
-Received: from [192.168.1.5] ([112.22.227.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb815599a7sm24186946a91.5.2026.12.24.20.34.14
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 20:34:17 -0800 (PST)
-Message-ID: <217f2083-5c7c-4f37-be70-6f1953faa7a6@clyso.com>
-Date: Fri, 25 Dec 2026 05:31:20 +0100
+	dkim=pass (2048-bit key) header.d=pubyun.com header.i=@pubyun.com header.a=rsa-sha256 header.s=mta header.b=l6Fcx70g
+Received: from mta2.pubyun.com (localhost.localdomain [127.0.0.1])
+	by mta.pubyun.com (Proxmox) with ESMTP id 1584230ADB30;
+	Fri, 25 Dec 2026 12:40:11 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pubyun.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:from:from:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=mta; bh=w21SNadT88DFFaEMgDuOq
+	4b56x0ScbrSi3yUpgVVUCo=; b=l6Fcx70grBbf4V7Baj55D0xzrmqmq+7pCwwhg
+	ddj7ZmmyAEMyEt8eHynWtEb1QzjO8q5GhMtKN4tXP8nDXsBNCGIg+bn5RQgymk+z
+	+XowWiD7Th24SbIi+Rd1uf+roohTEuftYHdGdzJt0U9pXUn9G5rxJKoAzldMlx3r
+	xz3dV3WXgBoAiL3AhWeCPsyPegQ1x1MiO3vSOVNsPxl1th4BMQj4jqOPUYBBGA0q
+	caXNkjF6+nRtFPrz5DG3acK9liYSXBKrJJQzgYBfcWBeV6Q6tZSVhYBqwBiFuK5E
+	f47PoMYViI3YcJB5G/YkKHGVeG0Qst3ECgl1k8P3wDkBjjnjw==
+Received: from pubyun.com (service.pubyun.com [118.184.176.3])
+	by mta.pubyun.com (Proxmox) with ESMTP id E304F30ADB47;
+	Fri, 25 Dec 2026 12:40:10 +0800 (CST)
+From: Peng Yong <ppyy@pubyun.com>
+To: Daolong Zhang <dlzhangak@isoftstone.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
+ Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>,
+ ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ceph: drop failed writeback folios and report wb errors
+ on close()
+Date: Fri, 25 Dec 2026 12:40:10 +0800
+Message-ID:
+ <179817361084.1208087.5398332660147446347.ceph-p4-review@pubyun.com>
+In-Reply-To: <1798096837.6B2CC7C5.000.4jw0dK1rYMz5Z5T@fangwg01>
+References: <1798096837.6B2CC7C5.000.4jw0dK1rYMz5Z5T@fangwg01>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -93,141 +69,141 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] ceph: fix deadlock bugs by making iput() calls
- asynchronous
-To: Max Kellermann <max.kellermann@ionos.com>, idryomov@gmail.com,
- amarkuze@redhat.com, ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
-Cc: Mateusz Guzik <mjguzik@gmail.com>, stable@vger.kernel.org
-References: <20261221115027.700069-1-max.kellermann@ionos.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261221115027.700069-1-max.kellermann@ionos.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-Hi Max,
+On Thu, 24 Dec 2026 15:20:36 +0800, Daolong Zhang wrote:
+> When an asynchronous writeback request fails in writepages_finish() (for
+> example, when ceph_osdc_abort_on_full() aborts in-flight writes with
+> -ENOSPC upon receiving an OSDMap with CEPH_POOL_FLAG_FULL),
+> writepages_finish() records the error via mapping_set_error() and ends
+> writeback, but leaves the folios in the page cache as clean and uptodate
+> whenever CEPH_CAP_FILE_CACHE is still held.
+[...]
+> Fix this by:
+> - Removing failed folios from the page cache in writepages_finish() when
+>   rc < 0.
+> - Implementing ceph_flush() in ceph_file_fops to check for any recorded
+>   writeback errors via filemap_check_wb_err() when closing a writable
+>   file, without forcing synchronous writeback or advancing f_wb_err (so
+>   closing a dup'd fd will not hide errors from a subsequent fsync()).
 
-I tested v3 on top of ceph-client testing (52117d176e39) with KASAN and
-lockdep enabled, on vstart clusters.  Test-only hooks widened the race
-windows and reported every eviction that ran in the messenger or
-writeback workers.
+Hi Daolong,
 
-The patch fixes the first deadlock from the changelog: on the base
-kernel I get the same stack (inode_wait_for_writeback() below
-ceph_put_wrbuffer_cap_refs()) and later sync calls hang; with v3 the
-inode is evicted by a worker and everything goes on.  A last reference
-dropped in finish_netfs_read() is also evicted by a worker now, no
-longer by the messenger.  (I did not reproduce the second deadlock
-itself on the base kernel.)
+Thanks for the patch.  This patch bundles two distinct changes; I would
+suggest splitting them, dropping the ceph_flush() (.flush) part, and
+re-sending the failed-writeback cache eviction part as a standalone patch
+with a few gaps addressed.
 
-I found two problems that need a change, and some evictions that still
-run in the messenger.
+1. ceph_flush() (.flush): errseq_t sticky-error bug and VFS contract
 
- > @@ -1693,6 +1697,8 @@ static void ceph_kill_sb(struct super_block *s)
- >  	}
- >
- >  	mdsc->stopping = CEPH_MDSC_STOPPING_FLUSHED;
- > +	/* drain inode references from last message/IO handlers */
- > +	flush_fs_workqueues(fsc);
- >  	kill_anon_super(s);
+> +static int ceph_flush(struct file *file, fl_owner_t id)
+> +{
+> +	if ((file->f_mode & FMODE_WRITE) == 0)
+> +		return 0;
+> +
+> +	return filemap_check_wb_err(file->f_mapping, file->f_wb_err);
+> +}
 
-1) ceph_kill_sb(): this flush is too early for mdsc->delayed_work.
+There are several issues with this approach:
 
-delayed_work() is still active here; it is only cancelled in
-ceph_mdsc_close_sessions(), called from ceph_put_super().  If
-check_delayed_caps_list() holds an inode while evict_inodes() runs and
-then drops the last reference, that reference now goes to iput_list, and
-nobody flushes the list before generic_shutdown_super() checks for busy
-inodes:
+(a) ERRSEQ_SEEN is never set, poisoning future unrelated open()+close()
 
-   VFS: Busy inodes after unmount of ceph (ceph)
-   kernel BUG at fs/super.c:731!
+filemap_check_wb_err() calls errseq_check(), which is read-only and never
+sets ERRSEQ_SEEN on mapping->wb_err.  When async writeback fails
+(mapping_set_error() clears ERRSEQ_SEEN) and the writer calls close()
+without fsync(), any subsequent unrelated open() of the same inode samples
+f->f_wb_err via filemap_sample_wb_err() -> errseq_sample(), which returns
+0 whenever !(old & ERRSEQ_SEEN).
 
-(the BUG is due to CONFIG_BUG_ON_DATA_CORRUPTION=y).
+As a result, even after the pool-full or I/O condition has completely
+recovered, every subsequent writable open() + close() on that inode --
+even if it writes nothing or all of its writes succeed -- will keep
+returning the stale -ENOSPC / -EIO forever until something calls fsync()
+or the inode is evicted from cache.
 
-With a test delay of 4 s between igrab() and the put in
-check_delayed_caps_list(), the first umount crashed in all 3 runs with
-v3.  The base kernel passed 6 of 6 umounts with the same delay, because
-iput() evicts the inode before cancel_delayed_work_sync() returns.  So
-this is a regression, although the window is small without the delay.
+(b) Switching to errseq_check_and_advance() in .flush does not fix this
 
-Flushing once more in ceph_put_super() fixes it here (3 of 3 umounts):
+- Advancing file->f_wb_err directly via file_check_and_advance_wb_err()
+  breaks dup()/fork(): closing one fd would hide the writeback error from
+  a subsequent fsync() on another fd sharing the same struct file (which
+  is why you avoided it).
+- Even calling errseq_check_and_advance(&file->f_mapping->wb_err, &since)
+  on a local copy of file->f_wb_err to set ERRSEQ_SEEN without advancing
+  file->f_wb_err breaks the errseq_t contract: multiple VFS paths call
+  filp_close() and discard the .flush return value (close_files(),
+  __range_close(), do_close_on_exec(), and do_dup2() in fs/file.c).  If
+  .flush marks the global mapping->wb_err as SEEN on those paths, the
+  error return value is thrown away and a later process that opens the
+  file to fsync() will sample a SEEN errseq and get 0, silently losing an
+  undelivered writeback error.
 
-	ceph_mdsc_close_sessions(fsc->mdsc);
-+	/* the delayed work may have deferred a last reference */
-+	ceph_flush_inode_workqueue(fsc);
+(c) Mismatch with Linux VFS semantics and incomplete coverage
 
- > @@ -2052,7 +2052,7 @@ static int remove_session_caps_cb(struct inode 
-*inode, int mds, void *arg)
- >  	if (invalidate)
- >  		ceph_queue_invalidate(inode);
- >  	while (iputs--)
- > -		iput(inode);
- > +		ceph_iput_async(inode);
- >  	return 0;
- >  }
+Because ceph_flush() neither initiates nor waits for writeback (and CephFS
+should not pay the NFS/CIFS close-to-open synchronous flush penalty on
+every close()), most write()+close() sequences where dirty pages are still
+in the page cache or in flight will still return 0.  Linux VFS documents
+(Documentation/filesystems/vfs.rst, "Handling errors during writeback")
+that writeback errors are consumed via fsync()/fdatasync()/msync() using
+file_check_and_advance_wb_err().  Once ceph_fsync() stops losing writeback
+errors (addressed separately), CephFS should not add .flush.
 
-2) remove_session_caps_cb(): "iputs" can be one too many.  That bug is
-not from your patch, but the patch makes it fatal.
+2. Dropping failed folios in writepages_finish(): good direction, please
+   split out and address a few gaps
 
-ceph_purge_inode_cap() counts a reference for dirty/flushing caps
-whenever i_flushing_item is on a list.  __ceph_flush_snaps() also puts
-the inode on that list for a cap snap flush alone, and then no such
-reference exists.  If the session is removed in that state, one put too
-many is done.
+> -	remove_page = !(ceph_caps_issued(ci) &
+> +	remove_page = rc < 0 || !(ceph_caps_issued(ci) &
+>  			(CEPH_CAP_FILE_CACHE|CEPH_CAP_FILE_LAZYIO));
 
-On the base kernel I saw no visible effect in this test.  With v3, both
-this put and the one in ceph_iterate_session_caps() can see i_count == 1,
-so the same i_iput_node is added to iput_list twice.  If ceph_iput_work()
-has not run in between, the node points to itself and the work never
-ends:
+In writepages_finish(), Ceph has already cleared dirty state, detached
+snapc, and will not retry the writeback.  Removing the failed folios via
+generic_error_remove_folio() while holding the folio lock is a reasonable
+way to avoid serving unwritten "ghost" data from clean uptodate page cache
+(concurrent buffered writes and ceph_page_mkwrite() are serialized by the
+folio lock and folio_mkwrite_check_truncate(), and folio_detach_private()
+runs beforehand so ceph_invalidate_folio() will not double-put
+i_wrbuffer_ref).
 
-   BUG: KASAN: slab-use-after-free in ceph_iput_async+0x9e/0x790 [ceph]
+If you split this out as a standalone patch, please also consider:
 
-ceph_iput_work() then loops with a failing queue_work() (about 2.4
-million times per second), i_count goes far below zero, and the mount and
-umount hang.  I first hit such an endless loop in a umount/evict loop
-that did not target this bug (recover_session=clean, client evicted by
-the MDS).  I then reproduced it by dropping a FLUSHSNAP_ACK, evicting
-the client and starting ceph_iput_work() 50 ms late.
+(a) FS-Cache (-o fsc) invalidation
 
-Counting the reference only if there are dirty or flushing caps fixes
-it; with that, the same test passes:
+ceph_submit_write() calls ceph_set_page_fscache() and
+ceph_fscache_write_to_cache() before submitting the OSD write request.
+When writepages_finish() later calls generic_error_remove_folio() ->
+ceph_invalidate_folio() -> netfs_invalidate_folio(), it only waits on
+PG_private_2 and does not invalidate the fscache cookie.  With -o fsc
+enabled, a subsequent local read can therefore still read back the
+unwritten data from local fscache even after the RAM folio is dropped.
+Calling ceph_fscache_invalidate(inode, false) when rc < 0 after all folios
+in the request have been unlocked (similar to
+ceph_fscache_write_terminated()) would close this gap.
 
-+		/* held while dirty or flushing caps: __ceph_mark_dirty_caps() */
-+		put_dirty_ref = ci->i_dirty_caps || ci->i_flushing_caps;
-  ...
--	if (dirty_dropped)
-+	if (put_dirty_ref)
-  		++iputs;
+(b) Synchronous write_folio_nounlock() error path
 
-This should be a separate patch that goes in before yours.
+When ceph_find_incompatible() triggers synchronous writeback of an older
+snapc folio via write_folio_nounlock() and it fails (err < 0 &&
+err != -ERESTARTSYS), write_folio_nounlock() similarly clears dirty,
+detaches private/snapc, ends writeback, and leaves the unwritten folio in
+the page cache as clean and uptodate (after having also called
+ceph_fscache_write_to_cache()).  It would be worth auditing and handling
+that path consistently as well.
 
- > -	iput(req->r_target_inode);
- > -	iput(req->r_new_inode);
- > +	ceph_iput_async(req->r_target_inode);
- > +	ceph_iput_async(req->r_new_inode);
- >  	if (req->r_dentry)
- >  		dput(req->r_dentry);
- >  	if (req->r_old_dentry)
+(c) Comment and commit message details
 
-3) ceph_mdsc_release_request(): these two dput() calls can still evict
-an inode in the messenger when the request holds the last reference to
-the dentry.
+- The comment right above `remove_page = ...` in writepages_finish() still
+  only mentions losing the cache cap and should be updated.
+- It would be helpful to mention in the commit message what happens to
+  partially overwritten existing folios: dropping the whole folio causes
+  subsequent reads to re-read the pre-write on-OSD contents (consistent
+  with the persisted state once dirty state is discarded).
 
-In a 45 s mixed workload with regular cache drops, 593 of 8447 evictions
-still ran in the messenger with v3 (base: 1048 of 1180).  The stacks
-came from here and from the dput() calls in handle_lease(), the latter
-with s_mutex held.  After a session reset, shrink_dcache_parent() in
-send_mds_reconnect() does the same, also with s_mutex held.
+(d) Rebase onto current upstream tree
 
-I saw only the evictions there, not a deadlock, and they are not new.
-But the changelog says that the calls which may come through the
-messenger are converted, so please either cover these as well or mention
-them as remaining.  Note that it is not enough to pin the dentry's own
-inode around dput(): I tried that, and dput() still evicted an inode in
-the messenger from ceph_mdsc_release_request().
+The fs/ceph/addr.c hunk (`@@ -1282,7 +1282,7 @@` and `if (num_ops > 1 &&`)
+does not apply cleanly to current linux-next / ceph-client testing
+(where writepages_finish() is around line 931).  Please rebase onto the
+latest tree when resending.
 
-Thanks,
-Xiubo
+Best regards,
+Peng Yong
+
