@@ -1,88 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798167328;
-	b=sidDT8kmc7SW8YzbEhdywz2ev9zibPbE5+/ABMvEvWMZ8SXfJCzo5FMENNv2v+IIHG1y
-	 OTLlSqQMulV3jr2xia5CrlcAz3Dk5J6Tsb+mFxWnKZcF9TyAv4bc6oVPQOT0V9daToC32
-	 Rvk6m74MYQLm8WiohafqDHCN6yBPRD6VLx/1nhvA5AgVrktZMbYBx/Y1mIrde8QymV05L
-	 BvcRzb2HIevZbFF+Rewj4lG8f0XzKJ8Ud9kUp8LhgwJlqCTqoc4/PIUxsv/suzJ+cCQOp
-	 JVHI4xlHyHiLwU4gwIK9rF0zaU14yOAOcxvTZzGjBz3Axa4lSskOZZ4B0nQOQSWv7Hg==
+	t=1798168931;
+	b=Cqm8lPQd19EY6t1owEGPpcPvRFdD7Kxav8XQUPOThsLxLKlHPTkutKwfBze523BYX9/3
+	 O0kgUEJ3lSK9N0j4Lf5tgnewZs0EZ5qL/J2c3d7FwO388xidLTfvuVb8xpy1ERTamrxw/
+	 9EwtKM2BryVLl+VcXUekf1EYfL6sayGa/yombrRMgsdR64AB3uajJ23Vca0vuR9EyIcah
+	 XIRA9Sm1QLN5QFMWB3g4AtByXArVyTQ3rK8z/0+k/sT0wCyozuuCjEGsE7xCI0qmG3+QY
+	 n/XSSd+xvD58gWTbxkxp9zYtyFRtS39YwUqqPYsehSeVDvMAbuVEwfCHo7XC2EQ69JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798167328;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798168931;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=EtPzbVpOqjl+nBvS/+LDWgPNFEjnyuctb1a9szLRF3A=;
-	b=SuwPuo8iyGFsGKLkkid4HSA5uMD95QHBAISP60as/shTWjwCWZmqjXOh28k+U6LyX81C
-	 YgliwVQoaYnONeNudP+GWFpIpc/3jqeVilMaZOvK1ar1ewuGbJOmZEGuWDb0gLdAQR17o
-	 JKskKmI0jhLSOVSNqUhXeIUcV26lodsDbQdo8E5e8EYA3H+7rmCSxCFyvOxD2hPBi335Z
-	 BlCTrl566QL2f08xmeYaHN/HH4zFXLjyUUVQrf9wn1E3Fh6atLSwhRFfL5TtOwk7ry+VY
-	 ieexvL8Px3FlQTa4uytouRxUdlrm8Cu05xIcBkI8DscAU3vvT4c2h2ltHNdGb7u9Lfw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=B9vFnSo8lYTg+KULTqSMzmW6Sm6ficg7Rcg29Nqmzis=;
+	b=MwKznUAQCwCpDbrIIeq4w4mQckd4kBI5Umap87pwqfXKgKgazCF6NNGg0x1dHyX3tD4O
+	 fQU6+qPJvdGJkt72RJzzrQDwnac/+r0iOlZRc53taWWU1qOLwBd9qSZ2oej8gKHbgLDek
+	 TzURcAKlJPqnwg1nVj09R0VZXWdpl06eT6/te6cwd6K/JF9znJlC3QLlSsQGBqf0xuQz8
+	 numRjJ38vNPk7+BaL66bN+P9Wzj1JxBUuEuRyy2fE91Ey43dQl0P/xM8FzeHqSdp5Nbpe
+	 PGlcdoM4UKHe7et6V25mAAhf48sOsJOpueiJpFNUTUQD4aMXH+iZCO4rDiGm8VTQIOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=VJhQYk5q;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xLad2c1p;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFCDA606A31A
-	for <ceph-devel@vger.kernel.org>; Fri, 25 Dec 2026 02:55:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFCDA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C6F606A31F
+	for <ceph-devel@vger.kernel.org>; Fri, 25 Dec 2026 03:22:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7C6F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=VJhQYk5q
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso21167675e9.2
-        for <ceph-devel@vger.kernel.org>; Thu, 24 Dec 2026 18:55:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xLad2c1p
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a3a7cb097so6436425eec.0
+        for <ceph-devel@vger.kernel.org>; Thu, 24 Dec 2026 19:22:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798167326; x=1798772126; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EtPzbVpOqjl+nBvS/+LDWgPNFEjnyuctb1a9szLRF3A=;
-        b=VJhQYk5qT84R7eCOI5yRy1ueB5Lt0PYcIOFG8qRyV1wb9bI+V/1GZxVRpPmR0Uoib5
-         xzoyZDhNcwfOTgg27npVbJ1CHMK9iwi7g3iepJqDnnK/wXZOYt6IAN069lGELiPhORuc
-         4lCbhdm5o7rNOEKVKLwI9GUalO8uhqmZPW15OgtVRR365WGUYPXHi86eM+5k+dvfGMxo
-         Bgu+APlZsXyMkmFEXthslK0phl3oT2hZlaX80vrash440ZwzB81rJ6v4pJ2ITnSD32V3
-         0A9vw2uqxzQoyG042JWRjzR1SgnfTICnB2wKYs17y4Di7w/TfN2fBN+Pes9C0twZh4x4
-         vLlg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798167326; x=1798772126;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798168930; x=1798773730; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EtPzbVpOqjl+nBvS/+LDWgPNFEjnyuctb1a9szLRF3A=;
-        b=2ZCur+q+iNAVdA1O2VE/8Gp2XUciPS9KPcu828T3sOXf88GJt+5+OV4KORY+lyRtiN
-         iUZco3EPbzG1d6b8UJBnxYbkAWLhtohSBu0gaxfuDLtJL9dT3cd6qzmx8DG47kNt9MDf
-         WbW8M/zXSii3WmtIi4S/o/gJf81A2ti5loKQM4kf573DECWK2U7NDngqM2jHl76Jm4C8
-         RAT/Ljor0YJNUmPwfxXGhJSMn9fh2FvWQEu6r1sFEbqbImdwS1bswdunrdh7Z2sExfQp
-         1SSoH9NtO5lv89sXtPGvCojmnIvryqzP3Su9YKuY30W4GqplhNjwhJ/0rCkRpOGpz/XE
-         FWrA==
-X-Gm-Message-State: AB4q+uE1AWYDWxlPhEgmGcTd1y4+eNkulVSGmqdHNzylIIKghohrw7uE
-	b6dB1FgDZAwI/S/Ediwl6io56xh7+/ZILrzEq49GVZd+F1cr0dVViEs2jtS0kluCeO04B/9oohI
-	NGCEnVKA=
-X-Gm-Gg: AZFdTZdaqYgeU8x4+wmjogLctsf35CbSAsqJtU0EsvdSTGvoUdxb2udnEKr3lVLfduT
-	hn/Bbcg21HKThgnEch7uTtTftSV0jn7xnTGGJMxlYGsNy4BCVIFFZRa5K05R6lmHkpeXUT9iHRq
-	DGS9LQBBfxTmy9Fwpl/HD2IWO2aabVg2TGdHyqvyH7SetDlXC9W2dUtIMk11bh6x90U0YSdvRyp
-	gu3x/xCplsbU5YJnlXoOhan+gUQfxkOnt5EsB39mA6JjkGwrw5ugUimwUddEolx3wFShN8L4Icw
-	ctjHBlvrPI6Zt4k1h5A6iPhiU8SlDjC26ch1hpwUdIgvhkcluDWmh1WauVan2QFQa9momOVYKSS
-	7n0XxNlbK56oxlFerHOsRARGiikBO9nwXaVJPWu8G5eN1qtoRgtUm3taAtWarTNp/ldBUy5rx8T
-	JIqLfnZAakgeNcaBsqiBXrDxaA48+DM02v/f9OcGmjm3u6UWkYMT212NCibYjdD0RX0Yt3ynP61
-	Et+PLpqXqC8oUDIid3jSmehWe7Yo7q0O3FrWR1b/xUb2qqzLWFmxAjXkb2ITlaSZwW0I0WUK6wn
-	k9mGSV4UyW/8MVDY8T/+qtX0fU4pozUiy39ELFv0dim0+uplKzfspX0+jj9Wj+OVUlzGrN8Wpvb
-	nG3vE6fdxsbkxRTctS8ILjIl1FibGM8is
-X-Received: by 2002:a05:600c:4e45:b0:4bd:c9a2:a608 with SMTP id 5b1f17b1804b1-4bdcf8e4b2dmr180415905e9.32.1798167325971;
-        Thu, 24 Dec 2026 18:55:25 -0800 (PST)
-Received: from [192.168.1.5] ([112.22.227.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f727ade693sm104206125ad.12.2026.12.24.18.55.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 18:55:25 -0800 (PST)
-Message-ID: <76db71cb-f07c-4393-b075-164f642f4c73@clyso.com>
-Date: Fri, 25 Dec 2026 03:54:12 +0100
+        bh=B9vFnSo8lYTg+KULTqSMzmW6Sm6ficg7Rcg29Nqmzis=;
+        b=xLad2c1pRFTfMu1LOO0RajI96kyTmo56hSpbzwyh38Vq7fkfPuh7ivJYEGgFrI7W3w
+         MIgqrrKHP5a7U/ULCWuUANGBMxvC72L/ZpZIBH7FleJuSxsunHFpDR+f3Vk12ce6QRA6
+         05RFBt/rhZeafca8iCukLsEV8N6N7WQmrRoSAS/FpKoXWYHZeQ/PM58CAhS9DAqLh+SM
+         bnv/yotDJe1gZoTDMThn/xCw00SMLrezqFSNMa8eIvGeZY6ouw2xBf2yDhm0DNyAq//a
+         SZToe07t3IIBwlxVT8I4VDgR2IW7QJUspCQo7MSDxGBbuLRoIdU2II56uLyo+EDF/Ku+
+         qIAg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798168930; x=1798773730;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=B9vFnSo8lYTg+KULTqSMzmW6Sm6ficg7Rcg29Nqmzis=;
+        b=BJ595oPQ7wF9TD7mrj5QT61ewV2AN21cLdyFc+aoZO5RXa/8h7XZyZSwY7/xYU/Gnt
+         P76Oh3t31ArU4ad050C7+nabr8qGM86QSR8Fs6Hci05tTHfxjJaRQ6g+06UlecvnGoL8
+         +39t9ckbQzgB6PrfLdca4zT5alzWFXuj9Iq6mOdttyY+iKt/oyUUnxZSAzcuZqFjIDbD
+         liBe2DHuf3d/fKaYDsM9CGDWTMf5lIJqj/p3znECrzy7lcYxP8TZbIuW/W+47OqQzf5k
+         tN6GxlEyikwSeNHyjvYCIsoMDNr9qAS/8aJcJy/cytmYLA1dpa/bigXtPlwDk/zU016f
+         YVLA==
+X-Forwarded-Encrypted: i=1; AL+hErFLebdn5nOvAukZsB9Ob7XDasrThxmGnZ+F2UEOFooaoEIN4tOwQ4xnRi9nOYcT1tWDxY6Em+tnzqT6@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzlxuDZ2K5ZLrGY90nP5EDl4J3Imx/ZU2yyWxpGdlVmOdI+LPz
+	zpocWVkmtStW44eMMr4g1ZHgqy0tqGNtas4rErCgjJx+bKZw08Y1GHar
+X-Gm-Gg: AZFdTZccP6QkRkkckrvhGz/SHlFPPvuW/IisplcutAgm6JPZVQxhhP76iSeoEKFeyLe
+	L/1JMog6vXRbwPILCNaJ6Y/JLeSSZeRBxlsb+sLeL1wc4OmN323hPITDHcyScTUEqRQmx5aW1kT
+	dBsrTwj1EQQdR3CHjh8MZ7hvVoRp+hijjfe+GhueJaeMF8pPL4msA+dpaDFSTUC1DKAZP6LqP+8
+	Ay95LKpqE/EjRokWjM1coXPrk75GQoO0mxjs02KoG07AQcpylSqCPoQ2FHEfjE1EkAgTi+Xa2tA
+	K/twaQHosniRFOyRMEIHYcT8iEHaeG/XzGqRrEofnTlnkaAIYQRiVIV9xAeLzcMp0ym6siKTFJJ
+	Qr1Ibz4Ue5eJKWuZ3u4yhvDlUHXsXc1NzKHe74mQd5L1Nx6rjZqszwRTdnLB6F7VJWRIAxwDfdO
+	TrAa563wWpo9NuUFFMu+60IpWtpzw8DDuKvPYDvWxEc4XwGcmrCFRvWXvLnyfq8kKd0aM6ZfvCV
+	U7rLLmG3vAXt2tIk2LGt8Qxly+PiqKabg3/9j9nt0t+u4CKv4XWNEua43UpJQw59JR+gB2j3660
+	6t39WwFHJLfAgHR8pc2xIWILwFNOFFRUdAtlu+WbBQNfXFy2AVjWvR4rChXL/2RKOGCj5diEHrE
+	=
+X-Received: by 2002:a05:7300:434b:b0:389:f0ff:7dab with SMTP id 5a478bee46e88-38b181e9f53mr15054394eec.1.1798168929744;
+        Thu, 24 Dec 2026 19:22:09 -0800 (PST)
+Received: from w2lab-server.comp.nus.edu.sg ([137.132.220.132])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm11458358eec.20.2026.12.24.19.22.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 19:22:09 -0800 (PST)
+From: Zong Cao <zong.carry@gmail.com>
+To: Ilya Dryomov <idryomov@gmail.com>,
+	Alex Markuze <amarkuze@redhat.com>,
+	Xiubo Li <xiubo.li@clyso.com>
+Cc: Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	Zong Cao <zong.carry@gmail.com>
+Subject: [PATCH v2] ceph: validate file layout from MDS replies and cap grants
+Date: Fri, 25 Dec 2026 11:22:05 +0800
+Message-ID: <20261225032205.1684143-1-zong.carry@gmail.com>
+X-Mailer: git-send-email 2.49.0
+In-Reply-To: <d729f10a-9715-42d5-8fd7-ec727a5b23ad@clyso.com>
+References: <d729f10a-9715-42d5-8fd7-ec727a5b23ad@clyso.com>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -92,100 +101,257 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ceph: do not clobber writeback error in ceph_fsync()
-To: Daolong Zhang <dlzhangak@isoftstone.com>,
- Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <1798096834.6B2CC7BE.002.4jw0dC023Dz3jxb@fangwg01>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <1798096834.6B2CC7BE.002.4jw0dC023Dz3jxb@fangwg01>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Daolong,
+handle_cap_grant() and ceph_fill_inode() decode the wire legacy file
+layout directly into ci->i_layout via ceph_file_layout_from_legacy()
+without validating it for regular files.
 
-On 12/24/26 8:20 AM, Daolong Zhang wrote:
-> In ceph_fsync(), file_write_and_wait_range() writes back dirty pages,
-> records its return value in 'ret', and advances file->f_wb_err (consuming
-> any writeback error such as -ENOSPC or -EIO).
-> 
-> However, for non-datasync fsync(), ceph_fsync() immediately overwrites
-> 'ret' with the return value of ceph_wait_on_async_create(inode). When
-> ceph_wait_on_async_create() returns 0 (the common case), the writeback
-> error returned by file_write_and_wait_range() is lost, and the final
-> file_check_and_advance_wb_err() call also returns 0 because the error
-> was already consumed, causing fsync() to silently return 0 (success)
-> despite data writeback failure.
-> 
-> Store the return value of ceph_wait_on_async_create() in 'err' and only
-> assign it to 'ret' if 'ret' is not already an error.
-> 
-> Fixes: 891f3f5a6a06 ("ceph: add infrastructure for waiting for async create to complete")
-> Cc: stable@vger.kernel.org
-> Link: https://tracker.ceph.com/issues/80704
-> Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
-> ---
->   fs/ceph/caps.c | 7 +++++--
->   1 file changed, 5 insertions(+), 2 deletions(-)
-> 
-> diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
-> index 83d98c6d27d5..9eebc8bc0162 100644
-> --- a/fs/ceph/caps.c
-> +++ b/fs/ceph/caps.c
-> @@ -2705,9 +2705,12 @@ int ceph_fsync(struct file *file, loff_t start, loff_t end, int datasync)
->   	if (datasync)
->   		goto out;
->   
-> -	ret = ceph_wait_on_async_create(inode);
-> -	if (ret)
-> +	err = ceph_wait_on_async_create(inode);
-> +	if (err) {
-> +		if (!ret)
-> +			ret = err;
->   		goto out;
-> +	}
->   
+A malformed MDS reply or cap message can overwrite a regular file's
+layout with invalid striping parameters, an out-of-range pool id, or an
+all-zero layout.  ceph_file_layout_from_legacy() maps an all-zero legacy
+layout to pool_id = -1 with zero stripe_unit, stripe_count, and
+object_size, and the callers then clear CEPH_I_POOL_PERM_BIT because the
+pool changed.  On subsequent I/O, ceph_pool_perm_check() passes
+pool == -1 (CEPH_NOPOOL) to __ceph_pool_perm_get() ->
+ceph_osdc_alloc_messages(), triggering
+WARN_ON(ceph_oloc_empty(&req->r_base_oloc)) for both rd_req and wr_req
+before submitting OSD probes against an invalid pool.  With a valid
+pool_id (or -o nopoolperm) and a zero stripe_unit, zero stripe_count, or
+object_size < stripe_unit, ceph_calc_file_object_mapping() divides by
+zero.  For any non-zero legacy layout, ceph_file_layout_from_legacy()
+zero-extends fl_pg_pool from u32 into s64 pool_id, so a value exceeding
+INT_MAX such as 0xffffffff is stored as a large positive pool id and
+later triggers WARN_ON_ONCE(id > (u64) INT_MAX) in
+ceph_pg_pool_name_by_id().
 
-Thanks for the patch.
+Observed on v7.4-rc7+ (0c96cc29d540) when a malformed CEPH_CAP_OP_GRANT
+message carried an all-zero layout for a regular file:
 
-This hunk is right.  I tested it on the testing branch with the data
-pool over its quota: without the patch fsync() returns 0, with it
--ENOSPC.  It also fixes fsync() of a directory after a failed async
-unlink (tested with an injected -EIO reply and async unlink forced on).
+  WARNING: net/ceph/osd_client.c:592 at __ceph_osdc_alloc_messages+0x579/0x670
+  Call Trace:
+   ceph_pool_perm_check+0xeef/0x1bd0
+   __ceph_get_caps+0x102/0xe10
+   ceph_filemap_fault+0x348/0x8d0
+   __do_fault+0x10e/0x2e0
+   __handle_mm_fault+0x1a13/0x37a0
 
-But the same function can still lose the error a bit further down:
+Decode incoming layouts into a local struct ceph_file_layout first and
+require ceph_file_layout_is_valid(&layout) and
+(u64)layout.pool_id <= INT_MAX for regular files (rejecting both
+negative pool_id and values above INT_MAX), leaving non-regular inodes
+such as directories unaffected.  In ceph_fill_inode(), reject an invalid
+layout on a new regular inode (I_NEW) with -EIO, ignore invalid layout
+updates on existing regular inodes so the previous valid layout and
+pool_ns are preserved, derive inode->i_blkbits from the validated
+ci->i_layout.stripe_unit (clamped to avoid shifting 1 << 31 in
+i_blocksize()), and initialize ci->i_layout with pool_id = -1 in
+ceph_alloc_inode().  Similarly ignore invalid layout updates for regular
+inodes in handle_cap_grant().
 
-	if (err < 0)
-		ret = err;
+Fixes: 355da1eb7a1f ("ceph: inode operations")
+Fixes: a8599bd821d0 ("ceph: capability management")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zong Cao <zong.carry@gmail.com>
+---
+Thanks to Xiubo Li for testing v1 and catching the fl_pg_pool > INT_MAX
+case and the unreachable check in ceph_pool_perm_check().
 
-If a signal interrupts the wait for the cap flush, -ERESTARTSYS replaces
-the writeback error in 'ret'.  That error is already consumed from
-f_wb_err, so the restarted fsync() returns 0.
+Changes in v2:
+- Check (u64)layout.pool_id > INT_MAX instead of layout.pool_id < 0 at
+  all three validation sites, since ceph_file_layout_from_legacy()
+  zero-extends non-zero fl_pg_pool as u32 and values > INT_MAX (e.g.
+  0xffffffff) otherwise reach ceph_pg_pool_name_by_id().
+- Drop the unreachable pool < 0 check in ceph_pool_perm_check()
+  (fs/ceph/addr.c) and its corresponding Fixes tag.
+- Rebase onto ceph-client/testing (44e42d117715).
 
-I reproduced this with your patch applied: write(), exceed the quota,
-SIGSTOP the MDS, fchmod(), fsync(), then interrupt it with a signal
-(SA_RESTART handler, or just SIGSTOP/SIGCONT) and resume the MDS.
+v1: https://lore.kernel.org/r/20261223001148.1211325-1-zong.carry@gmail.com
+Review: https://lore.kernel.org/r/d729f10a-9715-42d5-8fd7-ec727a5b23ad@clyso.com
 
-This on top of your patch fixes it, fsync() then returns -ENOSPC:
+Note: the ceph_alloc_inode() hunk still overlaps with "ceph: initialize
+the stats and layout of a new inode" (Xiubo Li, 2026-12-20, not yet
+applied in testing), which sets the same i_layout fields.  Whichever
+lands second can drop that hunk; I can rebase on top of that series if
+preferred.
+Link: https://lore.kernel.org/r/20261220-ceph-fragtree-leaf-v1-5-4e07e45bd766@clyso.com
 
--	if (err < 0)
-+	if (err < 0 && !ret)
-  		ret = err;
+ fs/ceph/caps.c  | 44 +++++++++++++++++++++---------
+ fs/ceph/inode.c | 72 ++++++++++++++++++++++++++++++++++++-------------
+ 2 files changed, 86 insertions(+), 30 deletions(-)
 
-It is an older bug, from f4b97866223b ("ceph: track and report error of
-async metadata operation").  Could you fix it too, in a v2 or as a
-second patch with its own Fixes: tag?
+diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
+index 83d98c6..a09f779 100644
+--- a/fs/ceph/caps.c
++++ b/fs/ceph/caps.c
+@@ -4021,19 +4021,39 @@ static void handle_cap_grant(struct inode *inode,
+ 
+ 	if (newcaps & (CEPH_CAP_ANY_FILE_RD | CEPH_CAP_ANY_FILE_WR)) {
+ 		/* file layout may have changed */
+-		s64 old_pool = ci->i_layout.pool_id;
+-		struct ceph_string *old_ns;
++		struct ceph_file_layout layout;
+ 
+-		ceph_file_layout_from_legacy(&ci->i_layout, &grant->layout);
+-		old_ns = rcu_dereference_protected(ci->i_layout.pool_ns,
+-					lockdep_is_held(&ci->i_ceph_lock));
+-		rcu_assign_pointer(ci->i_layout.pool_ns, extra_info->pool_ns);
+-
+-		if (ci->i_layout.pool_id != old_pool ||
+-		    extra_info->pool_ns != old_ns)
+-			clear_bit(CEPH_I_POOL_PERM_BIT, &ci->i_ceph_flags);
+-
+-		extra_info->pool_ns = old_ns;
++		ceph_file_layout_from_legacy(&layout, &grant->layout);
++		if (S_ISREG(inode->i_mode) &&
++		    (!ceph_file_layout_is_valid(&layout) ||
++		     (u64)layout.pool_id > INT_MAX)) {
++			pr_warn_ratelimited_client(cl,
++						   "ignoring invalid file layout on %llx.%llx (su=%u sc=%u os=%u pool=%lld)\n",
++						   ceph_vinop(inode),
++						   layout.stripe_unit,
++						   layout.stripe_count,
++						   layout.object_size,
++						   layout.pool_id);
++		} else {
++			s64 old_pool = ci->i_layout.pool_id;
++			struct ceph_string *old_ns;
++
++			ci->i_layout.stripe_unit = layout.stripe_unit;
++			ci->i_layout.stripe_count = layout.stripe_count;
++			ci->i_layout.object_size = layout.object_size;
++			ci->i_layout.pool_id = layout.pool_id;
++			old_ns = rcu_dereference_protected(ci->i_layout.pool_ns,
++							   lockdep_is_held(&ci->i_ceph_lock));
++			rcu_assign_pointer(ci->i_layout.pool_ns,
++					   extra_info->pool_ns);
++
++			if (ci->i_layout.pool_id != old_pool ||
++			    extra_info->pool_ns != old_ns)
++				clear_bit(CEPH_I_POOL_PERM_BIT,
++					  &ci->i_ceph_flags);
++
++			extra_info->pool_ns = old_ns;
++		}
+ 
+ 		/* size/truncate_seq? */
+ 		queue_trunc = ceph_fill_file_size(inode, extra_info->issued,
+diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
+index ab5d556..472b2f2 100644
+--- a/fs/ceph/inode.c
++++ b/fs/ceph/inode.c
+@@ -655,6 +655,8 @@ struct inode *ceph_alloc_inode(struct super_block *sb)
+ 	ci->i_max_files = 0;
+ 	ci->i_subvolume_id = CEPH_SUBVOLUME_ID_NONE;
+ 
++	memset(&ci->i_layout, 0, sizeof(ci->i_layout));
++	ci->i_layout.pool_id = -1;
+ 	memset(&ci->i_dir_layout, 0, sizeof(ci->i_dir_layout));
+ 	memset(&ci->i_cached_layout, 0, sizeof(ci->i_cached_layout));
+ 	RCU_INIT_POINTER(ci->i_layout.pool_ns, NULL);
+@@ -1121,6 +1123,22 @@ int ceph_fill_inode(struct inode *inode, struct folio *locked_folio,
+ 
+ 	/* Once I_NEW is cleared, we can't change type or dev numbers */
+ 	if (inode_state_read_once(inode) & I_NEW) {
++		if (S_ISREG(mode)) {
++			struct ceph_file_layout layout;
++
++			ceph_file_layout_from_legacy(&layout, &info->layout);
++			if (!ceph_file_layout_is_valid(&layout) ||
++			    (u64)layout.pool_id > INT_MAX) {
++				pr_warn_ratelimited_client(cl,
++							   "invalid file layout on new inode %llx.%llx (su=%u sc=%u os=%u pool=%lld)\n",
++							   ceph_vinop(inode),
++							   layout.stripe_unit,
++							   layout.stripe_count,
++							   layout.object_size,
++							   layout.pool_id);
++				return -EIO;
++			}
++		}
+ 		inode->i_mode = mode;
+ 	} else {
+ 		if (inode_wrong_type(inode, mode)) {
+@@ -1221,15 +1239,6 @@ int ceph_fill_inode(struct inode *inode, struct folio *locked_folio,
+ 		ceph_decode_timespec64(&ci->i_snap_btime, &iinfo->snap_btime);
+ 	}
+ 
+-	/* directories have fl_stripe_unit set to zero */
+-	if (IS_ENCRYPTED(inode))
+-		inode->i_blkbits = CEPH_FSCRYPT_BLOCK_SHIFT;
+-	else if (le32_to_cpu(info->layout.fl_stripe_unit))
+-		inode->i_blkbits =
+-			fls(le32_to_cpu(info->layout.fl_stripe_unit)) - 1;
+-	else
+-		inode->i_blkbits = CEPH_BLOCK_SHIFT;
+-
+ 	if ((new_version || (new_issued & CEPH_CAP_LINK_SHARED)) &&
+ 	    (issued & CEPH_CAP_LINK_EXCL) == 0)
+ 		set_nlink(inode, le32_to_cpu(info->nlink));
+@@ -1252,18 +1261,36 @@ int ceph_fill_inode(struct inode *inode, struct folio *locked_folio,
+ 	if (new_version ||
+ 	    (new_issued & (CEPH_CAP_ANY_FILE_RD | CEPH_CAP_ANY_FILE_WR))) {
+ 		u64 size = le64_to_cpu(info->size);
+-		s64 old_pool = ci->i_layout.pool_id;
+-		struct ceph_string *old_ns;
++		struct ceph_file_layout layout;
++
++		ceph_file_layout_from_legacy(&layout, &info->layout);
++		if (S_ISREG(inode->i_mode) &&
++		    (!ceph_file_layout_is_valid(&layout) ||
++		     (u64)layout.pool_id > INT_MAX)) {
++			pr_warn_ratelimited_client(cl,
++						   "ignoring invalid file layout on %llx.%llx (su=%u sc=%u os=%u pool=%lld)\n",
++						   ceph_vinop(inode),
++						   layout.stripe_unit,
++						   layout.stripe_count,
++						   layout.object_size,
++						   layout.pool_id);
++		} else {
++			s64 old_pool = ci->i_layout.pool_id;
++			struct ceph_string *old_ns;
+ 
+-		ceph_file_layout_from_legacy(&ci->i_layout, &info->layout);
+-		old_ns = rcu_dereference_protected(ci->i_layout.pool_ns,
+-					lockdep_is_held(&ci->i_ceph_lock));
+-		rcu_assign_pointer(ci->i_layout.pool_ns, pool_ns);
++			ci->i_layout.stripe_unit = layout.stripe_unit;
++			ci->i_layout.stripe_count = layout.stripe_count;
++			ci->i_layout.object_size = layout.object_size;
++			ci->i_layout.pool_id = layout.pool_id;
++			old_ns = rcu_dereference_protected(ci->i_layout.pool_ns,
++							   lockdep_is_held(&ci->i_ceph_lock));
++			rcu_assign_pointer(ci->i_layout.pool_ns, pool_ns);
+ 
+-		if (ci->i_layout.pool_id != old_pool || pool_ns != old_ns)
+-			clear_bit(CEPH_I_POOL_PERM_BIT, &ci->i_ceph_flags);
++			if (ci->i_layout.pool_id != old_pool || pool_ns != old_ns)
++				clear_bit(CEPH_I_POOL_PERM_BIT, &ci->i_ceph_flags);
+ 
+-		pool_ns = old_ns;
++			pool_ns = old_ns;
++		}
+ 
+ 		if (IS_ENCRYPTED(inode) && size &&
+ 		    iinfo->fscrypt_file_len == sizeof(__le64)) {
+@@ -1291,6 +1318,15 @@ int ceph_fill_inode(struct inode *inode, struct folio *locked_folio,
+ 		}
+ 	}
+ 
++	/* directories have stripe_unit set to zero */
++	if (IS_ENCRYPTED(inode))
++		inode->i_blkbits = CEPH_FSCRYPT_BLOCK_SHIFT;
++	else if (ci->i_layout.stripe_unit)
++		inode->i_blkbits =
++			min_t(u8, fls(ci->i_layout.stripe_unit) - 1, 30);
++	else
++		inode->i_blkbits = CEPH_BLOCK_SHIFT;
++
+ 	/* layout and rstat are not tracked by capability, update them if
+ 	 * the inode info is from auth mds */
+ 	if (new_version || (info->cap.flags & CEPH_CAP_FLAG_AUTH)) {
 
-
-Thanks,
-Xiubo
-
-
-
->   	dirty = try_flush_caps(inode, &flush_tid);
->   	doutc(cl, "dirty caps are %s\n", ceph_cap_string(dirty));
+base-commit: 44e42d117715711c86ac37ede5a11e52dc819903
+-- 
+2.49.0
 
