@@ -1,89 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798173754;
-	b=qLYj6L5XJKHDq+AqXmQEMKWIgZOKkPPCTHjJMS9UN1rEJD+He6gNmjdI5pU9coVNi8i7
-	 K8c/5V9KViYkyatVOzkkuL6RwekXuQ5oIlvBM0s5Jj0rSS375WT9QaEuvcExoHPwUQl+q
-	 d2YObBJjrziSBdtjNPDycpEc96D8yj3cKN+uGFhBolin3DudBR3rL1Ixy9g+IWXQVQsGY
-	 /5JMUO+/vHu5o7Bg+niKuj5F9+nZCcCGLJjf+S8wTCzgzfv0rdO1xK9YFH57EN7vug9g9
-	 0lE/xGnYvNJBSfQB8NlSJiokD+wI0e4+72vyV1WJXOHiZF2ugfMfyrQo1absrrL29cg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798173754;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lU7kKXCi/BrGY2Pob3eFntG4u+lOXKX48WHygXoRyBc=;
-	b=HPvsjUwFyYjD0EdXLDhW1Ziy33Wcafm0ChgH/JoYSqjYbDJPyM7lc4u99ys8NXY5OzWt
-	 g6CP79CRAsImZQxZDgPv26sa6bH8BA63utV4daTl1q4pAcNbk2FqfTbE5Z2u4N3vhvetZ
-	 zT23cZDyx/0g15n7KUVUhoSMR9iVicfAg3RA2onoUjhVQxkezp/DSNUTWUZTbV+/y0UMI
-	 VnDjRWEcFQoFWjItFXs7Vtq7I4pd5cQVYdWVAoM1dr6EhUacu7VpyAt20MgYHio+wsadt
-	 nPk0EN4P5P5CRLH3xznxQwnBuS5RisWLcbNy6SQITyBbMMsGx7ydsaNquukaj5yrYVg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=OiyjEMFQ;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798174500;
+	b=dG7NByylZIBY9HZzsa9XbsZQ4+7zmQp1O1Vf+mDx+UCKOI3CQXGUobTFd3B2OhuLprdf
+	 zZRTq52yCB70lD8thD0wSSSz9fJyEzndjJwEC+MXp1vK3+XsviZIQvRckY7ZcnFYmzALq
+	 d0AQzQgFU6Mdw5vt6aZRhd+aUH634+9boER71MwYKiK00WaSqh+bgQZ87CSd88EALWwzV
+	 +gzzK7f9V9OCKOucWB3sJkcouDoboho/ZTS2mgkq7Ruit4jj53CYTsfE+GADCvpbV054C
+	 yIZ+XH8qM8r/nxA8eUjUSzyCZP0vQPFRCIfEiUXZuA8BkXk/3QRzk26iCYmq8tnT9ZA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798174500;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aWbBFWc8yt50x2q5+lhDovqWsKVCkjHBnrFC5MkjjYE=;
+	b=FCrEGDxja2q4SrSTZ2ptHRW4ojC2s9FoRDlYOQngV0wfJ4lPZ+uZyL5wVZ8AaiSXF47w
+	 EmdZXyxsJobrJSf8CZSWn4iSYxToS09uoO6xABJXUA3VodZaAirBznvfS5WINJ3omkFep
+	 b3z6D/DAEwouCjUo+1chY7jU+CXcqboIe5FjJ7gPw66nhukkMnbbBmbjMPDaHOXm1dHy6
+	 oIVaPCB7lOvmT4GvlVqQDLJnTZulAtpXB3QTfDo1NxaiaEwqDRmWOIrjymna/ffBQ1V21
+	 9AHOn5+EdoS2PQvnK0EQC+pD8IIRCp5VtR52WNzL4PjyxmKxt5NKOpD+kBfDHNvbRGQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1+Hf2+z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 454AA606A684;
+	Fri, 25 Dec 2026 04:55:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1+Hf2+z
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798174500;
+	b=DW7zgd2hlZiGUI8p95I/lfN3HY6+B4AvNfuYgiXyc4L3ajlS4+m7qEQeVyTdMichgkwA
+	 8o0wFcyC2zn0ZM7JVM4VZ0Zd3s5phmWMXu3DhpFoDoCEe5ZDg2+kps8csckyoGwkhsKfw
+	 wyc5NHvesZm3i4CJxnDzYka5wku5+edskT9mqcmyhVrr6MGOi7/3jpg759RmnKubhBrPu
+	 bvlMTSy+xz8eMLk5WTkny5qo8SU40ET6pZvXw6EMt/VkKur7bhjj3QLtQkKKk5cCSjrEx
+	 pFjiiXYB0BiqSMZg7v6jk3zsjKMlo/3SuXwPdQZdlg76+pq2P3XlMTQkPFziFgNneGQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798174500;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aWbBFWc8yt50x2q5+lhDovqWsKVCkjHBnrFC5MkjjYE=;
+	b=KOhe2uoVKS+cZKR1x3+ZzFvoy+tOI6aASvBPIXx2VESf30vvCTspyVyCSv55CzGzp4Yf
+	 HxvenN+cpSaL+/E/yHFw0USwPiBLqpyrOKdRNWE2P/TjCbXkObPksZxYkyQjhdcbuq1QO
+	 VNhYrG1lDkyIdr4qZwfMVtiwjfZfBBfDMhNr8RKa7I/CeOfITk1+bJylU9ASOwM0qme2I
+	 984x+B+LJROZ6jVmozbHC4x9d/2T2GX8rRGYPaZq5//OhrUiLcmqaODR3wdpBBRv5i10E
+	 8MxbBaQXxLD4BZtX0XoBtwKdxVhZ5arRIptSi103gKM4Yn8EtZgwQk3aAQK9bON4YOw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E42A606A338
-	for <ceph-devel@vger.kernel.org>; Fri, 25 Dec 2026 04:42:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E42A606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=OiyjEMFQ
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so30154145e9.1
-        for <ceph-devel@vger.kernel.org>; Thu, 24 Dec 2026 20:42:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798173752; x=1798778552; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lU7kKXCi/BrGY2Pob3eFntG4u+lOXKX48WHygXoRyBc=;
-        b=OiyjEMFQxqpl0v8r6FQeuNZBvk3794FmzTFPLBxAxibmAYtyvtiPoapuRTnMk5IRmn
-         TtIEIuM/3djGdLQuAYmWulMCRcugG1J15Z4t04FcztLEY4bymAwsFgUjsC6EKGmXgvQ2
-         3dAirAo+3TdAsl3EVTIazaVmyTnFqPv0utDOZU/GqpCHnRFQW5egILvwbJpk/shW8Btl
-         3hkhVfF4vqSmgoxOS58qvyTCKhXtP+lVbdl28ZMzHFAYRJOaC4jVjcuD1/rnOFbzKaia
-         XcFjR3gZsHWg+dUln8W1YVXi9oyh1n6ZqTWqrRK94QZxypvjGRE42VfkDfDVbFyh3Pc1
-         fzQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798173752; x=1798778552;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lU7kKXCi/BrGY2Pob3eFntG4u+lOXKX48WHygXoRyBc=;
-        b=Q1VsgexLf8lCFWDr2+tIk0dp5NN0QzH097xNqSPCTtdhG52NaKSNjldCjB2ylgLV3T
-         KKKeW7ctTyqdb9xB9Ez3A+T6mKtIsoQM34DRJawikPFmBjYQL4EBEEwvOY60X+Ibf7wx
-         NU6wcea2l+DUXgnLs2n8O1vvarLD6ZGUpMPrBvsDKiQ1o+lDQTPHAbbhd9JInTgNIgoh
-         MibNVPXeZrNfHxeyQ65oFAgvpzHGE/1G8KIItoyfihAUk9nUXRwkUrTcE1ORMTKBOi0w
-         +lPibrSJRCaDQ/M29jcEfFpO7JFktlIy2teUtwtc9itO1UlRyLq28bY8Qw0oIJctmUt4
-         nwVw==
-X-Forwarded-Encrypted: i=1; AL+hErHj1m6e5uLJywdzMoAuPGsmgFjNaMtxkRfa3JTh0nPWXJmNEkKpsWEm7AShWjnrp5DZ9qdc8BjdQLZJ@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpNYlXB23C20nf3KhvR7dkc0zVvTMijtiuJBDIRnNnIY5XBkr9
-	UE0hmqcS6lC3LHBY465pluUufSiJpBgNZgOHnDFx7OIWiTBvha86ukPaxUN4RrIv8ps=
-X-Gm-Gg: AZFdTZdDL1b6+OuJ2OFb4SqLolYkuezMEDwKIAlytN0uSORBqouVi8WcgH+Wu2Xa++r
-	OJh6BZ0gR0c2nU+HXaTrvaCEUwAQOUHQ4DE5llVdMTrdZE1YJjpZM9fm/DiAvNCoN3Lcwd98J/9
-	tM933zcEYBDU/7hLHLmbTBLWpHL88IXdEolZdfDg5lHiviMLUw9ggLmrL/Iv6WUc5uoqUVhNTMU
-	qzvZOQrSpM+z2OzRDe6N4gS/wfi/BgEHiaclNqiz6pVvPABri/b6koRItNT0d3GYpiHpLMn0qZS
-	KJvoDqCDggqybGLiZC6yD1PC32Yu+U/DorYHEuFV3319pX9fY9n778wAcljQ/rtnMcejQaZcKt6
-	gHVMf3Hg3bgRQ72IgPjoaFzKXmXrPvRQbgH+moLhscHUOLyIGPoGyfW9Q2AY/S/W7wx1z3tdNLj
-	UpEyAUp8Bx7XjlNj4cXt6HQ2gOCZDKwOohnbtlXEJZUn86Sj8HbUeuy47Vep6mvxnxAeJG6y4kT
-	czQOvVdrn1fzYvfRTgr7i6xb27XQ1k3qwib+TNipKUBGWP5Zyg9s5XFSmLP7r/sH1bwAfx+SX7U
-	QqD5v5LI/snpB3EM0RNZskOtsD8PfM7+z7zKTuCq/v6iN+0iXOIf64Fzy6kcX1dKgS4AHxONACs
-	IWZuJptKJ3o1Oy303M8LiSE3V7H/4EpTxKNeoVQrwyl/wbrUeMZgJFA==
-X-Received: by 2002:a7b:cb16:0:b0:4bd:c62f:a9be with SMTP id 5b1f17b1804b1-4bdccf560f6mr170819315e9.9.1798173752031;
-        Thu, 24 Dec 2026 20:42:32 -0800 (PST)
-Received: from [192.168.1.5] ([112.22.227.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7415ffd7sm26672454a91.8.2026.12.24.20.42.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 20:42:31 -0800 (PST)
-Message-ID: <fdc11932-3180-457c-8347-27427bef463a@clyso.com>
-Date: Fri, 25 Dec 2026 05:42:25 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 339221F000DE;
+	Fri, 25 Dec 2026 04:54:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798174499;
+	bh=aWbBFWc8yt50x2q5+lhDovqWsKVCkjHBnrFC5MkjjYE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=L1+Hf2+z3hTB+eY5hS0WIvC7wQZd2BZISV5khVTkHfOnaA9zxiKtYqGzvd1PS/3jv
+	 Qw6GH/9gdc5C+RJuArZuh5f92n8/JEeQm3kqhd56wGu9fIor+DHO0O5V+1jxEQOnXt
+	 2ItZ5He52PbUUPS7btg65Ve5idXqrGCr0RvBjNxDqf3JaeDG4PepaV3f5SJ4VRdpix
+	 WeJzbJtGYTPmjHVHhWD035dSUo0I9ammoYRIwtM6dXhF0cso7oPg2DYFyKogYeqSby
+	 R2A4RREK1JIrzyXAHPl+gCrnXJXtUb2+DSUCeKUpYl64yKjPBcMuhh72hkuniUmz6J
+	 YiB/FUIj5t1FQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AFD1C57834;
+	Fri, 25 Dec 2026 04:54:58 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Fri, 25 Dec 2026 05:54:51 +0100
+Subject: [PATCH 2/3] ceph: clear the page after the EOF before writing it
+ back
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -93,87 +83,130 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/3] rbd: add "full-force" unmap option
-To: Daolong Zhang <dlzhangak@isoftstone.com>,
- Alex Markuze <amarkuze@redhat.com>, Ilya Dryomov <idryomov@gmail.com>,
- Jens Axboe <axboe@kernel.dk>
-Cc: Dongsheng Yang <dongsheng.yang@linux.dev>,
- Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261224013158.3127796-1-dlzhangak@isoftstone.com>
- <1798075922.6B2C760F.000.4jvrv44P9Lz4894@fangwg01>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <1798075922.6B2C760F.000.4jvrv44P9Lz4894@fangwg01>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261225-ceph-eof-page-v1-2-67834e1d1060@clyso.com>
+References: <20261225-ceph-eof-page-v1-0-67834e1d1060@clyso.com>
+In-Reply-To: <20261225-ceph-eof-page-v1-0-67834e1d1060@clyso.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Max Kellermann <max.kellermann@ionos.com>, 
+ David Howells <dhowells@redhat.com>, ceph-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798174496; l=3863;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=m8D4+S/uShmrFOBgy1urHPW43Y/viQydBgnQ+gisjOY=;
+ b=RheeZMWzvgwJp/AJloK/6E67sUwb4WSHWl+gRavEmCGawaAxXyBpL6SYNYN3nx/uCcPzPfRlt
+ G3IzyWWjJ58Ci83ID5jAoPb59Qs7aadYRboSmhMM7zPBZcgLByARYIG
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
 Content-Transfer-Encoding: 7bit
 
-Hi Daolong,
+From: Xiubo Li <xiubo.li@clyso.com>
 
-Thanks for v4. I applied it to current testing (44e42d117715) and ran all of
-my v3 tests again with a KASAN + lockdep kernel. They still pass. I also
-tried some new cases and found the problems below. There is one more in my
-reply to patch 2.
+An application can store something after the EOF through a shared mapping.
+Nobody clears that at writeback, while other filesystems do (for example
+block_write_full_folio() and iomap).  It isn't sent to the OSDs, with two
+exceptions:
 
- > +	if (full_force)
- > +		rbd_dev_abort(rbd_dev);
- > +
- >  	if (force) {
+ - fscache gets the whole last page
 
-1) "full-force" can still hang here, in blk_mq_freeze_queue(), because of
-other mappings. All devices queue their I/O work on the shared rbd_wq. When
-the cluster is gone and a sibling device is trying to take its exclusive
-lock, rbd_try_acquire_lock() holds lock_rwsem for write, and every write to
-that sibling blocks a worker. Once these use up rbd_wq on a CPU, the queued
-requests of the device being removed never run, so they never see
-RBD_DEV_FLAG_ABORTING.
+ - the last block of an encrypted file is encrypted and sent as a whole
 
-I reproduced it with two siblings mapped with queue_depth=1024, 4k random
-writes to both from one CPU, and one write to device A from the same CPU.
-"<A> full-force" was still stuck after 60s with 1028 blocked workers, and
-returned only after I did "full-force" on the siblings too (2 of 2 runs):
+When the file has grown later and the page cache was dropped, reading the
+page returns what was stored there instead of zeros:
 
-   blk_mq_freeze_queue_wait
-   do_rbd_remove
+  - map a file of 102943 bytes shared, store to the last byte and to
+    the rest of its page, fsync(), drop the page cache
+  - ftruncate() to 2M, read the page
 
-With a workqueue per mapped device, shared with its parent images, in place
-of rbd_wq, "<A> full-force" returned in 0.2s in the same test.
+cachefiles_collect_write() clears such padding, but only when a write
+issued by netfslib jumps over it, which doesn't happen here.
 
- > +		and monitor requests for the device, allowing unconditional
- > +		unmapping even when the cluster is permanently inaccessible
+Clear the rest of the page before it is encrypted and written.  The folio
+is locked and write-protected at that point.  Use the size that also
+limits what is sent to the OSDs: the size of the snapshot when writing
+data of one.
 
-2) This is not true for a device whose "rbd map" has not finished. If the
-cluster goes away before the partition scan in device_add_disk(), /dev/rbd0
-and the sysfs device already exist, but the device is not on rbd_dev_list
-yet. "0 full-force" then fails with ENOENT and "rbd map" stays in D state. I
-tested this with a delay added before device_add_disk(). I am fine with only
-correcting the text for this one.
+cachefiles sometimes hides the problem by clearing what is after the old
+EOF, but that also hits data that was written there.  It stops doing that
+with "cachefiles: track the size of writes by fscache_write_to_cache()",
+which is sent separately and needs this patch.
 
- > +		unless mapped with "noshare".  Mapping the image again on the
- > +		same host without "noshare" will likewise cause krbd to
- > +		blocklist its own shared client, failing the new map with
- > +		ESHUTDOWN and taking down sibling mappings on that client.
+Files with something else than zeros after the old EOF, on a KASAN and
+lockdep kernel:
 
-3) What matters is how the images were mapped before "full-force", not how
-the image is mapped again. With A removed by "full-force" on a healthy
-cluster:
+                                              before     after
+  "fsc", ftruncate() up                       16 of 16   0 of 16
+  "fsc", snapshot, then ftruncate() up         8 of 8    0 of 8
+  encrypted, no "fsc", ftruncate() up          8 of 8    0 of 8
+  encrypted, "fsc", ftruncate() up             8 of 8    0 of 8
 
-   - no other mapping on the client: mapping A again without "noshare" works,
-     because the old client is gone;
-   - B on the same client, A mapped again without "noshare": the map fails
-     with ESHUTDOWN and writes to B fail with EIO;
-   - B on the same client, A mapped again with "noshare": the map works, but
-     the old client is blocklisted and writes to B still fail with EIO.
+The snapshot case failed for 3 of 8 files in another run before.
 
-So the text should not suggest that "noshare" on the new map protects the
-siblings.
+Fixes: 1702e7973410 ("ceph: add fscache writeback support")
+Fixes: d55207717ded ("ceph: add encryption support to writepage and writepages")
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+ fs/ceph/addr.c | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
- > +    during teardown now returns -EINPROGRESS instead of -ENOENT.
+diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
+index 6c40a5a870fe..37b1c34d77af 100644
+--- a/fs/ceph/addr.c
++++ b/fs/ceph/addr.c
+@@ -1049,6 +1049,25 @@ static u64 get_writepages_data_length(struct inode *inode,
+ 	return ret;
+ }
+ 
++/*
++ * Clear what follows the EOF in a folio that is about to be written.  A store
++ * through a shared mapping may have left something there.  It must neither get
++ * into fscache, which is given whole pages, nor into the last block of an
++ * encrypted file, or it shows up when the file grows.
++ *
++ * @i_size is the size that limits what is written.  For data of a snapshot that
++ * isn't the size of the inode, which may have been truncated since.
++ *
++ * The folio must be locked, and clean so that nobody can store to it.
++ */
++static void ceph_folio_clear_after_eof(struct folio *folio, loff_t i_size)
++{
++	loff_t pos = folio_pos(folio);
++
++	if (i_size > pos && i_size < pos + folio_size(folio))
++		folio_zero_segment(folio, i_size - pos, folio_size(folio));
++}
++
+ /* Write-protect a locked folio, so that the next store to it causes a fault. */
+ static void ceph_folio_mkclean(struct folio *folio)
+ {
+@@ -1232,6 +1251,7 @@ static int write_folio_nounlock(struct folio *folio,
+ 	if (wlen < len)
+ 		len = wlen;
+ 
++	ceph_folio_clear_after_eof(folio, ceph_wbc.i_size);
+ 	folio_start_writeback(folio);
+ 	if (caching)
+ 		ceph_folio_start_fscache(folio);
+@@ -1859,6 +1879,11 @@ void ceph_process_folio_batch(struct address_space *mapping,
+ 			continue;
+ 		}
+ 
++		/* before it's encrypted */
++		ceph_folio_clear_after_eof(folio, ceph_wbc->size_stable ?
++					   ceph_wbc->i_size :
++					   i_size_read(inode));
++
+ 		/*
+ 		 * We have something to write.  If this is
+ 		 * the first locked page this time through,
 
-4) A plain remove gets -EBUSY if the device is still held open at that
-point. Also, "<id> forceXYZ" was accepted as "force" before and now fails
-with -EINVAL. That is better, but please mention both in the changelog.
+-- 
+2.53.0
 
-Thanks,
-Xiubo
+
