@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798172737;
-	b=wsERASeO/NQpnqVklScwdaAfpCsQXEMwxNuJ+QLjXT94qshIWRoLGaX20J7uCtffH84V
-	 G/YQIwunmdIOba3ffI02eHtWo49TSVnwYfZRA889jFsPU8yqnyBSA8vH2nvgMifNlFrgi
-	 ANfuexRlcveujB4Ub5t1d92kIN6xqdaNw9tfBd3CzHmiN9yxPW1GiDwUa47VQVpZ7Sq9H
-	 MD1V8SKZDBMn3n2CMhc+1CECVXD2TbgqxxwHwXnwHeujh5N2XFEnVJgKTjqwWKMQeuML1
-	 UwmVV0wzOdXSu5/xRqWkeEHq2XVKcekQwkcIDkQdnwGvgSg3d6JQNNMEzGrGHGNvprw==
+	t=1798172837;
+	b=hPdmJVHwrQ7m2l34puebxd6s/gKv6BopcPGjRn2w6gTzgDvQCycBPDl8OhVi4c2hQii+
+	 E6lwILon/++S8IWcMFyxIIgutmDneaQAPR0cdOI1DXDn92IKeitQkbXxCHqDi+cLYKK+8
+	 Xn//L51aiOIkQ4YHpqxsGEpijKMPj43nFq/GanF79M2pU/wSx5HCwTdLS4u5l3y5xu9xe
+	 3xwO4Et5MksVDF1QlmSCVdmKBs+AiLovKk9AIJ7t4EiK07t+aVx4j5qkBSyvUEIE+SQ2R
+	 v5ShMVpz7tijwcnoPyZj/cuRxqbzjKD2M3dHoofTE19hFpMUFbovee00ulT7NiF/ufQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798172737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798172837;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=5oG3K8f5wbVsfrT4O8HHFpw94DsPFPN8wc0KQnvTNPM=;
-	b=b7qbhvMojKfGZ+m1BQFSPaZ4DcJhKZGlb1YV6tpZ3ferAypSY+q4iJpmgINNApC5qtON
-	 VIRg/MAGj2dSZh3OdfZMfUuR1rMOonKjXdprW9D3/Suu/8Nd+/e32EbDq8eR69unztvtl
-	 4MZnh0Bk3XVxjXTaBwqwHo+D+nAEapxS3k4+BXXPk9rOQ4fv6cYziVmAS07jn15mNEUfL
-	 QavrQIJ49ddjQ+GTFSlHoRHjBjYpwMNZ/J6OEsQitAT30mgdqC8ip/y9jj8jzEE4yg/2i
-	 ux4N1j5/h+snjoVmpKQk1iArMuC2Uv3ui6RyobseL9A0lqdoGZy6iLZIlnqupmuznzQ==
+	bh=YFnDagBsVgBui4ZxkQj4hifGRqBkyqG8oqh5qmW0o/c=;
+	b=mGoDo794J8IkoE0gr9Y2qIs653TjkJf0UmK5QNBZL7N7FoOEJtbG2Ecz0nXAETv7ho0b
+	 reyYBmZ5ynAFd9laDfQOoz4Qww2EYh53ifgKMSP1NnpK2SdEgHuT0umL+IFqjSWqC05WC
+	 Itv3UTmImXLhG4LhryWjDWGvTMKSY82fIajwOMIaQRASus1Y5aoa8o2KSNRYnIvK7v8l6
+	 UTYg/sbFNEzf7rErW030KGGU5FcjVR7XGGEbTC9H2Z3rZvxDDe1UA3QT8Ib0ZPkyViYk6
+	 ElEJrSDzgNLxejqzv7z5OKQmvZh76mZNHR/Li0ELXgBMKMxqrqcuQknsxORKoJAp88A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=clyso.com;
 	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=lU87mJMm;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Cp1U0rkl;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76ED0606A31F
-	for <ceph-devel@vger.kernel.org>; Fri, 25 Dec 2026 04:25:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76ED0606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD1A606A31A
+	for <ceph-devel@vger.kernel.org>; Fri, 25 Dec 2026 04:27:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AD1A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=lU87mJMm
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdbc3dd062so23454755e9.0
-        for <ceph-devel@vger.kernel.org>; Thu, 24 Dec 2026 20:25:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Cp1U0rkl
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so26438495e9.2
+        for <ceph-devel@vger.kernel.org>; Thu, 24 Dec 2026 20:27:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798172735; x=1798777535; darn=vger.kernel.org;
+        d=clyso.com; s=google; t=1798172835; x=1798777635; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5oG3K8f5wbVsfrT4O8HHFpw94DsPFPN8wc0KQnvTNPM=;
-        b=lU87mJMmU1emUeIBAFVfKRbDLzEAm/hWif6Vpt3g+RDlnV7J3Ts8l2x4ZZQMLVJ4Hs
-         AaA5LYxfUJUG0Baxd/V17/nxq3PB4NY13w0dUUIhyl5UYmeAm7Hc5gB9VriF9GicTTvu
-         C8ufBDUcgIvZPXPod415UJ7gmC2TWTORYf7ajV2l/BTHyQjGD1TQDqloittHzdoN9J3s
-         zOzPGyQOfk4Kcx++rcX62F1rkXUdKfzf8tcyeO8QlQf6RsYFsZqnNQ3+NgrMTTdOT2Ap
-         yhEooN+mI3xbyR1PtkqqYo+oV1PiEZ0iBefD1hxsAmL8ca4hdzF1TeRuq7xIp/VbcCtk
-         ypDw==
+        bh=YFnDagBsVgBui4ZxkQj4hifGRqBkyqG8oqh5qmW0o/c=;
+        b=Cp1U0rkl9qlBS44w5oEFDqN3ReWtVn6HyAAHvaFzXBFX5QrSVqYiSeqhue0QMdmk2N
+         Myv5Ud8jWKYenkZGcXU7+TG9DwWebqwb29+xxdQ+2T/ReRBjV6bCMhf0AZL+iFGulIGJ
+         RineFvGRkHMWcuD7Myh3hHBI/MAkcGTT+uHonFGMHGSbn/G4zJUk5rmOYpORb0FwwmRJ
+         HF9i2UPLKiB++3A/vmkYAg5/Hl4bDNTMjnA4SSjqeHGVG8ym15UCaC98dxli9dv0d3Ox
+         pl3u0wK5WwOJMvR/kPnwH+LLA0Eese/zbXMNMLIxvxUnBs5VRufJb3lmr9a1wfdIIwa0
+         N90Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798172735; x=1798777535;
+        d=1e100.net; s=20260707; t=1798172835; x=1798777635;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5oG3K8f5wbVsfrT4O8HHFpw94DsPFPN8wc0KQnvTNPM=;
-        b=MKBriMTpaPCkgvT9JapOBuIFo/rbxpN3beJIRdIx8awDZ6YHL+N8V+CsIQk1/qAN0P
-         PBH2H6sbrruCVW7fChMrj4tj5jAMGVvMjf5D4kU5a1h1iwfSJ3KNcXWKS3zQiWxsIfcb
-         fWa9BSAIguENXt3HsAEHx9whkakw8LX/+39OZAhdCrxhQlrGALxpU67kLCwIgwQFowq+
-         ln+xTax1aUf7s+r/rw2wwWYcQAIqdgwCCL+NV2e+i3RgT0v5hN0j82rh4C6QSXVYHmd3
-         xjEN1+25mFOrR20m68CxCQJyXO4C+sYClJlYUWIO+TGbMA49+iVi91fL0VyXk1cC0wdd
-         OzrQ==
-X-Forwarded-Encrypted: i=1; AL+hErHc2bq2b/JgWaLwt9W/F5uCW5L0W39N2R48aaKEGllLt6OqsQd8jVweWn6dHbpGQss0rpQsWfOGypC3@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrioiJJuYh8mNgXAMrLsfIKki+H6ezze2UvhtPocthYnQ1KtK9
-	bxqgxIBDJgnrNhgRgSQVZBkYYsFpqo/qbxAYIyOJ6nKRRpejyg+kRUuRcAxhBPmzuME=
-X-Gm-Gg: AZFdTZdeS1epqRtxdipOtWGJN7zjlIuRJ5GyYhQgdxbxUVRD/RtMHSjdCubZ3WxtZ1h
-	GFyVIGbFcgg2Jx/EK3jeA4a9YByoaKGug3YWrLtpogNGPcibDlyv51ICKz9aBpTXy9rLZjwyHNA
-	o6bqw4Kwwt6PnisfsBr/7Gu4/KwCyEkF11+qWrCPM2dDmEBKCBX16UV3y9wox3J0VNLSQxXcmYS
-	C94BUsaK8zgWk2zFhaw9ke0w5ft+pTCqXzJoexiD6J2uFLm5NS5Usz18EpEuXVNZWPk+IGeUgiq
-	NctOExgsxkJEv3o8wsegXvYYDOdcsV6gfP9CCjRox9rS4TFl67dk+y1Be9vTCEvJecS6YFPIDfO
-	mK+RagwDGCAXPNfWwvLiMCzzOqyw6YMEW2zzx6ZTOowO7Rxpvs018Pr3+y3me9tfAHy/fKVZY+M
-	96lSQQNr1/quvguQeO1RWHe2v2D8sgE6K/KvURKawBdPGAF5jNIQ0pI8zZq+IAZZWYDz/RzKCT8
-	UUHxNjO+zU5C2b0JHhxTLxvpIkGUc2LKYXWiKjprERdZrkLGRW5CgrODz8rJkrJKRs4LPVLHD+B
-	T5izNgH2pj4eCDNVzWtCq5MuswFq6NOOVAdRDAWF+RtlGDAKCk+d9GCJGrl6Heq/H6INy+BYmsu
-	U9m0Avc8EHNo2RD1cx/6etG1eiCdhXv/t
-X-Received: by 2002:a05:600c:3b9e:b0:4bd:d203:9e33 with SMTP id 5b1f17b1804b1-4bdd2039fbcmr176241525e9.32.1798172734709;
-        Thu, 24 Dec 2026 20:25:34 -0800 (PST)
+        bh=YFnDagBsVgBui4ZxkQj4hifGRqBkyqG8oqh5qmW0o/c=;
+        b=lpVnSrrPNGcrwYfKij5A0xL+JH4icF79Kw/3hcmdrK6tpAeJO8l6sBwO/dEDJWDxhQ
+         8OVEUdvPWN7pCGC0yEFq6l73W6k9AkX2pTHUcqGmAWCBOMk83pZ3e+UbFJMZybxlIeXK
+         /yYubTzMXaCuDIntKB8Zg6wquue3hGHia49id4DYFk5gOPKQD144Cha9H+5vL4FR4HAv
+         dHMg0C+HsL1Xcv1tREuuDoo75hsGEsfIkovcfLEQID2WRxHxxTcW1qumOL1N/CfXCtq9
+         Y5TspMtSeE2SuwlZWJgz252erLtOL1PpnOID2IYSQFWkqcA32C767ucmLPCmX3eU83H/
+         utpA==
+X-Forwarded-Encrypted: i=1; AL+hErFnDCIuZMURR2wLlulI+6kLWgBJe0onOzmAVkHFDrxK/WcZBmsk+AC0QV+KTe9fPqbSBloZ4leWQXBD@vger.kernel.org
+X-Gm-Message-State: AB4q+uGppPef7zrq7lJokupVksrSBD2liWcySI+8AVxYLX0sbfBnsA8P
+	WjhKmzauOLEM5qMz7XiJ4yc3/9C83PPlDkop4x6trU1pGrc79o1cT7/IZ022NrDJpWg=
+X-Gm-Gg: AZFdTZfZUuiXDnwslPRxoz5D/SQmS+WQLtqJjLZnRAMgmH3HsodmBpMSFXlDo0P1FvY
+	krAZAMbDln5eKbcL9vGDD7gaB8fUvi5yEQHtM3MqopDZGIaIZNP9CP+T2CE1zQdTZ4l3jHEQ2Dk
+	SCcyH7C399yaF5G3gmNaZP3qojIT1kK9mIbWrenP2oBMzpPq/HYkXcexGASCPVilfvnia3c16ls
+	YBKG+XJCvBRzokZVFeKNg6m6hkO59vg8f67Old4XOreFrzynRfOkEtGQef+vg1tCtwT9DcmEq5x
+	+kXs6stbOaODVyD5YzCAxKJ0O1nie6X16TGTrFwvNKfOtUwV2/9VeaVpKbyU7aWXIm7clGku8wa
+	8tpd/xC1xjL7nmzljxIk/9c5T9xmlC3VxcLjbbZQqzg2ebDkF+vm4CpC6Fq1JBi4MKVG82tRguv
+	ZAiy60JgEn1BAY2286lsamCDWvX4IIqSPDORSL0qlF7tgG/4BgKZ0RCBRRNm2y6piG91ARK5g1V
+	U1TVAZ3ObkBEZWMEpSN3nueuVk+4LXM+/eQQxj52Myry0cWS2xnS1AWMpBjzGQmXYPAvts6kax+
+	NuGsJwxoqBZyGfrvBRMJ/EXweGVhOxxwspWT2IwdvBEewCnPHkNzQsIX5L1GpHtUvczzdBsOAJI
+	SxipFKnWBftcIp9b8FjbUDZPYan9sGdY9
+X-Received: by 2002:a05:600c:3b01:b0:4bd:8f32:ac1a with SMTP id 5b1f17b1804b1-4bdcf8c75bfmr185945525e9.13.1798172835056;
+        Thu, 24 Dec 2026 20:27:15 -0800 (PST)
 Received: from [192.168.1.5] ([112.22.227.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f752673088sm93407245ad.8.2026.12.24.20.25.31
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce457c28d7fsm4600139a12.7.2026.12.24.20.27.12
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 20:25:33 -0800 (PST)
-Message-ID: <9337ec69-6dea-41c1-9a0d-13749c3e3c77@clyso.com>
-Date: Fri, 25 Dec 2026 05:25:09 +0100
+        Thu, 24 Dec 2026 20:27:14 -0800 (PST)
+Message-ID: <00d88eeb-2c69-4ab4-95f5-6b0cba00fca5@clyso.com>
+Date: Fri, 25 Dec 2026 05:26:50 +0100
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -94,165 +94,79 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] ceph: refresh stale truncate_seq during writeback
- after concurrent truncate
-To: Daolong Zhang <dlzhangak@isoftstone.com>,
- Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Peng Yong <ppyy@pubyun.com>, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <1798162363.6B2DC7B9.001.4jwSsP1wgTz3CNs@fangwg01>
+Subject: Re: [PATCH v2] rbd: don't load object map for a snapshot of a clone
+To: Ilya Dryomov <idryomov@gmail.com>, ceph-devel@vger.kernel.org
+Cc: Dongsheng Yang <dongsheng.yang@linux.dev>
+References: <20261224133142.2683667-1-idryomov@gmail.com>
 Content-Language: en-US
 From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <1798162363.6B2DC7B9.001.4jwSsP1wgTz3CNs@fangwg01>
+In-Reply-To: <20261224133142.2683667-1-idryomov@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hi Daolong,
 
-Thanks for the v2. It fixes the case in the changelog, but refreshing in
-place causes two new data corruptions, one with snapshots and one with a
-truncate from another client.
 
-I tested on current testing (44e42d117715) with a KASAN + lockdep kernel
-and two mounts, using a test hook that pauses a writeback pass between
-two requests. With a pass paused, a shrinking truncate and an append, the
-base lost 2018 of the appended pages; with v2 the file is right.
+On 12/24/26 2:31 PM, Ilya Dryomov wrote:
+> The object map for a snapshot is truly immutable only if the image
+> is standalone.  For a snapshot of a clone the object map is mutable:
+> it can be updated by a copyup (either individual as part of someone
+> writing to the clone or in bulk when the clone is flattened), meaning
+> that the object map loaded at time of mapping a snapshot goes stale.
+> This doesn't cause immediate harm because these updates just reflect
+> the fact that parent data has been physically brought into the clone.
+> However, if the clone gets flattened and the parent snapshot or the
+> entire image is later removed, reads that previously returned and are
+> still supposed to return parent snapshot data start returning zeroes
+> (in case the entire image is removed) or parent image's HEAD data (in
+> case only the snapshot is removed).
+> 
+> This affects clone snapshot mappings ("rbd map cloneimg@snap") as well
+> as clone mappings ("rbd map cloneimg") where the parent image is itself
+> a clone (i.e. the mapped clone has a grandparent, etc).  Intercepting
+> such object map mutations isn't really feasible because snapshots are
+> always opened in read-only mode, so the only remedy for these scenarios
+> is to treat the loaded object map as invalid or to not load it in the
+> first place.  This patch does the latter and adjusts use_object_map()
+> accordingly.
+> 
+> rbd_dev_unparent() call is moved out of rbd_dev_probe_parent() to make
+> parent_{spec,overlap} error path in rbd_dev_image_probe() more obvious.
+> rbd_dev_unprobe() handles it (along with the actual parent chain) only
+> after a successful return from rbd_dev_probe_parent().
+> 
+> Cc: stable@vger.kernel.org
+> Link: https://tracker.ceph.com/issues/74554
+> Signed-off-by: Ilya Dryomov <idryomov@gmail.com>
+> ---
+> Changes in v2:
+> - fix parent_spec leak on rbd_object_map_load() failure
+> ---
 
- > +	if (ceph_wbc->head_snapc &&
- > +	    unlikely(READ_ONCE(ci->i_truncate_seq) != 
-ceph_wbc->truncate_seq)) {
+Hi Ilya,
 
-1) head_snapc is only set when the pass starts. If a snapshot is taken
-after that, the folios of this pass belong to the cap_snap, but
-head_snapc is still true and pgsnapc still matches:
+Thanks, the leak is gone in v2.
 
-   write 4M, fsync, dirty the first page again
-   writeback pass starts (snapc S, seq N)
-   mkdir .snap/s1		cap_snap takes over S, with seq N
-   truncate to 64K		i_truncate_seq = N+1
-   pass goes on			refreshes to N+1/64K, writes with snapc S
+I tested it on top of current testing (44e42d117715), base vs v2, with a
+KASAN + lockdep kernel and a vstart cluster:
 
-The OSD sees the newer truncate_seq and truncates the object to 64K, and
-as S is older than s1 it does not clone the object first. The snapshot
-then loses the bytes from 64K to 4M, which were already fsynced. The base
-sends seq N here and keeps them.
+- After a flatten and the removal of the parent image or snapshot, the
+   base returns zeroes or parent HEAD data for clone@snap, and for rw, ro
+   and @snap mappings of a child of the flattened image. v2 returns the
+   right data in all of these cases.
+- Reading clone@snap during the flatten and parent removal: 14 of 82
+   passes were wrong on the base, 0 of 73 with v2. Mapping during the
+   flatten and reading after the parent is gone: 18 of 24 mappings were
+   wrong on the base, 0 of 24 with v2.
+- Errors injected into the object map load, rbd_dev_setup_parent(), the
+   chain length check and the parent allocation, at each depth of chains
+   with up to two parents, overlap 0 included (57 combinations): no
+   rbd_spec or rbd_device leaked and no parent_ref warnings.
+- Snapshots of standalone and of flattened clones still use the object
+   map.
 
-It does not need the hook. With 64M files, a snapshot and a truncate
-during background writeback, synced data was missing from the snapshot
-in 24 of 44 rounds with v2, and in 0 of 22 on the base.
-
- > +		spin_lock(&ci->i_ceph_lock);
- > +		ceph_wbc->truncate_seq = ci->i_truncate_seq;
- > +		ceph_wbc->truncate_size = ci->i_truncate_size;
- > +		if (!ceph_wbc->size_stable)
- > +			ceph_wbc->i_size = i_size_read(inode);
- > +		spin_unlock(&ci->i_ceph_lock);
-
-2) When another client truncates, the MDS lets this client keep Fb, so
-there can be dirty folios from before the truncate until
-__ceph_do_pending_vmtruncate() has run. If the other client then makes
-the file longer again, i_size covers them, and they are now written with
-the new seq, so the OSD keeps them:
-
-   client A                              client B
-   12M dirty, writeback pass running
-                                         truncate to 9M
-                                         truncate to 12M
-   pass goes on, truncate still pending
-
-The range from 9M to 12M must read as zeros, but with v2 the old 3M came
-back, and they are still there after fsync. The base sends the old seq
-and the file is right. I needed the hook for this one. It happens both
-with a WB_SYNC_NONE pass and with the pass in ceph_inode_work(), where
-the truncate can only run after the writeback.
-
-So while i_truncate_pending is set, the old seq is the right one for the
-head. When the refresh is needed, I think it is better to pick the
-context again with get_oldest_context(), as a new pass does. On top of
-your v2:
-
-diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
-index 4394875ee901..31001e0315cf 100644
---- a/fs/ceph/addr.c
-+++ b/fs/ceph/addr.c
-@@ -924,6 +924,7 @@ struct ceph_writeback_ctl
-  	bool size_stable;
-
-  	bool head_snapc;
-+	bool stale;
-  	struct ceph_snap_context *snapc;
-  	struct ceph_snap_context *last_snapc;
-
-@@ -1428,6 +1429,7 @@ void ceph_init_writeback_ctl(struct address_space 
-*mapping,
-  	ceph_wbc->locked_pages = 0;
-
-  	ceph_wbc->done = false;
-+	ceph_wbc->stale = false;
-  	ceph_wbc->should_loop = false;
-  	ceph_wbc->range_whole = false;
-
-@@ -1553,15 +1555,24 @@ int ceph_check_folio_before_write(struct 
-address_space *mapping,
-
-  	if (ceph_wbc->head_snapc &&
-  	    unlikely(READ_ONCE(ci->i_truncate_seq) != ceph_wbc->truncate_seq)) {
--		if (ceph_wbc->locked_pages)
--			return -EAGAIN;
-+		bool stale;
-
-+		/*
-+		 * While the page cache truncate is pending, what is dirty is
-+		 * from before the truncate and has to keep the old seq, unless
-+		 * a snapshot took these folios over.
-+		 */
-  		spin_lock(&ci->i_ceph_lock);
--		ceph_wbc->truncate_seq = ci->i_truncate_seq;
--		ceph_wbc->truncate_size = ci->i_truncate_size;
--		if (!ceph_wbc->size_stable)
--			ceph_wbc->i_size = i_size_read(inode);
-+		stale = !ci->i_truncate_pending ||
-+			ceph_wbc->snapc != ci->i_head_snapc;
-  		spin_unlock(&ci->i_ceph_lock);
-+		if (stale) {
-+			if (!ceph_wbc->locked_pages) {
-+				ceph_wbc->index = folio->index;
-+				ceph_wbc->stale = true;
-+			}
-+			return -EAGAIN;
-+		}
-  	}
-
-  	if (folio_pos(folio) >= ceph_wbc->i_size) {
-@@ -2198,6 +2209,13 @@ static int ceph_writepages_start(struct 
-address_space *mapping,
-  		ceph_process_folio_batch(mapping, wbc, &ceph_wbc);
-  		ceph_shift_unused_folios_left(&ceph_wbc.fbatch);
-
-+		if (ceph_wbc.stale) {
-+			/* pick the context again, as a new pass would */
-+			ceph_wbc.stale = false;
-+			folio_batch_release(&ceph_wbc.fbatch);
-+			goto retry;
-+		}
-+
-  		/* did we get anything? */
-  		if (!ceph_wbc.locked_pages)
-  			goto release_folios;
-
-This passes all of the tests above, including the case in the changelog,
-and the snapshot test without the hook (0 of 22 rounds). No pass hangs or
-spins when the truncate is held for 5s.
-
-It also fixes another loss that the base and v2 both have: with 12M
-written, a pass running, then a snapshot and a truncate to 2M, the dirty
-folios beyond 2M are dropped, and the last 8M of the file are missing
-from the snapshot. Please mention that in the changelog.
-
-The patch has no Fixes tag. I think it should be
-
-Fixes: fc2744aa12da ("ceph: fix race between page writeback and truncate")
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
 
 Thanks,
-Xiubo
+- Xiubo
+
