@@ -1,90 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798283425;
-	b=Py0oVpCiI2seCBzR11xpVEeiYHxt77Ia5hI3DvkRFRo4TFnue9S6Joae9nvHc315QgtK
-	 hXdu6Xqq2LbRz+22bOeBEkc7MbB6eay3xguqMUw2wn3k6IIi/1Rqx+osmmPJa/HKNp47J
-	 516NBsQ8qalFsjFvU9++/Ip8quEKVy09a3lRf+6wdNb5BR81hkrK/gysLYA13fNMq2FgL
-	 dzIJ/qhIuc9P1y5sRgUg3YUC00tmn59gcL+nRivIG/wtWWei4dZGUHweuxj1Vt5FwC/OU
-	 kjpiVMuU4Eg2efFRafwv45WjrJROV9Y2hea88w92oqIhZaSzIdy4u4WHRtnc4dVeYIQ==
+	t=1798338499;
+	b=V/hesTKZwQ8ppY7sBMG6fUMsO2lJRSoKoP/613O5YqBBmHbVPyYpjzsTxVD3m57NnBhJ
+	 3LQ/BHlS6NgHSMZQ5hI3Ohxt/l4NF405djghcaVSosmELhBIjzhE4z1Qf/33UGaEnjeCk
+	 FfFWZw/rJJTNTezWdvRvlXQ6VebouSK4fDG3ZOj8pzBSySBbD2PSnZK9RDmyHRoxHGcMP
+	 WuZrseqB+fnm/GMcBusg8wSS5pQqww1tSX76afCiPm/QaO3IGUKBPvC47xyBFu5wBC8+P
+	 ppSowcuPYjuzP19/+9RlE2PpQtT9QJ2ZqgTs1DqR+UMt8CcJ0EVM+R7IEosZqUsto2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798283425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798338499;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=6xWHSjQ+UGQkWolxXeotutN7k2cVRGeoXVu+seQWQvA=;
-	b=fI51kLH2ZikITZuIBnvPM44ADwrqDUr2wWpgIuedYylNeUYj8T0Y17OGiSExIY7VAsFp
-	 psDBCP5M1wpYLu55wWAUjAlcRklpPcmZQzu2VRPrY5HOn6GNHceTnJ101iBpx6CXHtUvU
-	 7hNx7HO58FpRcw1YQEXdKna9VxDnNgjpWwf/kAba1wMGXpqcfQWa+aYyQ8XswvkIIo+G6
-	 NsohvnQIBilIXxW792fGIPJfT1jW2GYU0eH28aXHhk2xn9fh/xshColeMM41ovaFAmmks
-	 7TUETQPli9wvuzlSYa41UJN48guqweFihMOlLJg9LVhzsjURlLQWhCNs64SKUMN774A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=WPO0gVCe6FczlfKq1CNbcsCPlFEdr7rKjzaeLaT/FjU=;
+	b=j7o9E926UXoM8wgn3rCNulJ692wvsC33cjOo3Kc+RA1ymGMO/hKP9s/vcNE2hk6ZWQLp
+	 JnKXZUcQMEHfJFZqyy8Ht7M5kBO74Y+vasHeHz8aDOCvV5ztPg5lXuCoJVSeMezXNZYWM
+	 Mc7lNlcuCz8x3MukfB7tdFOrErSjcMuOlTT08/JVVAlNrwsVuqaKAJGpSOdNg2cPpdp1d
+	 PGLfoClKs5FFngPYktO0m5rSAj4crn5hYPjsHqITujeMkfhhkm0RfeypVqebXYcf+2qhk
+	 qBYvylYl+1c6vWiXJ4UdbTZ6DvmRjwmP3p/JVSVAB+8HP4UYvYqplQTZC54Fz0SndsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=EVFrcNL0;
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="F2R/WwQV";
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A4CF606A322
-	for <ceph-devel@vger.kernel.org>; Sat, 26 Dec 2026 11:10:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A4CF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C981606A31A
+	for <ceph-devel@vger.kernel.org>; Sun, 27 Dec 2026 02:28:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C981606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=EVFrcNL0
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6d0207e15b8so5236265a12.0
-        for <ceph-devel@vger.kernel.org>; Sat, 26 Dec 2026 03:10:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F2R/WwQV
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386bd881d39so6519402eec.1
+        for <ceph-devel@vger.kernel.org>; Sat, 26 Dec 2026 18:28:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798283417; x=1798888217; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6xWHSjQ+UGQkWolxXeotutN7k2cVRGeoXVu+seQWQvA=;
-        b=EVFrcNL0hnWZ1OJ5nL3Yg6fx60DiZHii0SWpTqTMs6BDjxBX0eHjHV6GYQEDGblYKy
-         mcA/AKvoDZkIK9LZP/Gki6YgxGG6JelgEX4UZ0pDp+88oep8vD6cWEvLnq8VREtFwNI2
-         fssI/Nsx4WtKVtpHOoAtsY3EqlnY7Zpem4lNk1zydoYTGZXGcs7QnvRm3x6goaUN/BnR
-         u0WSHot/0VxJrifMeAERJUDqD5ZpoP+jyOnFTt0qArixpDdk6oS10AHhXZM7LboL43vS
-         tYKNPVCdcgiGEUbwfBsjmUwnMWXBKdNZJWqIXo1AHMEtY0fFVUVPlvFQWBkYC05RP0am
-         7sVg==
+        d=gmail.com; s=20260707; t=1798338498; x=1798943298; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WPO0gVCe6FczlfKq1CNbcsCPlFEdr7rKjzaeLaT/FjU=;
+        b=F2R/WwQVq4KiWifqUtP9qMfhJZfk9193kT5Zz+kj/XZCGsJebX0Bv/Ud+h6eqXZaNk
+         LuD2cPYfielRiffP3qeMfX2aMhJ54djPIoNPf/ehAwCbTrGt03+9IzfzEXsnov2zuWpv
+         wyHBiTlK4PEEbI+BpwTkPbs6QrQnXIUoKX6R5tP9SgPBRbGOKcrpzTSBvOZcWAg0m/7a
+         sxTCxt0AEjAja4kACSG0yrGV5yaLdYYBZrOd9Eo1yPwH3vyR8a1DXq7ksghdi1FVa9HF
+         QHclxgRpWrDgZ7mTx/axmBmYvb9nMpDxnbwpXPN2ttfC7L3MYd4C2/MttJJgzUrU7h6s
+         9GAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798283417; x=1798888217;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6xWHSjQ+UGQkWolxXeotutN7k2cVRGeoXVu+seQWQvA=;
-        b=iM66IulQUDn8p09ZPOXHSreuaoOgMb1f2+b9hiTi5ORY8rfe+GfsC5nJWAvG3L5nWC
-         cApMzPowb/47HxBqfWnN7MS6e+vjWo0O1kPInGYblcFqQY5xIczqGVknJO2myhD1qTps
-         zFz7el5fI+OHTYTH6TUIddQJj6DLvjqvj3CpepV5eNkZ376LicznqmpKWO/Sw2N7pgSm
-         Os2cA2WnDgHEpVscyXyT3aB4hkGoy5OAoO2JAkJOly0tb/3dbU6rF/V30fK/RMk3i/wV
-         gXv1xOxabCjkjeXaM76xE3bsIwPk3QRyUISrXIvsK6e5O1GGT82ubQKRX2JF9dFgSINe
-         Qvwg==
-X-Forwarded-Encrypted: i=1; AL+hErFCa6vrbDjgZpIZBw2H+R/MOmArxxITbiQ+4CRHJ/fiY3wbLQekLDRnszu6w/sTTRRydlZxGAgwKZc3@vger.kernel.org
-X-Gm-Message-State: AB4q+uE2faTPKwAYFac7mYOTft5J4lSOHulAZz/IErXJ8czRGak9HZyB
-	OQpGZ9ga7Io5ghkuUvPclIW7PfcjpSo5bf8nVsM0VEcz7lgypmCnZAdPgsTNkaWjUSY=
-X-Gm-Gg: AZFdTZdFrTZpz+4jCGdRtCWxKAs25KdNlBbn7JCxLRFd9ArteTH6YGoeePKWhoMIXNC
-	jNcC/HoHE6EWI5Dv6hst+FTmnuSAr8QGDxdXJjeMAarR/pQqIEIQRY3WcLgENrRjnJsFlD8jcIO
-	fC+207Ed/I1EkB57SQld2QpJv/tVbmKzjWMrN0I5WP3qOK/hWbJmQQp4pMADIv98m21zCBh9isd
-	5VWjCnnty/sqoRKshojForqHkrYkDtMm0gFo2M/8Mcn9z35PYTlp4LiCJvZL9mZ+/HNIR51ZVnR
-	6vLIT13ecrEjxlZheTeffZNKAEbE+k4JXgMdXI7lKvX9sWX2kzbwqeDYlnZReIKkHDoYagnudBK
-	lZfGyXYwT7ZHe57GUw+GjI8r77LNRupAsuCY3zutRrdJ5YcGsH3JoLutXexM9LsRBewnSC7QyHZ
-	FGlq0YM8njq5hhvsmELrcejvkPzN691g5LU9P4ROIf94J7lWZH2VUhdp5WvcC7tG5KcP1fp6Wp0
-	b+RNWDg97at8nZAuTCxE1c0Z+bxUBlauh2Fuf/VJRZ0ZKX4jznm+te0PtD2pKbhEU2id76ixh68
-	RF/FGX+gW2S8ZiQoamNknqwHJ2wRYYHW+oisuYsdx6OwCe15H4r/aGmxLA5Xi+onUQ6wiu3fnhE
-	eSMuvyOAJlw+MaaWeee6GhaOFOtB2SekqTavRaAGEVjupFsYns2+wDSyt2QMPuY9OpGtm7nuepP
-	cUN85P
-X-Received: by 2002:a05:6402:42d5:b0:6b8:7e86:3eb0 with SMTP id 4fb4d7f45d1cf-6d30083c55amr7074335a12.40.1798283416837;
-        Sat, 26 Dec 2026 03:10:16 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4ac5:d50:d72d:8be3:4778:2a6c? ([2409:8a20:4ac5:d50:d72d:8be3:4778:2a6c])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462530e6sm16562033b3a.26.2026.12.26.03.10.12
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 26 Dec 2026 03:10:15 -0800 (PST)
-Message-ID: <bc20bce1-33da-43ec-819d-051b5b2ec79a@clyso.com>
-Date: Sat, 26 Dec 2026 12:10:07 +0100
+        d=1e100.net; s=20260707; t=1798338498; x=1798943298;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WPO0gVCe6FczlfKq1CNbcsCPlFEdr7rKjzaeLaT/FjU=;
+        b=BlhGFgxAmfysRWYLb7S54bBwfeNPofzhOo9AK6iq4IOdVgn1L/DkoCKFTkCyRHYesx
+         n+hPqWn4U3+HJXl3/J8yYS6CsoniV3mZOULeQkdd18RUDRbKLb3Oq5+CNj7NJ/SPDGGB
+         xeqWo4StB2UTTHQ8fHyCTl9dsX6oPin+j3r0j25Q6ql3JRSN43jHa9oo1yWdr8NgfGEn
+         ZdYn1r0ys0eQwUPLNYT7GNS0Tkfmh1fLmGrkRG2Uqr/HyTjrf28fd+aAmGxGtqk6IbRr
+         vHqp9I2Vm7UhjS41pcjQFTeCKLDAVi/fLn5ugHqz205sIytkkqYjI32dt1FmrqFUeg3S
+         nL/A==
+X-Forwarded-Encrypted: i=1; AL+hErGanIE7zzPQ06j29jRIfXaMAzO+9Ci9D2C0BzUA0ouGWv7p8iX6dX0Iub2IY3m7m/N/f24XNAAM5xvt@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJRzpiCYHF2aWOBJm+x9xuxUGzI0/qpM4zveLfhZS6w9Fwd33x
+	b67CKezRfgJ+hFaIYF2eBZuc6PU0gvpKYrG4alZZqzY2vo/CcCUQC/Uc
+X-Gm-Gg: AZFdTZc6Y3enJMH4PPxmkQxLQNYjx3IowToiVcdJrVSk2PD3g5XAg9lLtM9d0A4CbSq
+	HasDW94BZKX5Bt1zl00J09KPrf5kbwvi24QK6ynVHrgxhMMiTw7DI1JlbXi7neNsQBcd3CPi9/w
+	zSS1bWAPM2IiSNWRHLlOu8E2nvRnJmlnGyiuUSZmv1IuAKYZtJo95bx/Mx5y7mo2FAbK0KigzFm
+	PUHB138Io3+qImoIDh9WjC8mObwL7mgH3mBh1AleVR5tH3dxJTSybQDU7SL01WjCSY0cf/gy3qS
+	2ZXsf9g9EZb3yg60fj7oGucKybKhFZRe9voGdoUvCaN6bFAVexJ2zHiyk+Z5mqJTx85sD0dAYlC
+	5bV5VhT64kRxyOMuVzPTz1GDUnxjxNoOPNff4pd/XBMcny6li0GZMeX+lzQ4f/UznLIyqRp/EOn
+	5y9w3Spwc+Lb+QDU7tJwsUVshsq09FTamj9RHhajG+s4Bd+fPSofO1y48/Mr6tWSIQV+Xuddp9B
+	SejGNqpm4lEVcc9L9JfoswBGLSr6CIxXY/yYZRQNNxZSARJD3kUxDbj47YnGrM2o9Ck3XyxRPJg
+	YJLods9bo1D6KG3TFlcuYDMZpCR6IiaCjAOcDSs0ygx386qeCfRf54MQgZeFF9RpLh2CqjjWfFg
+	QSHi4jJ8E89l2eKniIZ1Eey355qT1vloibM0NaHIljos14mtLd3YqePpS7l1AvH241WLJ9QAkD2
+	Ym/IWh0ZcqBEfVCiOA
+X-Received: by 2002:a05:7300:4349:b0:387:5117:e0 with SMTP id 5a478bee46e88-38b2785a3c2mr24214735eec.7.1798338498088;
+        Sat, 26 Dec 2026 18:28:18 -0800 (PST)
+Received: from localhost ([106.222.205.126])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm53413396eec.15.2026.12.26.18.28.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 18:28:17 -0800 (PST)
+From: Aditya Merchant <adityamerchant08@gmail.com>
+To: Xiubo Li <xiubo.li@clyso.com>
+Cc: Alex Markuze <amarkuze@redhat.com>,
+	Ilya Dryomov <idryomov@gmail.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Tal Zussman <tz2294@columbia.edu>,
+	David Howells <dhowells@redhat.com>,
+	ceph-devel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] libceph, mm: remove the last users of __page_cache_alloc()
+Date: Sun, 27 Dec 2026 07:58:11 +0530
+Message-ID: <20261227013245.4e924092c6-1-adityamerchant08@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <c6480a20-99f1-42e5-a7fd-f04ee8ab6b7b@clyso.com>
+References: <c6480a20-99f1-42e5-a7fd-f04ee8ab6b7b@clyso.com>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -94,48 +111,13 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [6/11] cachefiles: record on disk that the backing file got a
- hole
-To: Markus Elfring <Markus.Elfring@web.de>, ceph-devel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, netfs@lists.linux.dev,
- Christian Brauner <brauner@kernel.org>, David Howells <dhowells@redhat.com>,
- Paulo Alcantara <pc@manguebit.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org
-References: <20261225-cachefiles-state-v1-6-583240f65562@clyso.com>
- <473962f2-2ce4-4fc2-9487-55206e9d8edc@web.de>
- <69879eb5-ab69-407f-a128-a84eea71c4d8@clyso.com>
- <1a3a1125-60fe-48c3-ac69-cb22506bf455@web.de>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <1a3a1125-60fe-48c3-ac69-cb22506bf455@web.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Hi Xiubo,
 
+> No need. I just updated it.
 
-On 12/26/26 10:00 AM, Markus Elfring wrote:
->>> Would you become interested to apply a macro call like “scoped_guard(mutex, &object->size_lock)”?
->>> https://elixir.bootlin.com/linux/v7.4/source/include/linux/mutex.h#L253
->>>
->>
->> I'd rather keep it as it is.  cachefiles_prepare_to_write() has a single
->> exit, so there is no unlock path that a guard would save, and the
->> memalloc_nofs_save()/memalloc_nofs_restore() pair around the mutex stays
->> open-coded either way.  fs/cachefiles and fs/netfs don't use guard() or
->> scoped_guard() anywhere today, and the other four users of size_lock
->> take it with mutex_lock()/mutex_unlock(); a fix that is meant for stable
->> shouldn't be the place to start a different style.
-> 
-> I hope that development interests can grow also for further applications
-> of scope-based resource management.
-> 
+Thanks for doing that, and for all the testing on this one.
 
-Sure, possibly this could be fixed in a patch followed in late future.
-
-Thanks
-- Xiubo
-
-> Regards,
-> Markus
-
+Aditya
