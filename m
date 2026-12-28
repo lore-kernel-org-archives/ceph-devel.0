@@ -1,64 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=118.184.176.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798424846;
-	b=pf4Hbn39xaHrR+mn7SvebPAcavU/zQy0v2yA9sHOTfe4BPoKrAQo+4fMiLAVCadyg3To
-	 xf78X8etHwiwj+hg0p1Sc+5xW3MopT2bUu4f0XA77u6DtPjYVnuihk+cGhV7N7qB0E5tG
-	 87c3gEVBeHBFs2yObz8sE+tQKlVVNIbDINeh2L6asE58halMhded8acvRpkGmCrmsAu6R
-	 UL/spQ4UICurMWSt05ijVhJRqetFbK+heNCPSLdhnxyw3VXlVLFqgxvh4t4oCkVLUSHH0
-	 9BtqPeI+CO0L04GREdwRBhUXU9O+ZvDZGPEnp+MLffy+8Y1abuYBn/PnZUjcxvq6Isw==
+	t=1798425652;
+	b=RNbrq7fuClGcx1AVPwCABbsA9qj5zIlPM3TFdzZZXOMsLjUB2bQQSw0lsu2nznGhXuhC
+	 dugnKjOx4FXyj/Pw9/hrWAiAbslNu60hosdXTICr6+DAOtZoez9Kxql1pQURNE91MlRsK
+	 tWvIE8DutE1mfteQO7sQsItegLR3TZb2rDl7235Tuv/eUUNiOOA9qpurlUgSJ9bQUYq2l
+	 cyms8ljm/Bw+X7u7McHJf6tOm/GBBrBc3QRt8dahOG9CjKHkwOIUuLHrNeUf05RMKm5d2
+	 4iZQSVY6RMNJ9kwqANhlxxhU35lvd0K9gdYZeZ6rGD+j4xfJFxuT+2f8FagJsMHJNGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798424846;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=yad2YEg5bNBdgrVD6VJH9R4hgFXhoNxi5RdPLZhNMlU=;
-	b=vBrOlA/qH4vMvN1pU2D/Bv1UZytyQD4gaIibxYY/CmTeIG47hg6KpR7bEbfOfYXJcEC5
-	 QMBbkzH7Gbb5oMyCde3KVh03F4ZoqzLfdL/ddaT9ojTAM3aiw60wD0Tg2aHmXwS2GxZjn
-	 rMObeVTPjPy3bH78qBizQJQBpx2n3Fh5DPa4LXF0aJFOZClf2h38y9WP2BWQ0BgM2rnr4
-	 DPeHCVHQ6rangUEFJLfKXxoACpRBWtcmbfPoXSxbfivn8CGcQq24FI82RWavkID16z3LD
-	 qEtTOVOwCRiKuohNf70Naa2zTckYiG/WoNQqB8kPNXrr2Feo3ysyTee7W6QFn7gAQiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798425652;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-FangMail-Miltered:X-FangMail-Envelope:
+	 X-FangMail-Bounce-Flag:X-FangMail-Outinfo:X-CLEAN:Message-Id:
+	 X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=bRFS+Hm0+3IFk52kO+Y6SR2tpGIIemv3k7q33J1GCCk=;
+	b=kutPsqHHkjZLc1M75r0CFP2usWZiyCfzLhDDyeQGcidPDhdn38fhVJ+aGycWLm8VKMsu
+	 p46S4bfUp4Y8WqBY7k0+P0gzrcrgtg2hJzgSY6tAaEbi1qSWdf/q3o7qpMNxmrB4OMqp2
+	 Sko15xkCBlQbz0x2VYRa8zCIWJh9ZmmLIyHUCG2cDNvcucOnJuOrjYkh9RcdRlgM1BOQ8
+	 IFaWEz5FozJd2zwQRYW7DpCJ2tFT66qNJLd3FOd1si5k1mHXy2cZ0QwTH891E3KDpLXL5
+	 TO/79tfqwLjzWfFOFkmbbQ3BLaJCzUFaY7yoaIaUKzd8C3JJ0qMqj5qhfE4aKrOrZAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pubyun.com;
-	spf=pass smtp.mailfrom=pubyun.com;
-	dkim=pass header.d=pubyun.com header.i=@pubyun.com header.a=rsa-sha256 header.s=mta header.b=gNZ6RbrP;
-	arc=none smtp.remote-ip=118.184.176.20
-Received: from mta.pubyun.com (mta.pubyun.com [118.184.176.20])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4FF2C606A31F;
-	Mon, 28 Dec 2026 02:27:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FF2C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pubyun.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pubyun.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pubyun.com header.i=@pubyun.com header.a=rsa-sha256 header.s=mta header.b=gNZ6RbrP
-Received: from mta1.pubyun.com (localhost [127.0.0.1])
-	by mta.pubyun.com (Proxmox) with ESMTP id 59CC9217A979;
-	Mon, 28 Dec 2026 10:27:15 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pubyun.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:from:from:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=mta; bh=yad2YEg5bNBdgrVD6VJH9
-	R4hgFXhoNxi5RdPLZhNMlU=; b=gNZ6RbrPSsrTRBi1161TXwIVNE9hPCLWlVyr2
-	Vrirsy47dDKWGQi2ES4/NiJd7/91UQsoBfjRhhAwGK7bqN7cPiuAV5L6N+4ZLwCR
-	oLbyAaJixczqIOJez9XeDqlczZRO+ExRmetEIJSjJ2x7HlXo5qjEg+xrDTXpnDS1
-	+ZUrx7gkYDeHDEjg2G5KTMaUoB+Ey/qWluH9+ti/wZ49L2XBuDYdd3zvV5+b7lX5
-	1CFx07rlR03ioynI10XQF3I/Bn//2wjTbQ17MR85VhEhD4OC416afOoRq/Bz091T
-	5cu683cHtVBoQyw9ZY7qY3mKBvI5TRzlc4XQFl71jA219cGHg==
-Received: from pubyun.com (service.pubyun.com [118.184.176.3])
-	by mta.pubyun.com (Proxmox) with ESMTP id 2A631217A490;
-	Mon, 28 Dec 2026 10:27:15 +0800 (CST)
-From: Peng Yong <ppyy@pubyun.com>
-To: Daolong Zhang <dlzhangak@isoftstone.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
- Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>,
- ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ceph: invalidate fscache on writeback failure
-Date: Mon, 28 Dec 2026 10:27:15 +0800
-Message-ID:
- <179842483507.1673063.8016330717238327248.ceph-fscache-inval-rb@pubyun.com>
-In-Reply-To: <1798420715.6B31B8E9.005.4jyJPj6tq8z3jxQ@fangwg01>
-References: <1798420715.6B31B8E9.005.4jyJPj6tq8z3jxQ@fangwg01>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dmarc=pass header.from=isoftstone.com;
+	spf=pass smtp.mailfrom=isoftstone.com;
+	arc=none smtp.remote-ip=219.143.121.9
+Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40738606A31F;
+	Mon, 28 Dec 2026 02:40:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40738606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
+Received: from ldzh.. (unknown [221.226.109.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: dlzhangak@isoftstone.com)
+	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jyLDb1yvZz4DtY;
+	Mon, 28 Dec 2026 10:40:47 +0800 (CST)
+From: Daolong Zhang <dlzhangak@isoftstone.com>
+To: Xiubo Li <xiubo.li@clyso.com>,
+	Peng Yong <ppyy@pubyun.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>,
+	Alex Markuze <amarkuze@redhat.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Daolong Zhang <dlzhangak@isoftstone.com>
+Subject: Re: [PATCH v2] ceph: refresh stale truncate_seq during writeback after concurrent truncate
+Date: Mon, 28 Dec 2026 10:40:46 +0800
+X-Mailer: git-send-email 2.48.1
+In-Reply-To: <9337ec69-6dea-41c1-9a0d-13749c3e3c77@clyso.com>
+References: <9337ec69-6dea-41c1-9a0d-13749c3e3c77@clyso.com>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -68,26 +62,60 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-TLS: YES
+X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
+X-SOURCE-IP: 221.226.109.28 unknown Mon, 28 Dec 2026 10:40:47 +0800
+X-FangMail-Miltered: at fangwg01 with ID 6B31CC2F.002 by FangMail milter!
+X-FangMail-Envelope: 1798425647/4jyLDb1yvZz4DtY/6B31CC2F.002/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
+X-FangMail-Bounce-Flag: 1798425647.6B31CC2F.002
+X-FangMail-Outinfo: 1798425647/6B31CC2F.002/4jyLDb1yvZz4DtY/dlzhangak@isoftstone.com/1
+X-CLEAN: YES
+Message-Id: <1798425647.6B31CC2F.002.4jyLDb1yvZz4DtY@fangwg01>
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B31CC2F.002/4jyLDb1yvZz4DtY
 
-On Mon, 28 Dec 2026 09:18:33 +0800, Daolong Zhang wrote:
-> Both ceph_submit_write() and write_folio_nounlock() copy dirty folios to
-> the local fscache via ceph_fscache_write_to_cache() before the OSD write
-> request completes.
-[...]
-> Invalidate the fscache cookie via ceph_fscache_invalidate(inode, false)
-> in the error paths of writepages_finish() and write_folio_nounlock().
+Hi Xiubo and Peng Yong,
 
-Hi Daolong,
+Thank you both for the thorough review and testing!
 
-Looks clean and focused.  I checked the CONFIG_CEPH_FSCACHE=n stub, the
-NULL-cookie guard in fscache_invalidate(), the non-sleeping lock context
-of __fscache_invalidate() under folio lock, and that -ERESTARTSYS in
-write_folio_nounlock() still redirties without invalidating.  Dropping
-the .flush change and keeping RAM folios intact in the earlier patch
-also makes full sense.
+Xiubo, catching both the snapshot-takeover corruption and the remote
+shrink+extend resurrection while i_truncate_pending is set saved us from
+a serious regression. Peng Yong, thanks as well for spotting the stacked
+truncates case, cyclic should_loop preservation, ranged head->capsnap
+transition, and WB_SYNC_ALL re-tagging edge cases.
 
-Reviewed-by: Peng Yong <ppyy@pubyun.com>
+I have incorporated all of these into v3 (sent separately in this
+thread):
+- Track i_truncate_done_seq / i_truncate_done_size in ceph_inode_info
+  (synced in ceph_fill_file_size() when !i_truncate_pending and advanced
+  in __ceph_do_pending_vmtruncate() once truncate_pagecache() completes
+  with seq/size unchanged) and use them in get_oldest_context() for
+  head_snapc.
+- Re-pick the writeback context via goto retry on stale i_head_snapc or
+  i_truncate_done_seq before the EOF checks, which also fixes the
+  pre-existing snapshot tail-loss case (documented in the commit
+  message).
+- Preserve should_loop on cyclic stale retry, skip redundant
+  tag_pages_for_writeback() when continuing on the same head_snapc, and
+  reset the range to cover the whole cap_snap on head->capsnap
+  takeover.
+- Added Fixes: fc2744aa12da and Cc: stable@vger.kernel.org.
 
-Best regards,
-Peng Yong
+I verified the v3 logic on a live Ceph cluster (6.8 backport):
+- Original ftruncate + buffered append hole reproducer: 30/30 passed.
+- 64 MiB concurrent snapshot + mid-file truncate stress test (no test
+  hook): 8/25 corrupted on v2 -> 0/25 corrupted on v3.
+- 12 MiB dirty concurrent snapshot + truncate(2M) tail-loss test: 50/50
+  passed.
 
+Regarding Peng Yong's question (4) on __ceph_finish_cap_snap() copying
+ci->i_truncate_seq / ci->i_truncate_size while i_truncate_pending is
+true: I left fs/ceph/snap.c untouched in v3 so we don't change cap_snap
+semantics without first confirming whether the MDS/cap protocol allows
+that ordering. If you think cap_snap should also use
+i_truncate_done_{seq,size} (or be tested on the two-mount setup), I'd be
+happy to follow up in a separate patch.
+
+Thanks,
+Daolong
