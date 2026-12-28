@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798408775;
-	b=OZdjIIid+/zILNgqOogLbOB2fH21lMsZgGy1N/B/ljblQJa2JosW/4G2qQu42vJmpeZm
-	 XAaCG4U7kJyu6GZ5sj0ra/LClewUobGFPEtWuSXmZBzHR+MqlD82Q9X6aVKM1n79cNlQ6
-	 aVbY3hj1Jk0myppT0d5tf1UfWvabAqkehvDQpNPoceSABFCTuHWQrtwXWVApJ5bgn+L0Z
-	 jeYF4W5NKPfRSPITap+lYcTxUvzdXxykizxn0hjSF0pn0/bNKnQwki8MCAj94YW/HBFd4
-	 Htf3QQrpYlBeIpl3jz6gMGLJpJuEQaNKqS+rg8tmKO7GCh6p9c151UcSvL1eHkqSVeg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798408775;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=l6s7gDN30iTLEqYRq9BfiggxgHuEczYS31rwcRH8lzg=;
-	b=ZPpEPSC/FYdwLEAXl879R0K3jA5/kuslOXY1nGt6bPgFVr4PwtqAKme9gjUNIL4DrrAa
-	 icM6+fyfwA8VBh74l3/G3p1z/9YAJNKkn9O0I9YpopfN027XqQo/SrCkoFJexs2oY8P1p
-	 wmrmT15Vqhy8YIXUTj4o3BfmzmsiyvszZzCeNgTxxkL9P8zpREIAweOJ7dW6c5dsQb4Wc
-	 Km5RZdFbFbokwkHNm6XoKWWVS3I1k2/DGzNfJlk7X/Gg4a+tIu0wEsl/KJjGgFrNxOVUr
-	 Vtg60ytz4adcLnScdsFd0NYKTVlhz0TnyG0noojEZmlPMmetkKPKs3v9lNkIDnJtp4g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EBOG5FS/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24A4C606A331;
-	Sun, 27 Dec 2026 21:59:35 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBOG5FS/
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798408774;
-	b=oc+OaMrXDIy4NGRAOYJscAzdWif6pn6fqSUTFY3RtyvkcPkOo9osamQ/+H0icXC/6T4Z
-	 HSITjpvuFb2MNEcMVnHjpM4O0Vw5w8X/yQukWIVpbJ7idcULfMalITajTBJXgl8yKuQz2
-	 JZlU59zd2Rf0ZqeyhgZC9FOiaAnE6dxFry8wXuCsY3byryF+yzwqlQY3xRq0Nvea5sTgz
-	 m2oJJwiaIWdTVtEtt2UTzP2UIsPnegkIMOrVWKXuoJLrwOHb9QU69myuUwKuJMTG8EdHb
-	 xlBFRF4Yf5V9+1yGpfsvYjINCzDTdjnAZDibyumcR6UCXpKLEtpUWzDx4FSE4Y1b6gQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798408774;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=l6s7gDN30iTLEqYRq9BfiggxgHuEczYS31rwcRH8lzg=;
-	b=Qt87SmYr3gxLaUB+g9yfXlUwJnxvd2De/q126Spv6zhn1vSNyKuKJen6nFvV+mE6Nc0Z
-	 1R5djI24e3EJWgawxqKbwf/Xf9Kind9VEcBt2FAloY/GkFL6XfCCas59D2TbB37RGbxeO
-	 eguMWkjDmT9jG9HfSwm8QNE0Z41JJLnzHTLiGRbbHP3d2xvfjzW5HNV+SKxrmNLpMngCa
-	 rWxh2Qm6iHdOPILQGAIMGLpKBKZokHBLbeuA7iyOp9qYO0FqO/ng2AUd6cOfJw7N8c/sG
-	 frM3ixBRVgRRupmfokv3ahFrKf+j7InUOP2tZXY78IVWLT278m2xwXJEG/YlPFhQ4+A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798419716;
+	b=0nfxVlcBVXWQX5FyksMvMnzrM0h5Rz/hKPvCtrR1VbV4wNWIZQdMowZk/n7dVmXyN/q8
+	 VhUAUR7ZJkdS/BtE1ih0XdCs2gTX9xdEWpEGVKfMOYZerhRqugAbZh3ARFe6XgfSJdOzM
+	 NiclESTXaE/EuctUidwSVptyv+q5KOKYx/vtCZROWYbyNqrPEq9FWfo839eQm6LWDdk4Y
+	 OAmPlhCObmRBjPgQAziMdL9CNKN/YFjDNa5l1PdMlqigMCQfS24vIRotRxQKk93nbVOFx
+	 z/FpF00CqnT0K8ho2Q5ADufbX01ux3tnWDRfR31OlfXTNgaPMtT/DT8AUfgoTDLvZiw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798419716;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-FangMail-Miltered:X-FangMail-Envelope:
+	 X-FangMail-Bounce-Flag:X-FangMail-Outinfo:X-CLEAN:Message-Id:
+	 X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=pNUNvBLbvCi0p98OZeINI/N4alJbPRXYzhxwf8/prLo=;
+	b=RnTC8YFiRKDqph2zUiyKPIXKacdsXjOqU7T+WanB+4K31+R07tuRs06+0/rrvWKgavX4
+	 10YeAtXi6qBD5Ef9Bi8fVULZxAhF5i2v/WsDPH0Gcl5LUZPpsCuceRklQFx4Ha/6HfSH7
+	 pStTXAFD9RQjuEGg27UqmOqDk5yaShU87yZnePLCGZ2KqUwfThMEiDHOzq7qGNr4DauL8
+	 Zlvm6idCrxagvj+d911G3qwdSCPI9XEiXZ8EcYHwQH24McuUO+c0A4shbOpAXR1iSdkjz
+	 iidWVU1OEw3kXZlTetFwoJmx3lfefkQNX3bVtHsAs2OY5Asjt/8UMgm8DOQlsXMgEhw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=isoftstone.com;
+	spf=pass smtp.mailfrom=isoftstone.com;
+	arc=none smtp.remote-ip=219.143.121.9
+Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 505F11F000DB;
-	Sun, 27 Dec 2026 21:59:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798408774;
-	bh=l6s7gDN30iTLEqYRq9BfiggxgHuEczYS31rwcRH8lzg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=EBOG5FS/9N+htBZ8ECotqgIu3caLkJpOy6TniROMUT0UHJRoH/a3TwwcU/IVv+NpZ
-	 t5bqtTlqNBWjflTDpp+gMkJqm0ReLbLsouaOikxt5KglZp172u++51yfc65YyxQTbt
-	 jp+ZLGshjp7DcpyF15ekve/Ou6elQvHtt6zSwDZ+ql+Iqod5vkUFuoTqaT4hgMaRwO
-	 jUgom2fThtOEmoAc7J1Nz494ksauYZVsit2hApmHsMYLHrK6bhC5E+Vvw2/g0GSrfO
-	 1Xn+w8ETxXbM1jgrkhLnebLEmiNT9d4CtXpMP9hFRaRvaCzrRm27NuJybN9UqfRu4R
-	 mTpVldX49oDLw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D42E5581E4;
-	Sun, 27 Dec 2026 21:59:33 +0000 (UTC)
-From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Date: Sun, 27 Dec 2026 21:59:21 +0000
-Subject: [PATCH v2 2/2] libceph: don't send a paused request when a backoff
- is lifted
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 230C7606A31F;
+	Mon, 28 Dec 2026 01:01:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 230C7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
+Received: from ldzh.. (unknown [221.226.109.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: dlzhangak@isoftstone.com)
+	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jyJ2L4yFlz3jT9;
+	Mon, 28 Dec 2026 09:01:46 +0800 (CST)
+From: Daolong Zhang <dlzhangak@isoftstone.com>
+To: Xiubo Li <xiubo.li@clyso.com>,
+	Alex Markuze <amarkuze@redhat.com>,
+	Ilya Dryomov <idryomov@gmail.com>,
+	Jens Axboe <axboe@kernel.dk>
+Cc: Dongsheng Yang <dongsheng.yang@linux.dev>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Daolong Zhang <dlzhangak@isoftstone.com>
+Subject: [PATCH v5 1/3] libceph: cancel linger on ceph_osdc_unwatch() allocation failure
+Date: Mon, 28 Dec 2026 09:01:43 +0800
+X-Mailer: git-send-email 2.48.1
+In-Reply-To: <20261228010145.4114807-1-dlzhangak@isoftstone.com>
+References: <20261228010145.4114807-1-dlzhangak@isoftstone.com>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -83,82 +64,82 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-libceph-backoff-unblock-pause-v2-2-a05e326b8ab5@uk.ibm.com>
-References: <20261227-libceph-backoff-unblock-pause-v2-0-a05e326b8ab5@uk.ibm.com>
-In-Reply-To: <20261227-libceph-backoff-unblock-pause-v2-0-a05e326b8ab5@uk.ibm.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Alex Ainscow <aainscow@uk.ibm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798408772; l=2308;
- i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=9zSZde9LJwM1X2ZA1Yv8N8iPxaKIQeFNpycwkwI67lE=;
- b=uak5vKH+4qHDsOKuwD9a8Vx8qCvmIWmu4VLlQM47H+6eY0Xa23TOl6jX08uA5k7BNoZ2QCF6M
- oB1bwEsRGCLDjmrVX5hAWMpH/lcTc/zN8KWZdBz1kY2Aiynv//03n8Z
-X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
- pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
-X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
- auth_id=1568
-X-Original-From: Alex Ainscow <aainscow@uk.ibm.com>
-Reply-To: aainscow@uk.ibm.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-TLS: YES
+X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
+X-SOURCE-IP: 221.226.109.28 unknown Mon, 28 Dec 2026 09:01:46 +0800
+X-FangMail-Miltered: at fangwg01 with ID 6B31B4FA.000 by FangMail milter!
+X-FangMail-Envelope: 1798419706/4jyJ2L4yFlz3jT9/6B31B4FA.000/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
+X-FangMail-Bounce-Flag: 1798419706.6B31B4FA.000
+X-FangMail-Outinfo: 1798419706/6B31B4FA.000/4jyJ2L4yFlz3jT9/dlzhangak@isoftstone.com/1
+X-CLEAN: YES
+Message-Id: <1798419707.6B31B4FA.000.4jyJ2L4yFlz3jT9@fangwg01>
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B31B4FA.000/4jyJ2L4yFlz3jT9
 
-From: Alex Ainscow <aainscow@uk.ibm.com>
+If ceph_osdc_alloc_request() or ceph_osdc_alloc_messages() fails in
+ceph_osdc_unwatch(), the function returns early without calling
+linger_cancel() or linger_put().  The sole caller,
+__rbd_unregister_watch(), clears rbd_dev->watch_handle unconditionally,
+leaving the linger request registered and leaking the caller's
+reference.  If another mapping keeps the ceph_client alive, a queued or
+incoming watch notification can still invoke rbd_watch_cb() after
+rbd_device has been freed.
 
-handle_backoff_unblock() sends every request in the range of the
-backoff that was lifted, including paused ones: requests held because
-the osdmap has PAUSEWR or PAUSERD, because the cluster or their pool is
-full, or because the client's osdmap is older than the epoch barrier.
-send_request() then clears the pause and the request goes out.  OSDs
-don't check the pause flags, so a write held by "ceph osd set pause" is
-applied while the pause is still on, as soon as an OSD lifts a backoff
-on its PG (for example when an OSD comes back to a PG that was below
-min_size).
+Cancel the linger locally and drop the caller's reference on both
+allocation failure paths, while keeping the existing cancellation before
+wait_request_timeout() so a timeout does not drop the reference twice.
 
-Skip paused requests there, as kick_requests() and kick_osd_requests()
-already do: they are sent when the osdmap that unpauses them arrives.
-
-A paused RECONNECT of a watch is skipped as well.  On a full pool this
-would lose the watch, because the pings still go out, but since the
-previous patch a full pool no longer pauses a RECONNECT.  "ceph osd set
-pause" does pause it, but also stops the pings.  The epoch barrier only
-holds requests of CephFS, which has no watches.
-
-Written with the help of Claude Code, an AI coding assistant.
-
-Reported-by: Alex Markuze <amarkuze@redhat.com>
-Link: https://lore.kernel.org/r/20261218161255.4032691-1-amarkuze@redhat.com
-Fixes: a02a946dfe96 ("libceph: respect RADOS_BACKOFF backoffs")
-Cc: stable@vger.kernel.org # c0fe2994f9a9: libceph: make calc_target() set t->paused, not just clear it
-Cc: stable@vger.kernel.org
-Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
+Fixes: 922dab613417 ("libceph, rbd: ceph_osd_linger_request, watch/notify v2")
+Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
 ---
- net/ceph/osd_client.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ net/ceph/osd_client.c | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
 diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index 8ef462b7051f..5a0b217aaef9 100644
+index 683695e38ffb..51078600459e 100644
 --- a/net/ceph/osd_client.c
 +++ b/net/ceph/osd_client.c
-@@ -4725,10 +4725,12 @@ static void handle_backoff_unblock(struct ceph_osd *osd,
- 			 * Match against @m, not @backoff -- the PG may
- 			 * have split on the OSD.
- 			 */
--			if (target_contained_by(&req->r_t, m->begin, m->end)) {
-+			if (target_contained_by(&req->r_t, m->begin, m->end) &&
-+			    !req->r_t.paused) {
- 				/*
- 				 * If no other installed backoff applies,
--				 * resend.
-+				 * resend.  A paused request is sent when the
-+				 * osdmap that unpauses it arrives.
- 				 */
- 				send_request(req);
- 			}
-
+@@ -4987,8 +4987,10 @@ int ceph_osdc_unwatch(struct ceph_osd_client *osdc,
+ 	int ret;
+ 
+ 	req = ceph_osdc_alloc_request(osdc, NULL, 1, false, GFP_NOIO);
+-	if (!req)
+-		return -ENOMEM;
++	if (!req) {
++		ret = -ENOMEM;
++		goto out_cancel;
++	}
+ 
+ 	ceph_oid_copy(&req->r_base_oid, &lreq->t.base_oid);
+ 	ceph_oloc_copy(&req->r_base_oloc, &lreq->t.base_oloc);
+@@ -4998,17 +5000,22 @@ int ceph_osdc_unwatch(struct ceph_osd_client *osdc,
+ 			      lreq->linger_id, 0);
+ 
+ 	ret = ceph_osdc_alloc_messages(req, GFP_NOIO);
+-	if (ret)
+-		goto out_put_req;
++	if (ret) {
++		ceph_osdc_put_request(req);
++		goto out_cancel;
++	}
+ 
+ 	ceph_osdc_start_request(osdc, req);
+ 	linger_cancel(lreq);
+ 	linger_put(lreq);
+ 	ret = wait_request_timeout(req, opts->mount_timeout);
+-
+-out_put_req:
+ 	ceph_osdc_put_request(req);
+ 	return ret;
++
++out_cancel:
++	linger_cancel(lreq);
++	linger_put(lreq);
++	return ret;
+ }
+ EXPORT_SYMBOL(ceph_osdc_unwatch);
+ 
 -- 
-Git-155)
-
+2.48.1
 
