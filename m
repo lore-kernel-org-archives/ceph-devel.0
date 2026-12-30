@@ -1,89 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798621900;
-	b=4dX5YGKm4s31T3/OFzzWCHNtDigVdBDS8iixiSRplR99l4jQWKl1GjpO0k3hEHTQLKav
-	 QlmSpw/fWWOSq34tcLjuHTLH4wS027sGp2ykB3GSld68ZxXCUeOEXVTy01VuGwHgGHjgV
-	 EF9X9dmRpcP7EHaKD3u8mi9PZuOB2+GR01x/smiHFVE/QI0HdKRtH3SZnq+AI/kVd3z8/
-	 J5B7IClz2r1gk85e+0DJ9pg7maaxTD0YmD3JgMhAhmeVoh8ge5hNtrKuhShy3rDKx9adj
-	 SbpTo/KhfHr/GFqPf1JxSgiutu2Y3Pobfc9hAI88DuER590rfLDvgLZosz8g6aJk+6Q==
+	t=1798635099;
+	b=kDqzBSkuG6x7tIhS4LTskuIgjhbxJX9x+4fFgu2XWyqQVEQke3BuFI+U1h54zd9A/m2B
+	 TDMje1EcWIYW0N2+8Rq+N5DJriFW21OpCC6/G6H6rVd13/dy9kMwOpxdTBiLebT0B6rcF
+	 dsgyHI07AuQXpJHS8/Bnf7XDqfldZogEds0yZT719EVOxqe+T+zG7o4KpGMleM4FhyJq6
+	 NbAgc/Igf7jHkqfoL8tUmgJ0Ykz7Jx/HBs3HyAEoqsqkf/wgh6H1uKYE1P2cwPC81Nx39
+	 9yJlx1gFejht/SluMOganVWxREWO6utTmxa7fbmTL4w8b2lcrEOFVe8LjFhK0bMwIgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798621900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635099;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RHvPkeNb33w9QC4tCuUsHyLVmmkkUCG7ESK2fwnpMmw=;
-	b=3wr3CojEh9d/EK3BVY4cbIc9m4I5yrQVKGYrQLjsz/SuDQcfwmGEeqmwIWsjd7269XGc
-	 pmGZE7oSclUjbVnGvxxgoX3i7iwU665+i3Wq+U7tY4ECterW8HQcJvvcQnj+lrqpr3Xle
-	 Ck6amHP1/RkbnW47NsvQra1tOh1jQBmHP8Kdmspj7BvIv9ka1L3vXoY/3rVgZPaK22QNF
-	 2kab+F5QEFELCXnlMRoY7A3ykGuQtpkI3qMtgZd8S+NNWdS2oLZbpFn9LGJhQKrOXA6Vp
-	 nJnjt4RtNn0kzX/fiUh3QnTIAesOLcxHhEM5Itoa+4jCIwx8637AqieHuSs735Syaxg==
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition;
+	bh=UvEJR19+JFewupEXnNKGedgKacjDAdVR+IiVfWlbVyA=;
+	b=ZTZtSGd8HhcM3F/I3UHeqFwxtJqoVxp1K3P2nY6OSWcEdqMxYUnYEKt4Dvq38120SmEn
+	 WpCuZyW10239gXyYUaaBbNkCiwySVk52LGzazGKim9hN2BQchlVLACQA1e+ER4hRj93PT
+	 Y+468zZHKP6HiKKINmA1nuRxL5w7EcUKQ8/OepwVcqBTHZnFmM06sucyJsvjo+c6oEbDL
+	 LnsB9GgTuequ/n9nEbo78M6Olhp5e1BSJE3nQzqFmGv5mFDf8MTcuKSPantk8OhQLCivT
+	 pd15GRW+SsbyAjOBG9+6T4qb65GnigxWr6AzeIjQYELFFijKf2u1+rTdSrl/oATJtRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=MNmzh1wC;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dmarc=pass header.from=pereq.eu;
+	spf=pass smtp.mailfrom=cryspen.com;
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=HZD0xlym;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0858606A682
-	for <ceph-devel@vger.kernel.org>; Wed, 30 Dec 2026 09:11:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0858606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 594DC606A31F
+	for <ceph-devel@vger.kernel.org>; Wed, 30 Dec 2026 12:51:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 594DC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=MNmzh1wC
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4f1416dd8a2so3193516f8f.3
-        for <ceph-devel@vger.kernel.org>; Wed, 30 Dec 2026 01:11:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=HZD0xlym
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4efc9afdbe8so4301628f8f.1
+        for <ceph-devel@vger.kernel.org>; Wed, 30 Dec 2026 04:51:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798621898; x=1799226698; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=pereq.eu; s=google; t=1798635098; x=1799239898; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RHvPkeNb33w9QC4tCuUsHyLVmmkkUCG7ESK2fwnpMmw=;
-        b=MNmzh1wCfOV2mXFUeyzPhCc9LEQqQLdYrdr4M1darhw8LPEHKvhtgbtQCrsbukWKQE
-         3MeKmOpikIVAGZItHU8y66DlHeTYuryhNemnKVAGlMOD4AS4v3Yg92aMeUP6KiJDh76o
-         135/a6IarF2T7BNHE0T5YM34qjM32suIx6GGis6mHBJX9/mUOF8U0cxXzY2xbOit4onu
-         4k7OFXMmtDRcxWxAQL3zg4b6VvrfyodlUZa9hwqestYrJjLzikzT70UeUU6Jhxban4U4
-         8VdbUqj/lU+bz+f0GLoeipHxcb01qEkIBbsYKAzg+f4iNj41ep+eYmgnNTkd6ScXtqw1
-         Owag==
+        bh=UvEJR19+JFewupEXnNKGedgKacjDAdVR+IiVfWlbVyA=;
+        b=HZD0xlym2Hjp5zh2+wAOXl4dxc6aKWidMJzhC9YYkj+nCQRpKuL3Ssu+gHIuvI0Ign
+         nhHEcsTgiwWr3aqhC3fS8AddCQdY11fdIEBo2OXHwEfyMRBH1GOCCtsWD2nTGQ7S3DkN
+         3obJgPtWF2B1kke0uvXEuURTRIn+2F8QTlmzudmQUEwYNuoS44Fj0c+jEdJ24omK1WST
+         HnghOpkRrkIF+p/+NIoEpGMLqUK5ZOeT21bG0zuwhbDTpiITg4eweJ1RxHA10T/7DARk
+         wu9f2M8XIfPBxlvl4Azx1bMXyZi8UAOljbqyu5nNLIhonbJK2QD9LMwyfb/9VFDAg3QJ
+         V8Bw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798621898; x=1799226698;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798635098; x=1799239898;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RHvPkeNb33w9QC4tCuUsHyLVmmkkUCG7ESK2fwnpMmw=;
-        b=tJJra2S/p9k8M9jFszzvlTu53pv5LmyNy5NS2MvpBWm6RrGqsI9Vj7KqVmQW3mx5NZ
-         hqP3682wcSZHOPsRm83aIgTM/J3V7PKP+om0kvn/0XumA7r4i2wWOLasWR2QYbq0svHV
-         h8xgocrF3Ffp2QXuu7KubNhc7Fl37gjhDX8HH+GeZhuQROJGI9xo7c6f4wz5hVXD+Xqo
-         +7hnuMRBPqFbXv2/gxcT5Rb0WHvps8XsUFHGrjjlia7uG+2xbE86cJwTPIPrfFGJJMpg
-         r+FfSOuC9L6kS/YdGK4q+2FxQzXV9Q+3hRj9ca1Z8mSQkt3pQ2EhHW1l+Nv9aIPHZG+N
-         aUrQ==
-X-Forwarded-Encrypted: i=1; AL+hErGLZHhu54AWkM2qybWshGGN8b4AnTZ18jqt6y9fJhMZc3od8/Q1tFYXroZGYT2EXbTWkOUqiuUezHmA@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHE5492xQkqyIJWmFmo6NaBiAT4BUHh5JWcN8P2NV2xsTUJ5ZK
-	ltAGBFkOlZ1YV7lFs5JePuS8YE51d4eit8HwrwkvITXe8gXxNNWKSAKOrjNUifSZLdk=
-X-Gm-Gg: AZFdTZdiwMZmsWbsElT6w/9W+RtqFx1vJXcOBA/huxKi9Cz+XrpPkEIYEApbNUIFRVf
-	yMvadhVmDHDgAak+q1ugUgbrwkuDGN+TdtEW7eb6jV9ZvuCwS9Rx3MAfO8VhO/Uotf6I5gPSoYt
-	ljCxlQ+1H6kHfyQbc9ebom6q2WB/wGv0B0kA0OEMlV3bY3/ifFLghrKE5nu/CxP2ZARZTC5KcZs
-	EVkEaru+ozawH/AO8WQNCodCMT+wml3xkMGryAEKvBLm1T71O6vBpORYo+3HPHv25XhnTwade7C
-	f0s51XtAEo7/+1jB0cxueLRVR/UbWCRi1enf3CtN4bq1UDwS89tLf1JdABGusM8ATIuj+uBvbte
-	RWFQxkI1d2nVUTv/tL23gqHmwLP+nOIHMEpXNF5HGG9nVzABUaEv2/nrt6xm8O1OyEUXTrLHc2X
-	XBi5oQq1SFdKjCP1sMObyd5SbofIAq0Jl5P5ojvG6qLj01D7erMKtQFjlvsg0ovaDP7+mFIsM2k
-	KCJ9cXZ3shItEf0Xg7VvlI6zV685vtBV9Mfjy27Pi0Of3vEUOumpARbkaMWyqAqysTWdxzXbsSw
-	DxeIl1rvBstx7NjjRwbyzWmo24ELazXZ5kbK0gCFT+vTJWO7AuI9ZoUAxDnioI69W6Ly1eEejYK
-	y4G5AHEQD7d/gR9ul0Mo6qoyggK6zYPWK5tVnjJO0OgJtGEP9ifeU
-X-Received: by 2002:a05:600c:3b83:b0:4bd:bae4:b9c5 with SMTP id 5b1f17b1804b1-4bdcf85bb9bmr350524315e9.4.1798621897882;
-        Wed, 30 Dec 2026 01:11:37 -0800 (PST)
-Received: from [192.168.1.5] ([223.64.40.14])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbf8da3b87sm36162127a91.6.2026.12.30.01.11.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 01:11:36 -0800 (PST)
-Message-ID: <62f4ec6a-af36-4b75-9080-cdd102f97b65@clyso.com>
-Date: Wed, 30 Dec 2026 10:09:17 +0100
+        bh=UvEJR19+JFewupEXnNKGedgKacjDAdVR+IiVfWlbVyA=;
+        b=bCxUJECIR0FHUVhwL+sjz7f5RnXmvPUPaA7xnyP0V8uv8bPJ2cprtMd+wjXsf8Wm6X
+         EOUAfLFmGv/s2zQJ5Gq5g8g8PL2LHSbE0uBsawXeqKkNEneORSlYxjFmKIu2Cmn8TpIO
+         Kiyz0oz2eFDPIxeYLNMAJaToCpRvRCdVquqvwDeH1TsD0+kBdb9IhTjLB3NlDKFjDoBd
+         zPIOi15u5hHDFtFRI7507o+aHm8docStvIk5snTpCkcpDqGr75LCb2UqCZrbIih46pO9
+         D6GCVC0t+fpiLrDUcGtFEANYIrQ+Z5DK6p17KsXj5aMu5m/HzS4SgqMdIxJac2SbZeW1
+         FSzw==
+X-Forwarded-Encrypted: i=1; AL+hErHBq3/bZaQ1oeMKdCS7jt/9GUjFKVLoMFAqvqf8FDAmXYvFb5R3xghfmCvFvc6RoDPI9XzzTfNzmoEc@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0odOFUCl3uz9IIMK3Pe2VaholzDpAB8RVRTSNpSWNZpdECfTz
+	pVI/rg7uclS4sJL9SxI1abSByzRcVWR0fwKSwYsKAHiY+mmBQbMfs1/zY/CKOoZDS9U=
+X-Gm-Gg: AZFdTZck5AC93hHiy9sjlnP2J4JCbcrGQtBGQrubNIltiv+sV4pq2X6ZrvrrfjmgxKZ
+	MwnHUCpfcBEUcg8hJ4OberXpzkm7vEqnwKZ4joRNfjXRFfLPs9sfBNwgvBdfRS4egL1pOj+wWMp
+	CRF5iyjQdCbpHdVrrDbAhpaoq58u4tJiMjSL5+eUsggUth18RUse44mT5d1ZYe6dn8hGsIywIqW
+	3qu7he6zLynl2M+17WXT2r5bHSCWSR2FMQPSj3fYxuZfkOdH2hDMlF7Aeh5reYSMm0l3Drq4SGD
+	g7DmbKoykwPcAhPeSa16qCB8i+twcqt14hZsUjWCVXarVacocUYodFIWKvmmgNVOgrrtG2227k8
+	ztx09Jx44jCQVeSInfux1iN+Yj60LoEEwRwBRYkiwYmk+iwI9H/hvr3VxzbSUMf5CUHhTyswqfh
+	YnhwQON3t/CctBU+IlauV/4UTUkoAIP4ZUoWpe6rxOfRCGAAYq18gydQF3gTLXzsiJ/1+LAwVun
+	vorEhsvqn3J/U1TR83O9bAgIBKrESm+s7Y4vC5AGhTCIikz5huNfAtG7lC6sA0Qat0DNOXyZZPN
+	i08z8qyZVKGyExtWIyPSEeH9AlHNuwHb+/SN5EVP
+X-Received: by 2002:a05:6000:2085:b0:4a7:1fca:e52d with SMTP id ffacd0b85a97d-4effbcba714mr40747056f8f.9.1798635097471;
+        Wed, 30 Dec 2026 04:51:37 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a620sm42180442f8f.2.2026.12.30.04.51.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 04:51:37 -0800 (PST)
+Date: Wed, 30 Dec 2026 15:51:33 +0300
+From: Dan Carpenter <dan@pereq.eu>
+To: Xiubo Li <xiubo.li@clyso.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org
+Subject: [bug report] ceph: print cluster fsid and client global_id in all
+ debug logs
+Message-ID: <azT-VdZfKlScuxwQ@stanley.mountain>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -93,78 +95,50 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ceph: don't treat every LSM as one that uses security
- xattrs
-To: Paul Moore <paul@paul-moore.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
- Viacheslav Dubeyko <slava@dubeyko.com>, =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?=
- <mic@digikod.net>, =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
- ceph-devel@vger.kernel.org, linux-security-module@vger.kernel.org,
- linux-kernel@vger.kernel.org, Zhipeng Li <qiuxinyidian@gmail.com>
-References: <20261230-ceph-security-xattr-wanted-v1-1-f121a04a4e47@clyso.com>
- <CAHC9VhRv5pAdNWCh2jk4jQozA8tWWyUW5K6ea_MEvKCRR8HMPQ@mail.gmail.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <CAHC9VhRv5pAdNWCh2jk4jQozA8tWWyUW5K6ea_MEvKCRR8HMPQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Hi Paul,
+Hello Xiubo Li,
 
- > Aside from the fact that there are other LSMs beyond SELinux and Smack
- > that rely on xattrs, we try very hard to abstract away individual LSM
- > details in the LSM framework, and I'm not sure this is a case where we
- > want to add an exception.  I'd much rather see us add a LSM API to ask
- > the framework if there are any LSMs that are enabled which use xattrs,
- > something like the following:
- >
- >  bool security_inode_xattrs_used(void)
- >  {
- >    return (blob_sizes.lbs_xattr_count > 0);
- >  }
+Commit 38d46409c463 ("ceph: print cluster fsid and client global_id
+in all debug logs") from Jun 12, 2023 (linux-next), leads to the
+following Smatch static checker warning:
 
-Agreed, ceph should not know the names of LSMs. I'll move this into the
-LSM framework in v2.
+	fs/ceph/dir.c:745 ceph_handle_snapdir()
+	error: 'inode' dereferencing possible ERR_PTR()
 
-I don't think lbs_xattr_count is the right thing to test, though. It
-counts the xattrs that LSMs may add when an inode is created, and EVM and
-the BPF LSM set it too. EVM is LSM_ORDER_LAST, so with CONFIG_EVM=y it is
-set whatever "lsm=" says. Booting a 7.4-rc2 based kernel that has
-CONFIG_EVM=y with lsm.debug gives:
+fs/ceph/dir.c
+    731 struct dentry *ceph_handle_snapdir(struct ceph_mds_request *req,
+    732 				   struct dentry *dentry)
+    733 {
+    734 	struct ceph_fs_client *fsc = ceph_sb_to_fs_client(dentry->d_sb);
+    735 	struct inode *parent = d_inode(dentry->d_parent); /* we hold i_rwsem */
+    736 	struct ceph_client *cl = ceph_inode_to_client(parent);
+    737 
+    738 	/* .snap dir? */
+    739 	if (!ceph_in_snap(parent) &&
+    740 	    strcmp(dentry->d_name.name, fsc->mount_options->snapdir_name) == 0) {
+    741 		struct dentry *res;
+    742 		struct inode *inode = ceph_get_snapdir(parent);
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^
+ceph_get_snapdir() returns error pointers, for example -ENOMEM if
+ceph_get_inode() fails.
 
-   lsm=            blob(xattr) count
-   capability      1
-   landlock        1
-   bpf             9
-   selinux         9
+    743 
+    744 		res = d_splice_alias(inode, dentry);
+--> 745 		doutc(cl, "ENOENT on snapdir %p '%pd', linking to "
+    746 		      "snapdir %p %llx.%llx. Spliced dentry %p\n",
+    747 		      dentry, dentry, inode, ceph_vinop(inode), res);
+                                                     ^^^^^^^^^^^^^^^^^
+The d_splice_alias() handles error pointers and the callers check
+IS_ERR(), but when this debug message is enabled, ceph_vinop()
+dereferences the error pointer.
 
-So the helper would always return true on such a kernel, and "ls -l"
-would stay as slow as it is now.
+    748 		if (res)
+    749 			dentry = res;
+    750 	}
+    751 	return dentry;
+    752 }
 
-What ceph needs to know is narrower: does an enabled LSM read an xattr of
-the inode in d_instantiate()? Ceph calls d_splice_alias() while it handles
-an MDS reply, and a getxattr that has to ask the MDS from there deadlocks.
-LSMs that read xattrs at other times are not a problem.
-
-In the tree only SELinux and Smack do that. EVM has no d_instantiate hook.
-The BPF LSM registers every hook, so looking for a registered hook would
-not work either, but its d_instantiate hook is not sleepable and
-bpf_get_dentry_xattr() is KF_SLEEPABLE, so a BPF program can't read an
-xattr there.
-
-Would a flag that the LSM sets itself be OK for you? For example:
-
-   /* the LSM reads inode xattrs in its d_instantiate hook */
-   #define LSM_FLAG_INSTANTIATE_XATTR	BIT(2)
-
-set in DEFINE_LSM() of SELinux and Smack, collected from the enabled LSMs
-at boot, and
-
-   bool security_d_instantiate_xattr(void);
-
-for the filesystems. I'm open to other names, or to another place for the
-flag.
-
-Thanks,
-Xiubo
+regards,
+dan carpenter
