@@ -1,61 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620061;
-	b=zpcSYp8oBymc8Lpi+7Cw+r5dN4agtc3Qq29mTK9iLMfToant2mMn8jIip/tDd0uNy6+d
-	 TaCOpgFAMMHmFo+ODAqft3QoByzW9x2Fu4NyiTeJJBK7jd5SljOWTyz1rqCYZ6NzFdiAC
-	 8QXfUlWwBSIhdRjX86RT84p9/HLlUyTeWINhonky9CSzMY4yXqSbIeYeP1wezCQpidNLD
-	 xPuO85vMUWG9M7IraPHDGRQ7amztFY880EcEJZJeS4DOkg8FWiyfAIMmc8H5McLzTmvQl
-	 lN4usCC6I7LjtYZzpAEJ71UwRpH8WpPu0IjDWqA+cQFTVLYwajFaDu6fIl9E71/p9VQ==
+	t=1798621900;
+	b=4dX5YGKm4s31T3/OFzzWCHNtDigVdBDS8iixiSRplR99l4jQWKl1GjpO0k3hEHTQLKav
+	 QlmSpw/fWWOSq34tcLjuHTLH4wS027sGp2ykB3GSld68ZxXCUeOEXVTy01VuGwHgGHjgV
+	 EF9X9dmRpcP7EHaKD3u8mi9PZuOB2+GR01x/smiHFVE/QI0HdKRtH3SZnq+AI/kVd3z8/
+	 J5B7IClz2r1gk85e+0DJ9pg7maaxTD0YmD3JgMhAhmeVoh8ge5hNtrKuhShy3rDKx9adj
+	 SbpTo/KhfHr/GFqPf1JxSgiutu2Y3Pobfc9hAI88DuER590rfLDvgLZosz8g6aJk+6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620061;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8t+gYJWxE3MlVGkdC+TjD/3d6F3Uo/N2mtQVj9WUKEA=;
-	b=zgr3eB6WDcm/vIZrrACu6AXFIv41g3AP0oyonGqP/5Zsp3Pcv2ZBWEDPQuN/WzgVKqVu
-	 PcP6nOHNHcbL/kcvVz8xSF3VG43EP+joT+8SrO28txk+qMhSYJWo1AOM2NuaV4h7n6/Ia
-	 lP8LQCP/8MbrXOOIANb/MCHTYSVhpiOpWxMG43zVVe3UHNcPM42PNV4efPdrZKq8tGgXE
-	 LKsPu5Osu3TMIc6KPratvmSW4tbcDL3tgLFWeRignlo5OAdVydA0lIgmsKINLV+RiHpPN
-	 pxi9nBOk2dEojWkF6AkHs7yeC+qsjytD30F4qlqF0ho/U9c1nXWVV0OOy2OurDoiQCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621900;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RHvPkeNb33w9QC4tCuUsHyLVmmkkUCG7ESK2fwnpMmw=;
+	b=3wr3CojEh9d/EK3BVY4cbIc9m4I5yrQVKGYrQLjsz/SuDQcfwmGEeqmwIWsjd7269XGc
+	 pmGZE7oSclUjbVnGvxxgoX3i7iwU665+i3Wq+U7tY4ECterW8HQcJvvcQnj+lrqpr3Xle
+	 Ck6amHP1/RkbnW47NsvQra1tOh1jQBmHP8Kdmspj7BvIv9ka1L3vXoY/3rVgZPaK22QNF
+	 2kab+F5QEFELCXnlMRoY7A3ykGuQtpkI3qMtgZd8S+NNWdS2oLZbpFn9LGJhQKrOXA6Vp
+	 nJnjt4RtNn0kzX/fiUh3QnTIAesOLcxHhEM5Itoa+4jCIwx8637AqieHuSs735Syaxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PeJRIyPg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=MNmzh1wC;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B56BE606A684;
-	Wed, 30 Dec 2026 08:41:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0858606A682
+	for <ceph-devel@vger.kernel.org>; Wed, 30 Dec 2026 09:11:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0858606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PeJRIyPg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3DC91F00AE9;
-	Wed, 30 Dec 2026 08:40:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798620061;
-	bh=8t+gYJWxE3MlVGkdC+TjD/3d6F3Uo/N2mtQVj9WUKEA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PeJRIyPgoJSUpTytyQfAfHa707dHEMniQVGhWQXGu+OQUubigoEnmXBgWPgCxCaZ0
-	 MMsvs5M9yhK5iw34I50VhhngMxT2o4cEpxuzoVYHPgzqbR18HBCZznheFHs6OjoM5W
-	 AXWqDUV/B8avN2JYx9PpD4M6DpM7SU3a9nFI/Maj2aeQHPjC3KIEjCgW2fKStXt6M/
-	 DMMKz69i1wyeDq2jMc8EdDKi0WfXNnVT7I1i72qo9J65uwEZ9fa8DgFYP1MOYX6Vf+
-	 a9UvEub2uY98jkVD4pzkdlmEwhQ3U0hFSLmrJ9/lJ75CllDnHgwQS4RpUEY+mevqYN
-	 Yuq97NKIsBJeA==
-From: Chao Yu <chao@kernel.org>
-To: linux-fscrypt@vger.kernel.org,
-	Eric Biggers <ebiggers@kernel.org>
-Cc: Jaegeuk Kim <jaegeuk@kernel.org>,
-	Xiubo Li <xiubo.li@clyso.com>,
-	linux-ext4@vger.kernel.org,
-	linux-f2fs-devel@lists.sourceforge.net,
-	linux-mtd@lists.infradead.org,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Chao Yu <chao@kernel.org>
-Subject: [PATCH v2 2/2] fscrypt: don't report errors as policy violation in permitted context check
-Date: Wed, 30 Dec 2026 08:40:53 +0000
-Message-ID: <20261230084051.3372853-4-chao@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261230084051.3372853-3-chao@kernel.org>
-References: <20261230084051.3372853-3-chao@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=MNmzh1wC
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4f1416dd8a2so3193516f8f.3
+        for <ceph-devel@vger.kernel.org>; Wed, 30 Dec 2026 01:11:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1798621898; x=1799226698; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RHvPkeNb33w9QC4tCuUsHyLVmmkkUCG7ESK2fwnpMmw=;
+        b=MNmzh1wCfOV2mXFUeyzPhCc9LEQqQLdYrdr4M1darhw8LPEHKvhtgbtQCrsbukWKQE
+         3MeKmOpikIVAGZItHU8y66DlHeTYuryhNemnKVAGlMOD4AS4v3Yg92aMeUP6KiJDh76o
+         135/a6IarF2T7BNHE0T5YM34qjM32suIx6GGis6mHBJX9/mUOF8U0cxXzY2xbOit4onu
+         4k7OFXMmtDRcxWxAQL3zg4b6VvrfyodlUZa9hwqestYrJjLzikzT70UeUU6Jhxban4U4
+         8VdbUqj/lU+bz+f0GLoeipHxcb01qEkIBbsYKAzg+f4iNj41ep+eYmgnNTkd6ScXtqw1
+         Owag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798621898; x=1799226698;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RHvPkeNb33w9QC4tCuUsHyLVmmkkUCG7ESK2fwnpMmw=;
+        b=tJJra2S/p9k8M9jFszzvlTu53pv5LmyNy5NS2MvpBWm6RrGqsI9Vj7KqVmQW3mx5NZ
+         hqP3682wcSZHOPsRm83aIgTM/J3V7PKP+om0kvn/0XumA7r4i2wWOLasWR2QYbq0svHV
+         h8xgocrF3Ffp2QXuu7KubNhc7Fl37gjhDX8HH+GeZhuQROJGI9xo7c6f4wz5hVXD+Xqo
+         +7hnuMRBPqFbXv2/gxcT5Rb0WHvps8XsUFHGrjjlia7uG+2xbE86cJwTPIPrfFGJJMpg
+         r+FfSOuC9L6kS/YdGK4q+2FxQzXV9Q+3hRj9ca1Z8mSQkt3pQ2EhHW1l+Nv9aIPHZG+N
+         aUrQ==
+X-Forwarded-Encrypted: i=1; AL+hErGLZHhu54AWkM2qybWshGGN8b4AnTZ18jqt6y9fJhMZc3od8/Q1tFYXroZGYT2EXbTWkOUqiuUezHmA@vger.kernel.org
+X-Gm-Message-State: AB4q+uEHE5492xQkqyIJWmFmo6NaBiAT4BUHh5JWcN8P2NV2xsTUJ5ZK
+	ltAGBFkOlZ1YV7lFs5JePuS8YE51d4eit8HwrwkvITXe8gXxNNWKSAKOrjNUifSZLdk=
+X-Gm-Gg: AZFdTZdiwMZmsWbsElT6w/9W+RtqFx1vJXcOBA/huxKi9Cz+XrpPkEIYEApbNUIFRVf
+	yMvadhVmDHDgAak+q1ugUgbrwkuDGN+TdtEW7eb6jV9ZvuCwS9Rx3MAfO8VhO/Uotf6I5gPSoYt
+	ljCxlQ+1H6kHfyQbc9ebom6q2WB/wGv0B0kA0OEMlV3bY3/ifFLghrKE5nu/CxP2ZARZTC5KcZs
+	EVkEaru+ozawH/AO8WQNCodCMT+wml3xkMGryAEKvBLm1T71O6vBpORYo+3HPHv25XhnTwade7C
+	f0s51XtAEo7/+1jB0cxueLRVR/UbWCRi1enf3CtN4bq1UDwS89tLf1JdABGusM8ATIuj+uBvbte
+	RWFQxkI1d2nVUTv/tL23gqHmwLP+nOIHMEpXNF5HGG9nVzABUaEv2/nrt6xm8O1OyEUXTrLHc2X
+	XBi5oQq1SFdKjCP1sMObyd5SbofIAq0Jl5P5ojvG6qLj01D7erMKtQFjlvsg0ovaDP7+mFIsM2k
+	KCJ9cXZ3shItEf0Xg7VvlI6zV685vtBV9Mfjy27Pi0Of3vEUOumpARbkaMWyqAqysTWdxzXbsSw
+	DxeIl1rvBstx7NjjRwbyzWmo24ELazXZ5kbK0gCFT+vTJWO7AuI9ZoUAxDnioI69W6Ly1eEejYK
+	y4G5AHEQD7d/gR9ul0Mo6qoyggK6zYPWK5tVnjJO0OgJtGEP9ifeU
+X-Received: by 2002:a05:600c:3b83:b0:4bd:bae4:b9c5 with SMTP id 5b1f17b1804b1-4bdcf85bb9bmr350524315e9.4.1798621897882;
+        Wed, 30 Dec 2026 01:11:37 -0800 (PST)
+Received: from [192.168.1.5] ([223.64.40.14])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbf8da3b87sm36162127a91.6.2026.12.30.01.11.33
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 30 Dec 2026 01:11:36 -0800 (PST)
+Message-ID: <62f4ec6a-af36-4b75-9080-cdd102f97b65@clyso.com>
+Date: Wed, 30 Dec 2026 10:09:17 +0100
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -65,392 +93,78 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ceph: don't treat every LSM as one that uses security
+ xattrs
+To: Paul Moore <paul@paul-moore.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
+ Viacheslav Dubeyko <slava@dubeyko.com>, =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?=
+ <mic@digikod.net>, =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+ ceph-devel@vger.kernel.org, linux-security-module@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Zhipeng Li <qiuxinyidian@gmail.com>
+References: <20261230-ceph-security-xattr-wanted-v1-1-f121a04a4e47@clyso.com>
+ <CAHC9VhRv5pAdNWCh2jk4jQozA8tWWyUW5K6ea_MEvKCRR8HMPQ@mail.gmail.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <CAHC9VhRv5pAdNWCh2jk4jQozA8tWWyUW5K6ea_MEvKCRR8HMPQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Chao Yu <chao@kernel.org>
+Hi Paul,
 
-fscrypt_has_permitted_context() falls back to "forbidden" if it fails to
-retrieve encryption context of parent or child, e.g. due to -ENOMEM, then
-its callers, e.g. fscrypt_file_open() and ->lookup() of filesystems, will
-warn "Inconsistent encryption context" and return -EPERM, so a transient
-memory allocation failure will be reported as a permanent encryption policy
-violation to userspace.
+ > Aside from the fact that there are other LSMs beyond SELinux and Smack
+ > that rely on xattrs, we try very hard to abstract away individual LSM
+ > details in the LSM framework, and I'm not sure this is a case where we
+ > want to add an exception.  I'd much rather see us add a LSM API to ask
+ > the framework if there are any LSMs that are enabled which use xattrs,
+ > something like the following:
+ >
+ >  bool security_inode_xattrs_used(void)
+ >  {
+ >    return (blob_sizes.lbs_xattr_count > 0);
+ >  }
 
-It was found by f2fs consistency test w/ memory allocation fault injection:
+Agreed, ceph should not know the names of LSMs. I'll move this into the
+LSM framework in v2.
 
-F2FS-fs (vdd): inject slab alloc in f2fs_kmem_cache_alloc of f2fs_get_context+0x28/0x34
-fscrypt (vdd, inode 29): Error -12 getting encryption context
-F2FS-fs (vdd): Inconsistent encryption contexts: 28/29
+I don't think lbs_xattr_count is the right thing to test, though. It
+counts the xattrs that LSMs may add when an inode is created, and EVM and
+the BPF LSM set it too. EVM is LSM_ORDER_LAST, so with CONFIG_EVM=y it is
+set whatever "lsm=" says. Booting a 7.4-rc2 based kernel that has
+CONFIG_EVM=y with lsm.debug gives:
 
-Failed to open /mnt/f2fs/atomic_dir/encrypt/f2fs_io/rabort_94.dat: Operation not permitted
+   lsm=            blob(xattr) count
+   capability      1
+   landlock        1
+   bpf             9
+   selinux         9
 
-Let's introduce fscrypt_check_permitted_context() which returns 0 if
-permitted, -EPERM if forbidden, or another -errno code on error, and
-convert all callers to it, so that they only warn on and report a real
-policy violation, and propagate the real error otherwise.  Access is still
-denied on any error:
+So the helper would always return true on such a kernel, and "ls -l"
+would stay as slow as it is now.
 
-- fscrypt_file_open(), ->lookup() of ext4/f2fs/ubifs, and
-  ceph_atomic_open() return the error, and only warn on -EPERM.
-- __fscrypt_prepare_link() and __fscrypt_prepare_rename() map -EPERM to
-  -EXDEV as before, and return other errors as is rather than -EXDEV,
-  which would make userspace, e.g. mv(1), fall back to copy + unlink.
+What ceph needs to know is narrower: does an enabled LSM read an xattr of
+the inode in d_instantiate()? Ceph calls d_splice_alias() while it handles
+an MDS reply, and a getxattr that has to ask the MDS from there deadlocks.
+LSMs that read xattrs at other times are not a problem.
 
-Return value of the check for each case:
+In the tree only SELinux and Smack do that. EVM has no d_instantiate hook.
+The BPF LSM registers every hook, so looking for a registered hook would
+not work either, but its d_instantiate hook is not sleepable and
+bpf_get_dentry_xattr() is KF_SLEEPABLE, so a BPF program can't read an
+xattr there.
 
-  case                                               before      after
-  ---------------------------------------------------------------------
-  unencrypted child in encrypted parent              forbidden   -EPERM
-  error getting context/policy (e.g. -ENOMEM, -EIO)  forbidden   error
-  missing encryption context (e.g. ext4 -ENODATA)    forbidden   error
-  unparseable encryption context (ceph -ENOBUFS)     forbidden   error
-  both have unrecognized policy                      permitted   0
-  only one has unrecognized policy                   forbidden   -EPERM
-  different policies                                 forbidden   -EPERM
-  same policy                                        permitted   0
+Would a flag that the LSM sets itself be OK for you? For example:
 
-Export fscrypt_check_permitted_context() with EXPORT_SYMBOL_GPL() since all
-callers are in-tree GPL filesystems, and remove fscrypt_has_permitted_context()
-since it has no users left.
+   /* the LSM reads inode xattrs in its d_instantiate hook */
+   #define LSM_FLAG_INSTANTIATE_XATTR	BIT(2)
 
-Fixes: 9bd8212f981e ("ext4 crypto: add encryption policy and password salt support")
-Signed-off-by: Chao Yu <chao@kernel.org>
----
-v2:
-- Explicitly list missing encryption context (-ENODATA) and unparseable
-  ceph encryption context (-ENOBUFS) in the commit message table.
-- Mention EXPORT_SYMBOL -> EXPORT_SYMBOL_GPL change in the commit message.
-- Drop Cc: stable@vger.kernel.org due to backport conflicts on v6.12/v6.18
-  and errno behavior changes for invalid/missing contexts.
-- Fix 6 checkpatch --strict parenthesis alignment nits.
+set in DEFINE_LSM() of SELinux and Smack, collected from the enabled LSMs
+at boot, and
 
- fs/ceph/file.c          | 18 ++++++++++-------
- fs/crypto/hooks.c       | 38 +++++++++++++++++++---------------
- fs/crypto/policy.c      | 45 ++++++++++++++++++++++++-----------------
- fs/ext4/namei.c         | 18 ++++++++++-------
- fs/f2fs/namei.c         | 15 ++++++++------
- fs/ubifs/dir.c          | 15 ++++++++------
- include/linux/fscrypt.h |  8 ++++----
- 7 files changed, 93 insertions(+), 64 deletions(-)
+   bool security_d_instantiate_xattr(void);
 
-diff --git a/fs/ceph/file.c b/fs/ceph/file.c
-index 49b6e66d2577..00feca0a5505 100644
---- a/fs/ceph/file.c
-+++ b/fs/ceph/file.c
-@@ -987,13 +987,17 @@ int ceph_atomic_open(struct inode *dir, struct dentry *dentry,
- 		doutc(cl, "finish_no_open on dn %p\n", dn);
- 		err = finish_no_open(file, dn);
- 	} else {
--		if (IS_ENCRYPTED(dir) &&
--		    !fscrypt_has_permitted_context(dir, d_inode(dentry))) {
--			pr_warn_client(cl,
--				"Inconsistent encryption context (parent %llx:%llx child %llx:%llx)\n",
--				ceph_vinop(dir), ceph_vinop(d_inode(dentry)));
--			err = -EPERM;
--			goto out_req;
-+		if (IS_ENCRYPTED(dir)) {
-+			err = fscrypt_check_permitted_context(dir,
-+							      d_inode(dentry));
-+			if (err) {
-+				if (err == -EPERM)
-+					pr_warn_client(cl,
-+						       "Inconsistent encryption context (parent %llx:%llx child %llx:%llx)\n",
-+						       ceph_vinop(dir),
-+						       ceph_vinop(d_inode(dentry)));
-+				goto out_req;
-+			}
- 		}
- 
- 		doutc(cl, "finish_open on dn %p\n", dn);
-diff --git a/fs/crypto/hooks.c b/fs/crypto/hooks.c
-index 149498bdab94..3e636cc18c47 100644
---- a/fs/crypto/hooks.c
-+++ b/fs/crypto/hooks.c
-@@ -69,12 +69,11 @@ int fscrypt_file_open(struct inode *inode, struct file *filp)
- 	rcu_read_unlock();
- 
- 	dentry_parent = dget_parent(dentry);
--	if (!fscrypt_has_permitted_context(d_inode(dentry_parent), inode)) {
-+	err = fscrypt_check_permitted_context(d_inode(dentry_parent), inode);
-+	if (err == -EPERM)
- 		fscrypt_warn(inode,
- 			     "Inconsistent encryption context (parent directory: %llu)",
- 			     d_inode(dentry_parent)->i_ino);
--		err = -EPERM;
--	}
- 	dput(dentry_parent);
- 	return err;
- }
-@@ -83,6 +82,8 @@ EXPORT_SYMBOL_GPL(fscrypt_file_open);
- int __fscrypt_prepare_link(struct inode *inode, struct inode *dir,
- 			   struct dentry *dentry)
- {
-+	int err;
-+
- 	if (fscrypt_is_nokey_name(dentry))
- 		return -ENOKEY;
- 	/*
-@@ -90,10 +91,10 @@ int __fscrypt_prepare_link(struct inode *inode, struct inode *dir,
- 	 * available, as it's implied by the dentry not being a no-key name.
- 	 */
- 
--	if (!fscrypt_has_permitted_context(dir, inode))
-+	err = fscrypt_check_permitted_context(dir, inode);
-+	if (err == -EPERM)
- 		return -EXDEV;
--
--	return 0;
-+	return err;
- }
- EXPORT_SYMBOL_GPL(__fscrypt_prepare_link);
- 
-@@ -101,6 +102,8 @@ int __fscrypt_prepare_rename(struct inode *old_dir, struct dentry *old_dentry,
- 			     struct inode *new_dir, struct dentry *new_dentry,
- 			     unsigned int flags)
- {
-+	int err;
-+
- 	if (fscrypt_is_nokey_name(old_dentry) ||
- 	    fscrypt_is_nokey_name(new_dentry))
- 		return -ENOKEY;
-@@ -110,16 +113,19 @@ int __fscrypt_prepare_rename(struct inode *old_dir, struct dentry *old_dentry,
- 	 */
- 
- 	if (old_dir != new_dir) {
--		if (IS_ENCRYPTED(new_dir) &&
--		    !fscrypt_has_permitted_context(new_dir,
--						   d_inode(old_dentry)))
--			return -EXDEV;
--
--		if ((flags & RENAME_EXCHANGE) &&
--		    IS_ENCRYPTED(old_dir) &&
--		    !fscrypt_has_permitted_context(old_dir,
--						   d_inode(new_dentry)))
--			return -EXDEV;
-+		if (IS_ENCRYPTED(new_dir)) {
-+			err = fscrypt_check_permitted_context(new_dir,
-+							      d_inode(old_dentry));
-+			if (err)
-+				return err == -EPERM ? -EXDEV : err;
-+		}
-+
-+		if ((flags & RENAME_EXCHANGE) && IS_ENCRYPTED(old_dir)) {
-+			err = fscrypt_check_permitted_context(old_dir,
-+							      d_inode(new_dentry));
-+			if (err)
-+				return err == -EPERM ? -EXDEV : err;
-+		}
- 	}
- 	return 0;
- }
-diff --git a/fs/crypto/policy.c b/fs/crypto/policy.c
-index 6dd510f93e6d..6ed01862302f 100644
---- a/fs/crypto/policy.c
-+++ b/fs/crypto/policy.c
-@@ -642,8 +642,8 @@ int fscrypt_ioctl_get_nonce(struct file *filp, void __user *arg)
- EXPORT_SYMBOL_GPL(fscrypt_ioctl_get_nonce);
- 
- /**
-- * fscrypt_has_permitted_context() - is a file's encryption policy permitted
-- *				     within its directory?
-+ * fscrypt_check_permitted_context() - check whether a file's encryption policy
-+ *				       is permitted in its directory
-  *
-  * @parent: inode for parent directory
-  * @child: inode for file being looked up, opened, or linked into @parent
-@@ -658,9 +658,9 @@ EXPORT_SYMBOL_GPL(fscrypt_ioctl_get_nonce);
-  * malicious offline violations of this constraint, while the link and rename
-  * checks are needed to prevent online violations of this constraint.
-  *
-- * Return: 1 if permitted, 0 if forbidden.
-+ * Return: 0 if permitted, -EPERM if forbidden, or another -errno code on error.
-  */
--int fscrypt_has_permitted_context(struct inode *parent, struct inode *child)
-+int fscrypt_check_permitted_context(struct inode *parent, struct inode *child)
- {
- 	union fscrypt_policy parent_policy, child_policy;
- 	int err, err1, err2;
-@@ -668,15 +668,15 @@ int fscrypt_has_permitted_context(struct inode *parent, struct inode *child)
- 	/* No restrictions on file types which are never encrypted */
- 	if (!S_ISREG(child->i_mode) && !S_ISDIR(child->i_mode) &&
- 	    !S_ISLNK(child->i_mode))
--		return 1;
-+		return 0;
- 
- 	/* No restrictions if the parent directory is unencrypted */
- 	if (!IS_ENCRYPTED(parent))
--		return 1;
-+		return 0;
- 
- 	/* Encrypted directories must not contain unencrypted files */
- 	if (!IS_ENCRYPTED(child))
--		return 0;
-+		return -EPERM;
- 
- 	/*
- 	 * Both parent and child are encrypted, so verify they use the same
-@@ -690,33 +690,42 @@ int fscrypt_has_permitted_context(struct inode *parent, struct inode *child)
- 	 * such access is even possible), given that any attempted access
- 	 * already causes a fscrypt_context retrieval and keyring search.
- 	 *
--	 * In any case, if an unexpected error occurs, fall back to "forbidden".
-+	 * If an error occurs (e.g. -ENOMEM), return it rather than -EPERM so
-+	 * that a transient failure is not reported as an encryption policy
-+	 * violation.  Access is denied either way.
- 	 */
- 
- 	err = fscrypt_get_encryption_info(parent, true);
- 	if (err)
--		return 0;
-+		return err;
- 	err = fscrypt_get_encryption_info(child, true);
- 	if (err)
--		return 0;
-+		return err;
- 
- 	err1 = fscrypt_get_policy(parent, &parent_policy);
-+	if (err1 && err1 != -EINVAL)
-+		return err1;
- 	err2 = fscrypt_get_policy(child, &child_policy);
-+	if (err2 && err2 != -EINVAL)
-+		return err2;
- 
- 	/*
--	 * Allow the case where the parent and child both have an unrecognized
--	 * encryption policy, so that files with an unrecognized encryption
--	 * policy can be deleted.
-+	 * Now each of err1 and err2 is either 0 or -EINVAL, which means an
-+	 * unrecognized encryption policy.  Allow the case where the parent and
-+	 * child both have an unrecognized encryption policy, so that files with
-+	 * an unrecognized encryption policy can be deleted, but forbid the case
-+	 * where only one of them does.
- 	 */
- 	if (err1 == -EINVAL && err2 == -EINVAL)
--		return 1;
--
--	if (err1 || err2)
- 		return 0;
-+	if (err1 || err2)
-+		return -EPERM;
- 
--	return fscrypt_policies_equal(&parent_policy, &child_policy);
-+	if (!fscrypt_policies_equal(&parent_policy, &child_policy))
-+		return -EPERM;
-+	return 0;
- }
--EXPORT_SYMBOL(fscrypt_has_permitted_context);
-+EXPORT_SYMBOL_GPL(fscrypt_check_permitted_context);
- 
- /*
-  * Return the encryption policy that new files in the directory will inherit, or
-diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
-index 354fc2d22df1..3fb3a67dd3b6 100644
---- a/fs/ext4/namei.c
-+++ b/fs/ext4/namei.c
-@@ -1792,13 +1792,17 @@ static struct dentry *ext4_lookup(struct inode *dir, struct dentry *dentry, unsi
- 			return ERR_PTR(-EFSCORRUPTED);
- 		}
- 		if (!IS_ERR(inode) && IS_ENCRYPTED(dir) &&
--		    (S_ISDIR(inode->i_mode) || S_ISLNK(inode->i_mode)) &&
--		    !fscrypt_has_permitted_context(dir, inode)) {
--			ext4_warning(inode->i_sb,
--				     "Inconsistent encryption contexts: %llu/%llu",
--				     dir->i_ino, inode->i_ino);
--			iput(inode);
--			return ERR_PTR(-EPERM);
-+		    (S_ISDIR(inode->i_mode) || S_ISLNK(inode->i_mode))) {
-+			int err = fscrypt_check_permitted_context(dir, inode);
-+
-+			if (err) {
-+				if (err == -EPERM)
-+					ext4_warning(inode->i_sb,
-+						     "Inconsistent encryption contexts: %llu/%llu",
-+						     dir->i_ino, inode->i_ino);
-+				iput(inode);
-+				return ERR_PTR(err);
-+			}
- 		}
- 	}
- 
-diff --git a/fs/f2fs/namei.c b/fs/f2fs/namei.c
-index ce5d536d892b..745db4b17ade 100644
---- a/fs/f2fs/namei.c
-+++ b/fs/f2fs/namei.c
-@@ -538,12 +538,15 @@ static struct dentry *f2fs_lookup(struct inode *dir, struct dentry *dentry,
- 	}
- 
- 	if (IS_ENCRYPTED(dir) &&
--	    (S_ISDIR(inode->i_mode) || S_ISLNK(inode->i_mode)) &&
--	    !fscrypt_has_permitted_context(dir, inode)) {
--		f2fs_warn(F2FS_I_SB(inode), "Inconsistent encryption contexts: %llu/%llu",
--			  dir->i_ino, inode->i_ino);
--		err = -EPERM;
--		goto out_iput;
-+	    (S_ISDIR(inode->i_mode) || S_ISLNK(inode->i_mode))) {
-+		err = fscrypt_check_permitted_context(dir, inode);
-+		if (err) {
-+			if (err == -EPERM)
-+				f2fs_warn(F2FS_I_SB(inode),
-+					  "Inconsistent encryption contexts: %llu/%llu",
-+					  dir->i_ino, inode->i_ino);
-+			goto out_iput;
-+		}
- 	}
- out_splice:
- 	if (IS_ENABLED(CONFIG_UNICODE) && !inode && IS_CASEFOLDED(dir)) {
-diff --git a/fs/ubifs/dir.c b/fs/ubifs/dir.c
-index c67954f6bee0..b9026fef1e44 100644
---- a/fs/ubifs/dir.c
-+++ b/fs/ubifs/dir.c
-@@ -279,12 +279,15 @@ static struct dentry *ubifs_lookup(struct inode *dir, struct dentry *dentry,
- 	}
- 
- 	if (IS_ENCRYPTED(dir) &&
--	    (S_ISDIR(inode->i_mode) || S_ISLNK(inode->i_mode)) &&
--	    !fscrypt_has_permitted_context(dir, inode)) {
--		ubifs_warn(c, "Inconsistent encryption contexts: %llu/%llu",
--			   dir->i_ino, inode->i_ino);
--		iput(inode);
--		inode = ERR_PTR(-EPERM);
-+	    (S_ISDIR(inode->i_mode) || S_ISLNK(inode->i_mode))) {
-+		err = fscrypt_check_permitted_context(dir, inode);
-+		if (err) {
-+			if (err == -EPERM)
-+				ubifs_warn(c, "Inconsistent encryption contexts: %llu/%llu",
-+					   dir->i_ino, inode->i_ino);
-+			iput(inode);
-+			inode = ERR_PTR(err);
-+		}
- 	}
- 
- done:
-diff --git a/include/linux/fscrypt.h b/include/linux/fscrypt.h
-index 28f2108e29f3..57898af1956f 100644
---- a/include/linux/fscrypt.h
-+++ b/include/linux/fscrypt.h
-@@ -384,7 +384,7 @@ int fscrypt_ioctl_set_policy(struct file *filp, const void __user *arg);
- int fscrypt_ioctl_get_policy(struct file *filp, void __user *arg);
- int fscrypt_ioctl_get_policy_ex(struct file *filp, void __user *arg);
- int fscrypt_ioctl_get_nonce(struct file *filp, void __user *arg);
--int fscrypt_has_permitted_context(struct inode *parent, struct inode *child);
-+int fscrypt_check_permitted_context(struct inode *parent, struct inode *child);
- int fscrypt_context_for_new_inode(void *ctx, struct inode *inode);
- int fscrypt_set_context(struct inode *inode, void *fs_data);
- 
-@@ -577,10 +577,10 @@ static inline int fscrypt_ioctl_get_nonce(struct file *filp, void __user *arg)
- 	return -EOPNOTSUPP;
- }
- 
--static inline int fscrypt_has_permitted_context(struct inode *parent,
--						struct inode *child)
-+static inline int fscrypt_check_permitted_context(struct inode *parent,
-+						  struct inode *child)
- {
--	return 0;
-+	return -EOPNOTSUPP;
- }
- 
- static inline int fscrypt_set_context(struct inode *inode, void *fs_data)
--- 
-2.49.0
+for the filesystems. I'm open to other names, or to another place for the
+flag.
 
+Thanks,
+Xiubo
