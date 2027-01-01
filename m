@@ -1,97 +1,159 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798806128;
-	b=n3CEHP6D2YkArz55fn1IDGmfBKppRZKCFEG6zUPbviCicFyE9LFcZLuo6MDqgJiC9+Ha
-	 ebe/Sto8yP+T2L8gOZqFo+oxaraS5v6MtpgXzK+C0oRlx3mDBXWzGZR0mIqGm57Ye1npm
-	 x971J9Td5pg7VG2JxCFUil5QYO1G26wT/cHSvRla+dynP93oIIdNqBk+nuQeEFrWZscGj
-	 gD6E2FpKPRiHD3hnK/J43djKZzvCsV60g0Pz3djxrtnuhg99aADB/9vHHhHY9x3LdGdrl
-	 hHY+G+9ve1vIRKTf2n40Cxq5DSyf5gno3nPLV32gVbkYmX3AKymxnae+7guWoB3MY4Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798806128;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5gkcJHTK/82G58HmzkBtQG6JxEfKK+MAfsElm2I/w48=;
-	b=E43N5V4DrOZ8tP5CMJxpytOQLkZqDghOtCxQiVbTQarwi1TBGeGySp26NDyFTAM95dgN
-	 ZpleTqZOFyEeOa8ozXK+7z2q/OQp3FdbJdXps21i+QS0cFaZUuIi4TmhV158df+rpxeDr
-	 dScS6NECkuGpU81bNz5jklPuPcokeJNic3qM4dvCig/ytHUvsuDIx59jFmmmJM+X2Zmfm
-	 At2BcCw2FAAZOn+osvp8QcYg17UUCVgBJj2B6g37ziAPCvJ6yQPHUxzn1cTgkYnmgx+mt
-	 wvIor8DhI9NfNP2qrZDVmK6acGhcTq/KDkMlmlP7BbOSouIOPfYAlcw4XVaarTFrCcQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q5qaqY4G;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=148.163.158.5
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798826542;
+	b=jZoq1S7bt1LVCBmhQ8tuiDowH56C7dWXba4CZ0YBgwmt8xA68oD5zHeHMx5uhj2rAv+U
+	 VhhsTmQbfLEK0/zkC4KCQXL/xhsFZ5jF9Q+7427GIunT3CAYDUIjGUBEmO3o1xDrmLnuw
+	 WEekljDp+xAtjQ7I9Vsq6aeP+QUD00MhbCbVkL0JG1HM7ZulRwFf6/egl9q9KWAz1EnTJ
+	 SZegSkvInWFcA6ubPSAMBmruvRQgPOKN72UWVKbaNxUwaPTE+1U0tPjIVcRuzWzwGzDtH
+	 sJsIMK3Sj2k1VpFeS3ofukYQV1fvgM5XwoXpeyAguYVm8F8j+h4fUXP7gVhEtwwjMAg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798826542;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
+	 To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:References:
+	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
+	 X-MS-TNEF-Correlator:msip_labels:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Transfer-Encoding:
+	 MIME-Version:X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:Content-Type;
+	bh=cuYwghC59WeZ9q8uLrHxHXn0RWiTV38A2066b6NPQW8=;
+	b=yBHJoEn2BRTiIpVy4JnmNEMJBFforIE3513knyS5zGwDrrXX6G276FhH4dBHmIcVO825
+	 F6Ww1pBzVEwvh5bd06CzAlPwBtAa7Ap35ei2tu9HOALTWLQBNIVoeUzMzOwu6h32gnxXA
+	 Mz7ta+UE6PXYttdqccjD6wAELGM20y69pILZPLn2JjT3i1ZCTx/soE6KCctEMeS8rH9L9
+	 2FvFHRy9jtcCdfhSBLmwbC40/JnYFL9HmI10io0yoYDdBx3jfjzNHGQAa8SlKCuxymXvW
+	 oHjZpwKA7Uab9NLKuSTaZ5U61HPIiMzXmzx+PJlUmcmg5+AU+mWzyDXmn15y09Sb92g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=uk.ibm.com;
+	spf=pass smtp.mailfrom=uk.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=C4ExQQyB;
+	arc=fail smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C369C606A31F
-	for <ceph-devel@vger.kernel.org>; Fri,  1 Jan 2027 12:22:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C369C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A49C606A31F
+	for <ceph-devel@vger.kernel.org>; Fri,  1 Jan 2027 18:02:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A49C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uk.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uk.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q5qaqY4G
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38d03109f4cso2476815eec.0
-        for <ceph-devel@vger.kernel.org>; Fri, 01 Jan 2027 04:22:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798806127; x=1799410927; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5gkcJHTK/82G58HmzkBtQG6JxEfKK+MAfsElm2I/w48=;
-        b=Q5qaqY4GHjSNOecvvGRNlDvfqWXBDgvVLRo39VySxtvosvGzxV9UDKiutR8LwEfFr5
-         F1uHIWKQpdNvu+2WW3wFgEA34wXs+jdF2zHmkmhGfJFy+I1K+C6owk3lSZih5g+R9K56
-         B1hgkEyA/0sR+pqbXR7PzEV8IVn02BMwbSivVISthwQUjE+K2frCLAZpd5Zy1Cr8NeLT
-         l42L69x2QIXYXabSqTPfNQaUcze6cwNfBJHXowtN7Sogg8Uc+mjtQRrY7Xd+ftehM5O0
-         pNRBBQkhE4UohHEryxEk40qKPgxtMIUiL1NmFiytkcFDHoR+iQgwkFDf8BvD/uX5eSNW
-         BZKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798806127; x=1799410927;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5gkcJHTK/82G58HmzkBtQG6JxEfKK+MAfsElm2I/w48=;
-        b=EO42TEcPqJ4/3eVJjzoD2UO1pM75nQljQIuMfYi4WW0hkGrREnFw9Uh+xlVyDQZ751
-         DdIa+8JHa28Ti8K0czFvyX8YCrxR7s5rcnxb1Q25YZ/46/AoMKtCKIUKvl++GToGpWYG
-         +Yree095i2HLt06TbRvJHp/Vag7eYmWN5zvfHAtaid9dHXR8U82bNfvx7JLf/+9tgoI0
-         oTHe26PIJMyrsl+1hHaWgoLNk2cj/qpKVlo5wDE8bLK9d5MYh0G0C4iBEfhsQxNBqJ3m
-         X+Z0pwxKBgPr+SKaePzAzTMEIFpRLeIgHHEX9opIVRsZLrFyCjpLr7IvTAwGF/SxPCc+
-         lFtA==
-X-Forwarded-Encrypted: i=1; AL+hErG9O+yOCki+HnnG9SiS8tWzjfaD3DTSrujvcXYqlLCBak7oSOoZT6OVwBGQuWfPLDeIv/ZBE9liTAb0@vger.kernel.org
-X-Gm-Message-State: AB4q+uGj5DuzvvmvYidXiVRyitlFRuU/Px0Lqtd0CADwmHOiqZuWzNW/
-	ytndym+ucfX5ucmoYiItszAokISpuoAbeurpM1oSZO9bffkpR9sgWZRt
-X-Gm-Gg: AZFdTZc/faG/7+p7VkQtMkHSUvkoYwzD7kcl0f35AR1BNAMvfTP2Cux322V9AVOjKVV
-	BaHMY6ZwoSuGgVkoeWU7O8MmRPg//sdObu5qOnBR2lqmUbRm6C0EVKJ9Scy4DBKx3B55LO0Ds80
-	EjjDpGoL+DADyO/wGVJwDYWJ2PoZouUUlYMjoLImwaW3FTp/tG+Mn0ttELwIAMOvFQBIJz+la6L
-	ct+s5N6e+1TiDWziuf7LjaLwoCgeM73hruMwHJc/sDoPDogj/a4iqVrgAAGqK43ZqHOyUfiakBz
-	hjtago5KbwRdDCTUAaheiPo8Hjct21PVuRQHPuypiHJPEYL1UCvaFt87FWbnmZ9dAp2qM9EURk2
-	+zShf/EMJWlAf+IjiB6JM1lMn3tMDw5+10uP5GAvn9PuQWd4zw9aIaO2I6Ksxp/+GAcJ1RYM1ry
-	eyaEUMGcErxKuPeDGTuOFL3xB7LvHDo+sPjf0q+Vm1rX9ODVR5P/11rDSP8pOL8l+BnDfB6KpyD
-	sBjWgQch8KC9d2XveZ8MKcN2xPAyBXwP2H8vdxvmn6ru4SMhg7Xuwp8JzLdzV5EMa9rWlj3STiI
-	fe4/rIMg+e4/hjmj1wWR4tuhBQxaB7gSbWO7yINH+pLdpm0lyUC6gaGjbDsPwhofhVz/+0FxaOg
-	=
-X-Received: by 2002:a05:7301:1293:b0:38a:cc6b:bb94 with SMTP id 5a478bee46e88-38d472d5fe9mr25806656eec.6.1798806126576;
-        Fri, 01 Jan 2027 04:22:06 -0800 (PST)
-Received: from w2lab-server.comp.nus.edu.sg ([137.132.220.132])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm78892647eec.20.2027.01.01.04.22.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 04:22:06 -0800 (PST)
-From: Zong Cao <zong.carry@gmail.com>
-To: Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>,
-	Xiubo Li <xiubo.li@clyso.com>
-Cc: Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
-	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH v4] ceph: validate file layout from MDS replies and cap grants
-Date: Fri,  1 Jan 2027 20:22:02 +0800
-Message-ID: <20270101122202.296729-1-zong.carry@gmail.com>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <5ea2df18-72ec-40b4-81b8-375b05c4f773@clyso.com>
-References: <5ea2df18-72ec-40b4-81b8-375b05c4f773@clyso.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=C4ExQQyB
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 701F0JEq4179353;
+	Fri, 1 Jan 2027 18:02:20 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=cuYwgh
+	C59WeZ9q8uLrHxHXn0RWiTV38A2066b6NPQW8=; b=C4ExQQyBROARhHccaGvH88
+	Sd6aHYEndY9vw0Ec8up+uL3sj/4v2Pnb/72jpgkn+mb0o3PS+ZfVbdXV/bKG7qJk
+	O9oN9bfd/M9Ht7WuazHkcdr3blXUa/b8NveozOgeGd5EgZilHvtyyJLPkYsr2ODX
+	8xFzHYurx6EGJPxkqsjPV74nBsxCw7Qu6dX89//Seb/G8X3mVXx3b6BpFauBJ+CJ
+	H0uthyPdWWVN7J7MzV7I3qaXd7uzqIQ5o997WsfO9tzhZJxQv8yWmoRAKH1pfAAq
+	GAWatOLUVY36ex8/4LXOb5hKGnpHtwPJRaAHnczOVLwPgkwIsQD4HV0qdp5Aus/w
+	==
+Received: from bn8pr05cu002.outbound.protection.outlook.com (mail-eastus2azon11011002.outbound.protection.outlook.com [52.101.57.2])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt57v5ham-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 01 Jan 2027 18:02:19 +0000 (GMT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aqDWhcf5ADzl54il4lloksdnDMDVA6oz5dPbwA40ecDR85Guoq+BgAbS3ur77IGwC7x8Nbky5YBE9Lb/gOSH++sL5bFgei4UQGu1FE54lMnC5MBgI3yYJxeYqrC/zjrrocyOdWqn0ei5CCUhjPwmZzJx8puL28wADPN9h7fahRM0vwMLBEeIxq1YTzZvU4iJ6X3s/u92vFYsXLKoGh2ZhHon/TBp2gzVOme1RN8UHl1JpncfhdWEY3kjRBiLEBLRaBvd5VWm8aag1B/EwdWQMdNHAy2abklOi8UnBF2EIrvfAPkUG5NdTk1ibeDDZjUfELjoAXCCcn/rCc5o+iOEYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dLIttIYEpBHLj6eS5KODSCPo0YWdx6GppibKRKO+y/0=;
+ b=axlE3jwQVf6X84m84HsSuCZjOK+mjrj2uQwuwUXdG0NSPU7oXZ9I9I2/AIKLtgPpumx6onL5hjR49Ij2bG4IYYbjzrAfCBoC+Gb4l74cRDsuVwz8m70r317/AdDlB/U2ig/oaWc3v9btyW6xicIOz3DOk3YQxt2oBa4V5nNeEUaOrmJsIJ6sugxIpjeDX7sjERTRNEWuZGKrJakBN8vabWtPt0V7UV8lB8KKkaq+kyg1xnghkkPk2SyUjgw57fOJCT+6U7ijSl7frdQ9qSvewaGFpFhsFMhuP8Ywmpe1cCqHeliCNXKmeMAnLVf6A1f0CA1Zm95f1q3J7MTsH8psVQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=uk.ibm.com; dmarc=pass action=none header.from=uk.ibm.com;
+ dkim=pass header.d=uk.ibm.com; arc=none
+Received: from MN0PR15MB5348.namprd15.prod.outlook.com (2603:10b6:208:373::21)
+ by DS4PPFFAB2B5BD7.namprd15.prod.outlook.com (2603:10b6:f:fc00::9d5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Fri, 1 Jan 2027
+ 18:02:15 +0000
+Received: from MN0PR15MB5348.namprd15.prod.outlook.com
+ ([fe80::17a8:9348:a0d4:f28b]) by MN0PR15MB5348.namprd15.prod.outlook.com
+ ([fe80::17a8:9348:a0d4:f28b%3]) with mapi id 15.21.0779.010; Fri, 1 Jan 2027
+ 18:02:15 +0000
+From: Alexander Ainscow <AAINSCOW@uk.ibm.com>
+To: James Sawyer <jamessawyer@outlook.com>, Xiubo Li <xiubo.li@clyso.com>,
+        Ilya Dryomov <idryomov@gmail.com>
+CC: "ceph-devel@vger.kernel.org" <ceph-devel@vger.kernel.org>
+Subject: Re: [PATCH v2 8/8] libceph: don't reset the sparse read state on a
+ keepalive timeout
+Thread-Topic: [PATCH v2 8/8] libceph: don't reset the sparse read state on a
+ keepalive timeout
+Thread-Index: AQHdmdrqQYuuZUzFNkiV2Na5jn50+Ld5AEPR
+Date: Fri, 1 Jan 2027 18:02:15 +0000
+Message-ID:
+ <MN0PR15MB534869FA7C220366B03F00E8EC2EA@MN0PR15MB5348.namprd15.prod.outlook.com>
+References: <20261209-b4-libceph-revoke-fixes-v2-8-6708829b13db@uk.ibm.com>
+ <DU4P194MB297126FA8EC44C4724EFE25BA72EA@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+In-Reply-To:
+ <DU4P194MB297126FA8EC44C4724EFE25BA72EA@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+Accept-Language: en-GB, en-US
+Content-Language: en-GB
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=uk.ibm.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: MN0PR15MB5348:EE_|DS4PPFFAB2B5BD7:EE_
+x-ms-office365-filtering-correlation-id: aab99c48-466f-4fea-24a4-08df68315e35
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|23010399003|366016|261223233116899003|376014|22082099003|18002099003|38070700021|10067099003|261022105027099003|261021121427099003|261026121527099003|261028144727099003|261026140227099003|261102123227099003|261009223027099003|4143699003|11063799006|5023799004|56012099006;
+x-microsoft-antispam-message-info:
+ WFbrZDxTq/Gc2Jl+oOfYyuVg32VHOzqlQGm7d4gNL/FjklxQBOeliRXaLAK6D/71pYM1dU2hJMjdxSo+t7yTbXp4lgSlFinXMEEVS88LW2PKjYe5ToqQpRSABtMQtirQc+tecYpD9rXJ7qCUN5KzOGRpa3u4vBNtuR3es8ZJNUUAiJn2aWsoZ7+8WcCOwQlkDx39p8vAL/hdi+26P9Qd2bUbQzqstGsxj6PMQ+1eiqwA3E0J6A7WsFwMldDaB/1Boh4i5yY+94Pb8+yuJ3aa2wdGpxYQHbxJ77IBTNDjmRZjoBqK6HdDO5YchrFIerAVF1k5vsXKUBFf5HQ3Ez2flqhWNTYTB80G4hxwEgrKIGb4pfanFPlnoTfwqHjQK6ED5Fqsm2mYkM70Ra81EAFckATqthtFrIpPMdbwNvs8o0ZKMTPlE4AKlk2s692V2pznqGYad8cq67sSIKqqQlNkwLJwiunCUbbEFyRkvQ6BW9t8Lwdty3oKYjBL/GXJYWa/G7sOCGLMcNWWzySiFVJOMfl+va5phkQ66B0E99s4igQ295HYXhNcc+YX8uaZqCtUok5ohs0w0g5GM6r7WmE1LvLwjIHz2CleQvQIboWlqzgkRSF/lBs0zmS5zgXNj+W/qFvQHbe9sr7CiMg/VpnDnG0guyTlOo6umm3bJYuVj20RR37Sn82MCGczBeXtpwUdkafwMZ3zSqG+2DsOl18kMkpeWEn2H2erCkTclHS0cYw=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MN0PR15MB5348.namprd15.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(261223233116899003)(376014)(22082099003)(18002099003)(38070700021)(10067099003)(261022105027099003)(261021121427099003)(261026121527099003)(261028144727099003)(261026140227099003)(261102123227099003)(261009223027099003)(4143699003)(11063799006)(5023799004)(56012099006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?3k7BUlKBRDVDh3JZPkTq0hcamC27FvPc0s7TNc74hcFH4TFqVqCoVrtc/u?=
+ =?iso-8859-1?Q?MgJz9Pq7vWG3vymzgljhyMV83l9gaeDXsJn4C/VaaszYjbUrlH5PpWneIq?=
+ =?iso-8859-1?Q?vt2TZCybsLp6K5yvIZ3SYg1gyquIdRis1tjs0ZEZFPc9XoLm11UqCClLoU?=
+ =?iso-8859-1?Q?Ws9tcMgxu+EwJER2p1/+21lBFzDElVC5ZPVThcgwLgqUW1ZjE36utvrWZD?=
+ =?iso-8859-1?Q?GCw55hqI41CIlhG/PIGazvXrizMryRBZMz5phPg09KbNeXTopyHeXTX+Ba?=
+ =?iso-8859-1?Q?cO+z4o1RcMmhd61PsZroXWQ/WVfYkSzFcU52WeOEulJldvLLl4VArNxhUK?=
+ =?iso-8859-1?Q?yWs7U22ImDzaBNpGqB5U9uu9nCLNF8L14ngtT4rYURhTc1g5hEnmiudBzh?=
+ =?iso-8859-1?Q?zR8sCyd+Xkog0RWJsblX2gzQqscySwuoIL0LDDlrjF81zFmwrfzKo21Mnn?=
+ =?iso-8859-1?Q?wihYq35TS5cUDO9jhJbAb6IFFq07XdzxNTARKTX+FPxhFMis6+BBGDV9GX?=
+ =?iso-8859-1?Q?SkJhfmLpUs/2pR8Nf0wFl8/AIDu+O9pSeChmJ4DF1aVYdctzhpQ9TpeE5n?=
+ =?iso-8859-1?Q?Enzhg1bS9cCZXsI/R6EcZONnzCGiGiFu4IrDJQL7qA3ZEtHSsMJlDvgCx8?=
+ =?iso-8859-1?Q?h+vsXsuVT2d0krfEBJ7RmuJGhO6C+aJaQsNvP/trYfvcIocmhqfHZqMbjn?=
+ =?iso-8859-1?Q?AXgzuMoU3ZxKM+N8Ro2c7fgoJD6h4uw8zkUBACN4UlCjIjsI3WcBNsZOpn?=
+ =?iso-8859-1?Q?BIWqxkVPBS/BWdU1WW5JcoISmAIh1Xvp/uQmNyh9k3JSpwqlanc0gCBAnA?=
+ =?iso-8859-1?Q?axKu11JcvbHx8JbEVhh62Sy4G+gxdcQnLDlvni2ACr1E3ErIXKeR58NIN1?=
+ =?iso-8859-1?Q?jUIkyU0ajGDOhiy6t8Rp7SBFOVpUvxC42uAJm63dTS0roHJfMJsMpGM3bG?=
+ =?iso-8859-1?Q?TXZqFzI374YmDgqjaYOhQo6VBsK5FP9Uo/BhNbTySKsso8EMWVXL0IDuQI?=
+ =?iso-8859-1?Q?hU7iiVRLuAifu9dr8cl5zYNNAs3IpDZxXVoiBn+Ucvs163FI0igva4sNJO?=
+ =?iso-8859-1?Q?eMQjU227UrkeBdNaHOmF3JA6mMaxp6wwqSjLitCEyb0o5y5SlZoLjc+6RH?=
+ =?iso-8859-1?Q?ZyV01gONMfVtts8Km8msHnz9tBOQ9x4IIS4qzcXTS/TWV6WDv3clncyMb6?=
+ =?iso-8859-1?Q?OKqu6dDiwhszLMr0g+7sxsmE8ikwxRyAak78LgxrH6tcsdgMukQTOcF2Bl?=
+ =?iso-8859-1?Q?qlwoRD6d90jcu5/i/cTxtLwVk7+GP+pHSOeq8G9HF7J3mtu+TXCtBZ2PfD?=
+ =?iso-8859-1?Q?zofK9JlG4RdYRXCwd4tyKvnl9DgfA6Z6nk1ktnMsgWhlIfXoZ/r7b9Skst?=
+ =?iso-8859-1?Q?VJy+AcdizwYwjf+yB8z8gDI/VrFYe8MYu6EtcRHKQaAWPnphSHo7yQgQMB?=
+ =?iso-8859-1?Q?QM0ppeCzkMiVaC1FG2VIUVFI3GtC2NbWDqCZrfE7i0gSV3zgDevkTbzqLD?=
+ =?iso-8859-1?Q?Vgl7duDAbqqFwPLSqjf89riM8CrwRnI6kaszgTtMQO8DpOsqxxR8O+d8m6?=
+ =?iso-8859-1?Q?5FWVt5a23EQoF3FwoL8/fZhrxzXxZMa1jh7Ph/CvNAMb2HuAYJ4wanAPtX?=
+ =?iso-8859-1?Q?X5wBABZwjAmcAdjsJuNo6zZk8Stp2gOmt7/6NUAJ6Tuv0qaO42a/2VdwVS?=
+ =?iso-8859-1?Q?dYxN7ZtRUADSivDlfv6MYWEnJ2IZQy7H0HpKqxBd/Lg57WbZroLqHgL3e5?=
+ =?iso-8859-1?Q?/ik2kx/Wz+l33sEva7zzi+dU2dWgZAAMeYaY8B1Yh0SWnq?=
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -101,334 +163,96 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Exchange-RoutingPolicyChecked:
+	eEnUf2cpRkDeB0qhyVL9CjQqLkpdzlmSbI1UCCVS3UCVPfHQBdEI+G/btapyzpXW2cbv4V81vTTSy+awJmmstoACjFloC9gVJOLD2UcQ2px1MFqd43sb78z67of866rRuNKbh7qxF95gvS6zBCaAVrAMu+Yuldf9QBMOMX6hwOSPnvLfynlidJhnRTn2a8bTJmIh7PtyPuJ0N6G/RvR61LCAKzlH3dQoBVWoPsAqaY2waGsIEZb+yzrf78u0iC5lSQV5svrY2Bb6DazwxuNnQZsKSCcAgw0UQnviNyJ5siSYsZpN48M93vx/Qp5r3dFtLf2DZtBmtJ0nd91HJQmpqQ==
+X-OriginatorOrg: uk.ibm.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: MN0PR15MB5348.namprd15.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: aab99c48-466f-4fea-24a4-08df68315e35
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Jan 2027 18:02:15.2795
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: fcf67057-50c9-4ad4-98f3-ffca64add9e9
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: PwWOaKDXD7BZlf9UzVRH+FtPOHYsL8PTOsxrUqHnRplrzAN+DtHcI00Tp6qBaBpscsnmMyItEoensS6KJKuEUA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PPFFAB2B5BD7
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: 9fEiWSZpjRMEYsnQXxWEAa6QniNJo9NI
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDA3MSBTYWx0ZWRfXwUJ/98dtcSt1
+ 6dJTZ9uK8O8zX0dQ/4e/84YnClDJZUIM/y+rWUVq61wfqY/9zU/GSE1ktgT5WeWwPnebcCLONO8
+ aR9bJCan2u973dtfQIdkkbTf6KO5sbg=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDA3MSBTYWx0ZWRfX2GZVZIXUvUbX
+ 0oSJl2PeVO0bsD733pyY5dwaZnpz+NqL7Hj3pINErgdHHo1or8iko95tzRjZP897elK9YQOLgxR
+ +3CrtiA8FCke4QiO0s4jk73zieTyofqIGhtMVzCjTkaQ/OcVZyioth+29+WMCR3Xi9daKj1Tp4K
+ n4/2Bobq7W+1SisRTH6xjELNp07yMroEfEt2Q4gRHwe3c6gfeowL9T14lrRsjA2gtmz1FByCizc
+ TrNBM8VD+CGZtc4JbHUoEd8uLcWRCBDijWEblen5cyCcLIuQHaoZurUY5fPoBLlwe4oKUrFkl+j
+ n+1K9vMJT94LikPNCI0ROA96iIorblAeZsaO1XVD8efKmgKsDuEY5Sm+Om6hq2SDsKnZW26mHbh
+ trLjXnGKY3gpdBtlCjF4hucePHY5miqcBZDbpWu9zttoFQHCjkAct6S5xYQEU8ZhD/ITM3vJZ/T
+ u52Irau5lFdc+rze4Ww==
+X-Authority-Analysis: v=2.4 cv=bvTZl0ai c=1 sm=1 tr=0 ts=6b37ea2c cx=c_pps
+ a=OG2go9lluqTXThMTGVaEpw==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=8nJEP1OIZ-IA:10
+ a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=UqCG9HQmAAAA:8
+ a=m4ctf-qRAAAA:8 a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8 a=H-uXmBXtjU39DTopwpIA:9
+ a=wPNLvfGTeEIA:10 a=j2jfHXP1PwAwKcBWPe_Y:22 a=NWVoK91CQySWRX1oVYDe:22
+X-Proofpoint-GUID: msAQ0aqbCwARzMuXpy8eJSPcGUmgh8et
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2027-01-01_04,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 priorityscore=1501 suspectscore=0 adultscore=0 impostorscore=0
+ spamscore=0 clxscore=1015 malwarescore=0 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701010071
+Content-Type: text/plain; charset="iso-8859-1"
 
-handle_cap_grant() and ceph_fill_inode() decode the wire legacy file
-layout directly into ci->i_layout via ceph_file_layout_from_legacy()
-without validating it for regular files.
+Hi James,
 
-A malformed MDS reply or cap message can overwrite a regular file's
-layout with invalid striping parameters, an out-of-range pool id, or an
-all-zero layout.  ceph_file_layout_from_legacy() maps an all-zero legacy
-layout to pool_id = -1 with zero stripe_unit, stripe_count, and
-object_size, and the callers then clear CEPH_I_POOL_PERM_BIT because the
-pool changed.  On subsequent I/O, ceph_pool_perm_check() passes
-pool == -1 (CEPH_NOPOOL) to __ceph_pool_perm_get() ->
-ceph_osdc_alloc_messages(), triggering
-WARN_ON(ceph_oloc_empty(&req->r_base_oloc)) for both rd_req and wr_req
-before submitting OSD probes against an invalid pool.  With a valid
-pool_id (or -o nopoolperm) and a zero stripe_unit, zero stripe_count, or
-object_size < stripe_unit, ceph_calc_file_object_mapping() divides by
-zero.  For any non-zero legacy layout, ceph_file_layout_from_legacy()
-zero-extends fl_pg_pool from u32 into s64 pool_id, so a value exceeding
-INT_MAX such as 0xffffffff is stored as a large positive pool id and
-later triggers WARN_ON_ONCE(id > (u64) INT_MAX) in
-ceph_pg_pool_name_by_id().
+Thanks. 9d813c0e303e was the hash in the testing branch when I wrote the pa=
+tch, and the branch has been rebased since.
 
-Observed on v7.4-rc7+ (0c96cc29d540) when a malformed CEPH_CAP_OP_GRANT
-message carried an all-zero layout for a regular file:
+Xiubo/Ilya,=A0
 
-  WARNING: net/ceph/osd_client.c:592 at __ceph_osdc_alloc_messages+0x579/0x670
-  Call Trace:
-   ceph_pool_perm_check+0xeef/0x1bd0
-   __ceph_get_caps+0x102/0xe10
-   ceph_filemap_fault+0x348/0x8d0
-   __do_fault+0x10e/0x2e0
-   __handle_mm_fault+0x1a13/0x37a0
+Please can we squash these two commits together?=A0
 
-Decode incoming layouts into a local struct ceph_file_layout first and
-ignore invalid layouts for regular files (!stripe_unit, !stripe_count,
-object_size < stripe_unit, or (u64)pool_id > INT_MAX) in both
-ceph_fill_inode() and handle_cap_grant().  This preserves any existing
-valid layout and pool_ns, avoids rejecting valid sub-64K layouts such as
-files recovered by cephfs-data-scan, and leaves non-regular inodes
-unaffected.
+Thanks,
+Alex
 
-Initialize ci->i_layout to zeroes with pool_id = -1 in
-ceph_alloc_inode(), and allow new regular inodes whose initial MDS reply
-carries an invalid layout (such as zero-length files recovered by
-cephfs-data-scan with stripe_unit = object_size = 0) to be instantiated
-with their layout unset so they can still be stat'd, removed, or
-repaired via setfattr.  Derive inode->i_blkbits from the validated
-ci->i_layout.stripe_unit (clamped to avoid shifting 1 << 31 in
-i_blocksize(), falling back to CEPH_BLOCK_SHIFT when unset).
 
-Publish ci->i_layout.stripe_unit last with smp_store_release() after
-updating the remaining layout fields, and check
-smp_load_acquire(&ci->i_layout.stripe_unit) before I/O: return -EIO in
-ceph_pool_perm_check() (ahead of the snapshot and NOPOOLPERM returns)
-and in ceph_uninline_data().
+________________________________________
+From: James Sawyer <jamessawyer@outlook.com>
+Sent: 01 January 2027 10:28
+To: Xiubo Li <xiubo.li@clyso.com>; Alexander Ainscow <AAINSCOW@uk.ibm.com>
+Cc: ceph-devel@vger.kernel.org <ceph-devel@vger.kernel.org>
+Subject: [EXTERNAL] Re: [PATCH v2 8/8] libceph: don't reset the sparse read=
+ state on a keepalive timeout
+=A0
+Hi Xiubo, hi Alex,
 
-ceph_ioctl_get_dataloc() holds no caps and also works on directories,
-whose layout is not validated.  Copy the layout under i_ceph_lock there
-and return -EINVAL if it would cause a division by zero.
+In the ceph-client testing branch (5f079b892c31), the commit
 
-Suggested-by: Xiubo Li <xiubo.li@clyso.com>
-Fixes: 355da1eb7a1f ("ceph: inode operations")
-Fixes: a8599bd821d0 ("ceph: capability management")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zong Cao <zong.carry@gmail.com>
----
-Changes since v3:
-- Drop the I_NEW layout rejection in ceph_fill_inode() (and the
-  accompanying ceph_readdir_prepopulate() skipped++ change, which is
-  no longer needed) so regular files recovered by cephfs-data-scan
-  with stripe_unit = object_size = 0 can still be stat'd, removed, or
-  repaired via setfattr (per Xiubo Li).
-- Reject I/O when ci->i_layout.stripe_unit is zero in
-  ceph_pool_perm_check() (before the snapshot and NOPOOLPERM returns)
-  and ceph_uninline_data(), using smp_store_release() /
-  smp_load_acquire() on stripe_unit (published after the remaining
-  layout fields, pool_ns, and CEPH_I_POOL_PERM_BIT update) so that a
-  reader that sees the first valid stripe_unit also sees the rest.
-- In ceph_ioctl_get_dataloc(), check a copy of the layout taken under
-  i_ceph_lock, which also covers directories.
-- Rebased onto ceph-client/testing (5f079b892c31).
+=A0 fdffea37f850 ("libceph: don't reset the sparse read state on a keepaliv=
+e timeout")
 
-v3: https://lore.kernel.org/ceph-devel/20261229103846.487553-1-zong.carry@gmail.com/
-v2: https://lore.kernel.org/ceph-devel/20261225032205.1684143-1-zong.carry@gmail.com/
-v1: https://lore.kernel.org/ceph-devel/20261223001148.1211325-1-zong.carry@gmail.com/
+refers to 9d813c0e303e, in the commit message and in the Fixes: tag. That
+hash is not in the branch. The same change is there as
 
- fs/ceph/addr.c  | 11 +++++++++
- fs/ceph/caps.c  | 48 +++++++++++++++++++++++++++++----------
- fs/ceph/inode.c | 60 ++++++++++++++++++++++++++++++++++---------------
- fs/ceph/ioctl.c | 20 +++++++++++++----
- 4 files changed, 105 insertions(+), 34 deletions(-)
+=A0 a51a49e62235 ("libceph: reset OSD session when keepalive2 acks stop arr=
+iving")
 
-diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
-index 7ded6c7..4269e91 100644
---- a/fs/ceph/addr.c
-+++ b/fs/ceph/addr.c
-@@ -3126,6 +3126,10 @@ int ceph_uninline_data(struct file *file)
- 	if (inline_version == CEPH_INLINE_NONE)
- 		return 0;
- 
-+	/* Pairs with smp_store_release() when publishing i_layout. */
-+	if (!smp_load_acquire(&ci->i_layout.stripe_unit))
-+		return -EIO;
-+
- 	prealloc_cf = ceph_alloc_cap_flush();
- 	if (!prealloc_cf)
- 		return -ENOMEM;
-@@ -3466,6 +3470,13 @@ int ceph_pool_perm_check(struct inode *inode, int need)
- 	if (!S_ISREG(inode->i_mode))
- 		return 0;
- 
-+	/*
-+	 * The MDS never sent a usable layout; pairs with smp_store_release()
-+	 * when publishing i_layout.
-+	 */
-+	if (!smp_load_acquire(&ci->i_layout.stripe_unit))
-+		return -EIO;
-+
- 	if (ceph_in_snap(inode)) {
- 		/*
- 		 * Pool permission check needs to write to the first object.
-diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
-index 261bcd3..f76cb83 100644
---- a/fs/ceph/caps.c
-+++ b/fs/ceph/caps.c
-@@ -4087,19 +4087,43 @@ static void handle_cap_grant(struct inode *inode,
- 
- 	if (newcaps & (CEPH_CAP_ANY_FILE_RD | CEPH_CAP_ANY_FILE_WR)) {
- 		/* file layout may have changed */
--		s64 old_pool = ci->i_layout.pool_id;
--		struct ceph_string *old_ns;
-+		struct ceph_file_layout layout;
- 
--		ceph_file_layout_from_legacy(&ci->i_layout, &grant->layout);
--		old_ns = rcu_dereference_protected(ci->i_layout.pool_ns,
--					lockdep_is_held(&ci->i_ceph_lock));
--		rcu_assign_pointer(ci->i_layout.pool_ns, extra_info->pool_ns);
--
--		if (ci->i_layout.pool_id != old_pool ||
--		    extra_info->pool_ns != old_ns)
--			clear_bit(CEPH_I_POOL_PERM_BIT, &ci->i_ceph_flags);
--
--		extra_info->pool_ns = old_ns;
-+		ceph_file_layout_from_legacy(&layout, &grant->layout);
-+		if (S_ISREG(inode->i_mode) &&
-+		    (!layout.stripe_unit || !layout.stripe_count ||
-+		     layout.object_size < layout.stripe_unit ||
-+		     (u64)layout.pool_id > INT_MAX)) {
-+			pr_warn_ratelimited_client(cl,
-+						   "ignoring invalid file layout on %llx.%llx (su=%u sc=%u os=%u pool=%lld)\n",
-+						   ceph_vinop(inode),
-+						   layout.stripe_unit,
-+						   layout.stripe_count,
-+						   layout.object_size,
-+						   layout.pool_id);
-+		} else {
-+			s64 old_pool = ci->i_layout.pool_id;
-+			struct ceph_string *old_ns;
-+
-+			ci->i_layout.stripe_count = layout.stripe_count;
-+			ci->i_layout.object_size = layout.object_size;
-+			ci->i_layout.pool_id = layout.pool_id;
-+			old_ns = rcu_dereference_protected(ci->i_layout.pool_ns,
-+							   lockdep_is_held(&ci->i_ceph_lock));
-+			rcu_assign_pointer(ci->i_layout.pool_ns,
-+					   extra_info->pool_ns);
-+
-+			if (ci->i_layout.pool_id != old_pool ||
-+			    extra_info->pool_ns != old_ns)
-+				clear_bit(CEPH_I_POOL_PERM_BIT,
-+					  &ci->i_ceph_flags);
-+
-+			/* Publish stripe_unit last for lockless readers */
-+			smp_store_release(&ci->i_layout.stripe_unit,
-+					  layout.stripe_unit);
-+
-+			extra_info->pool_ns = old_ns;
-+		}
- 
- 		/* size/truncate_seq? */
- 		queue_trunc = ceph_fill_file_size(inode, extra_info->issued,
-diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
-index 673ca6f..3c55675 100644
---- a/fs/ceph/inode.c
-+++ b/fs/ceph/inode.c
-@@ -746,6 +746,8 @@ struct inode *ceph_alloc_inode(struct super_block *sb)
- 	ci->i_max_files = 0;
- 	ci->i_subvolume_id = CEPH_SUBVOLUME_ID_NONE;
- 
-+	memset(&ci->i_layout, 0, sizeof(ci->i_layout));
-+	ci->i_layout.pool_id = -1;
- 	memset(&ci->i_dir_layout, 0, sizeof(ci->i_dir_layout));
- 	memset(&ci->i_cached_layout, 0, sizeof(ci->i_cached_layout));
- 	RCU_INIT_POINTER(ci->i_layout.pool_ns, NULL);
-@@ -1313,15 +1315,6 @@ int ceph_fill_inode(struct inode *inode, struct folio *locked_folio,
- 		ceph_decode_timespec64(&ci->i_snap_btime, &iinfo->snap_btime);
- 	}
- 
--	/* directories have fl_stripe_unit set to zero */
--	if (IS_ENCRYPTED(inode))
--		inode->i_blkbits = CEPH_FSCRYPT_BLOCK_SHIFT;
--	else if (le32_to_cpu(info->layout.fl_stripe_unit))
--		inode->i_blkbits =
--			fls(le32_to_cpu(info->layout.fl_stripe_unit)) - 1;
--	else
--		inode->i_blkbits = CEPH_BLOCK_SHIFT;
--
- 	if ((new_version || (new_issued & CEPH_CAP_LINK_SHARED)) &&
- 	    (issued & CEPH_CAP_LINK_EXCL) == 0)
- 		set_nlink(inode, le32_to_cpu(info->nlink));
-@@ -1344,18 +1337,40 @@ int ceph_fill_inode(struct inode *inode, struct folio *locked_folio,
- 	if (new_version ||
- 	    (new_issued & (CEPH_CAP_ANY_FILE_RD | CEPH_CAP_ANY_FILE_WR))) {
- 		u64 size = le64_to_cpu(info->size);
--		s64 old_pool = ci->i_layout.pool_id;
--		struct ceph_string *old_ns;
-+		struct ceph_file_layout layout;
-+
-+		ceph_file_layout_from_legacy(&layout, &info->layout);
-+		if (S_ISREG(inode->i_mode) &&
-+		    (!layout.stripe_unit || !layout.stripe_count ||
-+		     layout.object_size < layout.stripe_unit ||
-+		     (u64)layout.pool_id > INT_MAX)) {
-+			pr_warn_ratelimited_client(cl,
-+						   "ignoring invalid file layout on %llx.%llx (su=%u sc=%u os=%u pool=%lld)\n",
-+						   ceph_vinop(inode),
-+						   layout.stripe_unit,
-+						   layout.stripe_count,
-+						   layout.object_size,
-+						   layout.pool_id);
-+		} else {
-+			s64 old_pool = ci->i_layout.pool_id;
-+			struct ceph_string *old_ns;
- 
--		ceph_file_layout_from_legacy(&ci->i_layout, &info->layout);
--		old_ns = rcu_dereference_protected(ci->i_layout.pool_ns,
--					lockdep_is_held(&ci->i_ceph_lock));
--		rcu_assign_pointer(ci->i_layout.pool_ns, pool_ns);
-+			ci->i_layout.stripe_count = layout.stripe_count;
-+			ci->i_layout.object_size = layout.object_size;
-+			ci->i_layout.pool_id = layout.pool_id;
-+			old_ns = rcu_dereference_protected(ci->i_layout.pool_ns,
-+							   lockdep_is_held(&ci->i_ceph_lock));
-+			rcu_assign_pointer(ci->i_layout.pool_ns, pool_ns);
- 
--		if (ci->i_layout.pool_id != old_pool || pool_ns != old_ns)
--			clear_bit(CEPH_I_POOL_PERM_BIT, &ci->i_ceph_flags);
-+			if (ci->i_layout.pool_id != old_pool || pool_ns != old_ns)
-+				clear_bit(CEPH_I_POOL_PERM_BIT, &ci->i_ceph_flags);
- 
--		pool_ns = old_ns;
-+			/* Publish stripe_unit last for lockless readers */
-+			smp_store_release(&ci->i_layout.stripe_unit,
-+					  layout.stripe_unit);
-+
-+			pool_ns = old_ns;
-+		}
- 
- 		if (IS_ENCRYPTED(inode) && size &&
- 		    iinfo->fscrypt_file_len == sizeof(__le64)) {
-@@ -1383,6 +1398,15 @@ int ceph_fill_inode(struct inode *inode, struct folio *locked_folio,
- 		}
- 	}
- 
-+	/* directories have stripe_unit set to zero */
-+	if (IS_ENCRYPTED(inode))
-+		inode->i_blkbits = CEPH_FSCRYPT_BLOCK_SHIFT;
-+	else if (ci->i_layout.stripe_unit)
-+		inode->i_blkbits =
-+			min_t(u8, fls(ci->i_layout.stripe_unit) - 1, 30);
-+	else
-+		inode->i_blkbits = CEPH_BLOCK_SHIFT;
-+
- 	/* layout and rstat are not tracked by capability, update them if
- 	 * the inode info is from auth mds */
- 	if (new_version || (info->cap.flags & CEPH_CAP_FLAG_AUTH)) {
-diff --git a/fs/ceph/ioctl.c b/fs/ceph/ioctl.c
-index 12cb50e..defc208 100644
---- a/fs/ceph/ioctl.c
-+++ b/fs/ceph/ioctl.c
-@@ -191,6 +191,7 @@ static long ceph_ioctl_get_dataloc(struct file *file, void __user *arg)
- 	struct ceph_osd_client *osdc =
- 		&ceph_sb_to_fs_client(inode->i_sb)->client->osdc;
- 	struct ceph_object_locator oloc;
-+	struct ceph_file_layout layout;
- 	CEPH_DEFINE_OID_ONSTACK(oid);
- 	u32 xlen;
- 	u64 tmp;
-@@ -201,12 +202,23 @@ static long ceph_ioctl_get_dataloc(struct file *file, void __user *arg)
- 	if (copy_from_user(&dl, arg, sizeof(dl)))
- 		return -EFAULT;
- 
-+	/*
-+	 * No caps are held here, so i_layout can change under us, and the
-+	 * layout of a directory is not validated when it is received.
-+	 */
-+	spin_lock(&ci->i_ceph_lock);
-+	layout = ci->i_layout;
-+	spin_unlock(&ci->i_ceph_lock);
-+	if (!layout.stripe_unit || !layout.stripe_count ||
-+	    layout.object_size < layout.stripe_unit)
-+		return -EINVAL;
-+
- 	down_read(&osdc->lock);
--	ceph_calc_file_object_mapping(&ci->i_layout, dl.file_offset, 1,
-+	ceph_calc_file_object_mapping(&layout, dl.file_offset, 1,
- 				      &dl.object_no, &dl.object_offset, &xlen);
- 	dl.file_offset -= dl.object_offset;
--	dl.object_size = ci->i_layout.object_size;
--	dl.block_size = ci->i_layout.stripe_unit;
-+	dl.object_size = layout.object_size;
-+	dl.block_size = layout.stripe_unit;
- 
- 	/* block_offset = object_offset % block_size */
- 	tmp = dl.object_offset;
-@@ -215,7 +227,7 @@ static long ceph_ioctl_get_dataloc(struct file *file, void __user *arg)
- 	snprintf(dl.object_name, sizeof(dl.object_name), "%llx.%08llx",
- 		 ceph_ino(inode), dl.object_no);
- 
--	oloc.pool = ci->i_layout.pool_id;
-+	oloc.pool = layout.pool_id;
- 	oloc.pool_ns = ceph_try_get_string(ci->i_layout.pool_ns);
- 	ceph_oid_printf(&oid, "%s", dl.object_name);
- 
+so the Fixes: tag will not resolve once the branch is merged, if the hashes
+stay as they are now.
 
-base-commit: 5f079b892c317c89c2dbc0d0135e55b33d11a9dc
--- 
-2.49.0
+I compared only the hashes and the diffs, and have not tested anything.
+I found this with the help of an AI assistant (Claude).
 
+Thanks,
+James
+
+Unless otherwise stated above:
+
+IBM United Kingdom Limited
+Registered in England and Wales with number 741598
+Registered office: Building C, IBM Hursley Office, Hursley Park Road, Winch=
+ester, Hampshire SO21 2JN
