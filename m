@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798827598;
-	b=cmlraXz2lgwewndPQY24vb9YlYSRIKd7i2V7UxIa0jzUUiZ4M8wkSqQDTROt5pJuHBEW
-	 A0X+8K6hMzlmkjJOEAY+2STQNy/RH2XoJYIDJD+r89HGrKv0jxHrlToSWmDXSPL9jc5z/
-	 EFBvIWYIzsQ4zr+Zxr15xShwueOyucjG33ZFChkK7LvmpT89v8EIQHr2t/mDyvXyAMFOZ
-	 YLR5sy58BsELh/CkwNJFV236zksnXX8jaFAhWEV2Gb2I/w1gdfwt1ev5GxyA++WD2WZ92
-	 n55Ho7jXw9k7eLDklU+tzgzf2Ko5R8KjSo8ongh2uzxTEESpMsq6xWG/3X/IzWMSm/w==
+	t=1798827599;
+	b=zRJTuz6h8jOkPvcqsv1cDEng5lIez8qa1/5Tyl0YhQ85fEJFttoPrpYgHufgyYQEUmoP
+	 L1lz5z8sc0fZdvUmhj7Cab5iZWK2JW3aVOfnSM04JC9gtMZamzcpm0geRIFWZ90gQg54+
+	 yf7y8JDegHBs7XCvM5j5+y77I/n/wtQbY3owTROmuMDrwqCfAmIMaf0wl4CPWb8pbQK5v
+	 81rhZcLTcBB4WsFKavknQFjKmynTL5YEgsSDWIbU19Wvp8/bOrHCRJVKAlRuoay62Z7cV
+	 m54ZohQNDeKnczvYWsj72Ff26pIfDBx/W3pjES61sdJIxlo8/RUlc3G+LQ3JcEDZTdA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798827598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798827599;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EA4e/zXnYn8sJIj2gDH9445CE7u4FzZ10vMCqQxs4r8=;
-	b=yXFHtDtOawxTHNv/8Uu07AxIKrUpIP6s/uD7Vq5GQsZy9yZotj+mDTMRBbO1t4iS5htJ
-	 XRE/0mTT02s8dAGgvHMbkRfbR8LMyh2LKYbkz1TjOVuMJaOlf0w4GkEOFyuy/7z9qUQqN
-	 1b+q8Q2RtV5RKySfq4KAbM25uW2VSkkTGyndtgG9MCVT6Oq1x7c3yQz8mCpsCsoLTF96M
-	 grlwJCJtRwKX4NDngxk4PR74ZhluzQrKY1SfyoKVnN6ym/ssGrxBRIjU7I4YtNgrf7tnO
-	 067EcTaCsF90Qog/b5BK8kQqYGlIU82WeSsk2uTMGrMGMK0xQ/6tZtibqOXSUxY5NjA==
+	bh=uScgrvc07V+GSiGU8lSBDbZ+z9/F6g3EqytiFHAL+30=;
+	b=RotgtURsh5Pa7osknt9TbDV0YjYTRllyw7m2Q4oDogVpSr+fat/LomSOPQ2h5E3lKkrY
+	 d4cXcMw7irNavnjinI6baoZdK4b7s4C4J7yBx/9XDRNVuOEkyHPov/tVcpjXkiKVnUOn1
+	 DOIiJ4ea9HSbNJqBZX/yivP9UXAHfw351X1ruJ7qV2TMUZ8IDfo0qGfteyZLrTF4MLtBr
+	 qd3J7DQY8X8oN16doZkYMzlxlQz5jJyo31W0TbETN+S0sp3gLeKT3o3Uj1MZV+F7jwUfQ
+	 2eyzgYH0nXMOBlWBdXpwMHBnAnqxaa46A9iHgPQ7lJXQz273BPOoXKdv8FrpHeOuKnw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GwnA7iLN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCxi9+qs;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D112560A3820;
-	Fri,  1 Jan 2027 18:19:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF7360A3837;
+	Fri,  1 Jan 2027 18:19:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GwnA7iLN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCxi9+qs
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798827598;
-	b=1rfrlXXZETqIowdoLj5pbqbtb3tWNJVGlM6EcfzOLVbHn9KU6KLVYSTlef3JnH8p8WUd
-	 9r7B20s6RPWovKTRxAcEvLgiIpShBItUDh8UzaR+BckAUmmziMJc2d23ZMsJq4UmE2k8u
-	 rds8f5ehie2D34rN9c3xE6Q4uwTbXyuZ6xoYUqGHup7Xxga1we9E57nc3/FLw0Dx0bUQW
-	 0hCMxa3/hjypYtRH80+tbCbKk6vLqNwDMKBubBuPL1grak8daoHl9MJPVgVhRLVp88BwH
-	 rrrUgSpDkV5mz1jDple5CIawJxCPdzvoBUze1UJJAOUDfNpAmuVGpzlgi5UgPcTS59g==
+	t=1798827599;
+	b=zzgIt60TlIEiEGHif1k9bKTEJEcZJNgQWUDyR2UwHPHpzvRMUPuIbZo2Yu5QFkuLEZN7
+	 P6qT8AZYUdXitNTMGpMO4ql1iiclEh+887jEXroNl4Yza+GmDeraOMw6byR4vsknodPeY
+	 Ep6yADxX1FeoDdAHdsHm0KpHzF+8wVBN4f6oi3x99dKrJl1tezDjkIwkL4YpOlzCBTAnF
+	 /9FhjZk5MlXSOE5TQ2OceQD2PARlK2ypw1LKJspdxbQivFJqetbFNLRxiEEQ/9mGApE1E
+	 PPjjkUeH0CXbjPAWMO5fVnDf/Wh0cJggzSBox5ZLYESCyAcqFUF4StgfOEKHh/Y7qdw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798827598;
+	c=relaxed/relaxed; t=1798827599;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EA4e/zXnYn8sJIj2gDH9445CE7u4FzZ10vMCqQxs4r8=;
-	b=NOG+6pq1tWWT7/HKmX9T9E77e4U6KQLs8Ustq712ommIl0zdqx13t6RPXPXElcU7a79x
-	 2bMw9J0mcptl8NM+NOPAqBFXAduy1yF4lna7ijFqwH0iFNBVdZijsUZH8+UYo7XIK1EHR
-	 K1kg36vA2x/DPg0lB88Y5U2iaJw6ssUgH3IhLbpBNpifTA2cT3d7UQ28iFYFk8tAy/0vA
-	 eOLFS3qJOY7zonSSjq/j/DSaganIO/iKbrKb/JLTnHd+TuL/NGnyjtSZhVnCCYLbswljp
-	 GCTQhLSLz1MJSef4DPhvP5dW6WPWGXS119mUSM4Vdu1y+6IpR7Kl6IoAzWz69M3vvFg==
+	bh=uScgrvc07V+GSiGU8lSBDbZ+z9/F6g3EqytiFHAL+30=;
+	b=nQxRzsYFpKeqn1Yzy/2RF+kIMFSQXJ6vc6fktkJuy81Zf6RgqExuIBmc6/ZoIFLkikiy
+	 KeCAiuvNgK8FRXdoA91uNnwLM0/eRhanLM65i9BeB8etUb0G8uKoVxhXtusHDbngPXI1p
+	 Hjb/HLnbbUn5klF50WT1vdhOOhC9CPCdqemKtZEzAYIeI8RCJ5uVvhU0Mzbr5+anrO11E
+	 J7NzG0SgIQtk7hEV83QeDIv+ljLCGaIq1upzriYSCq4gjgWRxjTsNWK0OX9149sS/GfRs
+	 g/CsqUzd1afo398ac74gQnjhZ0vqdzjINkPWn79nyd5SlPwfp9LUzk+oyOoe9Vqg2gw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CB6971F000CA;
-	Fri,  1 Jan 2027 18:19:56 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 19CAD1F000D3;
+	Fri,  1 Jan 2027 18:19:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798827598;
-	bh=EA4e/zXnYn8sJIj2gDH9445CE7u4FzZ10vMCqQxs4r8=;
+	s=k20260515; t=1798827599;
+	bh=uScgrvc07V+GSiGU8lSBDbZ+z9/F6g3EqytiFHAL+30=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GwnA7iLNq62X2wBxVIMgRYq93N0N8d66qbGZTEC5BSRreHEfqNR62IPinBk0UcPCF
-	 KvpGCOJ+84fFMhzPnTDjqdhbYj7fwKh/0aKp5/OqOw2m17JGU28tbMUtaN1At3kE3Q
-	 Vvd+vVG8KJFtbQZYJju13mWHh2TfDlWAMfGWJRoKJT7XJU7DkTb9Et6ZvBeaAQZux/
-	 OTq/NXnZt+f4n/E0RQPA+RfSXqcxxVd8CVe3F9FyOyvhrr/2PiyI7rN3sJU5Kil+aA
-	 1TD+nUxxtm1Iq3+7dpkzCQEAm41qa9aolzXEjfsMy8Rf1ioWqyWcBGUhiHopOzYmT1
-	 BjbXxYYMkEucA==
+	b=KCxi9+qsasq4KbO0fpXnMHqf+IRTbkREJKYDEU8f4mfN2SLcMsKEuTO6lU7aoCokq
+	 R//ideKP8BsWS4Tbfx411Isv5aLV8T07oAvcZsUeiMoW5svlCJ6f4gMH94WBuOyf/2
+	 x6K9PvHhqph6kkhCBgynS9fjBzaD18Ddlk4b8kErqBYh5WbGcL1UBPspcQTkguwJXa
+	 G4+fDCyY9inwxfsBBpChb/YG84H8aAcROUI9T3NwR5sQfO2FhgEw1fHSTOxua2JpOW
+	 UxeH7h3FJ93w6MKd5DP3jRu6fJKerGBThMp2iQqbLOFf1m1cWB0PpCiBoYp0iAj0rs
+	 DixNJZGtYwr2w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5C66055154;
+	by lkml.kernel.org (Postfix) with ESMTP id 9BE3E55158;
 	Fri,  1 Jan 2027 18:19:56 +0000 (UTC)
 From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Date: Fri, 01 Jan 2027 18:19:46 +0000
-Subject: [PATCH v4 19/30] libceph: support for EC direct reads
+Date: Fri, 01 Jan 2027 18:19:47 +0000
+Subject: [PATCH v4 20/30] libceph: support one-shot requests to a given
+ shard
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-libceph-ec-direct-reads-pool-migration-v4-19-21712ffd582b@uk.ibm.com>
+Message-Id: <20270101-libceph-ec-direct-reads-pool-migration-v4-20-21712ffd582b@uk.ibm.com>
 References: <20270101-libceph-ec-direct-reads-pool-migration-v4-0-21712ffd582b@uk.ibm.com>
 In-Reply-To: <20270101-libceph-ec-direct-reads-pool-migration-v4-0-21712ffd582b@uk.ibm.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -95,11 +96,11 @@ Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
  linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
  Alex Ainscow <aainscow@uk.ibm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798827588; l=9154;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798827588; l=6670;
  i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=X/mtVD0zlPiclBgUVGLC/W4bZQSIoK3JWpXACuxs5dI=;
- b=1E0h8shau8SmqTLzKPCIE/u2xrK9ndbyagveSVii2sp0WdbOrOD+1crSwbwoyKXyQZJWOYRz+
- Pk+tLlIHe79A7D8ysbgabmOOLobfQR9rX9VdEmo1xiPRrrFzxQ5jais
+ bh=oIhk9t1ZltC1PAgUiIR/ySsATgyltfSk4UZ2DUOD5AE=;
+ b=3MejUiSVGQ9E/U5Ll1ZwogpHYTfPL9OFdy1u7M12G7xvLz5IoQgE2ZPvorzfV9EfYsDuuwmng
+ 53zE4X3dACOB24LwGEQmKyFOQWbosFtzZZ72O6luij14zv1k6KmEU+6
 X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
  pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
 X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
@@ -110,20 +111,23 @@ Content-Transfer-Encoding: 7bit
 
 From: Alex Ainscow <aainscow@uk.ibm.com>
 
-An optimized EC pool can allow clients to read from its shards directly,
-rather than through the primary (CEPH_POOL_FLAG_CLIENT_SPLIT_READS).
-With read_from_replica=balance, send a read that lies within one chunk
-to the shard that holds the chunk, flagged CEPH_OSD_FLAG_EC_DIRECT_READ,
-as Objecter does.  If the shard can't serve it, for example because the
-object is missing there or has an uncommitted write, the OSD fails it
-with -EAGAIN and it is retried on the primary, as for replica reads.
-A direct read whose PG changes is also sent to the primary, without the
-flag, even when a pool migration moves it to a replicated pool: OSDs
-refuse EC direct reads of pools without EC optimizations.
+The sub-reads of an EC split read each go to a given shard and must not
+be retried elsewhere: if the shard has no OSD, its PG changes or its OSD
+fails the read with -EAGAIN, the split read gives up and reads from the
+primary instead.  Let CEPH_OSD_FLAG_FORCE_OSD send a request to shard
+r_t.ec_forced_shard, and CEPH_OSD_FLAG_FAIL_ON_EAGAIN complete it with
+-EAGAIN in those cases rather than retry it, as Objecter does.  Such a
+request keeps CEPH_OSD_FLAG_EC_DIRECT_READ when its PG changes.
 
-Not for snapshot reads, pools that fail all ops, or pools that don't
-allow reads from replicas as pg_pool_t::allows_nonprimary_reads() says:
-tiers, pools with tiers and pools with a dedup tier.
+A read that is planned for one shard is good only where it was planned:
+r_t.ec_forced_osd and r_t.ec_forced_pool name the OSD and the pool that
+the shard was chosen in, and calc_target() leaves the request homeless,
+to fail with -EAGAIN, unless that OSD still has that shard in that
+pool.  A redirect fails it with -EAGAIN as well.  For the redirect of a
+pool migration that is what Objecter does, and the migration watermark
+is left alone: the primary's redirect of the retry moves it.  Other
+redirects, which Objecter follows, don't reach such a read: tiers allow
+no reads from shards.
 
 Written with the help of Claude Code, an AI coding assistant.
 
@@ -131,223 +135,144 @@ Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
 Tested-by: Xiubo Li <xiubo.li@clyso.com>
 Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
 ---
- include/linux/ceph/osd_client.h |   2 +
- include/linux/ceph/osdmap.h     |   2 +
- net/ceph/osd_client.c           | 123 +++++++++++++++++++++++++++++++++++++---
- 3 files changed, 119 insertions(+), 8 deletions(-)
+ include/linux/ceph/osd_client.h |  3 +++
+ net/ceph/osd_client.c           | 56 ++++++++++++++++++++++++++++++++++++++---
+ 2 files changed, 56 insertions(+), 3 deletions(-)
 
 diff --git a/include/linux/ceph/osd_client.h b/include/linux/ceph/osd_client.h
-index 6d352aa3f5f0..9a732f8ba0a6 100644
+index 9a732f8ba0a6..28fe377935b3 100644
 --- a/include/linux/ceph/osd_client.h
 +++ b/include/linux/ceph/osd_client.h
-@@ -234,6 +234,8 @@ struct ceph_osd_request_target {
- 
- 	unsigned int flags;                /* CEPH_OSD_FLAG_* */
+@@ -236,6 +236,9 @@ struct ceph_osd_request_target {
  	bool used_replica;
-+	u64 ec_read_off;                   /* the read of a 1-op request */
-+	u64 ec_read_len;                   /* ditto */
+ 	u64 ec_read_off;                   /* the read of a 1-op request */
+ 	u64 ec_read_len;                   /* ditto */
++	int ec_forced_shard;               /* for CEPH_OSD_FLAG_FORCE_OSD */
++	int ec_forced_osd;                 /* ditto: the OSD it was on */
++	s64 ec_forced_pool;                /* ditto: the pool it was in */
  	bool paused;
  	s64 ask_pool;                      /* see calc_migration_target() */
  
-diff --git a/include/linux/ceph/osdmap.h b/include/linux/ceph/osdmap.h
-index f20ee58c75aa..114613afff51 100644
---- a/include/linux/ceph/osdmap.h
-+++ b/include/linux/ceph/osdmap.h
-@@ -42,7 +42,9 @@ int ceph_spg_compare(const struct ceph_spg *lhs, const struct ceph_spg *rhs);
- 							will set FULL too */
- #define CEPH_POOL_FLAG_NEARFULL		(1ULL << 11) /* pool is nearfull */
- #define CEPH_POOL_FLAG_EIO		(1ULL << 16) /* fail all ops with EIO */
-+#define CEPH_POOL_FLAG_CRIMSON		(1ULL << 18) /* crimson OSDs */
- #define CEPH_POOL_FLAG_EC_OPTIMIZATIONS	(1ULL << 19) /* optimized EC */
-+#define CEPH_POOL_FLAG_CLIENT_SPLIT_READS (1ULL << 20) /* EC direct reads */
- 
- #define CEPH_POOL_MAX_SHARDS		128 /* shard_id_set */
- 
 diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index 131d63742479..fffaa7fee8b4 100644
+index fffaa7fee8b4..5c1b317cea15 100644
 --- a/net/ceph/osd_client.c
 +++ b/net/ceph/osd_client.c
-@@ -467,6 +467,8 @@ static void target_copy(struct ceph_osd_request_target *dest,
- 
- 	dest->flags = src->flags;
+@@ -469,6 +469,9 @@ static void target_copy(struct ceph_osd_request_target *dest,
  	dest->used_replica = src->used_replica;
-+	dest->ec_read_off = src->ec_read_off;
-+	dest->ec_read_len = src->ec_read_len;
+ 	dest->ec_read_off = src->ec_read_off;
+ 	dest->ec_read_len = src->ec_read_len;
++	dest->ec_forced_shard = src->ec_forced_shard;
++	dest->ec_forced_osd = src->ec_forced_osd;
++	dest->ec_forced_pool = src->ec_forced_pool;
  	dest->paused = src->paused;
  	dest->ask_pool = src->ask_pool;
  
-@@ -1639,6 +1641,77 @@ static bool allows_nonprimary_reads(const struct ceph_pg_pool_info *pi)
- 	return pi->tier_of < 0 && !pi->has_tiers && !pi->dedup_tier;
- }
- 
-+/*
-+ * EC direct reads: a client that reads from replicas can read from the
-+ * shards of an optimized EC pool that allows it, rather than from the
-+ * primary.  A read within one chunk goes straight to the shard that holds
-+ * the chunk, flagged CEPH_OSD_FLAG_EC_DIRECT_READ.  If that shard can't
-+ * serve it, the OSD fails it with -EAGAIN and it is retried on the primary.
-+ */
-+static bool ec_direct_read_pool(const struct ceph_osd_request_target *t,
-+				const struct ceph_pg_pool_info *pi)
-+{
-+	if (!(t->flags & CEPH_OSD_FLAG_BALANCE_READS) ||
-+	    (t->flags & CEPH_OSD_FLAG_WRITE))
-+		return false;
-+
-+	return pi->type == CEPH_POOL_TYPE_EC &&
-+	       (pi->flags & CEPH_POOL_FLAG_CLIENT_SPLIT_READS) &&
-+	       !(pi->flags & (CEPH_POOL_FLAG_CRIMSON | CEPH_POOL_FLAG_EIO)) &&
-+	       allows_nonprimary_reads(pi);
-+}
-+
-+static u32 ec_data_shards(const struct ceph_pg_pool_info *pi)
-+{
-+	if (pi->ec_data_shard_count)
-+		return pi->ec_data_shard_count;
-+	return bitmap_weight(pi->nonprimary_shards, CEPH_POOL_MAX_SHARDS) + 1;
-+}
-+
-+/* The shard that holds data shard @raw, or -1. */
-+static int ec_raw_to_shard(const struct ceph_pg_pool_info *pi, u32 raw)
-+{
-+	if (!pi->shard_mapping_len)
-+		return raw;
-+	if (pi->shard_mapping_len > CEPH_PG_MAX_SIZE ||
-+	    raw >= pi->shard_mapping_len)
-+		return -1;
-+	return pi->shard_mapping[raw];
-+}
-+
-+/*
-+ * The shard to send @t's read to if it lies within one chunk and the
-+ * shard has an OSD, or -1.
-+ */
-+static int ec_direct_read_shard(const struct ceph_osd_request_target *t,
-+				const struct ceph_pg_pool_info *pi,
-+				const struct ceph_osds *acting)
-+{
-+	u64 first, last;
-+	u32 k, chunk;
-+	int shard;
-+
-+	if (!t->ec_read_len || !ec_direct_read_pool(t, pi))
-+		return -1;
-+
-+	k = ec_data_shards(pi);
-+	if (!pi->stripe_width || pi->stripe_width % k)
-+		return -1;
-+
-+	chunk = pi->stripe_width / k;
-+	first = div_u64(t->ec_read_off, chunk);
-+	last = div_u64(t->ec_read_off + t->ec_read_len - 1, chunk);
-+	if (first != last)
-+		return -1;
-+
-+	shard = ec_raw_to_shard(pi, do_div(first, k));
-+	if (shard < 0 || shard >= acting->size ||
-+	    acting->osds[shard] == CRUSH_ITEM_NONE)
-+		return -1;
-+
-+	return shard;
-+}
-+
- enum calc_target_result {
- 	CALC_TARGET_NO_ACTION = 0,
- 	CALC_TARGET_NEED_RESEND,
-@@ -1888,8 +1961,9 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 	pool_pgs_migrating = pi->num_migrating_pgs;
- 
+@@ -1963,7 +1966,8 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
  	ceph_pg_to_up_acting_osds(osdc->osdmap, pi, &pgid, &up, &acting);
--	/* an OSD drops a read that it got as a replica in an earlier interval */
--	if ((any_change || t->used_replica) &&
-+	/* OSDs drop direct and replica reads sent in an earlier interval */
-+	if ((any_change || t->used_replica ||
-+	     (t->flags & CEPH_OSD_FLAG_EC_DIRECT_READ)) &&
+ 	/* OSDs drop direct and replica reads sent in an earlier interval */
+ 	if ((any_change || t->used_replica ||
+-	     (t->flags & CEPH_OSD_FLAG_EC_DIRECT_READ)) &&
++	     (t->flags & (CEPH_OSD_FLAG_EC_DIRECT_READ |
++			  CEPH_OSD_FLAG_FORCE_OSD))) &&
  	    ceph_is_new_interval(&t->acting,
  				 &acting,
  				 &t->up,
-@@ -1950,6 +2024,12 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 		t->pool_pgs_migrating = pool_pgs_migrating;
+@@ -2025,7 +2029,8 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
  		t->peering_crush = pi->peering_crush; /* struct */
  
-+		/* a direct read whose PG changed goes to the primary */
-+		if (t->flags & CEPH_OSD_FLAG_EC_DIRECT_READ)
-+			t->flags &= ~(CEPH_OSD_FLAG_BALANCE_READS |
-+				      CEPH_OSD_FLAG_LOCALIZE_READS |
-+				      CEPH_OSD_FLAG_EC_DIRECT_READ);
-+
- 		if ((t->flags & (CEPH_OSD_FLAG_BALANCE_READS |
- 				 CEPH_OSD_FLAG_LOCALIZE_READS)) &&
- 		    !is_write && pi->type == CEPH_POOL_TYPE_REP &&
-@@ -1965,8 +2045,19 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 		/* a direct read whose PG changed goes to the primary */
+-		if (t->flags & CEPH_OSD_FLAG_EC_DIRECT_READ)
++		if ((t->flags & CEPH_OSD_FLAG_EC_DIRECT_READ) &&
++		    !(t->flags & CEPH_OSD_FLAG_FORCE_OSD))
+ 			t->flags &= ~(CEPH_OSD_FLAG_BALANCE_READS |
+ 				      CEPH_OSD_FLAG_LOCALIZE_READS |
+ 				      CEPH_OSD_FLAG_EC_DIRECT_READ);
+@@ -2044,6 +2049,24 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 			}
  			t->osd = acting.osds[pos];
  			t->used_replica = t->osd != acting.primary;
- 		} else {
--			t->osd = acting.primary;
--			t->used_replica = false;
-+			int shard = ec_direct_read_shard(t, pi, &acting);
++		} else if (t->flags & CEPH_OSD_FLAG_FORCE_OSD) {
++			int shard = t->ec_forced_shard;
 +
-+			if (shard >= 0) {
++			/*
++			 * That shard only, and only where the read was
++			 * planned for it, as in Objecter: homeless, to
++			 * be failed with -EAGAIN, if the object is in
++			 * another pool by now or the shard is on
++			 * another OSD.
++			 */
++			if (pi->id == t->ec_forced_pool &&
++			    shard < acting.size &&
++			    acting.osds[shard] == t->ec_forced_osd)
 +				t->osd = acting.osds[shard];
-+				t->spgid.shard = shard;
-+				t->used_replica = true;
-+				t->flags |= CEPH_OSD_FLAG_EC_DIRECT_READ;
-+				dout("%s t %p EC direct read shard %d osd%d\n",
-+				     __func__, t, shard, t->osd);
-+			} else {
-+				t->osd = acting.primary;
-+				t->used_replica = false;
-+			}
++			else
++				t->osd = CEPH_HOMELESS_OSD;
++			t->spgid.shard = shard;
++			t->used_replica = true;
+ 		} else {
+ 			int shard = ec_direct_read_shard(t, pi, &acting);
+ 
+@@ -2949,6 +2972,9 @@ static void __submit_request(struct ceph_osd_request *req, bool wrlocked)
  		}
+ 	} else if (!osd_homeless(osd)) {
+ 		need_send = true;
++	} else if (req->r_flags & CEPH_OSD_FLAG_FAIL_ON_EAGAIN) {
++		dout("req %p fail_on_eagain homeless\n", req);
++		err = -EAGAIN;
+ 	} else {
+ 		maybe_request_map(osdc);
+ 	}
+@@ -4597,6 +4623,20 @@ static void handle_reply(struct ceph_osd *osd, struct ceph_msg *msg)
+ 		WARN_ON(1); /* MOSDOpReply v4 is assumed */
  	}
  
-@@ -2893,10 +2984,25 @@ static void __submit_request(struct ceph_osd_request *req, bool wrlocked)
- 	goto again;
- }
- 
-+/* Note the extent of a request that is a single read of the head. */
-+static void init_ec_read_extent(struct ceph_osd_request *req)
-+{
-+	struct ceph_osd_req_op *op = &req->r_ops[0];
-+
-+	req->r_t.ec_read_off = 0;
-+	req->r_t.ec_read_len = 0;
-+	if (req->r_num_ops == 1 && req->r_snapid == CEPH_NOSNAP &&
-+	    (op->op == CEPH_OSD_OP_READ || op->op == CEPH_OSD_OP_SPARSE_READ)) {
-+		req->r_t.ec_read_off = op->extent.offset;
-+		req->r_t.ec_read_len = op->extent.length;
++	if ((req->r_flags & CEPH_OSD_FLAG_FAIL_ON_EAGAIN) &&
++	    (m.redirect.migration_wm || !ceph_oloc_empty(&m.redirect.oloc))) {
++		/*
++		 * A read that was planned for one shard isn't sent
++		 * anywhere else: it fails with -EAGAIN, as in Objecter.
++		 * The watermark of a pool migration is left alone, the
++		 * primary's redirect of the retry moves it on.
++		 */
++		dout("req %p tid %llu redirect, fail_on_eagain\n", req,
++		     req->r_tid);
++		complete_request(req, -EAGAIN);
++		goto out_unlock_session;
 +	}
-+}
 +
- static void account_request(struct ceph_osd_request *req)
- {
- 	WARN_ON(req->r_flags & (CEPH_OSD_FLAG_ACK | CEPH_OSD_FLAG_ONDISK));
- 	WARN_ON(!(req->r_flags & (CEPH_OSD_FLAG_READ | CEPH_OSD_FLAG_WRITE)));
-+	init_ec_read_extent(req);
- 
- 	req->r_flags |= CEPH_OSD_FLAG_ONDISK;
- 	atomic_inc(&req->r_osdc->num_requests);
-@@ -4540,15 +4646,16 @@ static void handle_reply(struct ceph_osd *osd, struct ceph_msg *msg)
- 		mutex_unlock(&osd->lock);
- 
- 		/*
--		 * The object is missing on the replica or not (yet)
--		 * readable.  Clear pgid to force a resend to the primary
--		 * via legacy_change.
-+		 * The object is missing on the replica or shard or not
-+		 * (yet) readable.  Clear pgid to force a resend to the
-+		 * primary via legacy_change.
- 		 */
- 		req->r_t.pgid.pool = 0;
- 		req->r_t.pgid.seed = 0;
- 		WARN_ON(!req->r_t.used_replica);
- 		req->r_flags &= ~(CEPH_OSD_FLAG_BALANCE_READS |
--				  CEPH_OSD_FLAG_LOCALIZE_READS);
-+				  CEPH_OSD_FLAG_LOCALIZE_READS |
-+				  CEPH_OSD_FLAG_EC_DIRECT_READ);
- 		req->r_tid = 0;
- 		__submit_request(req, false);
+ 	if (m.redirect.migration_wm) {
+ 		struct ceph_pg pgid = m.pgid; /* struct */
+ 		struct migration_wm *mw;
+@@ -4640,7 +4680,8 @@ static void handle_reply(struct ceph_osd *osd, struct ceph_msg *msg)
  		goto out_unlock_osdc;
+ 	}
+ 
+-	if (m.result == -EAGAIN) {
++	if (m.result == -EAGAIN &&
++	    !(req->r_flags & CEPH_OSD_FLAG_FAIL_ON_EAGAIN)) {
+ 		dout("req %p tid %llu EAGAIN\n", req, req->r_tid);
+ 		unlink_request(osd, req);
+ 		mutex_unlock(&osd->lock);
+@@ -4856,10 +4897,19 @@ static void scan_requests(struct ceph_osd *osd,
+ 			fallthrough;
+ 		case CALC_TARGET_NEED_RESEND:
+ 			cancel_map_check(req);
++			if (req->r_flags & CEPH_OSD_FLAG_FAIL_ON_EAGAIN) {
++				complete_request(req, -EAGAIN);
++				break;
++			}
+ 			unlink_request(osd, req);
+ 			insert_request(need_resend, req);
+ 			break;
+ 		case CALC_TARGET_POOL_DNE:
++			if (req->r_flags & CEPH_OSD_FLAG_FAIL_ON_EAGAIN) {
++				cancel_map_check(req);
++				complete_request(req, -EAGAIN);
++				break;
++			}
+ 			check_pool_dne(req);
+ 			break;
+ 		}
 
 -- 
 Git-155)
