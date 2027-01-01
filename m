@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798795609;
-	b=XjU8XhNQ43KhTHcJU4PtCgO8Qm1vbmFdff50gPDhNIs8Du788j6Ki2r1NKvSI6BHVmdy
-	 HAqHp6eyMSWAau6Vk/SE0d0YwXP17xmgFNF06DfNNNphW/aPJaS96X1lJUKOPKT5wSSmU
-	 wNssW8nh3Pu7O/gESExMzQihVQazCBGkzzqP50cpgVphVX5IDQyjjazS0onux3lhW8OWH
-	 HBpEwbshy1m9A14vmKEAEBwdXIgLEMnoENBoJhTgMWrGHjD5V2R4xBzrGqR+Nl+x4Kijw
-	 iIQ5wE5xcGbMF5WxQPvCQyjnmZUZPBhCaxssvvKgJCr+vnWdmaEl4CVAuFXEx4ShceQ==
+	t=1798795621;
+	b=ECornBJFyule2lBBr/CAcdegW3fm9pkA3Yp4fVerGV8txoTtBFsYPvpEDGN5RydfdOSI
+	 G0UvERSAdnZiOuqmA7GKnRVhn7ebOFMVwJ3xTEa0zZhCjAgOlZcdRnUK4aeLziT93CwVC
+	 MddA8ZHZ6shuABrMOKLpWWAQyvkq7bmJ+vNCd1/35CJFcfzpf9kzxL3u1Y7GMVhM7XcZ2
+	 yh01XTBz0mlk4CttHJeelGuMJEc1NHgkuS3fGckLGJk6a1eaTB5AFn78XJZcAZ30xV8U2
+	 FN6CxZJbEz0eNx9YeVA8gG4klkBuHgiL9sbtN7Gchbu3IYA9XoNZgBVw0Yx5OsrRLug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798795609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798795621;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=VGO9EYVlhR+LrrT1OR9ktIFwzhS/wvWHBUFaLgDdNkg=;
-	b=gPi/Vx/LoqtTuf7Qpbs5x+vIDjACL8C2yRE9/b/EeL6eUc4TY/2R4OVVS4Lhr1eVAvC2
-	 tKFfhTZGm7U8PhL0DQILLi4EWK/ln1HOCJGCSTywr6ka7r7Iwe77NmwHHvlMz6BfJ3+M3
-	 WlggV52JsPtpWrAEhDL66CYx2cMMlK0dilMzV+eikIEBQMgX7O610YCFy0Q7zJnChpMQ4
-	 k4fE9BgTHl7WzXbvcb6hS+VKFjk5WuvhQwaa71sNhgm9YD06gV213TqJRzoEsUo02HWox
-	 HgSwEtzgsC833wIrBpmZ8YaBfZiRuUN50XoB8w4xt4SSyPG0CDK9rm7EkuQuXgBfmog==
+	bh=qAPDVhd3jmRb1WcvK+UHcVancHT5MXWuCr8yNKQg/UQ=;
+	b=rSsCnnfVfMUIlHiPHbq/Jp6V0KPLVbTCKSm5ODKGLOo0STB6EdvWY8QwSPGBkgNgVNXe
+	 fv8e+aswHPfTgqNC/C+XUZDsBhonxD7WfKyXk6Sug0DTgM3Sx3q/bC68dcWaN9EOeZuLX
+	 919eT2fdtTsiJvkPmlkQlrMq3Iyw3eVMUjACskFdIvy0DQ3eS7GRqOmpBT7J413/QTI+I
+	 QSz+/32RSW/FToO2hpKDingyfZpIUWmCkqgaZoD6lBMWFaViji5Im/p/OFvQs2Aqen99M
+	 X96IcThr9/AQp3zSK8jNID11/NIPP8ibJSAAN6Sfpa5TmBPAJeG6ruqSpDcOh2HEn5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=clyso.com;
 	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=KjOmS3N2;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=ocXKZFuE;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330B1606A31F
-	for <ceph-devel@vger.kernel.org>; Fri,  1 Jan 2027 09:26:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 330B1606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D75C606A683
+	for <ceph-devel@vger.kernel.org>; Fri,  1 Jan 2027 09:27:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D75C606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=KjOmS3N2
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4efdb556955so4349366f8f.3
-        for <ceph-devel@vger.kernel.org>; Fri, 01 Jan 2027 01:26:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=ocXKZFuE
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so44253055e9.1
+        for <ceph-devel@vger.kernel.org>; Fri, 01 Jan 2027 01:27:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798795606; x=1799400406; darn=vger.kernel.org;
+        d=clyso.com; s=google; t=1798795619; x=1799400419; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VGO9EYVlhR+LrrT1OR9ktIFwzhS/wvWHBUFaLgDdNkg=;
-        b=KjOmS3N2GfiC6D9wI8Tutpqontn9Xd73Oz2CcG5Gfw6nwc2i7rzWsuACx60AuZYfJB
-         1JDITGpXZqmPsB+pBRkkCOgebRxDph6bXVkcUh4s/APmzZYpC74sqDBBO25CBf93N7lX
-         mtVGy6I/I1TeIHQqQMe/N+nxWFjfT6uDKLA9rl2MxXi4YwoK+jPyFgg6gZwt98tJciij
-         KLPXArC0qxOEccaj0auj7OM/qdpWQco2uTamGxBVLgMSWBXyT6Y6RAAn0b54uJlxBjAd
-         9Z+mku6uOZAtziZM/IWsIKq1jelCNl+IM04tnvczn+34pyniQSmMpjHVtkz793iBzvC0
-         v9HA==
+        bh=qAPDVhd3jmRb1WcvK+UHcVancHT5MXWuCr8yNKQg/UQ=;
+        b=ocXKZFuE9dWswyj6pM+9CtX3aEwn2vYj9yqU8RXDLdygupmMzhNnrjEXDIewqXSjC3
+         3YHP4Gn5xfqv+Lk3AO5zSHPvrU90co2EKBo615SYUtdHuALrSx5Fhg/IeMFsKsv9vIpw
+         eTM5Pv4w8Ts3r3fFaAEu9Bm7R/FKjuEVsWy1kyWPmNP82PDhTiz9Icmt41Rd1KDTReoH
+         11bKLQcLogfMf6rD/2EKZ7tCo/ZhAHxnutkL9k4fJAdfNPwEcqpkwPsJaxSQa04GU7Ky
+         0sBoSqRiwkiaeX9fapLS4hnqreDJB79UKmmA7aXRupjSpBRfRovyO9qhxrnQlE5Gg1GQ
+         XtnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798795606; x=1799400406;
+        d=1e100.net; s=20260707; t=1798795619; x=1799400419;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VGO9EYVlhR+LrrT1OR9ktIFwzhS/wvWHBUFaLgDdNkg=;
-        b=ri5h1fwMz1ZC/ZLzpbzLaGwvsU3kC8Uay8nnflJ+XI8CdnWOk9btIzjlb6Kobt2RML
-         kYev654fYNoX4gYC7GQVaJRgIkEsX1YwgysGeRGrt/2Pn/TMb/qB5md9IW+Ow05A7E00
-         AO9di67a/JSGlJ8oR7w0BH0GcX6r89wtLvQ9XpewvnT8O6fEE5u3aQCLuBOO4/K/FkK1
-         S6NIqhD2BcOujKUbrlgQTY6yhQTpzp0ypM1e8NjvEUCQDE6w4zzfB4F+N3nhYVLAXMFp
-         HGgLKIvdpqqTk6F4sdQt6ck31Y1+60Uz4f6cLyDqUvTeXirVKAr1+yzZGWvRpiI8Uiql
-         w08Q==
-X-Forwarded-Encrypted: i=1; AL+hErH1ilVxCYnHWarWGpQxAcY9Pwl6DDP5jVmYDzf5HAzk02GHlsd8sW8g7MkgEVx/AC5XUhyN/vgfTCux@vger.kernel.org
-X-Gm-Message-State: AB4q+uFm1QuCuLa6EKIRUV2Q6xxpWdn0/RdAi4fPG0G0vRpPZ81Q598A
-	w8rVVrlqjWu3uUndzHnsO5ypzQ5rvtuZR5XGL/yASXf94rVt1rqzIQe5RqNkKyLorDadeiQMptE
-	LmF8OzQE=
-X-Gm-Gg: AZFdTZcNb9vNFM32mGvs6rZDhphr2xFcWKaMmo5FcDBGxcWv+RtGVGPrubwJK86FU29
-	Y1wEMBght5mMiDH8DAbpXVdlmx6Km02Yrh1zyzma8iOXQZvmmPdzz4kcKzL1oAXoSy31QgrSJ8B
-	zuJ5JL2A6qQ5uLOK/lVckMirw4NghnTKTIWW0FnKnRfuCPqTMUhwObGrwRV3od8sJdwXtBa5wAW
-	ZS2CtcRarj9njPqSpInvJ9V2J5AYbIgcmkCjeKejqSthAZV3rURbfuQEnzoWXjCnz81oXTZ4QwR
-	j/Nt2X0+dq7D7cjJrNNOpsfx5m2Ko9ihkakZGASdLLQJ9d4Wsbsn9K91kUVer0WGsIMNs+OfucF
-	VP3B1dcrEIoUVzcbiNDQduRAZUyy0y4amO7Q0oeqOtYUbGJg8vuhlNvjMSXloybDItgD52bi78i
-	soUkVGw6mSGdSFjd4SWmyr4GxQsZWCtQAOzAX9DnL6cyNuovUajj0gOjJPeqLyVDKN0oGmGlhTA
-	q3vG7ZbfWrRur1tYkTs2w5ZJshyvocN03i3fHV3HYfVOrjCOydZGjG8UlshF5AuxlMAH3YUV1rj
-	o15KNR6wJh7AGcaa4MrOgMu5MViL09HWJt2gDGLMSCJX26VIYSb7Y65vjNyUo+aT4fyyJnMHU+D
-	wRmXUjXPr/rjfkQEMAvl+qc8duw==
-X-Received: by 2002:a05:6000:1865:b0:4f1:558a:6508 with SMTP id ffacd0b85a97d-4f178b29b64mr15904989f8f.0.1798795606436;
-        Fri, 01 Jan 2027 01:26:46 -0800 (PST)
+        bh=qAPDVhd3jmRb1WcvK+UHcVancHT5MXWuCr8yNKQg/UQ=;
+        b=ZpyIVgZ70liMBP7yy4MCquD2PjRjXPdHKjQaZoVq1kNzJygykgYCMxFcExQLx8UMS1
+         WjvGpePscTpnbolAXdbLddASrws1uhZO0VAG6G6FOSbWGfXSDLCFvcDybU3/wtBw7E3W
+         30tDsTecGeoNC6P2SNS+g1O3mwAK+hS2U7eIp7x79jbFODsJV7xkOxIQ0uoCq10A+FAV
+         WXPeUbESwCrklk4C5Uxn0bLylZViSRRkcYchZyvrF7/T0nGEeZ78IiHo/ZvI/4ckRYFo
+         U8WgRgaQ//AFw6PDDE7LoTharUUDiTRBumlXWzF0fDuoetv1pcH76SSON2RST6KC6T4y
+         u4hQ==
+X-Forwarded-Encrypted: i=1; AL+hErHHG2jsjEbH+zDCAS4cEUpMPHEceBaJWh3uTrZGz0S4r6B9DIXAKgOo9b/uN6qMqsBKYezG6WYenhTP@vger.kernel.org
+X-Gm-Message-State: AB4q+uHi6bRSAOueDtqYewDDy//WJV1hryKfuMxTeImdUCtusqyoZr1V
+	2C7pVyLE7xrL5b3luGNFhONa8xa7ZIAnE4VXk2IFE1UlCxQ6h4lWjTbhtUZ5n4jjkdE=
+X-Gm-Gg: AZFdTZfpTAK/eilc5jlYSfUZpGI/w/a40Zdv6ImcFO+NAIgneMMXwN85LjcwMUPJEAm
+	NxyWBWKcjEPvlH3br8Mr0cC8PjI0rJ+C5bk4GoKOrFGWRV/2fq9tzYAb7YN9C/K4UA6cOdEDWtk
+	Pk+lS3ip7PfU7Vle5czwB2fE+kPS+F1szP1wkCUbQdGnveEEi+lG4ekNrYomlli7phT/cohuu5t
+	EFCargDmnsesmu+M+8hXmOc20siGkcsZY5sEZ8B5yytnC4WD2UV7Agn0HcTdFNeHrAopsUyb5hK
+	RL0wlP3Kml8dwB880fqls4icQLqNPRzvhr8w/Hi9sW0iVc2fic5tBzg3lP/V7N8iN2qgj0/9s/J
+	F9AB88Srj9F+B9kkFagLv/gpatuUZBXI/Y/7hXRrExQzI15t2XvWkxZO0b0yeMS666R5HCMV2F9
+	zGyuqSSoVPrzijIyyze+ts/XG6LFrCaUzMLDF5uyU2NnWfywplCN0gCaKcJCwzpgnMi5hHqq61/
+	LlJ+N3g67bZkxVz0VEXyBANYrDNoPi5SeI8ydsB0epR3tDhpcEZsbCsObk3z0y1ky03r6WG7nXz
+	HXDtrJlhZ28q2nBkJ1YKn3Ht1mItX+KDFojob+RPgBVgkRjFNWH+Zkr6rHRsloKUBe4pqHPtG3D
+	V9hlK
+X-Received: by 2002:a05:600c:3ba9:b0:4bd:d2be:c89c with SMTP id 5b1f17b1804b1-4bdd2beca89mr422342705e9.0.1798795618884;
+        Fri, 01 Jan 2027 01:26:58 -0800 (PST)
 Received: from [0.0.0.0] ([2a01:4f8:c0c:e703::1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f18da294b6sm197265f8f.49.2027.01.01.01.26.44
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f71f3sm1007923715e9.12.2027.01.01.01.26.56
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 01 Jan 2027 01:26:46 -0800 (PST)
-Message-ID: <f2af1b51-d36d-4a71-83b0-35f6c463d55f@clyso.com>
-Date: Fri, 1 Jan 2027 10:26:40 +0100
+        Fri, 01 Jan 2027 01:26:58 -0800 (PST)
+Message-ID: <267ed0b7-9c58-4d74-a3e1-b613f89bffa1@clyso.com>
+Date: Fri, 1 Jan 2027 10:26:53 +0100
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -95,54 +94,62 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [ceph-client:testing 7/68] fs/ceph/mds_client.c:1096:1-20:
- __verify_registered_session() asserts &mdsc->mutex is held but lacks
+Subject: Re: [ceph-client:testing 33/68] fs/ceph/mds_client.c:4629:1-20:
+ __session_open_expected() asserts &mdsc->mutex is held but lacks
  __must_hold(&mdsc->mutex) or __must_hold_shared(&mdsc->mutex)
 To: kernel test robot <lkp@intel.com>,
  Max Kellermann <max.kellermann@ionos.com>
 Cc: oe-kbuild-all@lists.linux.dev, ceph-devel@vger.kernel.org
-References: <20270101083452.2VCrWVMJ-lkp@intel.com>
+References: <20270101095322.URDu3p1m-lkp@intel.com>
 Content-Language: en-US
 From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20270101083452.2VCrWVMJ-lkp@intel.com>
+In-Reply-To: <20270101095322.URDu3p1m-lkp@intel.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
-On 1/1/27 8:37 AM, kernel test robot wrote:
+On 1/1/27 10:02 AM, kernel test robot wrote:
 > tree:   https://github.com/ceph/ceph-client.git testing
 > head:   127058de295206664fadfb9e80398bc4975ac0f5
-> commit: 5ea2c768b117b81a47561acbd7114ff1a9301238 [7/68] ceph: assert mdsc->mutex in __verify_registered_session()
-> config: x86_64-randconfig-2104-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101083452.2VCrWVMJ-lkp@intel.com/config)
+> commit: 72908c34c468a9ee51e2b9186254c6b8399967a8 [33/68] ceph: ignore stale OPEN replies
+> config: x86_64-randconfig-2104-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101095322.URDu3p1m-lkp@intel.com/config)
 > compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
 > 
 > If you fix the issue in a separate patch/commit (i.e. not just a new version of
 > the same patch/commit), kindly add following tags
 > | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20270101083452.2VCrWVMJ-lkp@intel.com/
+> | Closes: https://lore.kernel.org/oe-kbuild-all/20270101095322.URDu3p1m-lkp@intel.com/
 > 
 > cocci warnings: (new ones prefixed by >>)
->>> fs/ceph/mds_client.c:1096:1-20: __verify_registered_session() asserts &mdsc->mutex is held but lacks __must_hold(&mdsc->mutex) or __must_hold_shared(&mdsc->mutex)
->     fs/ceph/mds_client.c:6495:1-20: inc_session_sequence() asserts &s->s_mutex is held but lacks __must_hold(&s->s_mutex) or __must_hold_shared(&s->s_mutex); check prototype
->     fs/ceph/mds_client.c:1909:1-20: detach_cap_releases() asserts &session->s_cap_lock is held but lacks __must_hold(&session->s_cap_lock) or __must_hold_shared(&session->s_cap_lock)
+>     fs/ceph/mds_client.c:1107:1-20: __verify_registered_session() asserts &mdsc->mutex is held but lacks __must_hold(&mdsc->mutex) or __must_hold_shared(&mdsc->mutex)
+>>> fs/ceph/mds_client.c:4629:1-20: __session_open_expected() asserts &mdsc->mutex is held but lacks __must_hold(&mdsc->mutex) or __must_hold_shared(&mdsc->mutex)
+>     fs/ceph/mds_client.c:1124:1-20: ceph_mdsc_session_alive() asserts &s->s_mutex is held but lacks __must_hold(&s->s_mutex) or __must_hold_shared(&s->s_mutex); check prototype
+>>> fs/ceph/mds_client.c:4628:1-20: __session_open_expected() asserts &s->s_mutex is held but lacks __must_hold(&s->s_mutex) or __must_hold_shared(&s->s_mutex)
+>     fs/ceph/mds_client.c:6585:1-20: inc_session_sequence() asserts &s->s_mutex is held but lacks __must_hold(&s->s_mutex) or __must_hold_shared(&s->s_mutex); check prototype
+>     fs/ceph/mds_client.c:1949:1-20: detach_cap_releases() asserts &session->s_cap_lock is held but lacks __must_hold(&session->s_cap_lock) or __must_hold_shared(&session->s_cap_lock)
 > 
-> vim +1096 fs/ceph/mds_client.c
+> vim +4629 fs/ceph/mds_client.c
 > 
->    1092	
->    1093	static int __verify_registered_session(struct ceph_mds_client *mdsc,
->    1094					       struct ceph_mds_session *s)
->    1095	{
->> 1096		lockdep_assert_held(&mdsc->mutex);
->    1097	
->    1098		if (s->s_mds >= mdsc->max_sessions ||
->    1099		    mdsc->sessions[s->s_mds] != s)
->    1100			return -ENOENT;
->    1101		return 0;
->    1102	}
->    1103	
+>    4619	
+>    4620	/*
+>    4621	 * Called under s_mutex and mdsc->mutex: whether an OPEN reply is
+>    4622	 * expected, i.e. the session is registered and opening, reconnecting or
+>    4623	 * closing.
+>    4624	 */
+>    4625	static bool __session_open_expected(struct ceph_mds_client *mdsc,
+>    4626					    struct ceph_mds_session *s)
+>    4627	{
+>> 4628		lockdep_assert_held(&s->s_mutex);
+>> 4629		lockdep_assert_held(&mdsc->mutex);
+>    4630	
+>    4631		return (s->s_state == CEPH_MDS_SESSION_OPENING ||
+>    4632			s->s_state == CEPH_MDS_SESSION_RECONNECTING ||
+>    4633			s->s_state == CEPH_MDS_SESSION_CLOSING) &&
+>    4634		       !__verify_registered_session(mdsc, s);
+>    4635	}
+>    4636	
 > 
-
 
 Hi,
 
