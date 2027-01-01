@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798827596;
-	b=wxgmXnnlk67D3Pt4WisybCnpxRhN5Wf5LHslitjmV+CCiX8fWyJQzrdt2+mt8AlwOh2D
-	 iwv58IqALIo+vT/UjEq7Kv8XlrcH3o0Qt9Efn2oDY7c1tUJ03HBg+fo39q7oSTEC4qupd
-	 WaPiJzSQfDHW5OEM500V1ds/1spUliUuUOo9wCgkTpnq4fyq9a5s1F9fmrLpQP6u7ao0z
-	 laimIDPeMbrIHsxF/9wHOHf+9YOrFi/2tT2tcR0uWlkkFQ74nfJpcAoxD94m4CAgaXvfN
-	 mxWSULOS1HIrQFL5jr2Da2zEey67ASYTwSjDtJuTnoFpOrpLukU/m/ZnNMMKETjUuow==
+	t=1798827597;
+	b=Kwt74bulL4XPwXNqsvR2IaIRkpCdrmDyCbqAJSwbpsL7npWazN97+xEvzIvrDUxQXCoP
+	 IjV8q9j4I4yPHBifygEAcA836F65suieCjaRCMos3/rPAFGJP6intk1yK8XzfkvEhSvMD
+	 Sva1lm53qImAGG8LOA5H92Wp9o86FCVOMKMkfFgZIWJRTBEvf/MjH+0KwWhb96/CxgOOi
+	 zfqEYw2kSIJEGroVX+9XXPb5/AlBg1ARqvMMLZdHwtwZRuLKVPFcJ/87oPLjbWLX+Mtvr
+	 HxVSutSfIn3PBz0xR6P+HDpiirZQHdv+G0FXo9ngxQbtyC8UFP6NxIGTplMiNFekr9w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798827596;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798827597;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eh/mqKxcOvv5hOYMU6jrTKiaw6wJ2sPY+YJOI6Iy40Y=;
-	b=ub5IgF4Gfj6Q2Pzr4+BhMc74cCk6Poukx3qtnRapPaBLt2SLkjyfhNzVZJ6GPzy8D5na
-	 Tjcwju/DZI0r7tjpXzz8cflq7wvDtejrgD/JLMuQ4zhcOaDkRt1xFGjjCyqtvq4TIa2oW
-	 VjpYdXGJWwQ+AM+wnHRp4bno/fM0hhfOAAGSTcVk4YtrMUO6LFXUdpJ1nv8DegvObE9bX
-	 a55kZo4m6a+/KPpl7yA6Er6ydBi/bQOK24VP1VmIVMjXwUHAVlGQHJ13zGTrEGsBNO21d
-	 +F6Zi/svBOdSLE49LmPqSY2UHx2ztXNsYKIj4lXdXVGdmx9WJh3+t5ztEm0qz0C/OZw==
+	bh=a0KSrlKL/Dzn872f2rKuOCdlTtfmghos9EMHS33o04U=;
+	b=JSWE90BtXIdh6A8e5i1pIe9JJHANWig2wlrzBy8mUGTCk2tbtsWoTh1LhXB3xTjUo9MG
+	 Yluk2ToB/vtTvCVeSK5IAW2Tqfk1j+C0ewJAxGc+LockfY9kkBB+/u3656ehowcAIImnV
+	 EZxoxukKmav1Ah2FWzBZKzhNuAB4UJAbtrHTPdeVuXXXtt6Jd8sa1ZvkrPx3FQphXdQpt
+	 vgab4KYgtYSVj62oa4Yf41el2T5ehoTDgKMwT0l8p97eoPbxUU4wGCxjPszx2yhL+syK9
+	 faxxQPb06cu0CWfvJKQApG0TbhjLGK5pdQ13v4Exf252LYch7cZtFth3xCTz//6MQtg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAUzvXVh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZrSxgEw;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC19606A6A7;
-	Fri,  1 Jan 2027 18:19:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ECB960A263A;
+	Fri,  1 Jan 2027 18:19:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAUzvXVh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZrSxgEw
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798827596;
-	b=Nk/wkmQ64FDI7EkZNvWgpIvrVWkE8zzkNNhCqEg+c9sm0MVoJ6tHByORjnw3qoyoWvz3
-	 2En9GGzl56lQRWXxYqXFdoi8OVT5eVmZ286K7+D+QYccUDEhxti/lO4SmC1l3Andbg6Nx
-	 MYgeyNfXIlQDZAPd+07f67RYWVECDQsgy1iWUgO7oTAp7qqz9kNPQ1uzsT9L4ZJKzwEgM
-	 7hBPXAQ5wMF1M18IMPIWr3llMW63rhQRUxI3JH1MS2tcHPv4zLa86I4Vf8t4ArmJEjfhb
-	 uRk4LRRhRrm+oHEZg2MYwXr6ZNETBEKNrNLW6kKY2XQcrpW5NZ7Zf261QzjU5ma/rZA==
+	t=1798827597;
+	b=fNNy05cSdArmy4h3DqZaWyS3ZjHBiM3Q74dmV+IzMqKJymhoU9OKsEDgAyLML6mFWhNF
+	 yejEeQ0u6eANS40ZhQ6NmSQRir/vOO1Kx7muYfDdfs9HAuB3PzQQf0Jj5bGJZjBXWWvDm
+	 Mwfue4jqMbM/h5QegSa+MSrwl7wlkVm7U9pQpDcyuNePM0H30dFWxuUeFo2WIPGHvnwNc
+	 NyiPaRQz7Z91dS8tupZB4Lv/aI8zZTVyzRmDYiH8F9Wiz9382SS0YKSljI9zPWFIE4ANZ
+	 U1oAGhbCCMtsEHW8LxWGQf17PFoQPSRXhU+dndfoRJ200YsAUDgJkHnkbLaRsEF8OJw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798827596;
+	c=relaxed/relaxed; t=1798827597;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eh/mqKxcOvv5hOYMU6jrTKiaw6wJ2sPY+YJOI6Iy40Y=;
-	b=reICM9NY9KKlMHQuN+1Zl4PtFrWVg4sZqE9S3WKMBhDfSsUwi5emgXx7uqx+wwp2JEuM
-	 7CBnNeZd12M6uhmYZlrggmw4JuHOZB146ETQBXj9ZoumqPCcOEzOTLCW58De7wmYW+SF4
-	 CWRnoJOBH1eQUJiZcsURTjH+bWYtiYJG7tR334VxF8wswlDcCk/E7LFHZnPmcnfKH/lZw
-	 b55IU/P4nujUY/ws6oJ+84ZmcED2oYq0usowSFcSFrz3wknMN3oMhKp/Yzqx4pqrkam1q
-	 kzQ1v5x/qvPCYKlY7LMOEeUyA9P7JfZoQ336BbGxHwCWqRU3IC9t0uREMhXgT7DRnMQ==
+	bh=a0KSrlKL/Dzn872f2rKuOCdlTtfmghos9EMHS33o04U=;
+	b=JjtJJs90OpKd2yOXUqnkQElFpxu3m3pmTCu7RtQ3H8bWva9URO0zYgi0oWuoxAtaLEgr
+	 ufe9yZ3p+CJl92lRGNpNM2dHdtkr9gieeSTenCa47FufMkuuSLArUZsjVRis5BdQQKQS9
+	 NtjMY4oRjas3qZsxPCkR7lDToaYj4kTV7DS27+YAKnYJksgoZwN5NnfOUzx6sYviqKEyE
+	 GoX4g4T2/IQ4R6I586m+aPfDwMTe4jbglFt067gGWj/uGAW0cWCAwW5FNssBs8wWhN8UQ
+	 JEKpx5dcGUCPW74vIh3JAl3ofaG8RScWzjoR9OVmYCraRU0DZDEmltBCTg4MP683SVQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 20BE61F000D3;
-	Fri,  1 Jan 2027 18:19:55 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id CFBE21F000E6;
+	Fri,  1 Jan 2027 18:19:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798827596;
-	bh=eh/mqKxcOvv5hOYMU6jrTKiaw6wJ2sPY+YJOI6Iy40Y=;
+	s=k20260515; t=1798827597;
+	bh=a0KSrlKL/Dzn872f2rKuOCdlTtfmghos9EMHS33o04U=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SAUzvXVhHq6ridbSw7LilJoCZbwjmV9kV5+K6LGD0psYBimx4wGSppPKMJ6DzwX5j
-	 SgOPQ+eKT+CSVfSOAEqwL7o54bbVf+elZbxTeqNxPeopcoAoLxP6oAnSmBnzUG85MG
-	 zXUV6ZrDkK9kW4kydBah4IeGEOyFMAqynk3H+dWCpC/MNxc/FtPHiE3rCKz3LzF4CC
-	 QLFJ9J06uxsZ+8mFnaXxgak00MzApup663WL5gMc+1kkUnCUyz0qZ6aRqMZXGw0vgf
-	 bwVDiWiFHgpoK38hzXLz0UreZIRYe4cxJ4pjCVhD4pg7BuO5M9BkrVz6LlNuXJ5TVV
-	 Ws6PO5H41Lcgg==
+	b=iZrSxgEwj3cUjxUdJv6Q2q9sLWzVSYMcG7DlLOW1Xl6B400FcLZkgMaVEdktZo0+q
+	 G1vG+TfAjcQ/Viscdd9QxadbrLdPQy81oCdFeJHqutbVlW17YUjKl4uQUMBCDQzobj
+	 Ou/qhm3GLA99JY/cBxzb3p7voYYyi3nkXjkGuowdFzq/7am+0WNyHoSEgC74hvHts5
+	 jA5x6LZjQ8Heb0UzM0nYOibH0FZ+6SNUtdukHnvBX5js17wHAEX6ZWxMAi9Opy6GkM
+	 PbPuGAivefLsjd6mEIW/VignWU/zCQ3YlFzyg5Hl2yQ6fLJtMHmJssfquFDnWMd+Ya
+	 8kXv41mjHzeJQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A80A655141;
+	by lkml.kernel.org (Postfix) with ESMTP id 63A175513E;
 	Fri,  1 Jan 2027 18:19:54 +0000 (UTC)
 From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Date: Fri, 01 Jan 2027 18:19:40 +0000
-Subject: [PATCH v4 13/30] libceph: keep the migration watermarks of
- redirected requests
+Date: Fri, 01 Jan 2027 18:19:39 +0000
+Subject: [PATCH v4 12/30] libceph: follow pool migrations
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-libceph-ec-direct-reads-pool-migration-v4-13-21712ffd582b@uk.ibm.com>
+Message-Id: <20270101-libceph-ec-direct-reads-pool-migration-v4-12-21712ffd582b@uk.ibm.com>
 References: <20270101-libceph-ec-direct-reads-pool-migration-v4-0-21712ffd582b@uk.ibm.com>
 In-Reply-To: <20270101-libceph-ec-direct-reads-pool-migration-v4-0-21712ffd582b@uk.ibm.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -96,11 +95,11 @@ Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
  linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
  Alex Ainscow <aainscow@uk.ibm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798827588; l=13603;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798827588; l=22400;
  i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=tRu7w6xZkkiFpBykdCofnquVFQTf7pAQJrdCRzed55w=;
- b=NCR2RYlEQMynsdS4N6uukCQDBwAqO4I4NygXNlc6hhA7E+k4gt8xDv8KyQlLQ5N1XqLMFHlV5
- bWnT3my7RvOAziiw7QGhyr5MmNdnBWAcOjYuHKXiQzKLxVqE0BjqF2X
+ bh=sO0aWVDZTtoFfig9ZNhoqV5wT0ucbkJ4pJHwbFI1pFw=;
+ b=twRVkD4HGTRUC7km2akDBTn7hLKlf1seBPKVAiHShTiW9Z94VsfeXjfWP5Ms5jf+QaP/l5scI
+ xkBFW5rDRmYCbLqp0pG1O44yquq5HywsIllW+eh/DyG7ORJBFBp9D00
 X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
  pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
 X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
@@ -111,388 +110,587 @@ Content-Transfer-Encoding: 7bit
 
 From: Alex Ainscow <aainscow@uk.ibm.com>
 
-A source redirects a request whose object has migrated, together with
-the PG's migration watermark: objects that sort below it are in the
-target.  Record the watermark per PG and send requests for objects below
-it straight to the target.  On a redirect, resend in tid order all the
-requests for objects between the previous watermark and the new one, so
-that they reach the target in the order they were sent.  They keep their
-tids, as in a resend for a new osdmap: the source may have applied one
-whose reply is still to come, and the target knows the requests applied
-to an object that it was given by their ids (copy-get returns them and
-copy-from logs them).  A reply to the earlier attempt that still arrives
-is dropped by the retry_attempt check.  The requests of every OSD are
-resent: an OSD can redirect a request before the client has the osdmap
-in which the PG migrates, and the client's reads from replicas are on
-other OSDs then.  Watermarks of PGs that are no longer migrating are
-dropped with each new map.
+A pool migration moves the objects of a pool into a new pool, PG by PG.
+The target takes over the name of the pool and records the root of the
+migration chain; a source keeps pointing at its target, also after the
+migration has finished.  With ceph PR 73794 the cluster requires
+POOL_MIGRATION, bit 54 (shared with OSD_STRETCH_ZONES), of clients once
+pool migration can be used; libceph advertises it at the end of this
+series.
 
-The entry for a PG's first watermark is allocated before osdc->lock is
-taken for write.  Without it, the redirected request fails with -ENOMEM
-rather than going back to the source to be redirected again.
+Send each request to the pool that holds its object, as Objecter does:
+from the tip of the chain back to its root, on to the latest source and
+from there to the target once the object's PG has migrated.  Requests for
+the objects of a PG that is migrating go to the source, which redirects
+those whose object has moved on.  A read for such a PG still goes to a
+replica when the caller allows that, as in Objecter: the source's primary
+tells clients that an object has moved on only once every replica has
+deleted it, and a replica that knows it has moved on fails the read with
+-EAGAIN, which sends it to the primary (ceph pull request 72783).
+
+OSDs start a new interval for a PG when it starts or finishes migrating
+and when the pool starts or finishes having migrating PGs, so resend
+requests then too.
+
+The monitors also make the pools' requests be sent again each time a
+migration changes where they go.  In that epoch a request goes to the
+source although its PG has migrated, as in Objecter with the pool
+migration fix pack.
+
+For a write that is not enough.  The source may have applied it, with
+the reply lost or still on its way, and the target cannot always tell:
+an object's last request ids travel with the object, and an object that
+the request deleted was never copied.  Sent to the target, such a delete
+is applied again and removes what another client has written there since.
+The client may also never look at the write in the epoch that has it
+sent again: that epoch can come in one osdmap message with others, the
+first of which already put the write on the list to be resent, or be
+skipped by a full map; it is not set when a single PG finishes; and in a
+chain of migrations it is set for the latest source, not for the older
+stub that the client may have mapped.
+
+So don't go by the epoch: when a new osdmap makes a source of the pool
+that a write was last sent to, send the write to that very pool until it
+has answered it from its log or redirected it.  No other pool can have
+applied it.  A watch or a notify has nothing to ask the source: it is
+registered again wherever it is sent, so it follows the migration.
+
+Later writes to the object must not get to the target ahead of a write
+that asks the source.  An OSD applies a client's writes to an object in
+the order of their tids, and with osd_debug_op_order set, as in
+teuthology, it aborts with "out of order op" if they come in another.
+So they go to the source as well for as long as an earlier one asks, and
+the source redirects them in order.  That includes registering a watch
+again: the watch is linked to its OSD in the target, but the request goes
+to the source, and no ping is sent until it is through, as the OSD would
+fail a ping that comes ahead of the reconnect.  This applies in the epoch
+that forces the resend, too, when a write last sent to the target goes to
+the source.
+
+A ping is a write as well.  Left at the source when its watch moves, it
+would have the registration follow it there, so registering a watch again
+cancels the ping it has out.
+
+Check the force resend epoch of the pool a request is sent to as well as
+that of its base pool: once a pool has migrated, its PGs are merged in
+the target, and the monitors set it at each step.  This takes in the
+cache tier a request is sent to, which libceph didn't check before, as
+Objecter does with the pool migration fix pack.
 
 Written with the help of Claude Code, an AI coding assistant.
 
 Link: https://github.com/ceph/ceph/pull/69112
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
+Link: https://github.com/ceph/ceph/pull/72783
 Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
 ---
- include/linux/ceph/osd_client.h |   1 +
- net/ceph/osd_client.c           | 250 +++++++++++++++++++++++++++++++++++++++-
- 2 files changed, 245 insertions(+), 6 deletions(-)
+ include/linux/ceph/osd_client.h |   4 +
+ include/linux/ceph/osdmap.h     |   5 +
+ net/ceph/osd_client.c           | 288 +++++++++++++++++++++++++++++++++++++++-
+ net/ceph/osdmap.c               |   6 +
+ 4 files changed, 299 insertions(+), 4 deletions(-)
 
 diff --git a/include/linux/ceph/osd_client.h b/include/linux/ceph/osd_client.h
-index ccba43d69f23..2e698998400e 100644
+index 491d0e4e0d4e..ccba43d69f23 100644
 --- a/include/linux/ceph/osd_client.h
 +++ b/include/linux/ceph/osd_client.h
-@@ -428,6 +428,7 @@ struct ceph_osd_client {
+@@ -224,11 +224,14 @@ struct ceph_osd_request_target {
+ 	bool sort_bitwise;
+ 	bool recovery_deletes;
+ 	bool ec_optimizations;
++	bool pg_migrating;
++	bool pool_pgs_migrating;
+ 	struct ceph_peering_crush peering_crush;
+ 
+ 	unsigned int flags;                /* CEPH_OSD_FLAG_* */
+ 	bool used_replica;
+ 	bool paused;
++	s64 ask_pool;                      /* see calc_migration_target() */
+ 
+ 	u32 epoch;
+ 	u32 last_force_resend;
+@@ -425,6 +428,7 @@ struct ceph_osd_client {
  	struct rb_root         linger_requests; /* lingering requests */
  	struct rb_root         map_checks;
  	struct rb_root         linger_map_checks;
-+	struct rb_root         migration_wms; /* PG -> migration watermark */
- 	bool                   asks_source; /* a request may have ->ask_pool */
++	bool                   asks_source; /* a request may have ->ask_pool */
  	atomic_t               num_requests;
  	atomic_t               num_homeless;
+ 	int                    abort_err;
+diff --git a/include/linux/ceph/osdmap.h b/include/linux/ceph/osdmap.h
+index 78800994a383..f20ee58c75aa 100644
+--- a/include/linux/ceph/osdmap.h
++++ b/include/linux/ceph/osdmap.h
+@@ -41,6 +41,7 @@ int ceph_spg_compare(const struct ceph_spg *lhs, const struct ceph_spg *rhs);
+ #define CEPH_POOL_FLAG_FULL_QUOTA	(1ULL << 10) /* pool ran out of quota,
+ 							will set FULL too */
+ #define CEPH_POOL_FLAG_NEARFULL		(1ULL << 11) /* pool is nearfull */
++#define CEPH_POOL_FLAG_EIO		(1ULL << 16) /* fail all ops with EIO */
+ #define CEPH_POOL_FLAG_EC_OPTIMIZATIONS	(1ULL << 19) /* optimized EC */
+ 
+ #define CEPH_POOL_MAX_SHARDS		128 /* shard_id_set */
+@@ -325,6 +326,10 @@ bool ceph_is_new_interval(const struct ceph_osds *old_acting,
+ 			  bool new_recovery_deletes,
+ 			  bool old_ec_optimizations,
+ 			  bool new_ec_optimizations,
++			  bool old_pg_migrating,
++			  bool new_pg_migrating,
++			  bool old_pool_pgs_migrating,
++			  bool new_pool_pgs_migrating,
+ 			  const struct ceph_peering_crush *old_peering_crush,
+ 			  const struct ceph_peering_crush *new_peering_crush,
+ 			  const struct ceph_pg *pgid);
 diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index ae488c721702..e6d3eb177dcc 100644
+index c5042365fa6d..ae488c721702 100644
 --- a/net/ceph/osd_client.c
 +++ b/net/ceph/osd_client.c
-@@ -58,6 +58,10 @@ static void unlink_linger(struct ceph_osd *osd,
- 			  struct ceph_osd_linger_request *lreq);
- static void clear_backoffs(struct ceph_osd *osd);
- static void kick_osd_requests(struct ceph_osd *osd);
-+static bool below_migration_wm(struct ceph_osd_client *osdc,
-+			       const struct ceph_osd_request_target *t,
-+			       const struct ceph_pg *raw_pgid,
-+			       const struct ceph_pg *pgid);
+@@ -3,12 +3,14 @@
+ #include <linux/ceph/ceph_debug.h>
  
- #if 1
- static inline bool rwsem_is_wrlocked(struct rw_semaphore *sem)
-@@ -1664,8 +1668,8 @@ static bool has_pg_migrated(const struct ceph_pg_pool_info *pi, u32 seed)
-  * that holds the object, as Objecter does.  The tip of a migration chain
-  * carries the pool's name, so go back to the chain's root first, then to
-  * the latest source, and on to the target once the object's PG has
-- * migrated.  Ops for a pool flagged EIO on the way are sent to it, for its
-- * OSDs to fail them.
-+ * migrated or the object sorts below the PG's watermark.  Ops for a pool
-+ * flagged EIO on the way are sent to it, for its OSDs to fail them.
-  *
-  * @force_resend: the pool has @t sent again in this epoch, as the monitors
-  * make it do each time a migration changes where requests go: send it to
-@@ -1735,7 +1739,13 @@ static int calc_migration_target(struct ceph_osd_client *osdc,
- 		pgid.pool = raw_pgid.pool;
- 		pgid.seed = ceph_stable_mod(raw_pgid.seed, pi->pg_num,
- 					    pi->pg_num_mask);
--		migrated = has_pg_migrated(pi, pgid.seed) && !force_resend;
-+		if (has_pg_migrated(pi, pgid.seed))
-+			migrated = !force_resend;
-+		else if (is_pg_migrating(pi, pgid.seed))
-+			migrated = below_migration_wm(osdc, t, &raw_pgid,
-+						      &pgid);
-+		else
-+			migrated = false;
- 	}
- 	if (migrated)
- 		pi = tpi;
-@@ -2271,6 +2281,57 @@ static void hoid_fill_from_target(struct ceph_hobject_id *hoid,
- 	ceph_hoid_build_hash_cache(hoid);
- }
+ #include <linux/module.h>
++#include <linux/bsearch.h>
+ #include <linux/err.h>
+ #include <linux/highmem.h>
+ #include <linux/mm.h>
+ #include <linux/overflow.h>
+ #include <linux/pagemap.h>
+ #include <linux/slab.h>
++#include <linux/sort.h>
+ #include <linux/uaccess.h>
+ #include <linux/wait_bit.h>
+ #ifdef CONFIG_BLOCK
+@@ -455,11 +457,14 @@ static void target_copy(struct ceph_osd_request_target *dest,
+ 	dest->sort_bitwise = src->sort_bitwise;
+ 	dest->recovery_deletes = src->recovery_deletes;
+ 	dest->ec_optimizations = src->ec_optimizations;
++	dest->pg_migrating = src->pg_migrating;
++	dest->pool_pgs_migrating = src->pool_pgs_migrating;
+ 	dest->peering_crush = src->peering_crush; /* struct */
  
-+/*
-+ * The migration watermark of a PG of a migration source: objects that
-+ * sort below it are in the target pool.
-+ */
-+struct migration_wm {
-+	struct rb_node node;
-+	struct ceph_pg pgid;
-+	struct ceph_hobject_id *wm;
-+};
-+
-+static struct migration_wm *alloc_migration_wm(void)
+ 	dest->flags = src->flags;
+ 	dest->used_replica = src->used_replica;
+ 	dest->paused = src->paused;
++	dest->ask_pool = src->ask_pool;
+ 
+ 	dest->epoch = src->epoch;
+ 	dest->last_force_resend = src->last_force_resend;
+@@ -1636,6 +1641,124 @@ enum calc_target_result {
+ 	CALC_TARGET_POOL_DNE,
+ };
+ 
++static int cmp_u32(const void *a, const void *b)
 +{
-+	struct migration_wm *mw;
-+
-+	mw = kzalloc_obj(*mw, GFP_NOIO);
-+	if (!mw)
-+		return NULL;
-+
-+	RB_CLEAR_NODE(&mw->node);
-+	return mw;
++	return cmp_int(*(const u32 *)a, *(const u32 *)b);
 +}
 +
-+static void free_migration_wm(struct migration_wm *mw)
++static bool is_pg_migrating(const struct ceph_pg_pool_info *pi, u32 seed)
 +{
-+	WARN_ON(!RB_EMPTY_NODE(&mw->node));
-+
-+	free_hoid(mw->wm);
-+	kfree(mw);
++	return bsearch(&seed, pi->migrating_pgs, pi->num_migrating_pgs,
++		       sizeof(seed), cmp_u32);
 +}
 +
-+DEFINE_RB_FUNCS2(migration_wm, struct migration_wm, pgid, ceph_pg_compare,
-+		 RB_BYPTR, const struct ceph_pg *, node)
-+
-+static bool below_migration_wm(struct ceph_osd_client *osdc,
-+			       const struct ceph_osd_request_target *t,
-+			       const struct ceph_pg *raw_pgid,
-+			       const struct ceph_pg *pgid)
++/* a PG of a migration source that has finished migrating */
++static bool has_pg_migrated(const struct ceph_pg_pool_info *pi, u32 seed)
 +{
-+	struct migration_wm *mw;
-+	struct ceph_hobject_id hoid;
-+
-+	mw = lookup_migration_wm(&osdc->migration_wms, pgid);
-+	if (!mw)
-+		return false;
-+
-+	hoid_fill_from_target(&hoid, t);
-+	hoid.hash = raw_pgid->seed;
-+	ceph_hoid_build_hash_cache(&hoid);
-+	return hoid_compare(&hoid, mw->wm) < 0;
-+}
-+
- static bool should_plug_request(struct ceph_osd_request *req)
- {
- 	struct ceph_osd *osd = req->r_osd;
-@@ -2737,7 +2798,6 @@ static void __submit_request(struct ceph_osd_request *req, bool wrlocked)
- 	bool need_send = false;
- 	bool promoted = false;
- 
--	WARN_ON(req->r_tid);
- 	dout("%s req %p wrlocked %d\n", __func__, req, wrlocked);
- 
- again:
-@@ -2806,9 +2866,11 @@ static void __submit_request(struct ceph_osd_request *req, bool wrlocked)
- 	/*
- 	 * Assign the tid atomically with send_request() to protect
- 	 * multiple writes to the same object from racing with each
--	 * other, resulting in out of order ops on the OSDs.
-+	 * other, resulting in out of order ops on the OSDs.  A request
-+	 * that a pool migration moves comes with its tid and keeps it.
- 	 */
--	req->r_tid = atomic64_inc_return(&osdc->last_tid);
-+	if (!req->r_tid)
-+		req->r_tid = atomic64_inc_return(&osdc->last_tid);
- 	link_request(osd, req);
- 	if (need_send)
- 		send_request(req);
-@@ -2845,6 +2907,8 @@ static void account_request(struct ceph_osd_request *req)
- 
- static void submit_request(struct ceph_osd_request *req, bool wrlocked)
- {
-+	WARN_ON(req->r_tid);
-+
- 	ceph_osdc_get_request(req);
- 	account_request(req);
- 	__submit_request(req, wrlocked);
-@@ -4200,6 +4264,145 @@ static int decode_MOSDOpReply(const struct ceph_msg *msg, struct MOSDOpReply *m)
- 	return -EINVAL;
- }
- 
-+/* Compare @hoid with the head of the watermark @wm. */
-+static int hoid_compare_wm(const struct ceph_hobject_id *hoid,
-+			   const struct ceph_hobject_id *wm)
-+{
-+	struct ceph_hobject_id head = *wm;
-+
-+	head.snapid = CEPH_NOSNAP;
-+	return hoid_compare(hoid, &head);
++	return pi->migration_target >= 0 && seed >= pi->lowest_migrated_pg &&
++	       !is_pg_migrating(pi, seed);
 +}
 +
 +/*
-+ * Move to @resend the requests on @osd for objects of PG @pgid between
-+ * its watermark @mw, if it has one, and @wm, request @tid among them.
++ * While its pool takes part in a pool migration, send @t to the pool
++ * that holds the object, as Objecter does.  The tip of a migration chain
++ * carries the pool's name, so go back to the chain's root first, then to
++ * the latest source, and on to the target once the object's PG has
++ * migrated.  Ops for a pool flagged EIO on the way are sent to it, for its
++ * OSDs to fail them.
++ *
++ * @force_resend: the pool has @t sent again in this epoch, as the monitors
++ * make it do each time a migration changes where requests go: send it to
++ * the source although its PG has migrated, as Objecter does.
++ *
++ * ->ask_pool: @t is a write that was last sent to a pool that is a
++ * source by now, and that pool has not redirected it since.  It may have
++ * applied the write, with the reply lost or still to come, and only it
++ * knows: an object that was deleted, for one, took no record of its
++ * requests to the target.  So the write goes back to that very pool, to be
++ * answered from the log there or redirected.  The force resend epoch alone
++ * is not enough: the client may see it only together with later ones, and
++ * by then the pool can be an older stub of the chain than the latest
++ * source.  Later writes to the object go to that pool too meanwhile, see
++ * follow_earlier_write().
 + */
-+static void collect_migrated_requests(struct ceph_osd *osd,
-+				      const struct ceph_pg *pgid,
-+				      const struct migration_wm *mw,
-+				      const struct ceph_hobject_id *wm,
-+				      u64 tid, struct rb_root *resend)
++static int calc_migration_target(struct ceph_osd_client *osdc,
++				 struct ceph_osd_request_target *t,
++				 struct ceph_pg_pool_info **ppi,
++				 bool force_resend)
 +{
++	struct ceph_osdmap *map = osdc->osdmap;
++	struct ceph_pg_pool_info *pi = *ppi;
++	struct ceph_pg_pool_info *tpi;
++	struct ceph_pg raw_pgid, pgid;
++	bool migrated;
++
++	if (pi->migration_root >= 0) {
++		pi = ceph_pg_pool_by_id(map, pi->migration_root);
++		if (!pi)
++			return -ENOENT;
++	}
++	if (pi->migration_target < 0)
++		goto out;
++
++	tpi = ceph_pg_pool_by_id(map, pi->migration_target);
++	if (!tpi)
++		return -ENOENT;
++
++	if (t->ask_pool && !(tpi->flags & CEPH_POOL_FLAG_EIO)) {
++		struct ceph_pg_pool_info *last_pi =
++			ceph_pg_pool_by_id(map, t->ask_pool);
++
++		if (last_pi && last_pi->migration_target >= 0) {
++			pi = last_pi;
++			goto out;
++		}
++	}
++
++	if (tpi->flags & CEPH_POOL_FLAG_EIO) {
++		migrated = true;	/* failing all ops */
++	} else if (tpi->migration_src < 0) {
++		migrated = !force_resend;	/* finished */
++	} else {
++		if (tpi->migration_src != pi->id) {
++			/* cascaded migration: start from the latest source */
++			pi = ceph_pg_pool_by_id(map, tpi->migration_src);
++			if (!pi)
++				return -ENOENT;
++			if (pi->flags & CEPH_POOL_FLAG_EIO)
++				goto out;
++		}
++
++		t->target_oloc.pool = pi->id;
++		__ceph_object_locator_to_pg(pi, &t->target_oid,
++					    &t->target_oloc, &raw_pgid);
++		pgid.pool = raw_pgid.pool;
++		pgid.seed = ceph_stable_mod(raw_pgid.seed, pi->pg_num,
++					    pi->pg_num_mask);
++		migrated = has_pg_migrated(pi, pgid.seed) && !force_resend;
++	}
++	if (migrated)
++		pi = tpi;
++
++out:
++	t->target_oloc.pool = pi->id;
++	*ppi = pi;
++	return 0;
++}
++
++/* The pool @t was last targeted at is the source of a pool migration now. */
++static bool sent_to_migration_source(struct ceph_osd_client *osdc,
++				     const struct ceph_osd_request_target *t)
++{
++	struct ceph_pg_pool_info *pi;
++
++	if (!t->pg_num)
++		return false;	/* not targeted yet */
++
++	pi = ceph_pg_pool_by_id(osdc->osdmap, t->pgid.pool);
++	return pi && pi->migration_target >= 0;
++}
++
+ static bool target_force_resend(struct ceph_osd_client *osdc,
+ 				struct ceph_osd_request_target *t,
+ 				const struct ceph_pg_pool_info *pi)
+@@ -1662,14 +1785,16 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 	bool is_read = t->flags & CEPH_OSD_FLAG_READ;
+ 	bool is_write = t->flags & CEPH_OSD_FLAG_WRITE;
+ 	bool force_resend = false;
++	s64 checked_pool;
+ 	bool unpaused = false;
+ 	bool legacy_change = false;
+ 	bool split_or_merge = false;
+ 	bool sort_bitwise = ceph_osdmap_flag(osdc, CEPH_OSDMAP_SORTBITWISE);
+ 	bool recovery_deletes = ceph_osdmap_flag(osdc,
+ 						 CEPH_OSDMAP_RECOVERY_DELETES);
+-	bool ec_optimizations;
++	bool ec_optimizations, pg_migrating, pool_pgs_migrating;
+ 	enum calc_target_result ct_res;
++	u32 last_epoch = t->epoch;
+ 
+ 	t->epoch = osdc->osdmap->epoch;
+ 	pi = ceph_pg_pool_by_id(osdc->osdmap, t->base_oloc.pool);
+@@ -1712,10 +1837,45 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 		t->flags &= ~(CEPH_OSD_FLAG_BALANCE_READS |
+ 			      CEPH_OSD_FLAG_LOCALIZE_READS);
+ 
++	checked_pool = t->target_oloc.pool;
++	/*
++	 * Only for a new osdmap: in the same epoch, @t is here because the
++	 * source has redirected it.  A linger request (@any_change) follows
++	 * the migration, it has nothing to ask.
++	 */
++	if (is_write && !any_change && last_epoch < t->epoch &&
++	    sent_to_migration_source(osdc, t)) {
++		t->ask_pool = t->pgid.pool;
++		osdc->asks_source = true;
++	}
++	if (calc_migration_target(osdc, t, &pi, force_resend)) {
++		t->osd = CEPH_HOMELESS_OSD;
++		ct_res = CALC_TARGET_POOL_DNE;
++		goto out;
++	}
++	/*
++	 * In its force resend epoch @t goes to the source although its PG
++	 * may have migrated: later writes must know at once.
++	 */
++	if (force_resend && is_write && !any_change && !t->ask_pool &&
++	    pi->migration_target >= 0) {
++		t->ask_pool = pi->id;
++		osdc->asks_source = true;
++	}
++	/* PG merges in the pool a migration sends it to */
++	if (t->target_oloc.pool != checked_pool &&
++	    target_force_resend(osdc, t, pi))
++		force_resend = true;
++
+ 	__ceph_object_locator_to_pg(pi, &t->target_oid, &t->target_oloc, &pgid);
+ 	last_pgid.pool = pgid.pool;
+ 	last_pgid.seed = ceph_stable_mod(pgid.seed, t->pg_num, t->pg_num_mask);
+ 	ec_optimizations = pi->flags & CEPH_POOL_FLAG_EC_OPTIMIZATIONS;
++	/* the object's PG in this map: last_pgid is PG 0 at first */
++	pg_migrating = is_pg_migrating(pi, ceph_stable_mod(pgid.seed,
++							   pi->pg_num,
++							   pi->pg_num_mask));
++	pool_pgs_migrating = pi->num_migrating_pgs;
+ 
+ 	ceph_pg_to_up_acting_osds(osdc->osdmap, pi, &pgid, &up, &acting);
+ 	/* an OSD drops a read that it got as a replica in an earlier interval */
+@@ -1736,6 +1896,10 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 				 recovery_deletes,
+ 				 t->ec_optimizations,
+ 				 ec_optimizations,
++				 t->pg_migrating,
++				 pg_migrating,
++				 t->pool_pgs_migrating,
++				 pool_pgs_migrating,
+ 				 &t->peering_crush,
+ 				 &pi->peering_crush,
+ 				 &last_pgid))
+@@ -1772,6 +1936,8 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 		t->sort_bitwise = sort_bitwise;
+ 		t->recovery_deletes = recovery_deletes;
+ 		t->ec_optimizations = ec_optimizations;
++		t->pg_migrating = pg_migrating;
++		t->pool_pgs_migrating = pool_pgs_migrating;
+ 		t->peering_crush = pi->peering_crush; /* struct */
+ 
+ 		if ((t->flags & (CEPH_OSD_FLAG_BALANCE_READS |
+@@ -2503,6 +2669,65 @@ static bool sparse_read_overflows(struct ceph_osd_request *req)
+ 	return false;
+ }
+ 
++/* The pool at the end of the migration chain that @pool_id is in. */
++static s64 migration_tip(struct ceph_osdmap *map, s64 pool_id)
++{
++	struct ceph_pg_pool_info *pi;
++
++	/* a target is newer than its source, so its id is higher */
++	while ((pi = ceph_pg_pool_by_id(map, pool_id)) &&
++	       pi->migration_target > pool_id)
++		pool_id = pi->migration_target;
++	return pool_id;
++}
++
++static s64 osd_asks_pool(struct ceph_osd *osd,
++			 const struct ceph_osd_request_target *t, s64 tip)
++{
++	struct ceph_osdmap *map = osd->o_osdc->osdmap;
++	s64 pool = 0;
 +	struct rb_node *n;
 +
 +	mutex_lock(&osd->lock);
-+	for (n = rb_first(&osd->o_requests); n; ) {
-+		struct ceph_osd_request *req =
-+		    rb_entry(n, struct ceph_osd_request, r_node);
-+		struct ceph_hobject_id hoid;
++	for (n = rb_last(&osd->o_requests); n; n = rb_prev(n)) {
++		const struct ceph_osd_request_target *ot =
++			&rb_entry(n, struct ceph_osd_request, r_node)->r_t;
 +
-+		n = rb_next(n); /* unlink_request() */
-+
-+		if (ceph_pg_compare(&req->r_t.spgid.pgid, pgid))
-+			continue;
-+
-+		hoid_fill_from_target(&hoid, &req->r_t);
-+		if (req->r_tid != tid &&
-+		    ((mw && hoid_compare_wm(&hoid, mw->wm) < 0) ||
-+		     hoid_compare_wm(&hoid, wm) >= 0))
-+			continue;
-+
-+		dout("%s req %p tid %llu resend\n", __func__, req, req->r_tid);
-+		if (req->r_tid == tid)
-+			req->r_t.ask_pool = 0;	/* the source's answer */
-+		cancel_map_check(req);
-+		unlink_request(osd, req);
-+		insert_request(resend, req);
++		if (ot->ask_pool &&
++		    !strcmp(ot->base_oid.name, t->base_oid.name) &&
++		    ot->base_oloc.pool_ns == t->base_oloc.pool_ns &&
++		    migration_tip(map, ot->ask_pool) == tip) {
++			pool = ot->ask_pool;
++			break;
++		}
 +	}
 +	mutex_unlock(&osd->lock);
++	return pool;
 +}
 +
 +/*
-+ * The source of a pool migration redirected request @tid because its
-+ * object has migrated, with PG @pgid's watermark @wm.  Resend, in tid
-+ * order, the requests on any OSD for objects between the old watermark and
-+ * @wm, @tid among them, so that they reach the target in the order they
-+ * were sent.  They keep their tids, as in a resend for a new osdmap: the
-+ * source may have applied one whose reply is still to come, and the target
-+ * knows the requests applied to an object it was given by them.  A late
-+ * reply to the earlier attempt is ignored as such.  @new_mw keeps the
-+ * watermark of a PG that has none yet: without it, request @tid fails with
-+ * -ENOMEM rather than going back to the source.  Takes ownership of @wm
-+ * and @new_mw.
++ * While an earlier write to the object asks the source of a pool migration
++ * (->ask_pool), a new one must not go to the target ahead of it.  Have it
++ * follow: the source redirects them in the order they were sent.
 + */
-+static void handle_migration_redirect(struct ceph_osd_client *osdc,
-+				      struct ceph_osd *osd,
-+				      const struct ceph_pg *pgid,
-+				      struct ceph_hobject_id *wm,
-+				      struct migration_wm *new_mw, u64 tid)
++static void follow_earlier_write(struct ceph_osd_client *osdc,
++				 struct ceph_osd_request_target *t)
 +{
-+	struct migration_wm *mw;
-+	struct rb_root resend = RB_ROOT;
 +	struct rb_node *n;
++	s64 tip;
++
++	if (!osdc->asks_source || t->ask_pool ||
++	    !(t->flags & CEPH_OSD_FLAG_WRITE))
++		return;
++
++	tip = migration_tip(osdc->osdmap, t->base_oloc.pool);
++	for (n = rb_first(&osdc->osds); n && !t->ask_pool; n = rb_next(n))
++		t->ask_pool = osd_asks_pool(rb_entry(n, struct ceph_osd,
++						     o_node), t, tip);
++	if (!t->ask_pool)
++		t->ask_pool = osd_asks_pool(&osdc->homeless_osd, t, tip);
++}
++
+ static void __submit_request(struct ceph_osd_request *req, bool wrlocked)
+ {
+ 	struct ceph_osd_client *osdc = req->r_osdc;
+@@ -2516,6 +2741,8 @@ static void __submit_request(struct ceph_osd_request *req, bool wrlocked)
+ 	dout("%s req %p wrlocked %d\n", __func__, req, wrlocked);
+ 
+ again:
++	if (!req->r_tid)
++		follow_earlier_write(osdc, &req->r_t);
+ 	ct_res = calc_target(osdc, &req->r_t, false);
+ 	if (ct_res == CALC_TARGET_POOL_DNE && !wrlocked)
+ 		goto promote;
+@@ -3297,6 +3524,16 @@ static void send_linger(struct ceph_osd_linger_request *lreq)
+ 			cancel_linger_request(lreq->reg_req);
+ 		ceph_osdc_put_request(lreq->reg_req);
+ 	}
++	/*
++	 * A ping that is still at the source of a pool migration would have
++	 * the new request follow it there, see follow_earlier_write().
++	 */
++	if (lreq->ping_req) {
++		if (lreq->ping_req->r_osd)
++			cancel_linger_request(lreq->ping_req);
++		ceph_osdc_put_request(lreq->ping_req);
++		lreq->ping_req = NULL;
++	}
+ 
+ 	req = ceph_osdc_alloc_request(osdc, NULL, 1, true, GFP_NOIO);
+ 	BUG_ON(!req);
+@@ -3387,6 +3624,11 @@ static void send_linger_ping(struct ceph_osd_linger_request *lreq)
+ 	if (lreq->abort_ctx && READ_ONCE(lreq->abort_ctx->abort_err))
+ 		return;
+ 
++	/* the OSD fails a ping that comes ahead of the reconnect */
++	if (lreq->reg_req && lreq->reg_req->r_osd &&
++	    lreq->reg_req->r_t.ask_pool)
++		return;
++
+ 	lreq->ping_sent = jiffies;
+ 	dout("%s lreq %p linger_id %llu ping_sent %lu register_gen %u\n",
+ 	     __func__, lreq, lreq->linger_id, lreq->ping_sent,
+@@ -3430,7 +3672,7 @@ static void linger_submit(struct ceph_osd_linger_request *lreq)
+ 	down_write(&osdc->lock);
+ 	linger_register(lreq);
+ 
+-	calc_target(osdc, &lreq->t, false);
++	calc_target(osdc, &lreq->t, true);
+ 	osd = lookup_create_osd(osdc, lreq->t.osd, true);
+ 	link_linger(osd, lreq);
+ 
+@@ -4127,6 +4369,35 @@ static bool target_pool_cleared_full(struct ceph_osd_client *osdc,
+ 	       pool_cleared_full(osdc, t->target_oloc.pool);
+ }
+ 
++static bool osd_asks_source(struct ceph_osd *osd)
++{
++	bool asks = false;
++	struct rb_node *n;
++
++	mutex_lock(&osd->lock);
++	for (n = rb_first(&osd->o_requests); n && !asks; n = rb_next(n))
++		asks = rb_entry(n, struct ceph_osd_request,
++				r_node)->r_t.ask_pool;
++	mutex_unlock(&osd->lock);
++	return asks;
++}
++
++/* Spare new writes the search in follow_earlier_write(). */
++static void update_asks_source(struct ceph_osd_client *osdc)
++{
++	struct rb_node *n;
++	bool asks;
 +
 +	verify_osdc_wrlocked(osdc);
-+
-+	mw = lookup_migration_wm(&osdc->migration_wms, pgid);
-+	if (!mw && !new_mw) {
-+		struct ceph_osd_request *req;
-+
-+		mutex_lock(&osd->lock);
-+		req = lookup_request(&osd->o_requests, tid);
-+		if (req)
-+			complete_request(req, -ENOMEM);
-+		mutex_unlock(&osd->lock);
-+		free_hoid(wm);
++	if (!osdc->asks_source)
 +		return;
-+	}
 +
-+	/* a replica or direct read is on another OSD than the primary's */
-+	for (n = rb_first(&osdc->osds); n; n = rb_next(n))
-+		collect_migrated_requests(rb_entry(n, struct ceph_osd, o_node),
-+					  pgid, mw, wm, tid, &resend);
-+	collect_migrated_requests(&osdc->homeless_osd, pgid, mw, wm, tid,
-+				  &resend);
-+
-+	if (!mw) {
-+		mw = new_mw;
-+		new_mw = NULL;
-+		mw->pgid = *pgid;
-+		swap(mw->wm, wm);
-+		insert_migration_wm(&osdc->migration_wms, mw);
-+	} else if (hoid_compare(wm, mw->wm) > 0) {
-+		swap(mw->wm, wm);
-+	}
-+	free_hoid(wm);
-+	if (new_mw)
-+		free_migration_wm(new_mw);
-+
-+	for (n = rb_first(&resend); n; ) {
-+		struct ceph_osd_request *req =
-+		    rb_entry(n, struct ceph_osd_request, r_node);
-+
-+		n = rb_next(n); /* erase_request() */
-+
-+		erase_request(&resend, req);
-+		__submit_request(req, true);
-+	}
++	asks = osd_asks_source(&osdc->homeless_osd);
++	for (n = rb_first(&osdc->osds); n && !asks; n = rb_next(n))
++		asks = osd_asks_source(rb_entry(n, struct ceph_osd, o_node));
++	osdc->asks_source = asks;
 +}
 +
-+/* Forget the watermarks of PGs that are no longer migrating. */
-+static void prune_migration_wms(struct ceph_osd_client *osdc)
-+{
-+	struct rb_node *n;
+ static enum calc_target_result
+ recalc_linger_target(struct ceph_osd_linger_request *lreq)
+ {
+@@ -4334,7 +4605,10 @@ static void kick_requests(struct ceph_osd_client *osdc,
+ 
+ 		osd = lookup_create_osd(osdc, req->r_t.osd, true);
+ 		link_request(osd, req);
+-		if (!req->r_linger) {
++		/* a registration that asks the source isn't with its lreq */
++		lreq = req->r_linger ? req->r_priv : NULL;
++		if (!lreq ||
++		    (req->r_t.ask_pool && list_empty(&lreq->scan_item))) {
+ 			if (!osd_homeless(osd) && !req->r_t.paused)
+ 				send_request(req);
+ 		} else {
+@@ -4348,6 +4622,8 @@ static void kick_requests(struct ceph_osd_client *osdc,
+ 
+ 		list_del_init(&lreq->scan_item);
+ 	}
 +
-+	for (n = rb_first(&osdc->migration_wms); n; ) {
-+		struct migration_wm *mw =
-+		    rb_entry(n, struct migration_wm, node);
-+		struct ceph_pg_pool_info *pi;
-+
-+		n = rb_next(n); /* erase_migration_wm() */
-+
-+		pi = ceph_pg_pool_by_id(osdc->osdmap, mw->pgid.pool);
-+		if (pi && is_pg_migrating(pi, mw->pgid.seed))
-+			continue;
-+
-+		erase_migration_wm(&osdc->migration_wms, mw);
-+		free_migration_wm(mw);
-+	}
-+}
-+
++	update_asks_source(osdc);
+ }
+ 
  /*
-  * Handle MOSDOpReply.  Set ->r_result and call the callback if it is
-  * specified.
-@@ -4256,6 +4459,30 @@ static void handle_reply(struct ceph_osd *osd, struct ceph_msg *msg)
- 		WARN_ON(1); /* MOSDOpReply v4 is assumed */
- 	}
+@@ -4522,9 +4798,13 @@ static void kick_osd_requests(struct ceph_osd *osd)
+ 		struct ceph_osd_request *req =
+ 		    rb_entry(n, struct ceph_osd_request, r_node);
  
-+	if (m.redirect.migration_wm) {
-+		struct ceph_pg pgid = m.pgid; /* struct */
-+		struct migration_wm *mw;
++		struct ceph_osd_linger_request *lreq =
++		    req->r_linger ? req->r_priv : NULL;
 +
-+		dout("req %p tid %llu migration redirect pool %lld\n", req,
-+		     req->r_tid, m.redirect.oloc.pool);
-+		mutex_unlock(&osd->lock);
-+		up_read(&osdc->lock);
-+
-+		mw = alloc_migration_wm();
-+		down_write(&osdc->lock);
-+		if (osd_registered(osd)) {
-+			handle_migration_redirect(osdc, osd, &pgid,
-+						  m.redirect.migration_wm, mw,
-+						  tid);
-+		} else {
-+			free_hoid(m.redirect.migration_wm);
-+			if (mw)
-+				free_migration_wm(mw);
-+		}
-+		up_write(&osdc->lock);
-+		return;
-+	}
-+
- 	if (!ceph_oloc_empty(&m.redirect.oloc)) {
- 		dout("req %p tid %llu redirect pool %lld\n", req, req->r_tid,
- 		     m.redirect.oloc.pool);
-@@ -4551,6 +4778,7 @@ static int handle_one_map(struct ceph_osd_client *osdc,
- 	}
+ 		n = rb_next(n); /* cancel_linger_request() */
  
- 	was_full &= !ceph_osdmap_flag(osdc, CEPH_OSDMAP_FULL);
-+	prune_migration_wms(osdc);
- 	scan_requests(&osdc->homeless_osd, skipped_map, was_full, true,
- 		      need_resend, need_resend_linger);
- 
-@@ -5885,6 +6113,7 @@ int ceph_osdc_init(struct ceph_osd_client *osdc, struct ceph_client *client)
- 	osdc->linger_requests = RB_ROOT;
- 	osdc->map_checks = RB_ROOT;
- 	osdc->linger_map_checks = RB_ROOT;
-+	osdc->migration_wms = RB_ROOT;
- 	INIT_DELAYED_WORK(&osdc->timeout_work, handle_timeout);
- 	INIT_DELAYED_WORK(&osdc->osds_timeout_work, handle_osds_timeout);
- 
-@@ -5962,6 +6191,15 @@ void ceph_osdc_stop(struct ceph_osd_client *osdc)
- 	WARN_ON(atomic_read(&osdc->num_requests));
- 	WARN_ON(atomic_read(&osdc->num_homeless));
- 
-+	while (!RB_EMPTY_ROOT(&osdc->migration_wms)) {
-+		struct migration_wm *mw =
-+		    rb_entry(rb_first(&osdc->migration_wms),
-+			     struct migration_wm, node);
-+
-+		erase_migration_wm(&osdc->migration_wms, mw);
-+		free_migration_wm(mw);
-+	}
-+
- 	ceph_osdmap_destroy(osdc->osdmap);
- 	mempool_destroy(osdc->req_mempool);
- 	ceph_msgpool_destroy(&osdc->msgpool_op);
+-		if (!req->r_linger) {
++		/* see kick_requests() */
++		if (!lreq || (req->r_t.ask_pool && lreq->osd != osd)) {
+ 			if (!req->r_t.paused)
+ 				send_request(req);
+ 		} else {
+diff --git a/net/ceph/osdmap.c b/net/ceph/osdmap.c
+index 05c633a6fbb7..d92017ec3aa0 100644
+--- a/net/ceph/osdmap.c
++++ b/net/ceph/osdmap.c
+@@ -2653,6 +2653,10 @@ bool ceph_is_new_interval(const struct ceph_osds *old_acting,
+ 			  bool new_recovery_deletes,
+ 			  bool old_ec_optimizations,
+ 			  bool new_ec_optimizations,
++			  bool old_pg_migrating,
++			  bool new_pg_migrating,
++			  bool old_pool_pgs_migrating,
++			  bool new_pool_pgs_migrating,
+ 			  const struct ceph_peering_crush *old_peering_crush,
+ 			  const struct ceph_peering_crush *new_peering_crush,
+ 			  const struct ceph_pg *pgid)
+@@ -2667,6 +2671,8 @@ bool ceph_is_new_interval(const struct ceph_osds *old_acting,
+ 	       old_sort_bitwise != new_sort_bitwise ||
+ 	       old_recovery_deletes != new_recovery_deletes ||
+ 	       old_ec_optimizations != new_ec_optimizations ||
++	       old_pg_migrating != new_pg_migrating ||
++	       old_pool_pgs_migrating != new_pool_pgs_migrating ||
+ 	       memcmp(old_peering_crush, new_peering_crush,
+ 		      sizeof(*old_peering_crush));
+ }
 
 -- 
 Git-155)
