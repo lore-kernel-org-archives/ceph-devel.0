@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798826913;
-	b=ISt0bv9+Wz3fFbG8vZ8w/zFARAJX2IJJwJs0RJ5yJ1TqiafVzWBxhHdC6AfU3+7OrFyd
-	 A+EPPWwhCqV78O/UgWDeMhzzomWc/c7iLGoMglN3dddpaRqOyynv0MfpNGqHE5w3SM6ee
-	 apl135mF3GBLJwHkmPMeQXssTCsf9raDVLH7sYMxRC2qGf45JGXnIHYGopfzqQ1WnsDMK
-	 o/hmqN3GbMmjxOOgKXFBB4ZH0hnBX38sdPlSsghYtFSZzKdCjqW14TGkPD7QN/ZmQBURP
-	 8r8L7gYoknTHbtxf/tV4mdgxpjFCEBQcsVudNXqrgh6maYCnOEfCBdEkFl5u9lNJrFg==
+	t=1798826912;
+	b=0r/kJaHXCvc1QZe32ezYPi9YBzfLyHj5ttvnC++vB/vBs9YAuZ8TSFno6ALCIIHx3bNo
+	 GVJmkeMLF9OqdoJQcg/6136gmYRGncKwilNLQy0e954ZjbZQXvnIYh82V9huGBV57ZMNX
+	 wyj0//v7onJGqNx8lZOmEnAwOBU6Q1GShA6bmEvFr1nKeGzjOvWJEnY1F/wbuqXNQJNgx
+	 NZHkJRSkqI17jOUFWhaPfPcY+Gv3poK0NVMCu7nLtHWvjjhOXD6seQ2R7q4xxh6FS9JDh
+	 JdrU94KDZUIVvUIV3FJaIcYgP7+w1UJCiO7tAiLSDK7YSm765wlBHCvGZu1rFfLVjlw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798826913;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yrUYTahsXuMd7bsDj+XPYnPpY8oZZyt4CgmvtlmoziQ=;
-	b=2/1ondmTQPtojRssnf6YgJhLdqE7bz5yswpSTh5JG7i4gOawisfNUU2TPMnzzcpvqVzM
-	 fKv+Q4JPNfz7X3lbX3hJUAgRCpQ/O6ubYOfrhetn13Qr9wBlkett11IUOnu450tVrcDIc
-	 2Svy2jEjVS5EaI59cM+5VtKYVPZg3dGu/ZKCboQS8JTg09xwVwiT1aOY8MMS00BLzTcqm
-	 fLeRWzzr4Z/0FkMW0bA1INGrzsQFNuToMbgGowgZgmUUOgqEJEb8M85lYgy1A/Mbo4uzz
-	 m4a8pErw9B2xIgMYcfDadnTdtDywTyf/PlBpzGfNLtAKfiMk8wi2K4dANFsUyJB04TQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798826912;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=hoELc5z1s/P1xWkC39T+awApzCS/mXihJg/PDI3/Egw=;
+	b=ShF922p8ipIVv3qogUIw3Vwvy/63CyNir0rs0f4ZPg+TzespA8Dn4kl0YnwwhHbs8wcx
+	 qadYvdRJkbWAfJft6pinTwp+9O/jkVMe97LQfIFgKES5VIeLQ0YJqGZHMtZjW7aYlih8W
+	 CNoTr+AcphEszqNbZVWR0G47CKZb0rgDTEDXIYMgXvsNckarOMi4Ik6fDH8ty7xJEH11R
+	 +4j+jJvsSbfOgppI3bhVlKu+TT2gyyXgN2RgkQ/MzTwlp6KRhUmhCCCvxxGoiKoPS5esz
+	 b7A4TAUVv4HMtxfkyMd3MGQknnREhJWYHOkAkpMs3v551aAKk96QjZGuLycW8M0sp1A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jh2rcaD8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFl0t3Gu;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 008C7606A690;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F44D606A31F;
 	Fri,  1 Jan 2027 18:08:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jh2rcaD8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MFl0t3Gu
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798826912;
-	b=xkdRrPrAIRhJaqXg7bOd3js05Uf5NF11KCYYTONQHsupIxDHVBOsMqSkZJUJb2hOgo34
-	 ikxyWHizNP7zf8j3MDU4D/1vdMWNIDv8OBTbvopDwlvPFgnSnVhfF9qbE6uPka9k6vPUC
-	 PwyxzTC0ascP11C3oED3hKghTcmvOL3jl0baLGNyIpQJ+2VpZi3vZVuqykw7PmV3Br1ay
-	 ZHNfEZDuqpeYZJIPxbn0kxO2icIXfTbowKM8FkJVVCN38qvImHglMTsOTVazMhMm/Hszm
-	 Wj4NkGhsJFD19BDbn5wrYtfOl0ND4AIYqmVM5V0Cw5TotNjg0LkiY86vpdMrK/sMR4w==
+	t=1798826911;
+	b=ZdG3aDDdOdwHyIqFsOGUOpI/RFtEs1xVsPgdpa5DA1XI3ZV6jD7pAkCNJoWcHAM9zuSu
+	 A1qtNsKI3V9pFP44d9cq7n+keLNthQgn2pkmI+bALPP27c3sB5zBjIKIvplMk9FhAzBTy
+	 5PbqbeYRYaYX122OaYJYGtEZUM5OxmnygHfwv2G/l/8U85HzR4SDSC4DuNCTGSt1kQ8K3
+	 1yG7nfAx1OKYCTDhfdqM05ovl/0cgmGkn+K54RX9iU8Lh5OLE7AbRBpzPpM+DQB3FoPGr
+	 K29TfQoTnGU1h+dqY8rkWQbre7lKcgPe+vOcpixeIsE+SYamCFDRBJbDbzo0ib5hOng==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798826912;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yrUYTahsXuMd7bsDj+XPYnPpY8oZZyt4CgmvtlmoziQ=;
-	b=fD7JubEnfFbcfAAhPRMonlFeg+tmchLZBcYlfzlYc2UoQU7vqSRqdaOlvMcZzIIF+GBO
-	 g122ruMBRzS6IpFotpowhVsUHVISUTa0tCnhZGZrfIh3ni1IJJnD/dYqAHb/aNBGLhzjn
-	 AszMb/C5zYZ4geIcrPwWH+F1L9795QoyImI0GgcAHMULJJDzbcaB9KANiVHXb70ILJvy+
-	 N00e4F2zTuwMe4SOIloKsDsjLLCDNP+qPI5A8HbH0nvvHMCHXnpNbeGP6TN/cy1ildW7u
-	 jCJQEowHe0OmcDI/muAtIMvfV8hDB+TPkYA+j2KioYSijfl5Ij7fXpcVh4fJK9TAsSA==
+	c=relaxed/relaxed; t=1798826911;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=hoELc5z1s/P1xWkC39T+awApzCS/mXihJg/PDI3/Egw=;
+	b=J60knP8YiJF+5qupKJUp5vg97yhM8U2jDehS6QCZ7ACvq0E20DYMcrE0x0Ov4IYyxw2r
+	 yaTNlEBhXmtxV+a2UsFXbZ7WUh1F2Obz85dIyxYZuPsMZ5hTE9Opa4jPMpMR9r9m4BLdi
+	 we7mTZFm+eG+N0ZTcEt2XUu52nd7DVCdV5nLNCkcyn1PpeNjDBj4f7d9YtCxkxK9YEVsT
+	 /sc98X+yJSTFAaiXwHITTQB6Qg3bJVpN590OLd8EHPev9kkGzZcGR8U6LKpBqYJlXHnx3
+	 I8795SzJnZK0p4pU9/G+dXIPgOSkE5X63OeNiwwWkhRKK1OT8jdx69k41yYrh8deTIA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E7CB61F000D1;
+	by smtp.kernel.org (Postfix) with ESMTPS id 584C21F000C4;
 	Fri,  1 Jan 2027 18:08:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798826912;
-	bh=yrUYTahsXuMd7bsDj+XPYnPpY8oZZyt4CgmvtlmoziQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Jh2rcaD8xaDTMybYgam5JQOpWeUKhx8xhbAu4ZgMBcpEE0Qw1HxMNK5glqy14mHkJ
-	 JxcN96FGQ35FNJ6OdlcVKyKCyW1k0qi586x8YL/fLoq3udCAo9pia822q2hPKX5tlH
-	 HQc2tq0uPne0FZrsDwf+Dbc8ohZj08LqW9w5cysfUeJ5sQg6jDchh1tt4vWefdg4OL
-	 tXINanavSJRHCWgtaWOKo9iVoRNMkT+gKy7Ezq/gx7D1FShI6acHZ7SNs4B3dT29Zg
-	 5gRiL6vK2c++VfFnpjO2jlHLfmefbQOedh2US0BvbJIp0KZE3ukd4TUrKkaxzOdpRO
-	 VcTTfkp/qDvdw==
+	s=k20260515; t=1798826911;
+	bh=hoELc5z1s/P1xWkC39T+awApzCS/mXihJg/PDI3/Egw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=MFl0t3Guzeutp8fT/5vVtiBavSu3QAIp4ArlrmMnmIrMB56uGJEVNSyp7QfZ2MVaY
+	 EO6CJxHypPaVpOdx2uK72Bm1q0/u1QeP+32/9/kJzyCePRyUW8SfSb907+uVvrC7tV
+	 elp5I9bIsLFvoCNga/q7QONcdMEPmA3rWjnmrCTy/yBu7/2Y+DDNPgfSrWm754zkaG
+	 zVs2+h2Ml2IV2FdlwEaC3EMcI9TkSBjk+gg+Oidl6/IZv0Wi2w091hMB25tDQqNfWh
+	 Ib4iOCvff4gBXPwTZeKV3xnhz4OviArFcoHqXDDKNuZXFJYo02a3+Xo3ciZwm7i7ju
+	 4ZlHqoP6gdQWg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 764A155112;
-	Fri,  1 Jan 2027 18:08:31 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id AEA205510E;
+	Fri,  1 Jan 2027 18:08:30 +0000 (UTC)
 From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Date: Fri, 01 Jan 2027 18:08:17 +0000
-Subject: [PATCH v3 2/2] libceph: don't send a paused request when a backoff
+Subject: [PATCH v3 0/2] libceph: don't send a paused request when a backoff
  is lifted
+Date: Fri, 01 Jan 2027 18:08:15 +0000
+Message-Id: <20270101-libceph-backoff-unblock-pause-v3-0-6e43c5bee322@uk.ibm.com>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -84,81 +85,105 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-libceph-backoff-unblock-pause-v3-2-6e43c5bee322@uk.ibm.com>
-References: <20270101-libceph-backoff-unblock-pause-v3-0-6e43c5bee322@uk.ibm.com>
-In-Reply-To: <20270101-libceph-backoff-unblock-pause-v3-0-6e43c5bee322@uk.ibm.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4WOyw6CMBQFf4V07SV9QBFX/odx0dZbqTxKKBAN4
+ d8FdKErlpOczJyJBOwcBnKKJtLh6ILzzQLiEBFTqOaO4G4LE065ZJzlUDltsC1AK1N6a2FodOV
+ NCa0aAoJN8lQIqRMUOVkcbYfWPTf/5frhMOgHmn6VrovChd53r+3AyNbdt8XZTmtkwEBSK1FlR
+ lGTnYcydrqOja/JGhv5ry7b03GgoGiKgkt9VDr9083z/AZkFOUPLAEAAA==
+X-Change-ID: 20261219-libceph-backoff-unblock-pause-f495336b4e39
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
  Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  stable@vger.kernel.org, Alex Ainscow <aainscow@uk.ibm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798826909; l=2308;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798826909; l=3805;
  i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=sypM+bZekPVBGDiEsQsfzi6vo/AxCNVshDgLMyNqQf8=;
- b=eenrMpmCg/yp2I6ICKYSBHcsNkEEGcYnDH+ZaEtURnXUCPZQ/kfoPZLFyc/9L+rs5+Et/0uX8
- rkO021i1Oa7DjubLl9jnHtLRPnnnITd5VkOlPO4hsrVI3TEsSyESOWy
+ bh=FS3Nph/pJoVKpJ3UkeGmZAh/TM70tAyUq+YkkTg8cWI=;
+ b=NXxiEPHDY12OodYp1gNZMCmXL+pchSOgDL3vs+N73R+g/wGU3blMbkiw+6tya5i2ETU9FKmjX
+ PE0PGNUkWgaB+cRzQs9sSXphUqHFrOZmyka18xte59qNAdiLBA7KQiE
 X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
  pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
 X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
  auth_id=1568
 X-Original-From: Alex Ainscow <aainscow@uk.ibm.com>
 Reply-To: aainscow@uk.ibm.com
-Content-Transfer-Encoding: 7bit
 
-From: Alex Ainscow <aainscow@uk.ibm.com>
+When an OSD lifts a backoff, handle_backoff_unblock() sends the requests
+in the backoff's range even when they are paused, for example by "ceph
+osd set pause".  Alex Markuze found this in review of the EC direct
+reads and pool migration series.  Patch 2 fixes it.
 
-handle_backoff_unblock() sends every request in the range of the
-backoff that was lifted, including paused ones: requests held because
-the osdmap has PAUSEWR or PAUSERD, because the cluster or their pool is
-full, or because the client's osdmap is older than the epoch barrier.
-send_request() then clears the pause and the request goes out.  OSDs
-don't check the pause flags, so a write held by "ceph osd set pause" is
-applied while the pause is still on, as soon as an OSD lifts a backoff
-on its PG (for example when an OSD comes back to a PG that was below
-min_size).
+Xiubo Li pointed out that a paused RECONNECT of a watch must not be left
+unsent while its pool is full, because the pings still go out and the
+watch is lost.  That already happens without patch 2, whenever a watch
+has to reconnect while its pool is full.  Patch 1 fixes it, so that
+patch 2 doesn't add another way to lose the watch.
 
-Skip paused requests there, as kick_requests() and kick_osd_requests()
-already do: they are sent when the osdmap that unpauses them arrives.
+Patch 1 now sends all the requests that rbd makes to a watched object on
+a full pool: they add no data, and OSDs take them.  In v2 only the
+RECONNECT was sent, and it could pass a lock request that was held for
+space, for which an OSD with osd_debug_op_order set aborts.
 
-A paused RECONNECT of a watch is skipped as well.  On a full pool this
-would lose the watch, because the pings still go out, but since the
-previous patch a full pool no longer pauses a RECONNECT.  "ceph osd set
-pause" does pause it, but also stops the pings.  The epoch barrier only
-holds requests of CephFS, which has no watches.
+Tested in a QEMU guest against a Ceph main cluster, with
+osd_debug_op_order set for the full pool tests, on ceph-client testing
+215765260c84, before the rebase:
 
-Written with the help of Claude Code, an AI coding assistant.
+- A lock request, and a RECONNECT behind it, wait for a backoff in each
+  of eight images when the pool gets full, and the backoff is lifted
+  (Xiubo's first case): no OSD aborts.  With v2 three do.  Two or three
+  watches get -107 during the backoff, with v2 as well, and are
+  registered again.
+- The same with the backoff lifted by OSDs that come back: no watch is
+  lost.  With v2 all eight are, with -110.
+- Watches reconnect while the pool, then the cluster, is full: all are
+  kept, also while each image takes the exclusive lock.
+- "rbd unmap" of four images with the exclusive lock on a full pool: each
+  takes a second at most.  Without the patches it hangs.
+- "ceph osd set pause" with a write to a PG that has a backoff: the write
+  completes only after "ceph osd unset pause".
 
-Reported-by: Alex Markuze <amarkuze@redhat.com>
-Link: https://lore.kernel.org/r/20261218161255.4032691-1-amarkuze@redhat.com
-Fixes: a02a946dfe96 ("libceph: respect RADOS_BACKOFF backoffs")
-Cc: stable@vger.kernel.org # c0fe2994f9a9: libceph: make calc_target() set t->paused, not just clear it
-Cc: stable@vger.kernel.org
-Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
+Not tested there: Xiubo's second case, with both requests sent just
+before the client learns that the pool is full, and break_lock and
+set_cookie on a full pool.
+
 ---
- net/ceph/osd_client.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Changes in v3:
+- Patch 1: lock, unlock, break_lock and set_cookie don't wait for a full
+  pool either (Xiubo Li).  Before, a RECONNECT could pass a lock request
+  that was paused, or dropped by the OSD, after the RECONNECT had been
+  created, and the watch was lost while a lock request was held.
+- Patch 1: nor do a new watch and an unwatch.  With the lock calls sent
+  and a new watch held, the unlock of "rbd unmap" could pass a watch
+  that is registered again after an error.
+- Patch 1: with that, no write to a watched object waits for space, so
+  has_paused_write() is gone instead of being extended.
+- "rbd unmap" of an image with the exclusive lock no longer hangs while
+  the pool is full.
+- Patch 2: the code is unchanged.
+- Rebased on ceph-client testing f5661c82a093: the lock calls have a new
+  argument there.
+- Link to v2: https://lore.kernel.org/r/20261227-libceph-backoff-unblock-pause-v2-0-a05e326b8ab5@uk.ibm.com
 
-diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index 8712b85d94c4..0170e5a08df3 100644
---- a/net/ceph/osd_client.c
-+++ b/net/ceph/osd_client.c
-@@ -4717,10 +4717,12 @@ static void handle_backoff_unblock(struct ceph_osd *osd,
- 			 * Match against @m, not @backoff -- the PG may
- 			 * have split on the OSD.
- 			 */
--			if (target_contained_by(&req->r_t, m->begin, m->end)) {
-+			if (target_contained_by(&req->r_t, m->begin, m->end) &&
-+			    !req->r_t.paused) {
- 				/*
- 				 * If no other installed backoff applies,
--				 * resend.
-+				 * resend.  A paused request is sent when the
-+				 * osdmap that unpauses it arrives.
- 				 */
- 				send_request(req);
- 			}
+Changes in v2:
+- New patch 1: keep a watch while its pool is full (Xiubo Li).
+- Patch 2: the code is unchanged; the description now covers watches.
+- Rebased on ceph-client testing 053f1aedbe7b.
+- Link to v1: https://patch.msgid.link/20261221-libceph-backoff-unblock-pause-v1-1-60f6ea7ca0c7@uk.ibm.com
 
--- 
-Git-155)
+---
+Alex Ainscow (2):
+      libceph: keep a watch while its pool is full
+      libceph: don't send a paused request when a backoff is lifted
+
+ net/ceph/cls_lock_client.c | 20 ++++++++++++--------
+ net/ceph/osd_client.c      | 42 +++++++++++++++++++++++++++++++-----------
+ 2 files changed, 43 insertions(+), 19 deletions(-)
+---
+base-commit: f5661c82a09311edac82bf05f08d74b188e8fc2f
+change-id: 20261219-libceph-backoff-unblock-pause-f495336b4e39
+
+Best regards,
+--  
+Alex Ainscow <aainscow@uk.ibm.com>
 
 
