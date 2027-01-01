@@ -1,94 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798836086;
-	b=dXLTpeCA9lPBo1iYBoBp1s3j1LWCSg/IzSB/BW0aJLN99bYgSZsKszHOGWZFwnr0yJtM
-	 Tx9nZXHBDT4x2xVXBQISV61Ryjt68h5Pui09IfCCbhN/nNnwui5k3xH0W0rC4zDd0p6ns
-	 RINq3xUvalZfnRMi1kws6G+ByrefvlRgJHiHV+r6mgUFKE7iGaGfvsCtaGPFTmFbvOkg/
-	 GiIxVMW0uJHmno/lstXem72U7izvKZgqgg6eIVfIZWh2N7fDxa0RbLAX04l+ZbjZ/CkGA
-	 T0JCTPhFdplnvHJZ8dbgv0/SvBEBpq2lrTqbjUveBFgQIJ77G111ZlKQj4qk7ILqSlQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798836086;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=afAhEZDGyaSdxT7UkaNvv+hr5BKuRkz+55lbsrvvhNw=;
-	b=HNPdQ2zBqUT4gvP7kztXLV0XjF9rThwc3t547cM5OdDkg/ZPQsZyBig3mH53HT/0KYes
-	 uLa99Rm425TZ98vGL8orxANELrrAiMuqauFI7uNymGmwwaPKIQHDkCCmvOKoFC6wZgt5W
-	 WsLVmkvx9ZBIofg4F96yfGmxrOEbnx6IFJj2AIJI13GaeylQ+c6oQXrL4gvR2ieNU4GV3
-	 C1mTDt736vw3vdwhjPD/couMvih420IEcZyjc7sqdPSXnKqpTh2sD4VEoT2AaIPg6J7W2
-	 uKR89oY0bxTqmkNhoQkeL/f92TsjveCug44sEQC68cJuLSQ0LAbr/cWpXy1CvIcoX0Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=pass smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene.com header.i=@stellman-greene.com header.a=rsa-sha256 header.s=google header.b=t5DIysma;
-	arc=none smtp.remote-ip=209.85.219.44
-Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798846839;
+	b=4sfE7zx2Sj6HFJsKE99xeGTrLt8fVP6zikp4tJNtayJ6I1OLpYcULaH2bnkbLzdRUsVI
+	 t+Yz5u0IAPxTxtCgKWuWZ+dmjgDMrxtZxd+aog5i3PrcuwJ5PkA32v3tYY1u7sPzonFdO
+	 mtcxQqYUhOQlGesHsnhnsotdFQv73XwvQv7YBbfmcEH9qmwpTfuq2iHdm9PBAzuX0NcGK
+	 RMacBmJoc7r33mOT2EL77lX+Fb8/IqpoD7JKDFvriJTe5Jaff54MBkkSHXoQi/qElJSV7
+	 ozPInfnYKIg6hFB4IHhyxJLWznifxSuyNCVSNW6TlSpSQEfLEvwAwh2zNoZP0BO625A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798846839;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=jQK1mu2AZqu9P6ZdURntWYh9rUoM3UvBHEZjXrzoElI=;
+	b=GXC84YfITja8l50fLSzRB2jNGRr4L19gnng6XNXRD6Wx7Fh80e9NAZMlVSXuTJeAFDud
+	 eT15wrmK0XmnISXIKeth3ks1JMxovu2M/TT6cupRjCb4lV48FOQ3gS0VnqUw/bUtDkstP
+	 lxcAruCMYpk3NQC2MZdwYJqKOfTDN11aTgQfDV5tBhDZJ6WleZzuJ6sfjaDSQ7+VqeDsa
+	 +ZcU1VFbyVif7VTwu8TnLNBTDFSnVrn+R53htkQ18E4JvdRQIv6uikVYnAGejTZgP6d1f
+	 YN144vj0wgTgSxxQVbwrMx0IkK2G6StFCqgiGf37arBQsy9knTJIlkv8JB9PBiDA5og==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nOSRbXHj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A00C4606A31F;
+	Fri,  1 Jan 2027 23:40:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nOSRbXHj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798846839;
+	b=a/j9Iauk501xfu+8uwoboViPTFARM1QzyJXvGEPO8mzhGZOoUtTq0nTFIOFd6s1TjDQH
+	 02RHCwbgUY9nqyxKpAisKTm2/+0WUL0ZF/hoKAX4+iBMzFtKp0L1m5NW2b53+G4mdBQHX
+	 zTmGQlZ5/Geha+IcmIhs7SYmmAHTF9wWxiiGlaR0ZeO2A2te87yhwAhxnB0oOb3rpHIG5
+	 SnuOiNpgatP+ZzLz62YqG4P5HSOprUKqkJslxv50Flj8iEwGwGISmxQIXNQtDKA1dv1lY
+	 HDH5eiRVTwOgqsQhXNEZUnbfq3TQPT9oXfJgwpzxdkYUrg4NWPn5M0KKlFjL8y65L7Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798846839;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=jQK1mu2AZqu9P6ZdURntWYh9rUoM3UvBHEZjXrzoElI=;
+	b=HJpEeNGtXMs0iOsvVLVjjvquD+msj8LTrhs2RMyXi+kQQ5h4RvyB+REw6oJbgLmKLTVC
+	 uZb19k0Qwqmy/0Dsbn5XaM6omhrg/sMa7RMQesT4WU29+VxKPHAUVIGo8yH3eOoOQTpsU
+	 blcPUKby3yfvaFC/17aWj//Hop3SXmpY4v/ebUTJDYaa5sIKdyw2qBCkvwYBrLF/mpSP6
+	 pV9i8wDBx3Z+7V4Yt3wx75RCyv45w2ZdgvatjmM3U6LkOKERCtx82uG1DNLphgrJkNvqf
+	 5aH2I/P/8a+lr/HUdn1292v92rBl6KBKJFI9LFMTA6FFHGMGgVJ1LOEpZd2mvIF3vZg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87616606A683
-	for <ceph-devel@vger.kernel.org>; Fri,  1 Jan 2027 20:41:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87616606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene.com header.i=@stellman-greene.com header.a=rsa-sha256 header.s=google header.b=t5DIysma
-Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-924912b2c25so78718776d6.2
-        for <ceph-devel@vger.kernel.org>; Fri, 01 Jan 2027 12:41:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene.com; s=google; t=1798836084; x=1799440884; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=afAhEZDGyaSdxT7UkaNvv+hr5BKuRkz+55lbsrvvhNw=;
-        b=t5DIysmaWRGNsnAuz9Q7dqFavXU+zzPyhem9Eg2dGMJcOLnGWrgrquMfbeXIICDHKI
-         tV+xmBXkbtpz0/9IDIUMTPjqF/d4+Q7tdJWD8rFVphIEKmSkpTQLKUbWtUccwXtY/nyy
-         kQ29Fvb9h1IG7Zz5tKHEHQaur3xpNKI3FYhinO9SodrfB9hpnl/KZeHGU+2Sv5zcBGyO
-         CTPJjGPjY/FX2CDwnEl/lUDhX4IIxCJbdw4xSXcYY7TJd1DCQjF3QnzA40IXNHMaC5l5
-         qr9vpzG/kecLiON9bNHPqdwYrZdFio48M5BEAWzhebK5JUEirZt3TzY61mz81SIQiYVa
-         M7yQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798836084; x=1799440884;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=afAhEZDGyaSdxT7UkaNvv+hr5BKuRkz+55lbsrvvhNw=;
-        b=mvVFWE9xaCmnDEpmJsZuJWX1/GBygOCOA6F3JgET+3fDlJusWEJNjbzTZ9ZkW5W0rs
-         cvKFJbiE1TbF+b0mXKxVOnQ6SYVvnSQB/9xM5sfIhKUBRD9Xs1nfbvIPNiMj152h12B3
-         EVMzKgw2qpQvnQo5UdEOMwse7vLfo2kLYnnFG1pkDgOYNvyRodY7Gx8yHOa0kLHf3jpO
-         hqlud/Fo+1GJxGOWns6VNF0rK85ov9nyYjg0HgVbWlHE59kB52AFHdOAk357vXInpfE7
-         V+F90KTwei/quKXfrHNnZnQZWAQEN9tqx3pAXSbyqe754N8Aii5gElHALti5NrX26F53
-         3Cqg==
-X-Forwarded-Encrypted: i=1; AL+hErH+VS0TR+U5Vo1wW8e/G4aVbTTxUwSlZNgCcF29lCeD7WpxshpNp3Vpn+XZrwaX0L8/WuaK9WxT8qEC@vger.kernel.org
-X-Gm-Message-State: AB4q+uFY3CTjsFtlU5IyKXSa9AQFe807qPYHyejHniLr7hkdypxKJ5AX
-	im/JMozese41GT9xEE6W4p4lzg4uEoBkXFfnyC6E7CPFtFydBGKQAVJz6ZPkmmHU1dc=
-X-Gm-Gg: AZFdTZee/cCARK7jy1ICR0YDjrICX0W2fy3Y3rBRVXg/qbCYUgexPlpv1SVY9b/e8Xo
-	XG0x6HJlVv+vBZSGPO9+i0LPu9iefstL/goRvNCdlw3ARORnWuiCFZWWXMDVbxxmmoCbCjtB1If
-	f9R98yq8W/aKZ3DAy9muq7PFx6iSqjSQfR0kcN/rklZ185d/mQ4dNJgjatKHYVPujv7eW4dIuv6
-	LpbzVMMVrYYYvSBojWKXtICzHGEpOJ4HH6CHMo8xn2d9jGn1+yrVjTcw9ERgpBEaODM5Y8jYHZ7
-	nGSMkx5ZZjjtF2TZw7AOvbJWt5J5SR/h1wqgGXWrzNbtvydpgqG4T8TICt3P9FNKbaJeITFxieP
-	NqWSj7SVTGaZ2Glj/9vwY2F6FyDPuAWgFi/DkIqJeBNhYjeWSZEqavRs6opUcxoGd07XB+ygXso
-	6sS0Dq56voqF0J2dCutAmqgTqfAcm7Aym9KCZ6+SSKCN8Fj8mk8B5ErZZVOpBPbxAe3TN2W82OK
-	XUt0XXqU1uGgYVdZykACWD5u5+J1eE6+sqD3sDP7uCxVDK7xmDQRTQ1g2JLrLjX2Z055ZAMgiXR
-	l8AFyWBoUi8u7eULCPH44L/T3Z/OdAgZ8YFXTB49QJGJJ/reaKcxt45T0om6Zaw8tzrX22RgEPp
-	VnhJyy1gAVxdbD4WReQyeME/CpNl6cEL0vg9oimLT
-X-Received: by 2002:a05:6214:62d:b0:924:9eec:645c with SMTP id 6a1803df08f44-9249fb797d4mr610787676d6.3.1798836084395;
-        Fri, 01 Jan 2027 12:41:24 -0800 (PST)
-Received: from localhost.localdomain ([2605:d580:1408:89ec:f9e4:54ba:f382:9dff])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92660132145sm204523166d6.33.2027.01.01.12.41.23
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 01 Jan 2027 12:41:24 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>,
-	Xiubo Li <xiubo.li@clyso.com>
-Cc: Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] libceph: reject service tickets without an AUTH session key
-Date: Fri,  1 Jan 2027 15:41:23 -0500
-Message-ID: <20270101204123.16746-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 71EA41F000CA;
+	Fri,  1 Jan 2027 23:40:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798846839;
+	bh=jQK1mu2AZqu9P6ZdURntWYh9rUoM3UvBHEZjXrzoElI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=nOSRbXHjyJ2r8NetggJMTYTr9suxrnBVZehEjP3BwCv0ylgHN+Cm7+KTbzAr3PmYp
+	 aSgwdt0bh/8DW/3GUWympuFsj07OOLuY690lB1tBQF8iefxjBO/Xb6XVddXhc5b+Mz
+	 yKJ13VjUmPFYJdz4xT76lSJMKPanNZCS7fLXBLjuRh4K+GnWFrwBkqvdt65F92ZXD7
+	 j15MlBvVWpME0aHaJGGCSCxaxlhovw/VoJ7DJXvagjfKSCaHaT396tEJW2hBEG6Xnl
+	 jFE+kbTjMU7qnQv2iDt31OZmX0sHTvNv2Hw57MDGgqzdlrTdCASOWWjIrzsslmsTrl
+	 jlCwx5P7/udMA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C2D7959380;
+	Fri,  1 Jan 2027 23:40:37 +0000 (UTC)
+From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
+Subject: [PATCH 0/6] libceph: support CRUSH MSR rules
+Date: Fri, 01 Jan 2027 23:40:24 +0000
+Message-Id: <20270101-libceph-crush-msr-v1-0-6ac953081b7b@uk.ibm.com>
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -98,72 +83,196 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/1WPTW7DIBSEr2KxLhL/GF8lygIej5gmjl2wo0pR7
+ l6StGm7HGnmm5krqVgyVjJ0V1Lwkmuez03wt47A6M8HpDk2TQQTlnHG6SkHwGWkULY60qkWKlW
+ vQjRWSp5Iyy0FU/58MHf7p65beEdY76BvR8GPrZWtT9tv19C1JsMFd6+m4OE4p0S3czjNcKSL3
+ yrSpJyW0gSF0g0XSf4O/oGw/gVBoDGXtoEW9LHSZZ5PdMqH4tf2mHoBQtsgLSg5XNRjpF9hfMA
+ AeiORBTAsKGAsKY1eRyts1F4LYVzsPYD7n3JceRNT9EH1wqG3wWgZhbNOxJjAcSNYMpbfU8G3R
+ zBPU16HLmljOPTCMyfJ/nb7ApRcgCekAQAA
+X-Change-ID: 20270101-libceph-crush-msr-3484bd67331f
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Alejandro Pacheco <ale@alepacheco.dev>, ceph-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Alex Ainscow <aainscow@uk.ibm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798846836; l=9003;
+ i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
+ bh=BfuF3xHySp3iQEGIlgDpX313avKj3H48uW9T4uS/JLY=;
+ b=cbPWWK323N1aTmRRg+Os/55DhvoqEgocTdg1FNVyucGJtOZColiITI0wf5OdkeuUL5C780QCc
+ 5oJEM/bj6CvCKgUPzdOvrenLV8C7ZzCDt528Ww3F2AQEtiQVHSLvTHI
+X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
+ pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
+X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
+ auth_id=1568
+X-Original-From: Alex Ainscow <aainscow@uk.ibm.com>
+Reply-To: aainscow@uk.ibm.com
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+CRUSH MSR (multi-step retry) rules, added in Squid, are used for example
+by erasure-coded pools that put several shards in each failure domain
+("crush-osds-per-failure-domain").  A map with an MSR rule needs
+require_min_compat_client squid, which the monitors refuse while a
+client without CRUSH_MSR is connected.  Forced, a connected libceph
+client maps no PG of such a pool (the mapper doesn't know the CHOOSE_MSR
+step, and crush_find_rule() doesn't find an MSR rule for a pool), and
+one that connects later is refused.
 
-An msgr1 monitor peer can answer the first authentication with a
-session-key reply that has no AUTH ticket, or with an early principal
-session-key reply. ceph_x_handle_reply() then accepts service tickets
-decoded with an empty NONE key.
+This series adds them and advertises SERVER_SQUID and CRUSH_MSR, and
+last SERVER_TENTACLE and SERVER_UMBRELLA, which require nothing more of
+a client than Squid.  The monitors then let
+"ceph osd set-require-min-compat-client" go up to umbrella with libceph
+connected.
 
-Require that the client has an AUTH ticket after the session-key reply
-and a nonempty AUTH session key for the principal reply.
+ 1: libceph: define CRUSH MSR rule opcodes, types and map tunables
+ 2: libceph: decode CRUSH MSR tunables
+ 3: libceph: support CRUSH MSR rules
+    A port of crush_msr_do_rule() from Ceph's src/crush/mapper.c, with
+    three changes for the kernel, listed in the patch.
+ 4: libceph: find CRUSH MSR rules for replicated and erasure pools
+ 5: libceph: advertise SERVER_SQUID and CRUSH_MSR
+ 6: libceph: advertise SERVER_TENTACLE and SERVER_UMBRELLA
 
-The issue was found by Claude Opus 5.5 running Quality Playbook, an
-LLM-driven code review tool:
-https://github.com/andrewstellman/quality-playbook
-The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
-OpenAI GPT-6 (Codex) and Claude Sonnet 5.6; I reviewed both of them.
+The series applies on top of:
 
-Fixes: ec0994e48ea2 ("ceph: add support for auth_x authentication protocol")
-Fixes: 285ea34fc876 ("libceph, ceph: incorporate nautilus cephx changes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+ - v4 of "libceph: EC direct reads, pool migration and EC pools over
+   zones", which defines the SERVER_REEF to SERVER_UMBRELLA bits and
+   advertises the releases up to Quincy, and its prerequisite, v3 of
+   "libceph: don't send a paused request when a backoff is lifted";
+ - patches 4 and 5 of v5 of Xiubo's "libceph: support pg_upmap_primary
+   (the read balancer)", which decode and apply pg_upmap_primary and
+   advertise SERVER_REEF.  A client that advertises SERVER_SQUID must
+   have both.  The other three patches of that series aren't needed
+   here, and its patch 1 does the same as patches 2 and 4 of the series
+   above.
+
+The whole stack is at
+https://github.com/aainscow/ceph-client/tree/b4/libceph-crush-msr
+
+Testing
+-------
+
+Patch 3's mapper was checked against Ceph's userspace mapper on 800
+random straw2 maps with MSR rules, with weight sets and with out and
+partly weighted devices: 3.69 million mappings, all the same.  The two
+mappers differ only where Ceph's hits BUG_ON() (an MSR rule without a
+CHOOSE_MSR step, an empty bucket) and for an EMIT block of more than 16
+CHOOSE_MSR steps, which patch 3 treats as malformed.
+
+In KVM guests with debug kernels (KASAN, lockdep), on the stack above,
+against clusters built from Ceph Squid, Umbrella and main:
+
+ - CRUSH MSR: a 12-OSD cluster with a second CRUSH root of four racks,
+   and pools on MSR rules (EC 4+2 with and without EC optimizations,
+   8+4, 2+2 across two datacenters, and an EC and a replicated pool
+   moved from plain rules to MSR rules), under RBD I/O on a replicated
+   and an EC image.  Meanwhile OSDs went out and in and down and up, a
+   whole rack went down and up, weights, CRUSH weights and primary
+   affinity changed, a pg-upmap-items entry was added, a pool went from
+   64 to 128 PGs, a compat weight set was created and the MSR tunables
+   were changed.  At every epoch each PG mapping libceph computed (read
+   from a debugfs file kept on a test branch) was compared with
+   osdmaptool's for that epoch's map.  All were the same (24,177
+   mappings against Squid and Umbrella), except against main once the
+   tunables changed (see below); no request failed or timed out and no
+   data was wrong.  A kernel without the series was refused once the map
+   had MSR rules.
+ - Against main, the mappings differed after the tunables change,
+   because of a Ceph bug, not in this series: main's monitors send
+   libceph re-encoded maps, as libceph lacks SERVER_VAMPIRE (Vampire is
+   not released yet), one of the bits of main's
+   OSDMap::SIGNIFICANT_FEATURES, and the re-encoded CRUSH map has no MSR
+   tunables (https://tracker.ceph.com/issues/84096).  So libceph maps
+   MSR pools with the default msr_descents and msr_collision_tries:
+   459 of 12,836 PG mappings differed from the cluster's, each one as
+   the default tunables map it.  In earlier runs, which left the
+   tunables changed, requests to some of those PGs timed out.  Squid,
+   Tentacle and Umbrella send libceph the maps as they are.  On an
+   earlier base, with CRUSH_MSR added to SIGNIFICANT_FEATURES in a test
+   build of main, no mapping differed (12,498 over 35 epochs) and no
+   request failed.
+ - Long rules, against main: pools on MSR rules of 5, 15 and 16 choose
+   steps map as on the server, and those of 17, 25 and 65 map to
+   nothing, as patch 3 intends.
+ - pg_upmap_primary, against Squid and Umbrella: "ceph osd
+   pg-upmap-primary" on a random PG, 27 and 25 times, under the client's
+   I/O: no request failed, and no OSD logged a misdirected op.
+ - With the client connected, "ceph osd set-require-min-compat-client"
+   went up to umbrella on an Umbrella cluster without
+   --yes-i-really-mean-it.
+
+On earlier bases, with our own pg_upmap_primary patches in place of
+Xiubo's: the CRUSH MSR test against Tentacle, rolling upgrades from Reef
+to main with EC pools moved to an MSR rule under I/O, and on the Ceph
+lab's test nodes a new krbd/msr suite (RBD I/O on an optimized EC pool on
+an msr_indep rule and a replicated pool on an msr_firstn rule, before and
+after an OSD stops, over msgr2 and msgr1), 2 of 2.
+
+Each patch builds without warnings with W=1 (gcc x86_64 and i386,
+clang).
+
+The patches were written with Claude Code, an AI coding assistant,
+which also ran the tests above.
+
 ---
-Tested on mainline f69035c81d74, arm64 QEMU/KASAN, fake msgr1 monitor:
-both bad replies installed a NONE-key OSD ticket before the fix, none
-after.
+Alex Ainscow (6):
+      libceph: define CRUSH MSR rule opcodes, types and map tunables
+      libceph: decode CRUSH MSR tunables
+      libceph: support CRUSH MSR rules
+      libceph: find CRUSH MSR rules for replicated and erasure pools
+      libceph: advertise SERVER_SQUID and CRUSH_MSR
+      libceph: advertise SERVER_TENTACLE and SERVER_UMBRELLA
 
-A reproducer is available on request.
+ include/linux/ceph/ceph_features.h |   8 +-
+ include/linux/crush/crush.h        |  20 +-
+ include/linux/crush/mapper.h       |   6 +-
+ net/ceph/crush/mapper.c            | 889 ++++++++++++++++++++++++++++++++++++-
+ net/ceph/osdmap.c                  |  12 +
+ 5 files changed, 910 insertions(+), 25 deletions(-)
+---
+base-commit: f5661c82a09311edac82bf05f08d74b188e8fc2f
+change-id: 20270101-libceph-crush-msr-3484bd67331f
+prerequisite-change-id: 20261219-libceph-backoff-unblock-pause-f495336b4e39:v3
+prerequisite-patch-id: 9af9dc43252d00b8ed6ff113b536bee043577f92
+prerequisite-patch-id: 3758d5b63d74abfa4d62e6271810ece610ca5f43
+prerequisite-change-id: 20261208-libceph-ec-direct-reads-pool-migration-a2c257b37c43:v4
+prerequisite-patch-id: 9af9dc43252d00b8ed6ff113b536bee043577f92
+prerequisite-patch-id: 3758d5b63d74abfa4d62e6271810ece610ca5f43
+prerequisite-patch-id: d52c80c17e0947242c92c4a5bace7eebc03ceb45
+prerequisite-patch-id: e73f7236ce8525440111e99f65ae295bfa451bcb
+prerequisite-patch-id: 6ba23fdc608308d51379457a4be6806f17d6a6d1
+prerequisite-patch-id: 33ca5cebdb170c3f83260a8f7eb919788c924cc3
+prerequisite-patch-id: db0d13aa845e24ec60a1dff3b0534d078a000642
+prerequisite-patch-id: 0c850ff5e8a0835c392c12d4600bf365e6647c01
+prerequisite-patch-id: e69db7caac5b1414e1f94dee2f6f606d278cbf6f
+prerequisite-patch-id: 741063377a6bc5b7efe30f6976308fa25fc50cf6
+prerequisite-patch-id: 7e1a52361e894315f0b3e8f13b9b6ba177dde902
+prerequisite-patch-id: 2944582b6ecc363a1896f550ce18ba755f06357f
+prerequisite-patch-id: a6a5f1b1c62ac233dbdfb4f6095d7a46bde1501c
+prerequisite-patch-id: 50f51c7e22a6aee538013fdf75d9b82d5e3d704e
+prerequisite-patch-id: 533e1a27b0d7ee3628138d48b9613e549d288768
+prerequisite-patch-id: 82821278a2317f7f919cf70eaa1a0f38931bd3f8
+prerequisite-patch-id: 1651405529edec30f93e059e713ea0ae0cc320c2
+prerequisite-patch-id: a50976c15c9b52a6c35e4aa086878cb122ec944d
+prerequisite-patch-id: 834348e25d874b8b81d26f33de7f2cf93a7ab0f3
+prerequisite-patch-id: d3ca41adae15d6febd4880a9109b7271d4653c5c
+prerequisite-patch-id: bbe6c8f1f129afe5fc2e43c3a4d8bfa2dba186d1
+prerequisite-patch-id: 557251b370cf95c4b156d26c218954bf0e4a85c7
+prerequisite-patch-id: dd6d807c9136a7fecfecc93f29d7db91dde50ea6
+prerequisite-patch-id: c209926daba866e2d3b3b5b2a76ac77ecbf0ee92
+prerequisite-patch-id: 87c4dd37d71f04938a7e5327feefaeb165cd0933
+prerequisite-patch-id: 0116c51865f9ab38c49c0b52b05122c38c54d805
+prerequisite-patch-id: dee8767756ea6d8f8cbda50ec400b6f6302f0df5
+prerequisite-patch-id: 9afa160c95c4b4d2e05306d340492673d60e9f04
+prerequisite-patch-id: 14f398907cc39ac33a6d052dd2353f55bbdb967e
+prerequisite-patch-id: 1ea5b4797ee6b19a7b98c6bb2e05eb9f7a449de0
+prerequisite-patch-id: ce5494fbbb559be2fc1a0848678a3909b6f86802
+prerequisite-patch-id: 9dece51c10ca6c9210a56b527b8f4cd5d06b50a3
+prerequisite-patch-id: cc863e0bc60b4c00f45ea5d727d5a52269d8acc9
+prerequisite-patch-id: 914a6dfdab4829ea7b653d29792ddfc91620f671
 
- net/ceph/auth_x.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Best regards,
+--  
+Alex Ainscow <aainscow@uk.ibm.com>
 
-diff --git a/net/ceph/auth_x.c b/net/ceph/auth_x.c
-index 14371fa233ba0..5f62945f4dd84 100644
---- a/net/ceph/auth_x.c
-+++ b/net/ceph/auth_x.c
-@@ -679,6 +679,12 @@ static int handle_auth_session_key(struct ceph_auth_client *ac, u64 global_id,
- 	if (ret)
- 		return ret;
- 
-+	th = get_ticket_handler(ac, CEPH_ENTITY_TYPE_AUTH);
-+	if (IS_ERR(th))
-+		return PTR_ERR(th);
-+	if (!th->have_key)
-+		return -EINVAL;
-+
- 	ceph_auth_set_global_id(ac, global_id);
- 	if (*p == end) {
- 		/* pre-nautilus (or didn't request service tickets!) */
-@@ -686,10 +692,6 @@ static int handle_auth_session_key(struct ceph_auth_client *ac, u64 global_id,
- 		return 0;
- 	}
- 
--	th = get_ticket_handler(ac, CEPH_ENTITY_TYPE_AUTH);
--	if (IS_ERR(th))
--		return PTR_ERR(th);
--
- 	if (session_key) {
- 		memcpy(session_key, th->session_key.key, th->session_key.len);
- 		*session_key_len = th->session_key.len;
-@@ -775,6 +777,8 @@ static int ceph_x_handle_reply(struct ceph_auth_client *ac, u64 global_id,
- 		th = get_ticket_handler(ac, CEPH_ENTITY_TYPE_AUTH);
- 		if (IS_ERR(th))
- 			return PTR_ERR(th);
-+		if (!th->session_key.len)
-+			return -EINVAL;
- 
- 		/* service tickets */
- 		ret = ceph_x_proc_ticket_reply(ac, &th->session_key, &p, end);
+
