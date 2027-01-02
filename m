@@ -1,79 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798864629;
-	b=5Z/avXmIpvn95Y90RaefKd0yHtdu+XEbBQm/E8N8nJKKUH49z66uLSQvVADEzOoSmw0u
-	 qoc/WJBQUyor/IcYcWoMT5SRM2kDuIYHatsyBFzr9vz/7zI/g1FcmZSPdcmVUHw30+Hik
-	 rwHsoya4cGb2A/EFx/aNZbiM/nQvbocKs1qyxqGa7XSiEJep0etEnT5LNAlwa3k2DvnUV
-	 iNF5cc+O7ENM5lTolyg4j3jke0f6C6ojen13hy5XW9N20eeFUwQhiuYgCeA9wpqurXVk9
-	 h1ySHAamO0SHori/FgTN5ljsBaEUGI0XKd8p9/3hYvVGviV45o5gzdjfJ6c/kIWGVAw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798864629;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JE4jjgevsrBsPiH5FzrKwqZsbDhyCLCi64kRsA7SNNk=;
-	b=uTmWAtoD26nF6aWhs+/nfDvOOk2mPOEevxJrLJy6ypTUuYdu+lBlzQvkspbT49GjVCVe
-	 sYd41BAWautjdb7YCHZqLakfcoRb+CQoYP4gKIDNYkDCprgwTMeQnYUayJVmgOvQw5WCX
-	 k8HY4rudEtD7ny8cB17+pTeEyN9cQeRPiJfl6WEwxGdU4TNZp7Zq+Oqvij7EsDBRNzwwP
-	 ZBKqd8M1xyoFQ//Rfx6bkvyezVKsATvi2nKQt0/SSFQH2GowXz/pipaPorKJHFLlTfk+7
-	 Q3HUA/Oj2u51NVWNoSjVNYRtFrE/eiLS6Zh04ToSuBdj2czeLPde02Jooc2yDEjuMZg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A5Bul9py;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8210D606A683;
-	Sat,  2 Jan 2027 04:37:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A5Bul9py
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798864629;
-	b=3q3gTvULpc8kbWrqTqdXGUtW6WKG/nPfkHhV3jLJ67u2ZLJCnsJgQa4+6HXfiKBikRdr
-	 XJ4RMbOUexc1WEv5yv+/j0eosayrp7+4FfHFHkelLAKNCcxDskh7fZsImBk42VHigag7h
-	 8A8hMA51NJRCGxNeaJbl+F/GNu5eaH2zPD507JLLD/3S+6kWbgLhd02S/Qwpa9p6GzLMW
-	 q5JtB3o98CozHSAPeAC9EwZDcROLHVbWHVNqZxLY1a0OO/hNJdsTbHwEca0PJaJRfVCvv
-	 pewyiFISjDHH3N9LzVKPzcT7/E/eNjixN+mq9WjHkOtJV4hsgEmwBTRaPmbYRvO3GdA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798864629;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JE4jjgevsrBsPiH5FzrKwqZsbDhyCLCi64kRsA7SNNk=;
-	b=PfDBIymDb46ZKiaw95eiFi+2tJA6aPcnE6s1u0qCFgqG0mj343mahYq+SnE9EPsfJOnX
-	 8arUgF9v8wgM17m6+TQ+52QE+eV5gTuZoQaoC+Csl1udxQeXN7m3XjJgkVIxoHuZNcawT
-	 o+NvaPumGRGKNUe0W6CrniVusksz/cB/KjzPozGmSFiHK8dlrFdTr+TmxFsHZZl9/GNVc
-	 qis3n7F1cYupsLcqrPQbt3a+6jCq/KEYsTD0LijMWbhgaA4P0UlcfUCLtT5A+EReR5Ffw
-	 1Bju0xmlPqN0DwgWQVIo55nL2B5xxdvXO06Wk79TxDaUnzUmZ4HyKG8U0v0/UqtTbrw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798866000;
+	b=EOQtpGmLobHSNkT05/bnveYJgbKV08A3/YPLywCLQ5mAkjtu6KSDGQNkYL3mS94AMVZV
+	 9oW6hvmfnqNHhnC6uIVCNxKORFKd3UvpTpR4XTKTVPpYH1EhlzB8JcEcl5AClRYXlWvJM
+	 9fORUku/J4/cZadodDiXqudK97/MgZurcgPUF+FALGQHtNlRyt+xt2oDJv4uy5llBVHCl
+	 dvVO+VRKqbbYghGgTJ5Ya7CphlrTBUIcYS+XYF2+1NeFYK3WOblS+Sd1H6zYGEiC9tQDO
+	 LWDjSLBDV/c3W1S9OnvGrZit0eciuFrwaS+y4pWBrhe5DSlE9cdhE7xQmwI+ZGmNj3Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798866000;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=l2q0I3GdUMSg401C294OM8R2gW7s9Bo7rI2ot9ewegg=;
+	b=Xqzr3CRM3swIentrA1BqJcheuVcvrv9D124phhs/rCTMmFwd3G/g2Z/QrsMK4PKYzgqD
+	 jVi1egwBcLyYwV86UdEYxEinOd7weCYbo5YO4T/9N3nYJXiqkmEFo1b7IUKVwVwBW8hOI
+	 0MKy/DE524yUs04SB66BA1E6Waicm2Zr6YF2SmK9l9R1WTdzRhiAykjb4jjM80sRvHM9m
+	 Ij3naCAE/GbvgnmWe/bGhenphlAfxUXylAk1ixEYAhmAXj2AQEp7JM+mDkRQwnsiIqhdl
+	 +wjUCE8Fg5LwMJWvhMOFN+i+1CoLRgCAT++HKwMop9ffE+dso7i/tlhEH8oES5RI9TQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=KnJki9fI;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C36781F000CA;
-	Sat,  2 Jan 2027 04:37:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798864629;
-	bh=JE4jjgevsrBsPiH5FzrKwqZsbDhyCLCi64kRsA7SNNk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=A5Bul9pykrsEoeaQqUax6mUu+lfrqiTkkcGCiP54fDWtxioObU+gM3/b5J84w5zPL
-	 4w0yzpklZ1Y/S9x71U/AOr2yAWGQDY7+0UmtGxYkhnKc2f21PUk6KSgVV3+y+51cAp
-	 tIM0VxBOR3kh2deVYFA4NfA7etZTqYADgogklAPrdJYMWgyzKdV1FA6qZBsbrvneQM
-	 T2UXcU76g6JyF+gv4BWjt5TmNTNffVbSDUb4IN6pyicC3quZplhaYutEVOkXY63qlc
-	 321v0tYCidUsG0wHsu/GHvG4BGdpWHHOwsMMbqn8Xu1Z/iyOWuYoq9ODoblRfYSSNr
-	 gcGzbkj1wkCsQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 507545945A;
-	Sat,  2 Jan 2027 04:37:08 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Sat, 02 Jan 2027 05:37:00 +0100
-Subject: [PATCH v2 1/2] lsm: tell filesystems if d_instantiate() reads
- inode xattrs
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5542606A683
+	for <ceph-devel@vger.kernel.org>; Sat,  2 Jan 2027 04:59:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5542606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=KnJki9fI
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so58455555e9.1
+        for <ceph-devel@vger.kernel.org>; Fri, 01 Jan 2027 20:59:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1798865998; x=1799470798; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=l2q0I3GdUMSg401C294OM8R2gW7s9Bo7rI2ot9ewegg=;
+        b=KnJki9fIvZ8sGq2VklRv+hUFOF5SybYSK7rjqij+QG6YWK1rcTXplipy6gLec4kbNS
+         mqK/Uwlc3LDcbAkXHnA+iE5avnFJr0orvMU3MFRKmzM/XjuCa0QhLmM5ELzQG2tI7fR5
+         zBpHOmuKsMjjY2buL4jyH1cmIJHMgc5fIxZVH3qu+nlbHtMxelO/C4mJ+SKMa4iy9MTr
+         7ESbzIpNJ9ivSsQPRuYMI7HAUjLetQOfhb0T4mDTdQs1X8Id3EnQuk5lyH0zfCz7Qs4d
+         7a6h5Xl9XUXMxDVU3mZWyNT+wHvW/U68BLBl8d0Q1MCoet99YgnkUp+vF+L2LofYNJnb
+         EWKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798865998; x=1799470798;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=l2q0I3GdUMSg401C294OM8R2gW7s9Bo7rI2ot9ewegg=;
+        b=VyRHY/cELjbaxt/XgfzKSHwHECTL+l4fbmsoVs3HmQtZGUNy0Ryy4HW6MaW4ZXwV8z
+         LcRniBcG/5FXmdMTejZpPz3JVnaZ8YcDURbLy6I/ERxMjFy5cx2SdLhtY1tbqZXTLsUZ
+         aPapK0MspmJizI1vRM9CWD2szu9dA40GgWFVhK8NpJwU52JYc1lzSgPxw4wyeFN2aHJc
+         SxY4jSDX5SDuREhFxJSq+6H5avAbxJrpoTpIrr0GHFFngxP/l0DieqIBWnGunEj5moT8
+         YQGLIdd21nu26vCpJLbxJ3XNQVNQ6EhaMV1JWTKeRduogp3ySCzVsZhJ7AcNFVBxeAsC
+         ZFGw==
+X-Gm-Message-State: AB4q+uHGIpVF+GLrM/YQo7DjhUvqhDAKmr9NKyNk0v4igyCqDNZCdcDV
+	tfQktRjtQ+DQ3PowYQXCEe/7vcTDCjldPQDTIY64aEc4NZjYp28QilFWrqA3Ect8mmI=
+X-Gm-Gg: AZFdTZfdyEwIw1ReFAamZbVLipYfsIPUIqr6qLUO9nRa/NY5KA4v+1Byq5aanIIjF3C
+	/PXMuXp1c3L9zra/UGlM2Rv6/CYxLtbSW/Bk4nUqWnJ4n/92PHsJ5jaJ8fc0DYiQMRXcwyG/X6j
+	Xqi2HHtUDDZBnS5Lr0pnhCcVWjIs7PIJW/OHuovMCOiZ3SjI82d7ZLPO66sszc+ue6JSojJ49iT
+	Lqwn1hebFSJQQ1UqdiEpfU47yvtaW9JzHOyHOAP2nJvpxaxikYSBaEhyg8E/M52y1/RkU747uw3
+	e7vKjWpamInInJIdB9MriDtFZLAzL8gzVT134pszJjfwE2vB8OR7fuXngmqjgLUCQiTUjuxUEY3
+	uNHCKrKwldZQ2fxBRP3WVA63Xdk/szDysVMKauMXHfk61//QUOBgokjLMFows3T6NpJsrLzQX6Y
+	KxjjoTjV6hlxpQotFnpDBNmAlYvxFbDUTrcssMXS2jL5jE+ewJuwYyTCs7ncG/anVvzhlW79osL
+	TZ2EX1qUKWkcsmdoxtnzAOoM8xsMUGb5q9BmwG+MFkIht/jpBvROydC7uskhcUXXUweFTVCqEKT
+	UKg/NKvYZur697HVBjnL83Ozwb1Pszi+yjY2Zuv6C004NfT2eiZFuVoxlcqLOGa1OsZb+T2JKSH
+	rEf9Vtg==
+X-Received: by 2002:a05:600c:474f:b0:4bd:c336:88d2 with SMTP id 5b1f17b1804b1-4bdcf8bff47mr545397605e9.34.1798865998242;
+        Fri, 01 Jan 2027 20:59:58 -0800 (PST)
+Received: from [0.0.0.0] ([2a01:4f8:c0c:e703::1])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm1094002495e9.6.2027.01.01.20.59.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 01 Jan 2027 20:59:57 -0800 (PST)
+Message-ID: <b1eb2cc0-4a27-4729-85a6-a2605f72d7a1@clyso.com>
+Date: Sat, 2 Jan 2027 05:59:52 +0100
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -83,199 +91,79 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-ceph-security-xattr-wanted-v2-1-6c0a568374c3@clyso.com>
-References: <20270102-ceph-security-xattr-wanted-v2-0-6c0a568374c3@clyso.com>
-In-Reply-To: <20270102-ceph-security-xattr-wanted-v2-0-6c0a568374c3@clyso.com>
-To: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
- "Serge E. Hallyn" <serge@hallyn.com>, 
- Stephen Smalley <stephen.smalley.work@gmail.com>, 
- Casey Schaufler <casey@schaufler-ca.com>, Ilya Dryomov <idryomov@gmail.com>, 
- Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: =?utf-8?q?Ondrej_Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>, 
- =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
- =?utf-8?q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
- ceph-devel@vger.kernel.org, linux-security-module@vger.kernel.org, 
- selinux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798864626; l=6291;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=nccHvpfyQzNfHpgvd5xenQgn1WUNNDgkLya6GIuwIco=;
- b=4ZqgbJd/NU1d6g+60eI7+oHVtcBCWRgFw4IcmhC/CqUmf4TOOBUr2ChyzMeW4D1yXD0rdLreb
- 2TRU4AidC/7AV4Ms+2c2Dn+Ze4USs84CDi7fhsqbjdE+yJVeRr0MPA2
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/4] ceph: writeback and page cache fixes
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261219-ceph-writeback-fixes-v1-0-8acecdbadf26@clyso.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261219-ceph-writeback-fixes-v1-0-8acecdbadf26@clyso.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Xiubo Li <xiubo.li@clyso.com>
+Rebased to the testing branch and Drop patch 1, which has already fixed in the 
+testing.
 
-SELinux and Smack read the label xattr of an inode in their
-d_instantiate hook.  A network filesystem can't always serve that: ceph
-calls d_splice_alias() while it handles a reply of the MDS, and a
-getxattr that has to ask the MDS from there deadlocks.  So ceph has to
-know whether an enabled LSM does this.
+Thanks
+- Xiubo
 
-It takes a set inode->i_security for it today, but that only says that
-some LSM has an inode blob.  blob_sizes.lbs_xattr_count doesn't answer it
-either: it counts the xattrs that LSMs add to a new inode, and EVM, which
-is always enabled if it is built in, and the BPF LSM set it without
-reading an xattr in d_instantiate().
-
-Add LSM_FLAG_INSTANTIATE_XATTR, which an LSM sets in its DEFINE_LSM(),
-and security_d_instantiate_xattr(), which returns whether an enabled LSM
-has it set.  Set it for SELinux and Smack, the only LSMs in the tree that
-read xattrs there.  The BPF LSM has a d_instantiate hook too, but it is
-not sleepable and bpf_get_dentry_xattr() is KF_SLEEPABLE, so a BPF
-program can't read an xattr in it.
-
-Suggested-by: Paul Moore <paul@paul-moore.com>
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
----
- include/linux/lsm_hooks.h  |  2 ++
- include/linux/security.h   |  6 ++++++
- security/lsm.h             |  3 +++
- security/lsm_init.c        |  3 +++
- security/security.c        | 18 ++++++++++++++++++
- security/selinux/hooks.c   |  3 ++-
- security/smack/smack_lsm.c |  3 ++-
- 7 files changed, 36 insertions(+), 2 deletions(-)
-
-diff --git a/include/linux/lsm_hooks.h b/include/linux/lsm_hooks.h
-index 13621e9e233e..02f72479a1ab 100644
---- a/include/linux/lsm_hooks.h
-+++ b/include/linux/lsm_hooks.h
-@@ -146,6 +146,8 @@ extern void security_add_hooks(struct security_hook_list *hooks, int count,
- 
- #define LSM_FLAG_LEGACY_MAJOR	BIT(0)
- #define LSM_FLAG_EXCLUSIVE	BIT(1)
-+/* the LSM reads xattrs of the inode in its d_instantiate hook */
-+#define LSM_FLAG_INSTANTIATE_XATTR	BIT(2)
- 
- enum lsm_order {
- 	LSM_ORDER_FIRST = -1,	/* This is only for capabilities. */
-diff --git a/include/linux/security.h b/include/linux/security.h
-index 40831fab5470..72c4e6187f25 100644
---- a/include/linux/security.h
-+++ b/include/linux/security.h
-@@ -573,6 +573,7 @@ int security_sem_semctl(struct kern_ipc_perm *sma, int cmd);
- int security_sem_semop(struct kern_ipc_perm *sma, struct sembuf *sops,
- 			unsigned nsops, int alter);
- void security_d_instantiate(struct dentry *dentry, struct inode *inode);
-+bool security_d_instantiate_xattr(void);
- int security_getselfattr(unsigned int attr, struct lsm_ctx __user *ctx,
- 			 u32 __user *size, u32 flags);
- int security_setselfattr(unsigned int attr, struct lsm_ctx __user *ctx,
-@@ -1568,6 +1569,11 @@ static inline void security_d_instantiate(struct dentry *dentry,
- 					  struct inode *inode)
- { }
- 
-+static inline bool security_d_instantiate_xattr(void)
-+{
-+	return false;
-+}
-+
- static inline int security_getselfattr(unsigned int attr,
- 				       struct lsm_ctx __user *ctx,
- 				       size_t __user *size, u32 flags)
-diff --git a/security/lsm.h b/security/lsm.h
-index 32f808ad4335..655c95f8a97f 100644
---- a/security/lsm.h
-+++ b/security/lsm.h
-@@ -27,6 +27,9 @@ extern const struct lsm_id *lsm_idlist[];
- /* LSM blob configuration */
- extern struct lsm_blob_sizes blob_sizes;
- 
-+/* An enabled LSM has LSM_FLAG_INSTANTIATE_XATTR set */
-+extern bool lsm_instantiate_xattr;
-+
- /* LSM blob caches */
- extern struct kmem_cache *lsm_file_cache;
- extern struct kmem_cache *lsm_backing_file_cache;
-diff --git a/security/lsm_init.c b/security/lsm_init.c
-index 8d5ecea99c46..f194ebc65b4d 100644
---- a/security/lsm_init.c
-+++ b/security/lsm_init.c
-@@ -286,6 +286,9 @@ static void __init lsm_prepare(struct lsm_info *lsm)
- {
- 	struct lsm_blob_sizes *blobs = lsm->blobs;
- 
-+	if (lsm->flags & LSM_FLAG_INSTANTIATE_XATTR)
-+		lsm_instantiate_xattr = true;
-+
- 	if (!blobs)
- 		return;
- 
-diff --git a/security/security.c b/security/security.c
-index c50f833d55a6..40dc5e17630d 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -82,6 +82,8 @@ const struct lsm_id *lsm_idlist[MAX_LSM_COUNT];
- 
- struct lsm_blob_sizes blob_sizes;
- 
-+bool lsm_instantiate_xattr __ro_after_init;
-+
- struct kmem_cache *lsm_file_cache;
- struct kmem_cache *lsm_backing_file_cache;
- struct kmem_cache *lsm_inode_cache;
-@@ -3792,6 +3794,22 @@ void security_d_instantiate(struct dentry *dentry, struct inode *inode)
- }
- EXPORT_SYMBOL(security_d_instantiate);
- 
-+/**
-+ * security_d_instantiate_xattr() - Does d_instantiate() read inode xattrs?
-+ *
-+ * Tell whether an enabled LSM may read xattrs of the inode when it is called
-+ * through security_d_instantiate().  A filesystem that can't serve a getxattr
-+ * in the context it instantiates a dentry in can use this to find out whether
-+ * it has to avoid that.
-+ *
-+ * Return: true if an enabled LSM reads inode xattrs there, false otherwise.
-+ */
-+bool security_d_instantiate_xattr(void)
-+{
-+	return lsm_instantiate_xattr;
-+}
-+EXPORT_SYMBOL_GPL(security_d_instantiate_xattr);
-+
- /*
-  * Please keep this in sync with it's counterpart in security/lsm_syscalls.c
-  */
-diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index 0ec1d1a0df78..05d1ccbd29ff 100644
---- a/security/selinux/hooks.c
-+++ b/security/selinux/hooks.c
-@@ -8105,7 +8105,8 @@ void selinux_complete_init(void)
-    all processes and objects when they are created. */
- DEFINE_LSM(selinux) = {
- 	.id = &selinux_lsmid,
--	.flags = LSM_FLAG_LEGACY_MAJOR | LSM_FLAG_EXCLUSIVE,
-+	.flags = LSM_FLAG_LEGACY_MAJOR | LSM_FLAG_EXCLUSIVE |
-+		 LSM_FLAG_INSTANTIATE_XATTR,
- 	.enabled = &selinux_enabled_boot,
- 	.blobs = &selinux_blob_sizes,
- 	.init = selinux_init,
-diff --git a/security/smack/smack_lsm.c b/security/smack/smack_lsm.c
-index 3a4a33568297..442fc3851e00 100644
---- a/security/smack/smack_lsm.c
-+++ b/security/smack/smack_lsm.c
-@@ -5411,7 +5411,8 @@ int __init smack_initcall(void)
-  */
- DEFINE_LSM(smack) = {
- 	.id = &smack_lsmid,
--	.flags = LSM_FLAG_LEGACY_MAJOR | LSM_FLAG_EXCLUSIVE,
-+	.flags = LSM_FLAG_LEGACY_MAJOR | LSM_FLAG_EXCLUSIVE |
-+		 LSM_FLAG_INSTANTIATE_XATTR,
- 	.blobs = &smack_blob_sizes,
- 	.init = smack_init,
- 	.initcall_device = smack_initcall,
-
--- 
-2.53.0
-
+On 12/19/26 8:53 AM, Xiubo Li via B4 Relay wrote:
+> These were found while reviewing "ceph: don't let a mapped write
+> overwrite other clients' writes", in code that series does not change,
+> and are independent of it:
+> 
+> Patch 1: fsync() (without datasync) returned 0 after a failed
+> writeback, and so did an fsync() restarted after a signal.
+> 
+> Patch 2: writing a folio of an older snap context from write_begin or
+> page_mkwrite oopsed on a NULL wbc when the OSD request could not be
+> allocated.
+> 
+> Patch 3: an AIO O_DIRECT read into a shared mapping of a ceph file
+> dirtied the folio in the messenger worker, waiting for a folio lock that
+> writeback held until a reply on the same connection: the connection
+> hung.
+> 
+> Patch 4: a folio faulted or read around while the file was in MIX (no
+> Fc) stayed cached after the client got Fc and Fb, and a store or
+> write() into it wrote the stale rest of the folio over other clients'
+> writes.
+> 
+> Each was reproduced on testing and checked with the fix, on a vstart
+> cluster with KASAN + lockdep and release kernels; see the patches.
+> 
+> Not fixed here: when the client loses Fc, writepages_finish() and the
+> invalidation for the revoke drop a folio pinned for DMA (an O_DIRECT
+> read into a shared mapping), and what is read into it after that is
+> lost.  Keeping it in the page cache makes the client never ack the Fc
+> revoke while the pin lasts (__ceph_caps_used() counts any cached page
+> as Fc in use), so other clients wait for it.  Nor does patch 4 cover
+> data read without Fc from the local cache (fsc): netfs reads it without
+> asking ceph, so it is not marked.
+> 
+> Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+> ---
+> Xiubo Li (4):
+>        ceph: don't lose the writeback error in fsync()
+>        ceph: don't pass a NULL wbc to folio_redirty_for_writepage()
+>        ceph: don't dirty the pages of an AIO direct read in the messenger worker
+>        ceph: drop a folio read without Fc before a store dirties it
+> 
+>   fs/ceph/addr.c  | 135 ++++++++++++++++++++++++++++++++++++++++++++++++++------
+>   fs/ceph/caps.c  |  20 ++++++---
+>   fs/ceph/file.c  |  84 ++++++++++++++++++++++++++++++++---
+>   fs/ceph/super.c |   7 +++
+>   fs/ceph/super.h |   5 +++
+>   5 files changed, 226 insertions(+), 25 deletions(-)
+> ---
+> base-commit: 52117d176e394dade7c2ef9d39db3d623f0d92cc
+> change-id: 20261217-ceph-writeback-fixes-0e22ff2f1c4f
+> 
+> Best regards,
+> --
+> Xiubo Li <xiubo.li@clyso.com>
+> 
+> 
 
