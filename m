@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798878309;
-	b=iEvoqU8sZOWNBXfPoZAHcfec1S6siPN9OdGAa2dCUOn7CpReoJliB+wfutwFlbRBWpcK
-	 IyQ2eQgy0yV02vL2b+8abmNzXQA2TH0ohs86C9wT7//OE1E3DfXWaL3eAtEeJpvFZPXc/
-	 utLG68Q7Yi1nJtSk+J4OghhxbdHbGqhnFuIm7lZr70lFQz77vbKmerZ0dmEvnD3IzOZc0
-	 3Eu/uVx0EWQFQgUQaIfrhjMI4KZV30q7HGBvOlYwkANd03SlY+MojnX+4xDpfTnyIbY4a
-	 rE6YILgzNlim51onn5E3lfQHhlQx+k17THLTAK7/jNrrDW6XFAUlCHcsypi6xNNG40Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798878309;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=QNG0m0G48fIQIxQ83MUG1FCR0qymupgCNfolJfy0UtY=;
-	b=N6ddvXA4JOrLQx0pj8PQlV63B/b8dV+Cez+TBh7+vTE9CFVH80oloGh8AGzTQI9raznu
-	 VSn6j6brdBww00P7hvFW0QGjl20WRSd7sE2EnhHungy+kIIIlel785rPp1LBhyfiliUGY
-	 Q4og5+a1/i00hYMx4HOOCyBsGa/MnMeHkJl9i33mJvTFrzKFj4LRwP45IWRIgzt94Tk8c
-	 j8KfmV7PcUwgvBg8Mo2Vz8SuQGjKiGD10/P3SGbhxXeIewHeTO6vCB5QviobZtkdSSX5/
-	 LlBgrcAvWlJi9H14FAJrK2L8LmQaX16OBXtFXKTn7rVTqXDkidVvHnAWMFgsuyXcW9Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pcmcwRBC;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798880604;
+	b=jrC2pJH1RHpNT3WiVpU87G30J1wXL2b2OdDFmnZ4S9lw8KXn/dn4dJYtneDdvvNq63wr
+	 Gt/aPArxz1dyH9cRnG8LRROPa76Fvw/6avMTJ29sa8qUNIEQWlP58vTLnG+Y2kAfbM41t
+	 LP6G1YKFXgZ5s9BCa4qHFgaetbA4LW1Ik6czXWS2VBccyc4INv7RodNPSGFzfqa+nM1uu
+	 BdDUSoquAvii2yeD5xJg2JAFnJNkvsa73zBZ4HpChJ+vXBi8NQ2trwRsFc/p9hqoST1Xh
+	 Hk/gA0OvsSeQd/TUidWlBP3EV+lonJehmYIKVVn7sbO+SsoioVW4FY7E3mntNg1+pZg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798880604;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=eUTBbnyRHGE0eY8P5NyMYg54UKdIB1YcFpIED+/RuHk=;
+	b=16usmsUxCv89+sThlmC4O6en9Ad0vfEuqfo5TXe0Lp3R3fRL/5kGM1+dc3Z2AmYaSUTL
+	 emYFqfNDTUFuvmvPm1h7E+6RZoMn+mXL+ZOIglXTvZ7lXv+5buvPKCh5hOGnTGAeUW+tN
+	 bEJjg6m6Ip/wltPoLVLBFEIpm7rtKq+mojbcIH9G3h2BwKvnh6jkoANDlo3tFoztv3P83
+	 nxf5Brt7c6IUtx9jAAZFs24/MxZaCCPBiHQ8ESPQXrfqYKmXUYCo2zThROCka3TrCBFLs
+	 O6PdWN7aSm+8lREbPfoSg8Z67ZGgzW4qNwbFoQf1g6FeCNc1kGJZ6N8oy5s1C+HQuLg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fp5QCXi6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE059606A31F;
+	Sat,  2 Jan 2027 09:03:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fp5QCXi6
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798880603;
+	b=xyUifngKqEypbSIoMzcFLRarYOheWhL0CZScYrcGIvxhG1mQspYnAp7qdqudbtb13X45
+	 jKvlETOdjcNJjFeph/UG4qY1q3O9gYp50qR2Fyklt9nqa1rPbU4gsOw1Ep6xLvQBEypxA
+	 WatUj4gxhmXHVpxlS9AoVgUcxg68AVmCor1lxx8nfNSggQY8oWvVeIsBD3v5HuH+vb10G
+	 EcdWM2MDp15MvxFonAIPlRH4yqaOKpY8jDo2wAN+eccTj6tuQL3LQPnp1g7vxnd72ghT9
+	 RikhTuOm7otrPx+dkgnv+BP3CZUX1dxiuZ8o8JV+OfiRpu3Mdxnou2ts946rH4syh5g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798880603;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=eUTBbnyRHGE0eY8P5NyMYg54UKdIB1YcFpIED+/RuHk=;
+	b=sjuiEnmoQgyeQ5KtyoZxFXRofgpSEr2sKjCmJ8yxOxYIIKVvWdU0KRQqZSOFpD6zS7gu
+	 lT0XXpZnH4KaLPutQZiwinLgl0jshQuqzzWupEM5usst0E/N05rLvoL8DOu1k3oinbrlf
+	 rJf80zqQdiTMy7kBF1gVmqFH2Vr5vbvffQRNxrbJfF0P2Le04UPskGPxkNySSeBiN9T87
+	 hvc2nmsaTjKGtc/R/DRnMo1UANZKboWiHn0PeQ3EMxC1H60bVoof8KyPltK/74SS8WBBr
+	 hB7GmtBDmMGZpIuKO8APK0F8c4dORufrDByxQirnKH5L+Nu2hhVDK00m+236nukyYAw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C93606A683
-	for <ceph-devel@vger.kernel.org>; Sat,  2 Jan 2027 08:25:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13C93606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pcmcwRBC
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8e9cec84da4so6285293b3a.3
-        for <ceph-devel@vger.kernel.org>; Sat, 02 Jan 2027 00:25:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798878308; x=1799483108; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QNG0m0G48fIQIxQ83MUG1FCR0qymupgCNfolJfy0UtY=;
-        b=pcmcwRBCo01gwQoxJiw1erQUK0GkS083Fp5DXqJM1W6tUd3+Vz1XQAkc2bYqIbHwSF
-         1kFy9l6b3vAaogNpXs+Yb5ZlUw/sqo5gAb+6Qz6X0iTQlzkTuzd4G0eKFSzfOadMpjw9
-         yUTbaGlOxh4CXQddwUCHfkJl1OY2AGLniAuz+dPuG1+TqcHjfLVN8/WjP1hxkNsA0+EF
-         UvUNSAl45HRxEpXjLL6Y52w5VBHEoMjnSsno5eIbS0bQ7lB4pAr+gqyhJDeyCa41O8Gp
-         +xZ4i9OcwKsygPRJDqIV8yKCpp5Ik3IBSo/XUYlw/zUJ2U1ljOL8AUctO1a2nlMgzqDb
-         4Skw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798878308; x=1799483108;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QNG0m0G48fIQIxQ83MUG1FCR0qymupgCNfolJfy0UtY=;
-        b=rY3D63RiVwc4nTzw3ba+5BQqYaispzgdl3VvfivW78FTTF+dVFCRjAZ9DZ4+co6lax
-         zanHwOvmTQx8YToQtHgD81+f6y4osSUVzYbxW00+KDEtsATbItGXAVUNQ7nxsRS2iB0j
-         9fEFEwTY7m77C1H0IhY/DI/K6USUCllWTAE9jBemu1O1G7muQpm0zRXzfkzpLOzgSCJS
-         69ufE4/oClYQaw4ECkLAoJJXc7JVYFhrUMLYIZ+Bz+Ggfd75XMOv18oYxovfCKEVs/OQ
-         742AfFc7da0Ne5X0+DwoUn1z+YmZ9unqyW2jKWz+Vb60IA/qYguuk/83bJXso4IWl96b
-         2U6g==
-X-Forwarded-Encrypted: i=1; AL+hErEDfr2t7cKYTWieNcDrsXQSfRFvVBnqt40l53dtyzBfZtfLlihQkslfD4mGNhNsrWQZnyojREdOGhUC@vger.kernel.org
-X-Gm-Message-State: AB4q+uGw2wbdTmDirTXjqCA1n5w8N9cC/XML2sbEVS9tH8YjISxhFf5O
-	VlzY5RJX/Qptrkoec65J0OakUrkJRTSNc+KK9WaWI3I5TEHtxtc2rHYC
-X-Gm-Gg: AZFdTZf8UrphxbhhFxaTMsMa1//UTtMN2kYRXFg3cyMx/kFb74WX1o/JhmIAKYlsad+
-	gKexNDxbwddybnLP9PRvwiglkBA6L9J1235yluBPkh9D3mWA2823T6C3z3G6JqOKFLCEkulkeXf
-	auWD/CdN1yil6x9grbXjeZc9A4+ILerP0Q3jf304GYTbJ1gg72429fVwYvsaOlFoCNXd1oWvwDh
-	0cfmz9auyhnoLJ5GH9+sy0Ql6rDWUDHDZdekSdv//huePrUPuuGPhULXADWVNzxXHQAz272f1Lx
-	MVJzmfU42L9JO+PLqLRYLm5lF6f0ed436Q6CujHezNskqu/Di2+x9icdQkF9Udn8YgHX/PnGDtF
-	5SYIksd/XOmLcuSB+qGfznFjMlef1r0O52oVuBq8yTIdvD0BhNMB6RwTw5M79pF1egxBOYDdYFX
-	6hoCcAWEDWutxqqNqoRJijrNYc080+k20WJ5prF9V621qRmGQ6GQxs8vRgMfNSbCzwh0kkL7uBq
-	VNYQsmFq3nZiPEt8TxF21u+MFzbFUVEe4n1B+ak46w0Z23A+Y1tkNfLafT2uhutw78i0/7dYw1f
-	SbPwX9S1OTJTTaDfaSb5eHRVTY+n74Qcjk4xNdOKqtXBuoJ60B3zkKlvSqz5quOP0+p9b5sNRLY
-	=
-X-Received: by 2002:a17:90b:3849:b0:3b9:582d:f5a7 with SMTP id 98e67ed59e1d1-3bbbb440e35mr30009045a91.17.1798878308224;
-        Sat, 02 Jan 2027 00:25:08 -0800 (PST)
-Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba839b713sm36435433a91.4.2027.01.02.00.25.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 00:25:07 -0800 (PST)
-From: Zong Cao <zong.carry@gmail.com>
-To: Xiubo Li <xiubo.li@clyso.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ceph: zero the holes that a partial write to an encrypted file reads
-Date: Sat,  2 Jan 2027 16:25:03 +0800
-Message-ID: <20270102082503.3931785-1-zong.carry@gmail.com>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20270102-ceph-fscrypt-rmw-hole-v1-1-2b4dcb7ba25d@clyso.com>
-References: <20270102-ceph-fscrypt-rmw-hole-v1-1-2b4dcb7ba25d@clyso.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id A5AAD1F000C4;
+	Sat,  2 Jan 2027 09:03:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798880603;
+	bh=eUTBbnyRHGE0eY8P5NyMYg54UKdIB1YcFpIED+/RuHk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=fp5QCXi659gFC2ZXH8m+AyrokDBZFtKdPpkbjWbe52jL8+DHlbyYk/n7EIXeWy7Yi
+	 xUM6IzAuoMVbHvB8kZgfqIxygLY12MxIFC2bw+8UufDTkdzeB7WJVm83QLLTqJRZwG
+	 SptxK/aqjvhTnDzomn5Hf3/fCW0WRuFldM1rrdogMg4JcuMrDpZHXVJHmZ5UTIAnH+
+	 zWp3sRpC1ET1xjjjtL6U7b4Iz3QImhZNteA/AmW2F+uq/nn1TIOgOi0GGFwSu4PNjZ
+	 bxbJndUMUpENJpj7u5lk3P1gdRe7RYF8EXgjFFRwtdXfWkb4+MbxPFE6v15fXwhdrm
+	 +3c0t8/W9Ntig==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0050C594FD;
+	Sat,  2 Jan 2027 09:03:21 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Sat, 02 Jan 2027 10:03:17 +0100
+Subject: [PATCH v2] ceph: zero the holes that a partial write to an
+ encrypted file reads
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -101,49 +83,251 @@ List-Unsubscribe: <mailto:ceph-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270102-ceph-fscrypt-rmw-hole-v2-1-26956780afc1@clyso.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0Jm7RhaQYwr72FY0GGwNUCbDqKEc
+ HcBD+DyJe+/P4NwdCxwTWaIPDpxvl9BHxIgW/UPRlevDDrVRapSjcTBYiMUpzBg7N5ofcuoT0V
+ uLmSyc2Zg3YbIjfvs3Xv5Y3mZJ9OwxTbDOhl8nPbjUW3ev49RoUJtsppMYSqd1zdqJ/FH8h2Uy
+ 7J8AfHUHHTMAAAA
+X-Change-ID: 20270102-ceph-fscrypt-rmw-hole-2375b8cb464b
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Zong Cao <zong.carry@gmail.com>, 
+ Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798880599; l=8148;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=kXzgDMPSSzSopaMgn3dVc68u4IdxalGzwqIUQruiMcU=;
+ b=W08XJQI6DSBri/WR4SC+bGPFBEevSGOt4KI1OdSQs7Mu2H3BETCjNFsRMNEcfAHTp+Zxbw81a
+ Fvs7lPMrrR5AIf58YkeIOfg4k33Lf4E5WNzz46co0vcwicVsC3wm/84
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-Hi Xiubo,
+From: Xiubo Li <xiubo.li@clyso.com>
 
-The patch itself looks right and fixes the hole-handling cases cleanly.
-I also tested it on ceph-client testing (bdf85c3de6e2) against Ceph
-Pacific 16.2.15 (with both -o nopagecache and O_DIRECT on a
-test_dummy_encryption mount, init_on_alloc=0), and all the hole-block
-corruption cases in the first object pass with it.
+A synchronous write to part of a crypto block reads the block, decrypts it,
+copies the data over it and writes it back encrypted.  If the block is a
+hole there is no ciphertext: the sparse read puts nothing in the page and
+returns no extent.  The code then zeroes the page only up to the start of
+the block (nothing at all with 4K pages) if it is the first block, and
+decrypts the first and the last block regardless.  So the bytes around the
+data become garbage, which is written to the file: silent corruption of
+data that should read as zeroes.
 
+If the object does not exist there is no decryption, but for the first
+block the same wrong range is zeroed.  What was in the newly allocated
+page is then written to the file, unless init_on_alloc has zeroed it.
+
+Zero the whole block in both cases, and only decrypt a block that was read.
+Put that in a helper, as the first and the last block need the same.
+
+The check of the extent only looked at where it ends, so an extent that
+covers just the end of the block was decrypted as if it was the whole
+block.  Check offset and length, as the read path does: a write to such a
+block now fails with -EIO, like a read of it, 16 of 16 tries each.
+
+Tested with a test_dummy_encryption mount, 4M objects and a second client
+that has the file open, which makes the writes synchronous.  Each write is
+compared with what the second client reads, 20 tries each, number of tries
+with wrong data (release kernel, init_on_alloc=0, Ceph main 764a27d2e60b):
+
+  written to                            without this patch   with it
+  a hole in an existing object
+    50 bytes at 100 of a block                          20         0
+    50 bytes at 0 of a block                            20         0
+    the last 96 bytes of a block                        20         0
+    3000 bytes over two blocks                          20         0
+  a missing object
+    50 bytes at 100 of a block                          20         0
+    50 bytes at 0 of a block                             0         0
+    the last 96 bytes of a block                        20         0
+    3000 bytes over two blocks                          20         0
+  3000 bytes over two blocks
+    data and data                                        0         0
+    data and a hole                                     20         0
+    a hole and data                                     20         0
+
+With init_on_alloc=1 the writes to a missing object are right without this
+patch too, those to a hole in an existing object are not.
+
+Fixes: 33a5f1709a44 ("ceph: add read/modify/write to ceph_sync_write")
+Cc: stable@vger.kernel.org
 Reviewed-by: Zong Cao <zong.carry@gmail.com>
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+Testing this needs "ceph: don't decrypt a sync read that found no object",
+sent separately: without it, reading a hole can crash the kernel.  The two
+patches do not depend on each other otherwise.
 
-Two notes from reviewing and testing the surrounding RMW code in
-ceph_sync_write():
+Writes over two blocks beyond the first object also need the fix of the
+offset of the second read that Zong Cao found in the review of v1.
+---
+Changes in v2:
+- Check offset and length of the extent, not only its end (Zong Cao).
+- Add Zong's Reviewed-by, rebase to the current testing branch.
+- Link to v1: https://patch.msgid.link/20270102-ceph-fscrypt-rmw-hole-v1-1-2b4dcb7ba25d@clyso.com
+---
+ fs/ceph/file.c | 110 ++++++++++++++++++++++++++-------------------------------
+ 1 file changed, 50 insertions(+), 60 deletions(-)
 
-1. Just above this hunk, when first && last, the second sparse-read op
-   is initialized with the file offset last_pos and raw ci->i_truncate_size
-   instead of object-relative values:
+diff --git a/fs/ceph/file.c b/fs/ceph/file.c
+index 09993acee60a..686b44c404a2 100644
+--- a/fs/ceph/file.c
++++ b/fs/ceph/file.c
+@@ -1854,6 +1854,38 @@ ceph_direct_read_write(struct kiocb *iocb, struct iov_iter *iter,
+ 	return ret;
+ }
+ 
++static void ceph_fscrypt_zero_block(struct page *page, u64 pos)
++{
++	unsigned int off = offset_in_page(pos);
++
++	zero_user_segment(page, off, off + CEPH_FSCRYPT_BLOCK_SIZE);
++}
++
++/*
++ * Prepare the crypto block at @pos for a partial overwrite, after the sparse
++ * read @op of just that block: decrypt it, or zero it if it is a hole.  There
++ * is no ciphertext for a hole, and nothing was received into the page.
++ */
++static int ceph_fscrypt_rmw_block(struct inode *inode,
++				  struct ceph_osd_req_op *op,
++				  struct page *page, u64 pos)
++{
++	if (op->extent.sparse_ext_cnt == 0) {
++		ceph_fscrypt_zero_block(page, pos);
++		return 0;
++	}
++
++	if (op->extent.sparse_ext_cnt != 1 ||
++	    op->extent.sparse_ext[0].off != op->extent.offset ||
++	    op->extent.sparse_ext[0].len != CEPH_FSCRYPT_BLOCK_SIZE)
++		return -EIO;
++
++	return ceph_fscrypt_decrypt_block_inplace(inode, page,
++						  CEPH_FSCRYPT_BLOCK_SIZE,
++						  offset_in_page(pos),
++						  pos >> CEPH_FSCRYPT_BLOCK_SHIFT);
++}
++
+ /*
+  * Synchronous write, straight from __user pointer or user pages.
+  *
+@@ -2052,16 +2084,14 @@ ceph_sync_write(struct kiocb *iocb, struct iov_iter *from, loff_t pos,
+ 				ret = 0;
+ 
+ 				/*
+-				 * zero out the soon-to-be uncopied parts of the
+-				 * first and last pages.
++				 * zero out the first and last blocks, the data
++				 * is copied over them.
+ 				 */
+ 				if (first)
+-					zero_user_segment(pages[0], 0,
+-							  offset_in_page(first_pos));
++					ceph_fscrypt_zero_block(pages[0], first_pos);
+ 				if (last)
+-					zero_user_segment(pages[num_pages - 1],
+-							  offset_in_page(last_pos),
+-							  PAGE_SIZE);
++					ceph_fscrypt_zero_block(pages[num_pages - 1],
++								last_pos);
+ 			} else {
+ 				if (ret < 0) {
+ 					ceph_osdc_put_request(req);
+@@ -2069,66 +2099,26 @@ ceph_sync_write(struct kiocb *iocb, struct iov_iter *from, loff_t pos,
+ 					break;
+ 				}
+ 
+-				op = &req->r_ops[0];
+-				if (op->extent.sparse_ext_cnt == 0) {
+-					if (first)
+-						zero_user_segment(pages[0], 0,
+-								  offset_in_page(first_pos));
+-					else
+-						zero_user_segment(pages[num_pages - 1],
+-								  offset_in_page(last_pos),
+-								  PAGE_SIZE);
+-				} else if (op->extent.sparse_ext_cnt != 1 ||
+-					   ceph_sparse_ext_map_end(op) !=
+-						CEPH_FSCRYPT_BLOCK_SIZE) {
+-					ret = -EIO;
+-					ceph_osdc_put_request(req);
+-					ceph_release_page_vector(pages, num_pages);
+-					break;
+-				}
+-
+-				if (first && last) {
+-					op = &req->r_ops[1];
+-					if (op->extent.sparse_ext_cnt == 0) {
+-						zero_user_segment(pages[num_pages - 1],
+-								  offset_in_page(last_pos),
+-								  PAGE_SIZE);
+-					} else if (op->extent.sparse_ext_cnt != 1 ||
+-						   ceph_sparse_ext_map_end(op) !=
+-							CEPH_FSCRYPT_BLOCK_SIZE) {
+-						ret = -EIO;
+-						ceph_osdc_put_request(req);
+-						ceph_release_page_vector(pages, num_pages);
+-						break;
+-					}
+-				}
+-
+ 				/* Grab assert version. It must be non-zero. */
+ 				assert_ver = req->r_version;
+ 				WARN_ON_ONCE(ret > 0 && assert_ver == 0);
+ 
+-				ceph_osdc_put_request(req);
++				op = &req->r_ops[0];
+ 				if (first) {
+-					ret = ceph_fscrypt_decrypt_block_inplace(inode,
+-							pages[0], CEPH_FSCRYPT_BLOCK_SIZE,
+-							offset_in_page(first_pos),
+-							first_pos >> CEPH_FSCRYPT_BLOCK_SHIFT);
+-					if (ret < 0) {
+-						ceph_release_page_vector(pages, num_pages);
+-						break;
+-					}
++					ret = ceph_fscrypt_rmw_block(inode, op, pages[0],
++								     first_pos);
++					op++;
+ 				}
+-				if (last) {
+-					ret = ceph_fscrypt_decrypt_block_inplace(inode,
+-							pages[num_pages - 1],
+-							CEPH_FSCRYPT_BLOCK_SIZE,
+-							offset_in_page(last_pos),
+-							last_pos >> CEPH_FSCRYPT_BLOCK_SHIFT);
+-					if (ret < 0) {
+-						ceph_release_page_vector(pages, num_pages);
+-						break;
+-					}
++				if (ret >= 0 && last)
++					ret = ceph_fscrypt_rmw_block(inode, op,
++								     pages[num_pages - 1],
++								     last_pos);
++				if (ret < 0) {
++					ceph_osdc_put_request(req);
++					ceph_release_page_vector(pages, num_pages);
++					break;
+ 				}
++				ceph_osdc_put_request(req);
+ 			}
+ 		}
+ 
 
-     osd_req_op_extent_init(req, 1, CEPH_OSD_OP_SPARSE_READ,
-                            last_pos, CEPH_FSCRYPT_BLOCK_SIZE,
-                            ci->i_truncate_size, ci->i_truncate_seq);
+---
+base-commit: bdf85c3de6e273e7b5b17d71076ffaaeeb61f16a
+change-id: 20270102-ceph-fscrypt-rmw-hole-2375b8cb464b
 
-   In object 0 last_pos equals the object offset, so writes near the
-   start of the file pass.  In object 1+ (e.g. a 3000-byte write at
-   0x600000 + 3000 across two crypto blocks with 4 MiB objects),
-   r_ops[1] sends an offset past the end of the object (kprobe shows
-   0x601000 instead of 0x201000).  The OSD replies with an empty extent
-   map, so with this patch alone the untouched tail of the last block is
-   silently zeroed (instead of corrupted with garbage).
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
 
-   Because write_len is clamped to a single stripe unit of one object,
-   using req->r_ops[0].extent.offset + (last_pos - first_pos) and
-   req->r_ops[0].extent.truncate_size fixes this across all objects
-   (0/19 failures when combined with this patch).  I can send that as a
-   separate follow-up patch if that works for you.
 
-2. Minor optional nit in ceph_fscrypt_rmw_block(): checking
-   op->extent.sparse_ext[0].off != op->extent.offset ||
-   op->extent.sparse_ext[0].len != CEPH_FSCRYPT_BLOCK_SIZE (rather than
-   only ceph_sparse_ext_map_end(op) != CEPH_FSCRYPT_BLOCK_SIZE) would
-   also catch an unaligned single extent ending at CEPH_FSCRYPT_BLOCK_SIZE,
-   matching the alignment check in ceph_fscrypt_decrypt_extents().
-
-Thanks,
-Zong
