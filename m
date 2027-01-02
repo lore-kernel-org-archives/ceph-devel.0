@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798858265;
-	b=xPXm5TgqjHlQ31CDRrwfghEQJ4vfSeN/JCSt/szl1Ep+wdituvNryGY1qKya+g26MImf
-	 tQxmJZu0u8n9ZaIv3NewvMB9rWDyTMv0f6zo9F/2W/Z09gYKWTs3sHyyDvYkzGbWqRzKy
-	 Ne94qrT3k1qvT+3BvnXILb2dzuLC9/zEZhlhgue0RVRcfhTZaSNY0JPf4B+0DJBqfHuD5
-	 JTMxt1xFZF9bNacL7M3QNrtoXK//s2qrvuxvXKeMKAFqT62pdZbQFS9JhMCdSJ5jqzP5r
-	 sT+QcBAPRjTtrMWYbl0MBdYT6j616ASoTVMZOI1wKVB3uQXf8BwJy/9Vfgr1z/4MCRA==
+	t=1798863885;
+	b=F9lbmnHtqruFRXZV3ij+9Vqmr3yzX813P5TwKkpyQCjqe+84bNi0zf6Z5e+K4ijQAFTU
+	 6psjCnDxSZ20sVxgYwQK6pliMcCoCySEFBxXl02bTPxj2Kmt6UhE+OD3K12S0qxGWledk
+	 SGHyyOp/S36VmI2kpNX8BFFPohaOfgJhjTt2gU6iT+T3b41o6wCEfY8ieIlmUjvfpO8c6
+	 XWppj+PUiy3pj+NKhd2shgnfuAIG4Ekc0Nq/wEspM5ElX/9aPigRXhDWNI2AwwyNzZ0BN
+	 PFlIXr0zfaoIPX1pO+ArD7Co6f/77Zs/WHkbkgeG8fqukj7n18It1CRJYeGr6WNfnPA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798858265;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798863885;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=16ylERWNNaRuUiGqdwh/pbOaPlSd9bRWSMnSwU8Xck8=;
-	b=LEQXPjdID1ngvP5ticTt1m/+D7lnPxKtEb/lfAK6VLzRjzeNrwjYfNGODnR21nxnO3EI
-	 4QHWPPqY5xdr+DxnfDK50Pez1fbj3W1mmwfP3QwRN7QFaUoVPd4leQS+qX6/bYaSBvT/S
-	 3PsRVucfiH4/n7BuytlHZQ/MhzbB3+jLsgPwPM66islzTVRGm0fg+7mf3tFVpUFantKyG
-	 7n1HQjUBTAGaXf7dwlRlaxfctVKuWxdR5u0+oFOGbdD3+6dNMNhK5lmhYbsolhoZPaSE1
-	 OaCSOAoYqkYVE1pyRG4gosC7iy2sLnDtUY3qxD5a6u3JZHMY4VHAqKgUCIjmcz5Thyg==
+	bh=eMDfEUy743AjAjwou2ssvJl6RIM00a4utkJc/LoWE8Y=;
+	b=jLMjZcT4H99LoNCebk+pGDeBjYJmmfu3x7+bTWh0zYLzTMTLuL2y8rNVhoTptWaiwwwO
+	 1vJg4EAcBsfC4UrEQJpOTYUxXEpQJX+XFwxQfrEQFz5ciYTmYScFl6Yfobn6w+H+fzIJI
+	 9r1EZwj/5F+bvu8pTjaEjwlEOiqhzcQf63Z52+TlOsQFIiopE95vcqgYuDyt1qE0xVEZU
+	 s6VlXX9kzz9AhjGbonytJ2H/gRwr81GAGAdZWDvfcfofX/qACz+6DeggfIq1yE0dKWA7J
+	 JLCS5Iaxhk4VU9k43D5v1r6AP/gjlSfeVld0UR51JLIs6rz1nUDh5w0x4Q1nowPLALw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kW0Aiabn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9m4ww4g;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B91606A31F;
-	Sat,  2 Jan 2027 02:51:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C92A9606A68E;
+	Sat,  2 Jan 2027 04:24:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kW0Aiabn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9m4ww4g
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798858264;
-	b=VHYE3OUHsco/LFu+MzDKjMeR2/HVHSDupErfNsjHd38xScv8mdoAzDaAT7BNUILeDxvb
-	 BCtoULlXNZM9a5WRSF8f8K5YZoxPdViOEGiJXhEHhxgz87b8VddfTYSNxwQnICi/u7vk1
-	 vT04wyHMoKsqocSwt5zORo9DYhTotCQIC4yU7CV4hiFKiY+u1MVUeM5f047uXozjhgUj7
-	 8SBUIGZeMSYMUT/+BVlLiya2SNAq3YHeQUjI1Lc3FY73irXA/6ngZ4iSQoPf9CSQTuI9B
-	 toQAztySvPftXwP/8LD2OrQqODe8H7HjX305FqpssBkFRdmI75h2r9PlK/WUBDrfsSg==
+	t=1798863885;
+	b=AgJg6BZLSvZgLGciPeyLPnatAVx5iUCWQqYhgE3sE/7pxvunl0kRKmAFocdpM8lC6n14
+	 S2w+owhtg1bdiBMsNC5YzL6pcsWUtJ/Ns5/Uew+krffS+jfH8bsREwsfPR95QAU6cd9NA
+	 s8HNwFG39nZRFVRHUPaf/whaKyvKS0w+4Lao9de8EhKdj6Mgslo4pnTeyZh8gtAPo5VLU
+	 hEblmihZQeBva37sd5Ekp9l+waLpvJBqmkZzPE+gPiZLk14DwDTQcaTW9tUoT4LnxVpmX
+	 jRCHu8lSFuvs3K0c7rXUEZ3kHj/BpaXMbw17C5Buz5IXo9I8O7d/YsnVVM0+1YDiarA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798858264;
+	c=relaxed/relaxed; t=1798863885;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=16ylERWNNaRuUiGqdwh/pbOaPlSd9bRWSMnSwU8Xck8=;
-	b=usjz3EVQJJFBDJAasP4VFMyS4t+WcpjFFpLiQGvrfDW1Z1QmgaP4bAKEOweaT2FDfpKT
-	 I1StsRgmsDjxiQD9Z9PDmiQ/yhUruMM3IrFvdX7XkdJILc4HJ/X6+M9sjfDSIBSUBcdG+
-	 yBtNQS5N5Fyyoeo7YsVbqPmJUxPXPWF5qyNGhbmlwol5v0NbBLEDwoJ/v/pFFHO+8rRSM
-	 u6SQrvLkW976BuAlQ1SFwfnAbM/Ax+E5akbzIwODhMp4WIMj6eHZLs9L2dc9FFqhSvvEp
-	 /3Ap20mqyfTqFbCj1dGUAbfTpbXg1Xk1Xgz8SzTSfUaZz+XhulrQChW1q9f5l5F/hgQ==
+	bh=eMDfEUy743AjAjwou2ssvJl6RIM00a4utkJc/LoWE8Y=;
+	b=rNwAlMXBa2LI+0NL1yu1SZ6CTYX7C+Lg0N2UiZ3/hTPTmyhgQD79KjPRoKgTzj41i9bG
+	 XwsbbgSF1JtrfXLznSocwGEszVBW8FD3mlhPkGIUPpdACsiOgesH7QRW86xiPGK1VzMnq
+	 ufRnTzzY4+nI6XV8Ep6XVWWaEW6sOTsc5vByDY3fvtgPdVX5WkovNMmMAzgfxmNMzKg4a
+	 5HNUj2eiWDabDGDrxM4rYXjfGiQ8pn2tFSrk5b7i3qwkOSu5GRqcL9h3hIx/z/HhHWBuV
+	 tg3b6kHYxA+lCVxGYrh8MYD0JsqxjLtyhLaXZ79xTKMMusb6NemJoFlH4qX2OfojY7Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EFD531F000C4;
-	Sat,  2 Jan 2027 02:51:03 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1147F1F000D1;
+	Sat,  2 Jan 2027 04:24:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798858264;
-	bh=16ylERWNNaRuUiGqdwh/pbOaPlSd9bRWSMnSwU8Xck8=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=kW0Aiabn4o5gEPR6zY779M6jeMzAzlOe185FU/VrwJP1dFEUM9VuvFaKwUDVVqxmh
-	 A31hairyhEsGEOE8iP4V/3iHUoW04UqLn+cXtz2Pxinh4E3Je0NqoGhEx9MWm8eYoF
-	 bKYbjGGZ0R/hcV44QEcnXfYxe2Lq+uVNnymrdm/3rlPB3GhB5BZGROehq0ettywnkM
-	 Pceb1ldZ5/hhpaauiya+w666cRHnVY6MfJqHfAPD8BEF7HaL2DtcQDlrfuWd8eGHoT
-	 iejSUrSZA2FMGPnxv+jqMtO3yX2NzDRAi0nbUQsJbYiXJlnDGMn5IQKjPtx7zGLoeo
-	 MUKby2sf3pbsg==
+	s=k20260515; t=1798863885;
+	bh=eMDfEUy743AjAjwou2ssvJl6RIM00a4utkJc/LoWE8Y=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=m9m4ww4gH0T0YvxiDkuYCT4ogbspxEC+u9Mxx3t3zbVLmA6ENJAYLdsaeAd+8ts7w
+	 QZzp2m9mBmMomingSrMmbaBmZJNDE0DaYoFyPCF9+ZK//tq0Mu11NTXgJ74xhCwC6n
+	 F6+bwQQzS3oSRiPO/hU7P0Z4sjQViiKv8tlTazDnFrvSPV9QMxEFm5IfPD1SoQCcQP
+	 ZF1px+EdHrHOy/z03WPiVfXyUycv2BMZh6vnqoXTfHuA7xUbYpx+qcPrcmc9DhPbls
+	 9BOuV3K0RFCZQhWDdo6f3X4ENqyWx3v5utTJtn27A+6o1bv7Quqfkw1qej12k6qZ++
+	 T0vdGL4uTmQng==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 68637593F0;
-	Sat,  2 Jan 2027 02:51:03 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 8EBD959426;
+	Sat,  2 Jan 2027 04:24:44 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Sat, 02 Jan 2027 03:50:27 +0100
-Subject: [PATCH] ceph: get the dirty range of a lazy I/O write in
- write_begin
+Date: Sat, 02 Jan 2027 05:24:35 +0100
+Subject: [PATCH v6 2/3] libceph: decode and apply pg_upmap_primary mappings
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -84,21 +83,19 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-ceph-lazyio-dirty-range-enomem-v1-1-989b4e4f0687@clyso.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNQQqDMBCF4avIrDsQR1ToVUoXaTLWKTWRiS1V8
- e6muvzg8b8VEqtwgmuxgvJXksSQUV4KcL0NT0bx2UCGWlMaQsdjj2+7zBLRi04z6jHjEAcekJq
- uqhtTk7cV5Mio3MnvOLjdT6fP48Vu+ldh23bcgOGdggAAAA==
-X-Change-ID: 20270102-ceph-lazyio-dirty-range-enomem-26f356052da3
+Message-Id: <20270102-b4-libceph-upmap-primary-v6-2-e678bc3fc8a7@clyso.com>
+References: <20270102-b4-libceph-upmap-primary-v6-0-e678bc3fc8a7@clyso.com>
+In-Reply-To: <20270102-b4-libceph-upmap-primary-v6-0-e678bc3fc8a7@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
  Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798858229; l=3528;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798863880; l=6873;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=wLd+rTzmwvEWPnsdHltvtMtkGO6T8yXqrqX87gycwHw=;
- b=C1dN67uBMG2zDf3fZplgTHMMW/Vyy1cbw9KrFaRjNeWrIG9gbsyBQ3OamZQJACZ+pEpjPlIWJ
- I+M368wUY4GA8ySvyiSDc+6erwDUeGfFO9wfpllYRhE5BX49MgWFDVZ
+ bh=6/0JSebutKauhjEPzAXBKTExlZgsHQF6WVzwq+rbnbE=;
+ b=BsZuylqUItLtjozdrTC8EXolRobHwTFAHwKZxUYvkXwNZT7TPVFWCxBwfFOsbxvRFU0T49o0Z
+ 8bVLUPf91LcCJU1q7UiI9hl4tbFOO7pWjXXDcWr/Jx2D2B42R9Hveqi
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -109,99 +106,224 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-With lazy I/O the page around the data of a write may be stale: another
-client may have written there.  So a lazy I/O write into part of a clean
-folio gives it a dirty range, and writeback sends only that.
+Since reef, the mgr read balancer and "ceph osd pg-upmap-primary" can
+choose the primary of a PG explicitly.  The mapping is kept in the
+OSDMap as pg_upmap_primaries (client data v10 of a full map) and as
+new_pg_upmap_primary/old_pg_upmap_primary (client data v9 of an
+incremental), and the OSDs apply it after pg_upmap and pg_upmap_items:
+if the chosen OSD is in the raw set and not marked out, it is swapped
+into the first position.
 
-ceph_write_end() allocates the range, unless the folio was not read in.
-If that fails, the whole folio is written back, and the stale bytes
-overwrite the data of the other client.  A small GFP_NOFS allocation
-hardly ever fails, but if it does the data is lost without an error.
+libceph stops decoding after pg_upmap_items, so for every such PG it
+computes a different primary than the OSDs do.  Decode the mapping,
+skipping the crush_version, removed/purged snaps and last up/in change
+fields in front of it, apply it in apply_upmap() the same way
+OSDMap::_apply_upmap() does, and list it in the osdmap debugfs file.
 
-Allocate the range in ceph_write_begin(), where the write can still fail
-with -ENOMEM.  ceph_write_begin_noread() has mostly allocated it already,
-and it was freed again if the folio turned out to be uptodate: pass it on
-instead, and note in it whether the folio was read.
+The monitors and OSDs send these encodings only to clients that have
+the SERVER_REEF feature, which the next patch advertises.
 
-Tested with a test-only parameter that makes the allocations fail.  Client
-A has a clean page cached, client B changes 100 bytes of it, then A writes
-100 other bytes of the page while the allocation fails (KASAN kernel, both
-mounts with -o lazyio, Ceph main 764a27d2e60b, 20 tries):
-
-                           without this patch   with it
-  write of A                         succeeds   -ENOMEM
-  data of B lost                           20         0
-
-With the patch A's write then works when it is tried again.
-
-Fixes: 56102721df82 ("ceph: write back only the dirty bytes of a lazy I/O write")
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
-The commit this fixes was merged after v7.4, so there is no Cc: stable.
----
- fs/ceph/addr.c | 27 ++++++++++++++++++++-------
- 1 file changed, 20 insertions(+), 7 deletions(-)
+ include/linux/ceph/osdmap.h |  4 ++
+ net/ceph/debugfs.c          |  7 ++++
+ net/ceph/osdmap.c           | 99 ++++++++++++++++++++++++++++++++++++++++++++-
+ 3 files changed, 109 insertions(+), 1 deletion(-)
 
-diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
-index 7ded6c7d5bc8..34903c43c0cb 100644
---- a/fs/ceph/addr.c
-+++ b/fs/ceph/addr.c
-@@ -91,6 +91,7 @@ struct ceph_dirty_range {
- 	struct ceph_snap_context *snapc;
- 	unsigned int start, end;	/* dirty bytes within the folio */
- 	bool whole;			/* dirtied as a whole after all */
-+	bool noread;			/* from ceph_write_begin_noread() */
- 	struct rcu_head rcu;
+diff --git a/include/linux/ceph/osdmap.h b/include/linux/ceph/osdmap.h
+index bdfb79d91c4c..7e948658099b 100644
+--- a/include/linux/ceph/osdmap.h
++++ b/include/linux/ceph/osdmap.h
+@@ -176,6 +176,9 @@ struct ceph_pg_mapping {
+ 			int len;
+ 			int from_to[][2];
+ 		} pg_upmap_items;
++		struct {
++			int osd;
++		} pg_upmap_primary;
+ 	};
  };
  
-@@ -2557,13 +2558,25 @@ static int ceph_write_begin(const struct kiocb *iocb,
+@@ -197,6 +200,7 @@ struct ceph_osdmap {
+ 	/* remap (post-CRUSH, pre-up) */
+ 	struct rb_root pg_upmap;	/* PG := raw set */
+ 	struct rb_root pg_upmap_items;	/* from -> to within raw set */
++	struct rb_root pg_upmap_primaries;	/* new primary within raw set */
+ 
+ 	u32 *osd_primary_affinity;
+ 
+diff --git a/net/ceph/debugfs.c b/net/ceph/debugfs.c
+index 8891fb4a38a9..cdce45473c93 100644
+--- a/net/ceph/debugfs.c
++++ b/net/ceph/debugfs.c
+@@ -139,6 +139,13 @@ static int osdmap_show(struct seq_file *s, void *p)
+ 				   pg->pg_upmap_items.from_to[i][1]);
+ 		seq_printf(s, "]\n");
+ 	}
++	for (n = rb_first(&map->pg_upmap_primaries); n; n = rb_next(n)) {
++		struct ceph_pg_mapping *pg =
++			rb_entry(n, struct ceph_pg_mapping, node);
++
++		seq_printf(s, "pg_upmap_primary %llu.%x %d\n", pg->pgid.pool,
++			   pg->pgid.seed, pg->pg_upmap_primary.osd);
++	}
+ 
+ out_unlock:
+ 	up_read(&osdc->lock);
+diff --git a/net/ceph/osdmap.c b/net/ceph/osdmap.c
+index bc3e8f922f2a..15548ff115ea 100644
+--- a/net/ceph/osdmap.c
++++ b/net/ceph/osdmap.c
+@@ -1201,6 +1201,7 @@ struct ceph_osdmap *ceph_osdmap_alloc(void)
+ 	map->primary_temp = RB_ROOT;
+ 	map->pg_upmap = RB_ROOT;
+ 	map->pg_upmap_items = RB_ROOT;
++	map->pg_upmap_primaries = RB_ROOT;
+ 
+ 	init_workspace_manager(&map->crush_wsm);
+ 
+@@ -1243,6 +1244,13 @@ void ceph_osdmap_destroy(struct ceph_osdmap *map)
+ 		rb_erase(&pg->node, &map->pg_upmap_items);
+ 		kfree(pg);
+ 	}
++	while (!RB_EMPTY_ROOT(&map->pg_upmap_primaries)) {
++		struct ceph_pg_mapping *pg =
++			rb_entry(rb_first(&map->pg_upmap_primaries),
++				 struct ceph_pg_mapping, node);
++		rb_erase(&pg->node, &map->pg_upmap_primaries);
++		kfree(pg);
++	}
+ 	while (!RB_EMPTY_ROOT(&map->pg_pools)) {
+ 		struct ceph_pg_pool_info *pi =
+ 			rb_entry(rb_first(&map->pg_pools),
+@@ -1726,6 +1734,44 @@ static int decode_old_pg_upmap_items(void **p, void *end,
+ 	return decode_pg_mapping(p, end, &map->pg_upmap_items, NULL, true);
+ }
+ 
++static struct ceph_pg_mapping *__decode_pg_upmap_primary(void **p, void *end,
++							 bool __unused)
++{
++	struct ceph_pg_mapping *pg;
++	u32 osd;
++
++	ceph_decode_32_safe(p, end, osd, e_inval);
++	pg = alloc_pg_mapping(0);
++	if (!pg)
++		return ERR_PTR(-ENOMEM);
++
++	pg->pg_upmap_primary.osd = osd;
++	return pg;
++
++e_inval:
++	return ERR_PTR(-EINVAL);
++}
++
++static int decode_pg_upmap_primaries(void **p, void *end,
++				     struct ceph_osdmap *map)
++{
++	return decode_pg_mapping(p, end, &map->pg_upmap_primaries,
++				 __decode_pg_upmap_primary, false);
++}
++
++static int decode_new_pg_upmap_primaries(void **p, void *end,
++					 struct ceph_osdmap *map)
++{
++	return decode_pg_mapping(p, end, &map->pg_upmap_primaries,
++				 __decode_pg_upmap_primary, true);
++}
++
++static int decode_old_pg_upmap_primaries(void **p, void *end,
++					 struct ceph_osdmap *map)
++{
++	return decode_pg_mapping(p, end, &map->pg_upmap_primaries, NULL, true);
++}
++
+ /*
+  * decode a full map.
+  */
+@@ -1860,6 +1906,23 @@ static int osdmap_decode(void **p, void *end, bool msgr2,
+ 		WARN_ON(!RB_EMPTY_ROOT(&map->pg_upmap_items));
+ 	}
+ 
++	if (struct_v >= 10) {
++		/* crush_version */
++		ceph_decode_skip_32(p, end, e_inval);
++		/* new_removed_snaps, new_purged_snaps */
++		ceph_decode_skip_map_of_map(p, end, 64, 64, 64, e_inval);
++		ceph_decode_skip_map_of_map(p, end, 64, 64, 64, e_inval);
++		/* last_up_change, last_in_change */
++		ceph_decode_skip_n(p, end, 2 * sizeof(struct ceph_timespec),
++				   e_inval);
++
++		err = decode_pg_upmap_primaries(p, end, map);
++		if (err)
++			goto bad;
++	} else {
++		WARN_ON(!RB_EMPTY_ROOT(&map->pg_upmap_primaries));
++	}
++
+ 	/* ignore the rest */
+ 	*p = end;
+ 
+@@ -2175,6 +2238,23 @@ struct ceph_osdmap *osdmap_apply_incremental(void **p, void *end, bool msgr2,
+ 			goto bad;
+ 	}
+ 
++	if (struct_v >= 9) {
++		/* new_removed_snaps, new_purged_snaps */
++		ceph_decode_skip_map_of_map(p, end, 64, 64, 64, e_inval);
++		ceph_decode_skip_map_of_map(p, end, 64, 64, 64, e_inval);
++		/* new_last_up_change, new_last_in_change */
++		ceph_decode_skip_n(p, end, 2 * sizeof(struct ceph_timespec),
++				   e_inval);
++
++		err = decode_new_pg_upmap_primaries(p, end, map);
++		if (err)
++			goto bad;
++
++		err = decode_old_pg_upmap_primaries(p, end, map);
++		if (err)
++			goto bad;
++	}
++
+ 	/* ignore the rest */
+ 	*p = end;
+ 
+@@ -2707,7 +2787,7 @@ static void pg_to_raw_osds(struct ceph_osdmap *osdmap,
+ 	remove_nonexistent_osds(osdmap, pi, raw);
+ }
+ 
+-/* apply pg_upmap[_items] mappings */
++/* apply pg_upmap[_items] and pg_upmap_primary mappings */
+ static void apply_upmap(struct ceph_osdmap *osdmap,
+ 			const struct ceph_pg *pgid,
+ 			struct ceph_osds *raw)
+@@ -2766,6 +2846,23 @@ static void apply_upmap(struct ceph_osdmap *osdmap,
+ 				raw->osds[pos] = to;
  		}
  	}
- 
--	if (noread) {
--		/* not read: ceph_write_end() starts or widens the range */
--		*fsdata = dr;
--	} else {
--		kfree(dr);
--		folio_wait_private_2(*foliop); /* [DEPRECATED] */
-+	/*
-+	 * ceph_write_end() starts the range of a clean folio, and cannot fail
-+	 * the write any more: get it now, or the folio would go out whole,
-+	 * other clients' data with it.
-+	 */
-+	if (lazy && !dr && !folio_test_dirty(*foliop) && !IS_ENCRYPTED(inode)) {
-+		dr = kmalloc_obj(*dr, GFP_NOFS);
-+		if (!dr) {
-+			folio_unlock(*foliop);
-+			folio_put(*foliop);
-+			*foliop = NULL;
-+			return -ENOMEM;
++
++	pg = lookup_pg_mapping(&osdmap->pg_upmap_primaries, pgid);
++	if (pg) {
++		int osd = pg->pg_upmap_primary.osd;
++
++		/* ignore mapping if new primary is invalid or marked out */
++		if (osd != CRUSH_ITEM_NONE && osd >= 0 &&
++		    osd < osdmap->max_osd && osdmap->osd_weight[osd] != 0) {
++			for (i = 1; i < raw->size; i++) {
++				if (raw->osds[i] == osd) {
++					raw->osds[i] = raw->osds[0];
++					raw->osds[0] = osd;
++					break;
++				}
++			}
 +		}
- 	}
-+	if (dr)
-+		dr->noread = noread;
-+	*fsdata = dr;
-+	if (!noread)
-+		folio_wait_private_2(*foliop); /* [DEPRECATED] */
- 	WARN_ON_ONCE(!folio_test_locked(*foliop));
- 	return 0;
++	}
  }
-@@ -2582,7 +2595,7 @@ static int ceph_write_end(const struct kiocb *iocb,
- 	struct ceph_client *cl = ceph_inode_to_client(inode);
- 	struct ceph_dirty_range *dr = fsdata;
- 	bool check_cap = false, was_dirty, lazy = ceph_file_is_lazy(file);
--	bool noread = dr;
-+	bool noread = dr && dr->noread;
  
- 	doutc(cl, "%llx.%llx file %p folio %p %d~%d (%d)\n", ceph_vinop(inode),
- 	      file, folio, (int)pos, (int)copied, (int)len);
+ /*
 
----
-base-commit: 5f079b892c317c89c2dbc0d0135e55b33d11a9dc
-change-id: 20270102-ceph-lazyio-dirty-range-enomem-26f356052da3
-
-Best regards,
---  
-Xiubo Li <xiubo.li@clyso.com>
+-- 
+2.53.0
 
 
