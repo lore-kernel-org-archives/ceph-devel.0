@@ -1,80 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798863884;
-	b=kACCf9nNUuuFvOT9g1pm5TOWVV5zwdlLwpiOSNAsbQa5wGsA5N7ihuf1Nugva8dG1ccy
-	 TuZPmR2iN1q86gQBd9ea6se/ZRcK/6HmNHNZS3TO4ZELwGLXziUXfdkar4gA/HZUtKheg
-	 WmhxRyArpIXsL8mvCXzHyixEmIhmtP4Eg4KKyA0xLsszl53kZtXq+0isvJUQ8fLUWrE95
-	 jCf+aAN4odY3VY9Y2EhyYxz6JKVSk1v3KCM/q0m1pgcQWv9CKLEHV8IhnnuvGKfQjERWe
-	 tST2UaCJmPjGmq+vnTtsiAOFvbAgdjjvb1zCYJcYKL8xtyIH7F6b5bOEvvniS97unJA==
+	t=1798863886;
+	b=QCCvz3iYLsEkK4JphTavL581sKSoTF0E4Hg4m7dqJuPMSg5kjaAeaHIUlSvNzNlBncPu
+	 dtfgH+e9ZJpf6HorKccTHbVCcAFuzUc0EWCh9yR9Gye+o9EZpsj/g+nUsadTL4uChvSGI
+	 IVHnmove0VbFKR7A2NQVKjc4TyDxqywCLYY0sQzmhFspSTYmwlNfPdJcTlvhvqst7/BsW
+	 VDuKEAv6wS66G0l42lA+nVAnthlVnLILTbOjDwCgHxcTdy4hir1VI+5StAKw1uHoZYeS9
+	 TfIeK3wm+YoVLi7/Gn6mU00zlZ9sOmfIH6yEbO+WydbHJOq1wIWzuAxjDWFZmga5PNA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798863884;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=GaX7Re6atJ+vwiTPc+ZCQUYLAHgW3BLg4VloiCUBL2M=;
-	b=l4JruY2SC814xX7y1Pz+uAU2H3KBS8JO4F4pQoAfN9naUIq/Y7tHRXSSpWnzkGdrcW58
-	 kHLnYIftjQBsYN7FdD7qiTIu5AJvQ9c0ey609oI05/ZTRl4FnL8UYhplkAQ7ipS07+uNs
-	 /6cF2uzGi2orctRajNupIhRq12+YvgBFIG6G/QnM5yHuhN7vj6XLT7hfMOkKgXio/pwaM
-	 3Ys4xneVDgTzkYZq0G6eZMhWQ9G5VRi186X5wiQC6OyGuhAPoh0PBjp2npMoxH+/SqJU9
-	 4ySR2tl4KQuKQmihLV5HZxgAzVmHif8oz7K5MMhmtcvC7SE5uFMGIzEv6VwgtshHDpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798863886;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9ZvHYDmTp2ZPIjSnq5ZKSW7wvHqA0kG/bquYPbU/HqY=;
+	b=xUxygdhMzoWVGC5AaalfZIaQcnqMhlR3Hd9NRELF3MxognKho0604ICqT52/3c+tW2dm
+	 d5JhhdteEA6+xjr4Vo+bBCoFBMWsnzjaoGNc5G4V7rHZldf0Sfbm3+dOnaqT9/tAAI4rN
+	 ysXiwDZkVG3ovoFv5gT96oI2VW5U1FLMX4d8xtfzxeQUVR2Ce4IKkS+Mgn7NgJan1amJ0
+	 YLmIEvaWBXrjrD5BT07j9F+oFryG2QP882BpxEK0N14HI4aHhYUuiqWyzFf+YZTPOkxHL
+	 SJFlLjggx1KgSQMJHfVvzz1BleIClPPK3d6NqaOi11UgLp0n4Fuux0+tEzmzNzkxe2A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aeUmp0+m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErmgFclE;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 593B5606A31F;
-	Sat,  2 Jan 2027 04:24:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B5A0606A69E;
+	Sat,  2 Jan 2027 04:24:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aeUmp0+m
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErmgFclE
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798863884;
-	b=giD2U1rw2uOANChZXyFzHMKXDPry5bhoixuxtcXJGJHWadBzCk/bS+GnMBy0wJm0Pdk6
-	 xHk9odrUbxVe7g25GdN2Ed2Jj9i1mI4Nf69F5Rmy+xyL2muUCco+Va9LJeExLwrcxFGBT
-	 JzaMU6JnqRoN5zzSTC6QbBih2LHdf2oIa7z5Ne0AEOdC3n0zURSTLDT5fW5+z6yIgh2T/
-	 fDZ2DAhP06P8nO1pzsrEBCqWfwxSE3mFyg3Gpy6xkMmoJE4mLLM4nxGLXC/thg59d6mU1
-	 dm9vgfjwwyPOLnqgqoSEE9+jAN5e04amXNiR8eZbGTlbtN2r/l95yyRyMBd7jfLuX0g==
+	t=1798863886;
+	b=UHyluA5fdOIqbfyS8EYhnig+XXknPwK1m1HEzosicWAo8PG4uxAUl7FdzPAEIbuK1Was
+	 gCoVP/bKDaM1JvFdU9UwVXeeCCTAqxILHNfDi67xZhOvhzoRY2z3jfUqpKUhqMGSbn6g1
+	 n5MVnuLNUYbMAeitMyGpsni9aMV7rgYzuZZGyzC/xouJy5vTfFmq/dlsxgi8VONLAzcsn
+	 /NE1wvFA/nqRvAEu19DN+nvrJEtrW6WkOsO0LQk2xPiDTX/WjaS1hKSUcRJr3uXaewd1R
+	 eebQz20RCpyj5IlsEwWLAaMB4PMZFHdVtobuAbtiYcZZ7WULvDUJvjYFCTl8cDo1tBQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798863884;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=GaX7Re6atJ+vwiTPc+ZCQUYLAHgW3BLg4VloiCUBL2M=;
-	b=J0CrbYPPDk8Qqs9p21yEtUfg1Xt2go8fbbn/Q1z5XTGLddzElUOXy1ATezJzJtimQUmQ
-	 hpwNj4d1ldI7DihMKBMWpmxe02E/0ha1mdVf7RQxm1FwBB/KAc4onIWUakJ2puz9KY0cl
-	 wXUJTrRdKd/ThPISB04GZ8JXbDtUsMW5UsQY34wmH2QUXW4R+4WKd256iFW/p9UQpeKL4
-	 PNI6y5GwJTW10VUwGJCEVg7jq6n7aov9BH9GXwuOFE2s7Led5Hknwc3rP34OECx9LKZwk
-	 /s6tqT+pE1wScIPOvoz7DPsMm1kktlMTe7KxYxlGvEpTZjGTArLz53RI/hzK8eXEvjg==
+	c=relaxed/relaxed; t=1798863886;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9ZvHYDmTp2ZPIjSnq5ZKSW7wvHqA0kG/bquYPbU/HqY=;
+	b=G16BEcuPBnC4wn19V/wNb6YyDM0y/DrR46tB9oOyxOzx5pt9qwUU4UHiae4NP1uKmBcA
+	 RXzyrYtRLOtWx6DqCBQNN3ngVRO2oOqDJYmWdw0/qSst1ne/bBjG5qNZ0kXE+04C7bCEs
+	 EzHtpJqlUJth2G9qD6Mr4Y+ThynLg8nNd38AwfG7WQCCr8AWyH0kzPA07KP3Lg0pGE4Zl
+	 S49hLPmC9TUSHMEAdEFp7bFzekN9E5beR9v9og1MR3u90qd9MReWHPQ2ke/Z3aldFF0pN
+	 46f2yo+RyawKSfxZge4F8DDsW2ybcPGgrm0BOTReiuEcbp0kiRfwB30MG489pvbaA9A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 582851F000C4;
-	Sat,  2 Jan 2027 04:24:43 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5496E1F000D3;
+	Sat,  2 Jan 2027 04:24:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798863883;
-	bh=GaX7Re6atJ+vwiTPc+ZCQUYLAHgW3BLg4VloiCUBL2M=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=aeUmp0+mZel1VMVHWvG/tYVWl58TkWgESGSbrnseFDVgw3CFoWM0U3n/Qk3LD6oeH
-	 xguCKQyTTaMG5D5R1T0q3/POqWxYX55m27GfXD3pcUZDWk1ATy2T2oc1cAgWY9cIf+
-	 FjOuRRAn3RLnSCnFWaj/2ILV+f/gYmQpo1cLD24td56ySLMcr4sszQ6tt67o/1qNz9
-	 O/pLsjMN1hMdlGN65wPRIDNWgQCbZenlmW+vPGMS7nRQCTtl+2gWKvVAEPv+ArClqO
-	 Hklg6vOnScJB2Gewx8i3YyshdTx7iDIrk51Uzv5O2Zdo30FEhuFy7NkwXsmxPL6yBi
-	 JWfeaUosYIRnw==
+	s=k20260515; t=1798863886;
+	bh=9ZvHYDmTp2ZPIjSnq5ZKSW7wvHqA0kG/bquYPbU/HqY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ErmgFclEuE89lZ52ZNgr0lQA+DTz4HAi3MXprk8ZYM9XPZ8Wy2W8DkU/7R4WAubS+
+	 hNnKUyFzLrr6LHHe/Wa731V7SJiw0dLIL4M5cgqDOp0ayeUlLld8jV2l1fI4iy8wq2
+	 JMjymXFhgEMotXIjocBlpbHq8QqvuOP66QCdXzybSjjck2eBA4xLlg95wxxTVZ56pF
+	 k61zUyR+oW4T83/KCfn0NrQVkTXOJXAf2gR6S18uo4GlpNhyy4GatVZd7PuwF4ti0m
+	 UJCyJtkJeqi7fbbG6owSDgAq9LwOit9P+tctcrYkijqLuUun8rnWZr5W2tVhNCHH8j
+	 Wccs1Y+JZvcpQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 909A059423;
-	Sat,  2 Jan 2027 04:24:42 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D1AD35942A;
+	Sat,  2 Jan 2027 04:24:44 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Subject: [PATCH v6 0/3] libceph: support pg_upmap_primary (the read
- balancer)
-Date: Sat, 02 Jan 2027 05:24:33 +0100
-Message-Id: <20270102-b4-libceph-upmap-primary-v6-0-e678bc3fc8a7@clyso.com>
+Date: Sat, 02 Jan 2027 05:24:36 +0100
+Subject: [PATCH v6 3/3] libceph: advertise SERVER_REEF
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -85,191 +83,93 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43RzU7DMAwH8FeZeiYoznd34j0QB9txWBBjpe0mJ
- sS7k24SjB0mjpbsn538P7tJxipTt159dqMc6lR3b60Id6uON/j2LKrmVndGmwBgtSKnXiuxDBu
- 1H7Y4qGGsWxyPqi/cZ0JKwZuujQ+jlPpxoh+fzvW0pxfhefGWjk2d5t14PO0+wNL3jzUHUFoZF
- 0mjzUbAPvDrcdrd827bLWsO5hcy2t6ATIMSgs+mcLSQriF7AcGti+wCZU2SCwRH5Rpyl5C7Abk
- GYUKtvTGcOF9D/hLqb0C+QT2g90DJpfLnaV/nLEZ537e053NA3YAzb1rW61X2bbdmiKJ7F40z3
- Bt26AlZogixtizk/Cnjn6lAaGzJHHSyOmUPNvbOR3QkIelQIOaAIcMyRTiJards67xeUS7Js80
- SxEQrkTy13gg6hlIQ28IA7VuxHf71DRNUVhmuAgAA
-X-Change-ID: 20261130-b4-libceph-upmap-primary-9fc9dbab8652
+Message-Id: <20270102-b4-libceph-upmap-primary-v6-3-e678bc3fc8a7@clyso.com>
+References: <20270102-b4-libceph-upmap-primary-v6-0-e678bc3fc8a7@clyso.com>
+In-Reply-To: <20270102-b4-libceph-upmap-primary-v6-0-e678bc3fc8a7@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
  Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798863880; l=8430;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798863880; l=3156;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=+SJMYcW2azmFflrm7wOiYAB0ONuy4l2YjE8BZ1mPT4s=;
- b=kYdbSbt8RsmPfOCzY3kB+wW1ybooAkZE2J7RzrWcNJ+BoBH9sUZRjBej4OO5idBS5cARClAXV
- sItZDlWj7LlCizuxTNHL2PdactSnFrwbPMSzXfeR9iYXERZMto23ni9
+ bh=UlSPXT5LKbM68fvpA3AoOqo5WRMIpeEmI8oGxpSoJEs=;
+ b=rd5kHx4Sa9g9cGoQ492Ma+EzEAi4jRkqasUI2ZqtJpr1G0Dg4E0Pi8zRgu0yhcNjz5LfgKVeP
+ mz6PZ3veSZiBS0FWeca2gbFSAqRyAQQ0yZ29Am+GrSiUuJW2Ue2SfAC
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
  auth_id=840
 X-Original-From: Xiubo Li <xiubo.li@clyso.com>
 Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-Since reef, the mgr read balancer ("ceph balancer mode read" or
-"upmap-read") and "ceph osd pg-upmap-primary" choose the primary of
-each PG explicitly, so that reads, which normally go to the primary,
-are spread evenly over the OSDs.
+From: Xiubo Li <xiubo.li@clyso.com>
 
-Kernel clients cannot take part today.  libceph does not decode
-pg_upmap_primary and does not advertise SERVER_REEF, the feature the
-monitors require from every client once the OSDMap holds such an
-entry.  So "ceph osd set-require-min-compat-client reef" is refused
-while kernel clients are connected, and a kernel client can neither
-mount CephFS nor map an rbd image on a cluster that already uses the
-read balancer:
+Once the OSDMap holds a pg_upmap_primary entry, the monitors require
+the SERVER_REEF feature from every client, and "ceph osd
+set-require-min-compat-client reef", which pg-upmap-primary needs
+first, is refused while clients without it are connected.  So a
+cluster with kernel clients cannot use the read balancer, and a kernel
+client cannot connect to a cluster that already uses it.
 
-  libceph: RADOS feature set mismatch: server's required > my supported 0x2f018fb87aa4aafe, missing 0x80000000
-  libceph: mon0 (2)127.0.0.1:17300 missing required protocol features
+SERVER_REEF reuses bit 31, whose first incarnation MON_SINGLE_PAXOS is
+retired.  Towards clients it only selects the OSDMap encodings that
+carry pg_upmap_primary, which libceph decodes now, so advertise it.
 
-Patch 1 asks for a full map when an incremental fails to apply half
-way, instead of routing requests with the half updated map or taking a
-pool missing from it as deleted.  Patch 2 decodes the mappings from
-full and incremental maps and applies them the way
-OSDMap::_apply_upmap() does.  Patch 3 advertises SERVER_REEF, which
-towards clients only selects the OSDMap encodings that carry
-pg_upmap_primary.
+Tested on a 3-OSD tentacle cluster with the read balancer
+(osdmaptool --read) applied to its pools.  Without this series the
+monitors drop the session ("missing required protocol features",
+0x80000000), so neither a CephFS mount nor an rbd map succeeds.  With
+it, both work; after the full map at mount time and after a burst of
+22 incrementals the kernel's pg_upmap_primary list matches the
+cluster's, all reads and writes of a PG go to the chosen primary, and
+no OSD logs a misdirected op.
 
-A changing primary also needs a balanced or localized read to be
-resent on any new interval, as the replica drops it otherwise.  Patch 1
-of v5 did that.  Patches 1 and 3 of Alex Ainscow's "libceph: EC direct
-reads, pool migration and EC pools over zones" v4 do the same, so this
-version drops mine and applies on top of those two:
+krbd fio on a 128-PG pool whose primaries were split 40/48/40, and
+43/43/42 after the read balancer added 5 entries (O_DIRECT, 30 s,
+median of 3 runs, MiB/s with p99 latency):
 
-  libceph: check for a new interval for a read sent to a replica
-  libceph: treat a change of a pool's peering CRUSH rules as a new
-    interval
-  https://lore.kernel.org/all/20270101-libceph-ec-direct-reads-pool-migration-v4-0-21712ffd582b@uk.ibm.com/
+  +-----------------------------+------------------+------------------+
+  |                             | primary reads    | read balancer    |
+  +-----------------------------+------------------+------------------+
+  | 4M seq read, 4 x qd16       | 4713 (163 ms)    | 4995 (128 ms)    |
+  | 4K random read, 4 x qd32    |  586 (1.93 ms)   |  594 (1.73 ms)   |
+  +-----------------------------+------------------+------------------+
 
-They don't depend on the rest of that series.
+4K random writes do not change beyond the run-to-run spread.  The gain
+follows how uneven the primaries were: the busiest OSD went from 37.5%
+to 33.6% of the primaries here.
 
-Tested with the series on the current testing branch plus those two
-patches, as modules on a KASAN and lockdep kernel, against 6 OSDs of
-ceph main with require_min_compat_client reef: a read goes to the
-primary chosen with "ceph osd pg-upmap-primary".  With an incremental
-and the two full maps after it made to fail, krbd reads wait for a
-valid map and return the right data, and a write works afterwards.
-"rbd unmap -o full-force" of an image whose lock owner was just
-blocklisted, and which waits for a valid map, ends after 72 ms; with
-the new check of the abort context turned off it was still hanging
-after 4 minutes.  fio with crc32c verification passes on krbd and
-CephFS while the primaries of their PGs are changed 12 times, and the
-kernel's entries match the cluster's afterwards.  The read balancer
-numbers in patch 3 are those of v5.
-
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
-Changes in v6:
-- Dropped patch 1, "libceph: resend replica reads on a new interval",
-  in favour of patches 1 and 3 of Alex Ainscow's series, see above.
-- Dropped patch 2, "libceph: don't leave the OSD arrays half resized on
-  -ENOMEM": commit 4750bd961985 ("libceph: allocate
-  osd_primary_affinity before updating osdmap") in testing does the
-  same.
-- Patch 1 (v5 patch 3): the wait for a valid map in
-  ceph_wait_for_latest_osdmap_abortable() ends when the abort context
-  of the caller is aborted, so that "rbd unmap -o full-force", new in
-  testing, does not wait for it.
-- Patches 2 and 3 are v5 patches 4 and 5, unchanged.
-- The change to handle_backoff_unblock() in patch 1 overlaps with Alex
-  Ainscow's "libceph: don't send a paused request when a backoff is
-  lifted" v3; it can go once that is applied.
-- Rebased onto the current testing branch.
-- Link to v5: https://patch.msgid.link/20261219-b4-libceph-upmap-primary-v5-0-91a551b848f8@clyso.com
+ include/linux/ceph/ceph_features.h | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Changes in v5:
-- Patch 3: handle_backoff_unblock() does not resend a paused request
-  other than a linger one (Alex).  A krbd overwrite with abort_on_full
-  to a pool over quota, queued while the map was invalid, reached the
-  OSD at an UNBLOCK and succeeded instead of getting ENOSPC; requests
-  paused by an epoch barrier or by the pause or full flags were sent
-  there too.  The map that unpauses them resends them.
-- Patch 3: ceph_write_iter() looks at osdmap_invalid without
-  osdc->lock first, and takes the lock for the FULL flags only while
-  the map is invalid.
-- Patches 1, 2, 4 and 5 are unchanged.
-- Rebased onto the current testing branch; patch 3 now sits next to
-  the sparse read check in __submit_request().
-- Link to v4: https://patch.msgid.link/20261214-b4-libceph-upmap-primary-v4-0-a8a00522c8cd@clyso.com
+diff --git a/include/linux/ceph/ceph_features.h b/include/linux/ceph/ceph_features.h
+index 1e4dce93a8a1..9202749a820d 100644
+--- a/include/linux/ceph/ceph_features.h
++++ b/include/linux/ceph/ceph_features.h
+@@ -118,7 +118,8 @@ DEFINE_CEPH_FEATURE_RETIRED(28, 1, OSD_HBMSGS, HAMMER, JEWEL)
+ DEFINE_CEPH_FEATURE(28, 2, SERVER_MIMIC)
+ DEFINE_CEPH_FEATURE(29, 1, MDSENC)
+ DEFINE_CEPH_FEATURE(30, 1, OSDHASHPSPOOL)
+-DEFINE_CEPH_FEATURE(31, 1, MON_SINGLE_PAXOS)  // deprecate me
++DEFINE_CEPH_FEATURE_RETIRED(31, 1, MON_SINGLE_PAXOS, NAUTILUS, PACIFIC)
++DEFINE_CEPH_FEATURE(31, 3, SERVER_REEF)
+ DEFINE_CEPH_FEATURE_RETIRED(32, 1, OSD_SNAPMAPPER, JEWEL, LUMINOUS)
+ 
+ DEFINE_CEPH_FEATURE_RETIRED(33, 1, MON_SCRUB, JEWEL, LUMINOUS)
+@@ -210,6 +211,7 @@ DEFINE_CEPH_FEATURE_DEPRECATED(63, 1, RESERVED_BROKEN, LUMINOUS) // client-facin
+ 	 CEPH_FEATURE_CRUSH_TUNABLES2 |		\
+ 	 CEPH_FEATURE_REPLY_CREATE_INODE |	\
+ 	 CEPH_FEATURE_SERVER_MIMIC |		\
++	 CEPH_FEATURE_SERVER_REEF |		\
+ 	 CEPH_FEATURE_MDSENC |			\
+ 	 CEPH_FEATURE_OSDHASHPSPOOL |		\
+ 	 CEPH_FEATURE_OSD_CACHEPOOL |		\
 
-Changes in v4:
-- Patch 1: also resend a replica read when only the peering
-  constraints of a stretch pool change (Alex).  They are now decoded
-  from pg_pool_t and compared in ceph_is_new_interval(); the monitor
-  does not bump the force resend epoch on "ceph osd pool stretch set".
-- Patch 3: ceph_osdc_wait_map_valid() keeps the result of the wait in
-  a long (Alex).  In v3 ceph_wait_for_latest_osdmap() returned -1
-  after a wait without a timeout, so rbd failed to break the lock of a
-  dead client after blocklisting it.
-- Patch 3: ceph_write_iter() no longer fails a write on the FULL
-  flags of an invalid map (Alex).  If they say full, it waits for the
-  full map, before taking the inode lock and for up to mount_timeout,
-  and goes on without the check if none came;
-  ceph_osdc_abort_requests() ends the wait.
-- Patch 3: ceph_wait_for_latest_osdmap() waits for the full map only
-  for what is left of its timeout.
-- Patch 1: the new pg_pool_t fields are decoded within the pool's own
-  length.
-- Patch 4 only names an unused parameter __unused; patches 2 and 5 are
-  unchanged.
-- Link to v3: https://patch.msgid.link/20261210-b4-libceph-upmap-primary-v3-0-8d0bedf164bf@clyso.com
-
-Changes in v3:
-- New patch 2: osdmap_set_max_osd() allocates all four arrays before
-  it changes the map, so that -ENOMEM does not leave them shorter than
-  max_osd (found while reviewing patch 3, older than this series).
-- Patch 3 (v2 patch 2): while the map is invalid, do not take a pool
-  missing from it as deleted (Alex).  The pool checks wait for the
-  full map, kick_requests() links a request whose pool is missing to
-  the homeless OSD so it is scanned again,
-  ceph_wait_for_latest_osdmap() waits for the full map, and
-  calc_target() forgets the acting set of a target whose pool is
-  missing.  Without this, I/O to an existing pool whose new_pools
-  entry failed to decode got ENOENT: reads returned zeroes, writes
-  failed and the rbd header watch was lost.
-- Patch 3: also while the map is invalid, do not take an older full
-  map, do not tell monc that the map is up to date, and do not fail
-  writes with abort_on_full on FULL flags of the invalid map.
-- Patches 4 and 5 are v2 patches 3 and 4, unchanged.
-- Rebased onto the current testing branch.
-- Link to v2: https://patch.msgid.link/20261203-b4-libceph-upmap-primary-v2-0-8a15d2fc7318@clyso.com
-
-Changes in v2:
-- New patch 1: resend replica reads on a new interval, also when the
-  acting set does not change (Alex).
-- New patch 2: get a full osdmap after failing to apply an
-  incremental, instead of keeping a partially applied map (Alex).
-- Patches 3 and 4 are v1 patches 1 and 2; patch 3 only tab-aligns a
-  comment in osdmap.h.
-- Link to v1: https://patch.msgid.link/20261130-b4-libceph-upmap-primary-v1-0-247b0a3d2e13@clyso.com
-
----
-Xiubo Li (3):
-      libceph: get a full osdmap after failing to apply an incremental
-      libceph: decode and apply pg_upmap_primary mappings
-      libceph: advertise SERVER_REEF
-
- fs/ceph/file.c                     |  33 ++++++-
- include/linux/ceph/ceph_features.h |   4 +-
- include/linux/ceph/osd_client.h    |   4 +
- include/linux/ceph/osdmap.h        |   4 +
- net/ceph/ceph_common.c             |  31 ++++++-
- net/ceph/debugfs.c                 |  12 ++-
- net/ceph/osd_client.c              | 177 +++++++++++++++++++++++++++++++------
- net/ceph/osdmap.c                  |  99 ++++++++++++++++++++-
- 8 files changed, 327 insertions(+), 37 deletions(-)
----
-base-commit: bdf85c3de6e273e7b5b17d71076ffaaeeb61f16a
-change-id: 20261130-b4-libceph-upmap-primary-9fc9dbab8652
-prerequisite-patch-id: d52c80c17e0947242c92c4a5bace7eebc03ceb45
-prerequisite-patch-id: 6ba23fdc608308d51379457a4be6806f17d6a6d1
-
-Best regards,
---  
-Xiubo Li <xiubo.li@clyso.com>
+-- 
+2.53.0
 
 
