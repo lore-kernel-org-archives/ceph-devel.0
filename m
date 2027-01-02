@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798858109;
-	b=T293kWnVMjN7d4g4Hp5ruztBcGsMkmVHdwkKofn+dyoBOsE+V5zZC9L7pkt3GjnorkXN
-	 hvjY0BtkL8uSdsPWnp/c4uiRRaGAt9Rh77uvjIiqp9qAOqSolp1fGy954kqw0QXGJtLEe
-	 jcjcvyG5Wux/FXtyCOm/XfHJPEIzbpl772p385yWlS7i96GtpCJnzLbXfgZHnjdKE0Ew6
-	 sSasNnS32GU8fyyjH3aJC988L0E73kQo070HHd5Q20Cy00oXyPhe6aHSxKRSW684N6CJQ
-	 37hLRPXGg+mkl2EGOTAS0ZOoOY8Zv3geMQFXcYx/eInxKKKYO00DwuyHhUvXC6uNl+Q==
+	t=1798858265;
+	b=xPXm5TgqjHlQ31CDRrwfghEQJ4vfSeN/JCSt/szl1Ep+wdituvNryGY1qKya+g26MImf
+	 tQxmJZu0u8n9ZaIv3NewvMB9rWDyTMv0f6zo9F/2W/Z09gYKWTs3sHyyDvYkzGbWqRzKy
+	 Ne94qrT3k1qvT+3BvnXILb2dzuLC9/zEZhlhgue0RVRcfhTZaSNY0JPf4B+0DJBqfHuD5
+	 JTMxt1xFZF9bNacL7M3QNrtoXK//s2qrvuxvXKeMKAFqT62pdZbQFS9JhMCdSJ5jqzP5r
+	 sT+QcBAPRjTtrMWYbl0MBdYT6j616ASoTVMZOI1wKVB3uQXf8BwJy/9Vfgr1z/4MCRA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798858109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798858265;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hR2ennK2rnIajQ5jgp7bG58SBmWKlkaPscO/SP5o6iU=;
-	b=IUcWtZFAZ1g4qkRTrW8tPWGdYZmWHlBK4Yas1K1t+JymF2ICjWYpJjM0XU+pC+c3+L8I
-	 dp2uJIaRATE9gb8WqSf+mIG68y+Za+LhoIz6Twu3TuyXWhuUCmfrjW1IO1AvjPtro5qsS
-	 D6MTinsLlPH8LplSR+iYgiphNExVhmcvlzOow6eiEbHEEMELpXrxBsyWAmclsAptFhfQV
-	 HzMgCgdyds69Ydcc9T/9V2AQTcP2jUDuIDI2KUBknN2cYnAO9q6gXN2sheeOSWs1D4S1X
-	 M5TR86okO6g8wkLvWJSA34Gzinvy0zbKzOQibf5nH1AIj0akkL72W8bjXVXVaL5BVEA==
+	bh=16ylERWNNaRuUiGqdwh/pbOaPlSd9bRWSMnSwU8Xck8=;
+	b=LEQXPjdID1ngvP5ticTt1m/+D7lnPxKtEb/lfAK6VLzRjzeNrwjYfNGODnR21nxnO3EI
+	 4QHWPPqY5xdr+DxnfDK50Pez1fbj3W1mmwfP3QwRN7QFaUoVPd4leQS+qX6/bYaSBvT/S
+	 3PsRVucfiH4/n7BuytlHZQ/MhzbB3+jLsgPwPM66islzTVRGm0fg+7mf3tFVpUFantKyG
+	 7n1HQjUBTAGaXf7dwlRlaxfctVKuWxdR5u0+oFOGbdD3+6dNMNhK5lmhYbsolhoZPaSE1
+	 OaCSOAoYqkYVE1pyRG4gosC7iy2sLnDtUY3qxD5a6u3JZHMY4VHAqKgUCIjmcz5Thyg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TlalR1Wx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kW0Aiabn;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D0EA606A31F;
-	Sat,  2 Jan 2027 02:48:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B91606A31F;
+	Sat,  2 Jan 2027 02:51:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TlalR1Wx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kW0Aiabn
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798858108;
-	b=dEZO5vkT5qTJjgmk4yL2wDhwU5jYhoLDamoIDvwZUFj5YopG5pB2Nke4SiacYpP4KFXa
-	 tGY1Mq58RVCoOkuvIKke2YLwg++PYTkcxCCj1BFSmVS2bTzPByY8tugWu4ogKNcwg7l3g
-	 n6+EUPijLTDhFiTt7nVGgGJW+bbXswLX6KMrWPVUZicl/6ocK5331SFm0fISYAiH6Fu3z
-	 oxLINj2ePbbkohmt64LG+wsoiEc2L6RgvuunKB2/0xhZysS7nA/8RjKIb+h+cpQGZUaDN
-	 41nDICol572e8+elJb/q3WxdQNQuCndXe6qlBCDq9jVBEb9jnblxRzLojezhKliBY2A==
+	t=1798858264;
+	b=VHYE3OUHsco/LFu+MzDKjMeR2/HVHSDupErfNsjHd38xScv8mdoAzDaAT7BNUILeDxvb
+	 BCtoULlXNZM9a5WRSF8f8K5YZoxPdViOEGiJXhEHhxgz87b8VddfTYSNxwQnICi/u7vk1
+	 vT04wyHMoKsqocSwt5zORo9DYhTotCQIC4yU7CV4hiFKiY+u1MVUeM5f047uXozjhgUj7
+	 8SBUIGZeMSYMUT/+BVlLiya2SNAq3YHeQUjI1Lc3FY73irXA/6ngZ4iSQoPf9CSQTuI9B
+	 toQAztySvPftXwP/8LD2OrQqODe8H7HjX305FqpssBkFRdmI75h2r9PlK/WUBDrfsSg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798858108;
+	c=relaxed/relaxed; t=1798858264;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hR2ennK2rnIajQ5jgp7bG58SBmWKlkaPscO/SP5o6iU=;
-	b=aaTw1Fj0fxzJtpXo22OB/pmHo5bgS+XaADeDxlxx2pEpkJhNGzi3+35M0Lx60IrWJcS3
-	 FWXa6wdFPXnKXQBegt3ATcUZ67paccpFOX+CPVPwoKJkrFLu7eFeKwDJ0HbCmrmRsI14v
-	 gCQSt+rc1JZ1yO4PAxDJSSv9+OgbLVqutnvAAjw9IC1WniIZhXZvgD8nkvegt34KLGafU
-	 PMgLWM/2uIuPnKBL7eRgrEI19Krt/kkQNGLf7vTPy4hlOHDIKVe/bqNBQFNwoIH+XKJcw
-	 zfgq9qImuM5+IOM9jYoXIkin651RxgoiUxUyWAmQ55K8qhtjj5M5pXE6hFBIzg7YU1g==
+	bh=16ylERWNNaRuUiGqdwh/pbOaPlSd9bRWSMnSwU8Xck8=;
+	b=usjz3EVQJJFBDJAasP4VFMyS4t+WcpjFFpLiQGvrfDW1Z1QmgaP4bAKEOweaT2FDfpKT
+	 I1StsRgmsDjxiQD9Z9PDmiQ/yhUruMM3IrFvdX7XkdJILc4HJ/X6+M9sjfDSIBSUBcdG+
+	 yBtNQS5N5Fyyoeo7YsVbqPmJUxPXPWF5qyNGhbmlwol5v0NbBLEDwoJ/v/pFFHO+8rRSM
+	 u6SQrvLkW976BuAlQ1SFwfnAbM/Ax+E5akbzIwODhMp4WIMj6eHZLs9L2dc9FFqhSvvEp
+	 /3Ap20mqyfTqFbCj1dGUAbfTpbXg1Xk1Xgz8SzTSfUaZz+XhulrQChW1q9f5l5F/hgQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A88DA1F000CA;
-	Sat,  2 Jan 2027 02:48:27 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id EFD531F000C4;
+	Sat,  2 Jan 2027 02:51:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798858108;
-	bh=hR2ennK2rnIajQ5jgp7bG58SBmWKlkaPscO/SP5o6iU=;
+	s=k20260515; t=1798858264;
+	bh=16ylERWNNaRuUiGqdwh/pbOaPlSd9bRWSMnSwU8Xck8=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=TlalR1WxYj8dMwmFHIxMSQJ1Hm5UFnX2yJfCqe2ptJPF4y8p0g+9698nrmio52MaK
-	 rTuloOHM1PVJCwOEHInIEg/fXOMnEE9wNbZl+rhWYG0oGiV9ll90d9jUEkHQgU+A5g
-	 KfdgRDFVzXNXWS7Y0u8YcEM9/VZu4oiCuuLabnTQKSrSZXccgk5qrzPuD/wcyfKFRI
-	 kmkwIUojszedKz25Ffyb+tKw0aTP0pruQa9+Jt5kf9Z4WzJo0KgvWpghX4xXyZwXUG
-	 bJpPWIN/92PZzaCMoyzaeB3nUY3hKB6B1T2KRvkRzlC40UUFD4HcYTfpWjMUTaG0iP
-	 vIJoVDm7uypZQ==
+	b=kW0Aiabn4o5gEPR6zY779M6jeMzAzlOe185FU/VrwJP1dFEUM9VuvFaKwUDVVqxmh
+	 A31hairyhEsGEOE8iP4V/3iHUoW04UqLn+cXtz2Pxinh4E3Je0NqoGhEx9MWm8eYoF
+	 bKYbjGGZ0R/hcV44QEcnXfYxe2Lq+uVNnymrdm/3rlPB3GhB5BZGROehq0ettywnkM
+	 Pceb1ldZ5/hhpaauiya+w666cRHnVY6MfJqHfAPD8BEF7HaL2DtcQDlrfuWd8eGHoT
+	 iejSUrSZA2FMGPnxv+jqMtO3yX2NzDRAi0nbUQsJbYiXJlnDGMn5IQKjPtx7zGLoeo
+	 MUKby2sf3pbsg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F0C38593F4;
-	Sat,  2 Jan 2027 02:48:26 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 68637593F0;
+	Sat,  2 Jan 2027 02:51:03 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Sat, 02 Jan 2027 03:48:22 +0100
-Subject: [PATCH] ceph: zero the holes that a partial write to an encrypted
- file reads
+Date: Sat, 02 Jan 2027 03:50:27 +0100
+Subject: [PATCH] ceph: get the dirty range of a lazy I/O write in
+ write_begin
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -84,21 +84,21 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-ceph-fscrypt-rmw-hole-v1-1-2b4dcb7ba25d@clyso.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CQAxA4auQrmkyjCjGqxAWTi1OjcKkHf9Cu
- LujLr/FewsYq7DBoVpA+SEm81TQ1BVQPE5nRjkVg3e+c43zSJwijkb6Thn19sQ4Xxn9ptuGPYV
- 21wYobVIe5fX79sPfdg8Xpvydwbp+ABePyKN5AAAA
-X-Change-ID: 20270102-ceph-fscrypt-rmw-hole-2375b8cb464b
+Message-Id: <20270102-ceph-lazyio-dirty-range-enomem-v1-1-989b4e4f0687@clyso.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNQQqDMBCF4avIrDsQR1ToVUoXaTLWKTWRiS1V8
+ e6muvzg8b8VEqtwgmuxgvJXksSQUV4KcL0NT0bx2UCGWlMaQsdjj2+7zBLRi04z6jHjEAcekJq
+ uqhtTk7cV5Mio3MnvOLjdT6fP48Vu+ldh23bcgOGdggAAAA==
+X-Change-ID: 20270102-ceph-lazyio-dirty-range-enomem-26f356052da3
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
  Viacheslav Dubeyko <slava@dubeyko.com>
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Xiubo Li <xiubo.li@clyso.com>
+ Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798858104; l=7353;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798858229; l=3528;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=VZThY7OsTNo229PwCpz5UWCtD377f089OW9N8qFjYC0=;
- b=5gtZ61u2Ay2Z7KKUzwSS0/tx9y5WfSbR/xNA0tXBiSPGxmAL2F9CQW8pgXv/jYbkuxZZQU9sV
- LcoChR50WDBCxX+o+TJc3nJTNshKA/s/bM6bHG2JKi38Jd4XdwSWPni
+ bh=wLd+rTzmwvEWPnsdHltvtMtkGO6T8yXqrqX87gycwHw=;
+ b=C1dN67uBMG2zDf3fZplgTHMMW/Vyy1cbw9KrFaRjNeWrIG9gbsyBQ3OamZQJACZ+pEpjPlIWJ
+ I+M368wUY4GA8ySvyiSDc+6erwDUeGfFO9wfpllYRhE5BX49MgWFDVZ
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -109,205 +109,96 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-A synchronous write to part of a crypto block reads the block, decrypts it,
-copies the data over it and writes it back encrypted.  If the block is a
-hole there is no ciphertext: the sparse read puts nothing in the page and
-returns no extent.  The code then zeroes the page only up to the start of
-the block (nothing at all with 4K pages) if it is the first block, and
-decrypts the first and the last block regardless.  So the bytes around the
-data become garbage, which is written to the file: silent corruption of
-data that should read as zeroes.
+With lazy I/O the page around the data of a write may be stale: another
+client may have written there.  So a lazy I/O write into part of a clean
+folio gives it a dirty range, and writeback sends only that.
 
-If the object does not exist there is no decryption, but for the first
-block the same wrong range is zeroed.  What was in the newly allocated
-page is then written to the file, unless init_on_alloc has zeroed it.
+ceph_write_end() allocates the range, unless the folio was not read in.
+If that fails, the whole folio is written back, and the stale bytes
+overwrite the data of the other client.  A small GFP_NOFS allocation
+hardly ever fails, but if it does the data is lost without an error.
 
-Zero the whole block in both cases, and only decrypt a block that was read.
-Put that in a helper, as the first and the last block need the same.
+Allocate the range in ceph_write_begin(), where the write can still fail
+with -ENOMEM.  ceph_write_begin_noread() has mostly allocated it already,
+and it was freed again if the folio turned out to be uptodate: pass it on
+instead, and note in it whether the folio was read.
 
-Tested with a test_dummy_encryption mount, 4M objects and a second client
-that has the file open, which makes the writes synchronous.  Each write is
-compared with what the second client reads, 20 tries each, number of tries
-with wrong data (release kernel, init_on_alloc=0, Ceph main 764a27d2e60b):
+Tested with a test-only parameter that makes the allocations fail.  Client
+A has a clean page cached, client B changes 100 bytes of it, then A writes
+100 other bytes of the page while the allocation fails (KASAN kernel, both
+mounts with -o lazyio, Ceph main 764a27d2e60b, 20 tries):
 
-  written to                            without this patch   with it
-  a hole in an existing object
-    50 bytes at 100 of a block                          20         0
-    50 bytes at 0 of a block                            20         0
-    the last 96 bytes of a block                        20         0
-    3000 bytes over two blocks                          20         0
-  a missing object
-    50 bytes at 100 of a block                          20         0
-    50 bytes at 0 of a block                             0         0
-    the last 96 bytes of a block                        20         0
-    3000 bytes over two blocks                          20         0
-  3000 bytes over two blocks
-    data and data                                        0         0
-    data and a hole                                     20         0
-    a hole and data                                     20         0
+                           without this patch   with it
+  write of A                         succeeds   -ENOMEM
+  data of B lost                           20         0
 
-With init_on_alloc=1 the writes to a missing object are right without this
-patch too, those to a hole in an existing object are not.
+With the patch A's write then works when it is tried again.
 
-Fixes: 33a5f1709a44 ("ceph: add read/modify/write to ceph_sync_write")
-Cc: stable@vger.kernel.org
+Fixes: 56102721df82 ("ceph: write back only the dirty bytes of a lazy I/O write")
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
-Testing this needs "ceph: don't decrypt a sync read that found no object",
-sent separately: without it, reading a hole can crash the kernel.  The two
-patches do not depend on each other otherwise.
+The commit this fixes was merged after v7.4, so there is no Cc: stable.
 ---
- fs/ceph/file.c | 109 ++++++++++++++++++++++++++-------------------------------
- 1 file changed, 49 insertions(+), 60 deletions(-)
+ fs/ceph/addr.c | 27 ++++++++++++++++++++-------
+ 1 file changed, 20 insertions(+), 7 deletions(-)
 
-diff --git a/fs/ceph/file.c b/fs/ceph/file.c
-index 09993acee60a..3b7cdc3577a3 100644
---- a/fs/ceph/file.c
-+++ b/fs/ceph/file.c
-@@ -1854,6 +1854,37 @@ ceph_direct_read_write(struct kiocb *iocb, struct iov_iter *iter,
- 	return ret;
- }
+diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
+index 7ded6c7d5bc8..34903c43c0cb 100644
+--- a/fs/ceph/addr.c
++++ b/fs/ceph/addr.c
+@@ -91,6 +91,7 @@ struct ceph_dirty_range {
+ 	struct ceph_snap_context *snapc;
+ 	unsigned int start, end;	/* dirty bytes within the folio */
+ 	bool whole;			/* dirtied as a whole after all */
++	bool noread;			/* from ceph_write_begin_noread() */
+ 	struct rcu_head rcu;
+ };
  
-+static void ceph_fscrypt_zero_block(struct page *page, u64 pos)
-+{
-+	unsigned int off = offset_in_page(pos);
-+
-+	zero_user_segment(page, off, off + CEPH_FSCRYPT_BLOCK_SIZE);
-+}
-+
-+/*
-+ * Prepare the crypto block at @pos for a partial overwrite, after the sparse
-+ * read @op of just that block: decrypt it, or zero it if it is a hole.  There
-+ * is no ciphertext for a hole, and nothing was received into the page.
-+ */
-+static int ceph_fscrypt_rmw_block(struct inode *inode,
-+				  struct ceph_osd_req_op *op,
-+				  struct page *page, u64 pos)
-+{
-+	if (op->extent.sparse_ext_cnt == 0) {
-+		ceph_fscrypt_zero_block(page, pos);
-+		return 0;
-+	}
-+
-+	if (op->extent.sparse_ext_cnt != 1 ||
-+	    ceph_sparse_ext_map_end(op) != CEPH_FSCRYPT_BLOCK_SIZE)
-+		return -EIO;
-+
-+	return ceph_fscrypt_decrypt_block_inplace(inode, page,
-+						  CEPH_FSCRYPT_BLOCK_SIZE,
-+						  offset_in_page(pos),
-+						  pos >> CEPH_FSCRYPT_BLOCK_SHIFT);
-+}
-+
- /*
-  * Synchronous write, straight from __user pointer or user pages.
-  *
-@@ -2052,16 +2083,14 @@ ceph_sync_write(struct kiocb *iocb, struct iov_iter *from, loff_t pos,
- 				ret = 0;
- 
- 				/*
--				 * zero out the soon-to-be uncopied parts of the
--				 * first and last pages.
-+				 * zero out the first and last blocks, the data
-+				 * is copied over them.
- 				 */
- 				if (first)
--					zero_user_segment(pages[0], 0,
--							  offset_in_page(first_pos));
-+					ceph_fscrypt_zero_block(pages[0], first_pos);
- 				if (last)
--					zero_user_segment(pages[num_pages - 1],
--							  offset_in_page(last_pos),
--							  PAGE_SIZE);
-+					ceph_fscrypt_zero_block(pages[num_pages - 1],
-+								last_pos);
- 			} else {
- 				if (ret < 0) {
- 					ceph_osdc_put_request(req);
-@@ -2069,66 +2098,26 @@ ceph_sync_write(struct kiocb *iocb, struct iov_iter *from, loff_t pos,
- 					break;
- 				}
- 
--				op = &req->r_ops[0];
--				if (op->extent.sparse_ext_cnt == 0) {
--					if (first)
--						zero_user_segment(pages[0], 0,
--								  offset_in_page(first_pos));
--					else
--						zero_user_segment(pages[num_pages - 1],
--								  offset_in_page(last_pos),
--								  PAGE_SIZE);
--				} else if (op->extent.sparse_ext_cnt != 1 ||
--					   ceph_sparse_ext_map_end(op) !=
--						CEPH_FSCRYPT_BLOCK_SIZE) {
--					ret = -EIO;
--					ceph_osdc_put_request(req);
--					ceph_release_page_vector(pages, num_pages);
--					break;
--				}
--
--				if (first && last) {
--					op = &req->r_ops[1];
--					if (op->extent.sparse_ext_cnt == 0) {
--						zero_user_segment(pages[num_pages - 1],
--								  offset_in_page(last_pos),
--								  PAGE_SIZE);
--					} else if (op->extent.sparse_ext_cnt != 1 ||
--						   ceph_sparse_ext_map_end(op) !=
--							CEPH_FSCRYPT_BLOCK_SIZE) {
--						ret = -EIO;
--						ceph_osdc_put_request(req);
--						ceph_release_page_vector(pages, num_pages);
--						break;
--					}
--				}
--
- 				/* Grab assert version. It must be non-zero. */
- 				assert_ver = req->r_version;
- 				WARN_ON_ONCE(ret > 0 && assert_ver == 0);
- 
--				ceph_osdc_put_request(req);
-+				op = &req->r_ops[0];
- 				if (first) {
--					ret = ceph_fscrypt_decrypt_block_inplace(inode,
--							pages[0], CEPH_FSCRYPT_BLOCK_SIZE,
--							offset_in_page(first_pos),
--							first_pos >> CEPH_FSCRYPT_BLOCK_SHIFT);
--					if (ret < 0) {
--						ceph_release_page_vector(pages, num_pages);
--						break;
--					}
-+					ret = ceph_fscrypt_rmw_block(inode, op, pages[0],
-+								     first_pos);
-+					op++;
- 				}
--				if (last) {
--					ret = ceph_fscrypt_decrypt_block_inplace(inode,
--							pages[num_pages - 1],
--							CEPH_FSCRYPT_BLOCK_SIZE,
--							offset_in_page(last_pos),
--							last_pos >> CEPH_FSCRYPT_BLOCK_SHIFT);
--					if (ret < 0) {
--						ceph_release_page_vector(pages, num_pages);
--						break;
--					}
-+				if (ret >= 0 && last)
-+					ret = ceph_fscrypt_rmw_block(inode, op,
-+								     pages[num_pages - 1],
-+								     last_pos);
-+				if (ret < 0) {
-+					ceph_osdc_put_request(req);
-+					ceph_release_page_vector(pages, num_pages);
-+					break;
- 				}
-+				ceph_osdc_put_request(req);
- 			}
+@@ -2557,13 +2558,25 @@ static int ceph_write_begin(const struct kiocb *iocb,
  		}
+ 	}
  
+-	if (noread) {
+-		/* not read: ceph_write_end() starts or widens the range */
+-		*fsdata = dr;
+-	} else {
+-		kfree(dr);
+-		folio_wait_private_2(*foliop); /* [DEPRECATED] */
++	/*
++	 * ceph_write_end() starts the range of a clean folio, and cannot fail
++	 * the write any more: get it now, or the folio would go out whole,
++	 * other clients' data with it.
++	 */
++	if (lazy && !dr && !folio_test_dirty(*foliop) && !IS_ENCRYPTED(inode)) {
++		dr = kmalloc_obj(*dr, GFP_NOFS);
++		if (!dr) {
++			folio_unlock(*foliop);
++			folio_put(*foliop);
++			*foliop = NULL;
++			return -ENOMEM;
++		}
+ 	}
++	if (dr)
++		dr->noread = noread;
++	*fsdata = dr;
++	if (!noread)
++		folio_wait_private_2(*foliop); /* [DEPRECATED] */
+ 	WARN_ON_ONCE(!folio_test_locked(*foliop));
+ 	return 0;
+ }
+@@ -2582,7 +2595,7 @@ static int ceph_write_end(const struct kiocb *iocb,
+ 	struct ceph_client *cl = ceph_inode_to_client(inode);
+ 	struct ceph_dirty_range *dr = fsdata;
+ 	bool check_cap = false, was_dirty, lazy = ceph_file_is_lazy(file);
+-	bool noread = dr;
++	bool noread = dr && dr->noread;
+ 
+ 	doutc(cl, "%llx.%llx file %p folio %p %d~%d (%d)\n", ceph_vinop(inode),
+ 	      file, folio, (int)pos, (int)copied, (int)len);
 
 ---
 base-commit: 5f079b892c317c89c2dbc0d0135e55b33d11a9dc
-change-id: 20270102-ceph-fscrypt-rmw-hole-2375b8cb464b
+change-id: 20270102-ceph-lazyio-dirty-range-enomem-26f356052da3
 
 Best regards,
 --  
