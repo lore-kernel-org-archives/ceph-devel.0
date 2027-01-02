@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798855813;
-	b=gdEhepz4UwhInKo3G0DoR0VbXL1BbhZH2r5t1mGPyrT7Wh7FDfe/q/XfQAqZiUBkeCZr
-	 g34VyGBacCoVifiyw66kMDProI5BI7I0Q/+g5hP/+FlV3GuqJOooemgDLZGmaWeoOlSCm
-	 A9DUUYUSynzptke9HW63p0NwYUpcSj0PjreWyctCuNJcQt+pwHZdc8DZjEv0tfFeGR+Qy
-	 nZ4bUYNjVJZOIxP6j/nCZmCzfhJw4mrXYerByA+7hSt1RWVjzB+dEAgdtKqcuhQrZ/XfL
-	 P0UfJGEftVA9dWPQNHjQg/ckNB9pkF/v7Do7te/m+mUvuj6m2ojNEUrEblLh5zG0pHA==
+	t=1798856239;
+	b=BaY3CQFKisCuqqz2n6b6xSkPaj5dP91nqkKXNl+re8dDUPVEc4qF1jkHyI748CqowHqO
+	 Xn9k98MGpJbAoA1JiuOfZfcTuFUhYGHdO26XV+IuBKI1isjgNqXZjv4myR4jIN4+wdx5z
+	 A42r4TTOD/n9CB34u04X7T7Iu1uRIKDmjJBkK3csR0rxWx4Scsvfrv7sYYSiUY7l8pAsy
+	 PjIU4hqAAzJ+qsO6TYefQuq42KLRwBpfHvAFoSEzGqJ6wfcDRJXzzCGmu6ZnQVAgbnovH
+	 Cm7oDb8Ybs4oczYFnBFUprXly0cBiCPOkNBidROkyibF29IxrsY14J8qE9OHLqXEkNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798855813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798856239;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=AlLLd9REdMVkocX+z7wN1xUUZA6Khm5lR7HzgZSewgM=;
-	b=tvs8rxK1o7Fv3okVj1kwYnDXxl50F7VsL01PV4Je5J+sGc2pzKnD8z3l6C3U65nuHxJ5
-	 1QaX+iORUYjZuwEYImkdgJ6DFLe+mhVOfgtdqOUATUFUyzQli4xsDRhH9OH58ufQMAtGU
-	 hjYmOgLdgIAC8fRSFcpANJTPwZdRjAJMltHGgKDa7U1u2DMhPe7/XN4t833QuqjH0w1FS
-	 PEy3XiV3RhhksLXdWM5E3SgxXnsxmNla6wE9JRLte8xDEfP3SoLU44/tQmBUSG1CInvor
-	 RZFXHjE6aYm/kHxjWAMZqFav3ti0A+63tXmVJCJEiOToiu2WgA5k3CFS+hJTJ6ZvSMw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=E9ILf8bJAsx6HOSDWqZZhS/cKLdyCM8fzzx3Goiur0w=;
+	b=MCvViictc7UiwTVG39aOaSFbzPIJCneyBy/lgy268FSwvoAPtQzlZ0CZdO2Ha5qNN7/q
+	 nuss+jQJo2NCW+bt2uzJKbCG1Zn5BYtcVhXiiJKO24k5y9bGrbqPTULpnQOcninGXttfN
+	 mpsnLpbnNG/EaqzEf2CllJpPdSAAboR8WQZgX7Z1Oa+rCH9wIMenaOVG9/ezmUoeMSJbT
+	 fseOQp0ntgHq/iSXGwiOB71R4/sdnKJfHs0Dt8VYQVOfQCLddgk98GNn8CkRcpAlHDlTM
+	 imIXK15RjW9brYQzLRwWyLXpVSaULkXdw5qapLd+tCEqBg55j1J6C32FW0l4lLHPapQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=clyso.com;
 	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=fha7VXPb;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=p2ZWXkm4;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA4C7606A31F
-	for <ceph-devel@vger.kernel.org>; Sat,  2 Jan 2027 02:10:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA4C7606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88497606A683
+	for <ceph-devel@vger.kernel.org>; Sat,  2 Jan 2027 02:17:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88497606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=fha7VXPb
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bf3f0d44e6so22058305e9.1
-        for <ceph-devel@vger.kernel.org>; Fri, 01 Jan 2027 18:10:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=p2ZWXkm4
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso68685175e9.1
+        for <ceph-devel@vger.kernel.org>; Fri, 01 Jan 2027 18:17:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798855811; x=1799460611; darn=vger.kernel.org;
+        d=clyso.com; s=google; t=1798856237; x=1799461037; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=AlLLd9REdMVkocX+z7wN1xUUZA6Khm5lR7HzgZSewgM=;
-        b=fha7VXPbiyOKgMrlchUTmH5y9obwwXLqud+UqGmtqVR/80XvsgTywga0QNSINNp0TG
-         0Zpw0EIinSn7Dx7U6V8x0lEZ8m0h1TU45COFpSZUMGJEqg1BLGXtqlkqjPIP72mpddB+
-         lurcfppfnl5ZowJROReog2eG/ay0vcWBTnhksfkzobyb6x5NEWL3UHkkJxROxW1dKuo7
-         AV5H7k866nCoNTrQF2ZaCev2ADBs0JjfFd4AvDUJZHkLYzjo7zL/e83TWTfWhxEWlZoE
-         jYg0DxOGK6bSHJAQfFAKNYclY6TaBoCAUhDvkzirjgx/NQEmZBFlxglJ/+SauS5sirwy
-         M6SQ==
+        bh=E9ILf8bJAsx6HOSDWqZZhS/cKLdyCM8fzzx3Goiur0w=;
+        b=p2ZWXkm4ltUWmYmGCMCEDi/WmIp6OqJR3dnxHWSURHY9olHyuoND/hPo+jz2WTtrW0
+         hAzHvr9pDou+0bhyZSFs7w5FX4cyReMeZCoT4gSugMzd16si+ebjIh/Q3FJamR/eY+7R
+         V3tjWb0KVlwIOI/DMmN02tWTzXUW25KDhSydx1yp4W+lBwB8NMC5Ic1SUN1Nc6AazrPU
+         pKJ4QPj/4LqnzfVY0dBUdKaYb53glS8edJdegp9j7C/OZ3NVnjuKp37qQW1TRCguvJ3t
+         WQbSDIzrImYG/leTEPqO0915VJgHlQ6pcf5OBRuzUlMUF0SkzPD1dR42/mKHu42dUwOX
+         3QOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798855811; x=1799460611;
+        d=1e100.net; s=20260707; t=1798856237; x=1799461037;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AlLLd9REdMVkocX+z7wN1xUUZA6Khm5lR7HzgZSewgM=;
-        b=q20CasoLabOdw/MXy4cJR8paZhTALPTLz4ZZNdkcZb61Wj1fsw28hBIWgsudEx0JDT
-         vgrWSZZA3LfmaQl9N/AgpcVIISo41FkLLXjxwRZA013OWyQ1av+RcE0oNTNFxJxRfmTK
-         F4m+DQ2cFlRWNEKfO6K8bNPQpyDr/jCtdlPp2AcFTEnHT9XAROt9t8MSSe8pxsFKHNWP
-         MV3OBvDQL7lAuE/DkT8ia03HoXFc5+bpn512Q/7JvrQiqoA0OYySeFV5f2HxDD8+67CM
-         1LRn3V5mnKfBEoH13BV24tidIy+Ei5wqaTUkU/LqdUAtUUZ89IHHnbGgMyzkS82H7+io
-         eHdA==
-X-Gm-Message-State: AB4q+uHQcQWCuQFm75JApDVP1yu5u2bXTw0Djbk5dd8hZLkRrydVp6DW
-	jIkVEmRGsFQ808qbzln7AGeViHoRpxlmQz4DccLw5JFzQH5ypQjqLf1VCxJFvCIoADUpiw4s4WJ
-	hTqQk/70=
-X-Gm-Gg: AZFdTZeRhaCgRcuP/jTU97wDor43+ujWGPJ3XYQJcm5E7cCTLERuFkMisXpbbt2whlf
-	YZwSjp1BmHYXM75Uq+4TUjVy80cePkjEz/Uoz5E9q+TXA4jHGyqMJeiU3MAAA3nfx5RC/4j54Gh
-	LA7GBurq4qE4o9MHUs15ZfWmpzOsxR3bunD1Dm9pRoerJPK6MIYLx3nNdMe/bTs9Sjx3t8bFCJG
-	fWXXUALg/hKieoj1SZD/51SE+nUpIOREeEnTGS1HDx0OdCGlalRwspV03Xk14pfzELnemyzx/Qy
-	2Lraxy39bNoEGP5o4zToDFApkEgm4BOsXNrnj87VLau1VTlJSpx5NmvIVpi99nNFbp2zaYMxm3Q
-	LSS0kpcoMgfQ6hKbY8PnOolUK9CsmWs32p/vtX1B3bWGBYVhwGaKQFjUJcZfyL7h0pA61p7DoTb
-	zRi3ZxX7Kc0uYFgsuMmDAmDBf5ZzLMcUqOGgpB3qo3V4wFxkrbnxLTyPpp/t3OsjYgE9oExFqkd
-	YOUEp/DohyuW54jAb//Gpsja3A3HNmLi4CxNfgHk9CVx0UMuu0p3SNQAnnyq0ov4MkRcBPDBXPf
-	Ddprt1z9JxNkpumTbS3IN+2rANM5VndtD9fbxkSJR0zrVyNRyu38Drc7jrqV8kvaEDWuw4hhQkA
-	zKt1OqMfWR5vvR9cm50atPa3hFw==
-X-Received: by 2002:a05:600c:a305:b0:4bf:3357:2ee0 with SMTP id 5b1f17b1804b1-4bf3357305dmr214069435e9.10.1798855811292;
-        Fri, 01 Jan 2027 18:10:11 -0800 (PST)
+        bh=E9ILf8bJAsx6HOSDWqZZhS/cKLdyCM8fzzx3Goiur0w=;
+        b=T91W39r/Fsx/834GvrbwWQpFpk0lAnxrcnTvPQ44yT9Z4FjQ9a9gblZ9SlqMp+ZvOe
+         KOGlIevYT1q0tt0eJVxzrf4WzDrz000sXeKjWDSaVgE0Epl7WNeIPiVXCunqARnNxOdc
+         jQzzjZ0lZkun7cpCCy3GSe1fMUnaSwt98TFldjU2R63vfT/nwpzQa6KTDP2Xcu54iMUB
+         wP5TiGnz1zYePqrFi9iCDE5K35PK3c2HdyzdLbacqR4HPw3UNoUrhGHZkLRzaJTGq9pu
+         zsQiZ/eBh4SWWBLO2GoT03fs2uluRvbg2pQMYi98x0FaSj4AN86RkzhYfpDBwYBdpZy8
+         mg2w==
+X-Forwarded-Encrypted: i=1; AL+hErGA7CUU3Pcpu74gF1KT+c+ZBmgOa2g0JR4+15ZfoblWBVx1F3BnZlTpfbSeY8TQ00yHfIYBkq63vO6h@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgLFC7Qj8o8RI8Uhv9psYGGN8fiFBiZIzFlPcAPK66LWNA/zOe
+	o6yar4mVeoFtfBw7w7WFRKBiMbpidvO/TWHJradfH0n88TV8M1t5zrHcr7k1q3Gzkk8=
+X-Gm-Gg: AZFdTZe26dFJvn1QPblhAe3ahZYFmMbFUNta/BOf2YwvHfeL6rk7KQL55+2QMm22joN
+	cvsyFwMQSj/qjxpq5hBD2N6I7xuTHEkInLDtAKMxZYU0RAiOvghT3cgdHxVuXC5wads9zfSIqBI
+	zjWmZB7CEJxIVPByaarffMV36sV40fL6KnyXfH4hXEskYzGlQlJU3g20vvfzZ+M99CeJqSa+8bN
+	/uCXX7rNcdpfKCYBJQ89u4rG0pds2hCOA/hKlPCEhchNQUswI5/C25ZWGQDewobb/Zp57Y2E22b
+	v6zlpwCEYyOCnH4tfROXxR4fDOQ1vgkNrZ5yAhaj/zihjUMxM6fz1WRtlSsO34F4Ha9f4qwfpe/
+	SF5cO1flwgde112l2+OYtSJRSzfLDL+O/r+F+PgTiGK51vs7oY0UjJ+RKhW27rLYDdqTPRGsFqv
+	vDMR4yfXeZ5n5Mcbtc7k+7Igrvn5JGBTij6TU5eEkCi09WzmXCZtZrPLmbSvBv8tm3Yqnt5GoHP
+	UAqDYDNKKL7xToe8Dt22y4W5apEPPaFYX+pGxJjmMrCeXjTJrg4sNK1CcY7cEg79GIkumUaBA9n
+	Nexe8h9X7me/c+K7I4fgvnq3fu5PCQFCWz57mr5HkS9MMFrus8f9IM34gWZvVWeykPwYbA/ljxk
+	1LCGF1w==
+X-Received: by 2002:a05:600c:800e:b0:4bc:3ac9:31f1 with SMTP id 5b1f17b1804b1-4bdcf8ecfb2mr450929785e9.33.1798856236804;
+        Fri, 01 Jan 2027 18:17:16 -0800 (PST)
 Received: from [0.0.0.0] ([2a01:4f8:c0c:e703::1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f71f3sm1062548135e9.12.2027.01.01.18.10.08
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32b42sm686104695e9.1.2027.01.01.18.17.12
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 01 Jan 2027 18:10:10 -0800 (PST)
-Message-ID: <a72fbe55-7263-4863-9603-cf150c156080@clyso.com>
-Date: Sat, 2 Jan 2027 03:10:05 +0100
+        Fri, 01 Jan 2027 18:17:16 -0800 (PST)
+Message-ID: <72626e63-5bcc-4a94-a053-cc8126091e48@clyso.com>
+Date: Sat, 2 Jan 2027 03:17:08 +0100
 X-Mailing-List: ceph-devel@vger.kernel.org
 List-Id: <ceph-devel.vger.kernel.org>
 List-Post: <mailto:ceph-devel@vger.kernel.org>
@@ -93,99 +94,70 @@ List-Owner: <mailto:ceph-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 8/8] libceph: don't reset the sparse read state on a
- keepalive timeout
-To: Alexander Ainscow <AAINSCOW@uk.ibm.com>,
- James Sawyer <jamessawyer@outlook.com>, Ilya Dryomov <idryomov@gmail.com>
-Cc: "ceph-devel@vger.kernel.org" <ceph-devel@vger.kernel.org>
-References: <20261209-b4-libceph-revoke-fixes-v2-8-6708829b13db@uk.ibm.com>
- <DU4P194MB297126FA8EC44C4724EFE25BA72EA@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
- <MN0PR15MB53482EFB1794F1DC2CFC1D19EC2EA@MN0PR15MB5348.namprd15.prod.outlook.com>
+Subject: Re: [PATCH v4 01/30] libceph: check for a new interval for a read
+ sent to a replica
+To: aainscow@uk.ibm.com, Ilya Dryomov <idryomov@gmail.com>,
+ Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ Alejandro Pacheco <ale@alepacheco.dev>,
+ Daolong Zhang <dlzhangak@isoftstone.com>, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org
+References: <20270101-libceph-ec-direct-reads-pool-migration-v4-0-21712ffd582b@uk.ibm.com>
+ <20270101-libceph-ec-direct-reads-pool-migration-v4-1-21712ffd582b@uk.ibm.com>
 Content-Language: en-US
 From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <MN0PR15MB53482EFB1794F1DC2CFC1D19EC2EA@MN0PR15MB5348.namprd15.prod.outlook.com>
+In-Reply-To: <20270101-libceph-ec-direct-reads-pool-migration-v4-1-21712ffd582b@uk.ibm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
+Hi Alex,
 
+On 1/1/27 7:19 PM, Alex Ainscow via B4 Relay wrote:
+> From: Alex Ainscow <aainscow@uk.ibm.com>
+> 
+> An OSD drops a read that it got as a replica in an earlier interval, and
+> the client has to send it again.  calc_target() looked for a new
+> interval only for linger requests; any other request was resent when its
+> acting set changed.  A read in flight to a replica when, say, the pool's
+> min_size changed under the same acting set was never resent, and waited
+> for a reply that would not come.
+> 
+> Check for a new interval for every request that was sent to a replica.
+> 
+> Found and fixed with the help of Claude Code, an AI coding assistant.
+> 
+> Fixes: 117d96a04f00 ("libceph: support for balanced and localized reads")
+> Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+> Tested-by: Xiubo Li <xiubo.li@clyso.com>
+> Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
+> ---
+>   net/ceph/osd_client.c | 3 ++-
+>   1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
+> index 0170e5a08df3..fd587dbb6c0a 100644
+> --- a/net/ceph/osd_client.c
+> +++ b/net/ceph/osd_client.c
+> @@ -1692,7 +1692,8 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+>   	last_pgid.seed = ceph_stable_mod(pgid.seed, t->pg_num, t->pg_num_mask);
+>   
+>   	ceph_pg_to_up_acting_osds(osdc->osdmap, pi, &pgid, &up, &acting);
+> -	if (any_change &&
+> +	/* an OSD drops a read that it got as a replica in an earlier interval */
+> +	if ((any_change || t->used_replica) &&
+>   	    ceph_is_new_interval(&t->acting,
+>   				 &acting,
+>   				 &t->up,
+> 
 
-On 1/1/27 6:58 PM, Alexander Ainscow wrote:
-> Hi James,
-> 
-> Thanks. 9d813c0e303e was the hash in the testing branch when I wrote the patch, 
-> and the branch has been rebased since.
-> 
-> Xiubo/Ilya,
-> 
-> Please can we squash these two commits together?
-> 
-> Thanks,
-> Alex
-> 
+I just noticed that your patches 1/30 and 3/30 overlap with the ones in my 
+series: 
+https://lore.kernel.org/ceph-devel/20261219-b4-libceph-upmap-primary-v5-0-91a551b848f8@clyso.com/T/#t.
 
-Hi Alex, James,
+Even though mine were submitted earlier, I plan to drop them from my series. I 
+think the remaining three patches in my series could also benefit your 
+changes—could you please double check and help review them?
 
-On 1/1/27 19:02, Alexander Ainscow wrote:
- > Thanks. 9d813c0e303e was the hash in the testing branch when I wrote the
- > patch, and the branch has been rebased since.
- >
- > Xiubo/Ilya,
- >
- > Please can we squash these two commits together?
-
-Done, the fix is now folded into
-
-   fd2e5ea7b58d ("libceph: reset OSD session when keepalive2 acks stop arriving")
-
-in the testing branch, with a note and your Signed-off-by added to it. I
-also dropped "reset the sparse-read state" from its commit message. The
-resulting tree is unchanged.
-
-"libceph: reset the sparse read state when a reply starts" comes before
-it in the branch, so there is no point in between where the reset is
-missing.
-
-James, thanks for the report. I checked the other commits in the branch
-too, and this was the only reference to a hash that is not in it.
-
-Thanks,
-Xiubo
-
-
-
-> Sent from Outlook for Mac
-> 
-> *From: *James Sawyer <jamessawyer@outlook.com>
-> *Date: *Friday, 1 January 2027 at 10:29
-> *To: *Xiubo Li <xiubo.li@clyso.com>; Alexander Ainscow <AAINSCOW@uk.ibm.com>
-> *Cc: *ceph-devel@vger.kernel.org <ceph-devel@vger.kernel.org>
-> *Subject: *[EXTERNAL] Re: [PATCH v2 8/8] libceph: don't reset the sparse read 
-> state on a keepalive timeout
-> 
-> Hi Xiubo, hi Alex,
-> 
-> In the ceph-client testing branch (5f079b892c31), the commit
-> 
->    fdffea37f850 ("libceph: don't reset the sparse read state on a keepalive 
-> timeout")
-> 
-> refers to 9d813c0e303e, in the commit message and in the Fixes: tag. That
-> hash is not in the branch. The same change is there as
-> 
->    a51a49e62235 ("libceph: reset OSD session when keepalive2 acks stop arriving")
-> 
-> so the Fixes: tag will not resolve once the branch is merged, if the hashes
-> stay as they are now.
-> 
-> I compared only the hashes and the diffs, and have not tested anything.
-> I found this with the help of an AI assistant (Claude).
-> 
-> Thanks,
-> James
-> Unless otherwise stated above:
-> 
-> IBM United Kingdom Limited
-> Registered in England and Wales with number 741598
-> Registered office: Building C, IBM Hursley Office, Hursley Park Road, 
-> Winchester, Hampshire SO21 2JN
-
+Thanks!
+- Xiubo
